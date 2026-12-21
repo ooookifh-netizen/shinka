@@ -80,8 +80,8 @@ function showTeamMenu(){
 }
 function showJoinPage(){
   render(`<div class="panel"><h2>グループに参加する</h2>
-  <div class="todo"><b class="todoh">グループ番号を入れる</b><small class="note" style="display:block">仲間から聞いた英数字7文字の番号</small>
-  <input id="gno" maxlength="12" autocapitalize="off" autocomplete="off" placeholder="例：scu65cs" style="width:100%;font-size:22px;letter-spacing:.1em;margin-top:6px"><button class="btn main" onclick="joinByNumber()">参加する</button><p class="note" id="gnost"></p></div>
+  <div class="todo"><b class="todoh">グループ番号を入れる</b><small class="note" style="display:block">仲間から聞いた3桁の数字</small>
+  <input id="gno" maxlength="12" inputmode="numeric" autocapitalize="off" autocomplete="off" placeholder="例：123" style="width:100%;font-size:22px;letter-spacing:.1em;margin-top:6px"><button class="btn main" onclick="joinByNumber()">参加する</button><p class="note" id="gnost"></p></div>
   <p class="note">番号がなく、リンクだけ届いた場合は下から。</p>${pasteFold()}
   <button class="btn" onclick="showTeamMenu()">戻る</button></div>`);
 }
@@ -202,10 +202,12 @@ function fromFs(d){const o={};Object.entries((d&&d.fields)||{}).forEach(([k,v])=
 function onlineErr(e){return /auth400/.test(String(e))?'オンライン機能の準備ができていない（Firebaseの匿名ログインが無効かもしれない）':'通信できなかった。電波を確かめてもう一度試してね。claude.ai版ではオンライン機能が使えないことがある';}
 async function createOnlineGroup(){const n=($('#tn').value||'').trim().slice(0,16);if(!n){$('#tn').placeholder='グループ名を入れてください';return;}
   const st=$('#onst');if(st)st.textContent='作成中…';
-  const i=Math.random().toString(36).slice(2,9);
-  try{await fsReq('/groups?documentId='+i,{method:'POST',body:JSON.stringify(toFs({n,c:Date.now()}))});}catch(e){if(st)st.textContent=onlineErr(e);return;}
+  let i=null;
+  for(let t=0;t<25&&!i;t++){const c=String(Math.floor(Math.random()*1000)).padStart(3,'0');
+    try{await fsReq('/groups?documentId='+c,{method:'POST',body:JSON.stringify(toFs({n,c:Date.now()}))});i=c;}catch(e){if(!/fs409/.test(String(e))){if(st)st.textContent=onlineErr(e);return;}}}
+  if(!i){if(st)st.textContent='空いている番号が見つからなかった。少し時間をおいてもう一度試してね。';return;}
   saveGroup({i,n,e:{},h:[],o:1});showTeam(i,'できた！ 生物を出場させてから、参加用リンクを仲間に送ろう（送るのは1回だけ）');}
-async function joinByNumber(){const v=($('#gno').value||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(v.length<5){$('#gnost').textContent='番号は英数字7文字（例：scu65cs）。もう一度確かめてね。';return;}$('#gnost').textContent='さがしています…';openOnline(v,true);}
+async function joinByNumber(){const v=($('#gno').value||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(v.length<3){$('#gnost').textContent='番号は3桁の数字（例：123）。もう一度確かめてね。';return;}$('#gnost').textContent='さがしています…';openOnline(v,true);}
 async function openOnline(s,byNum){
   const id=String(s||'').replace(/[^a-z0-9]/g,'').slice(0,10);
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}

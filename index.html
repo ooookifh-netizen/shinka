@@ -781,7 +781,7 @@ function showHelp(){
   ${sec('1. 遊び方の流れ',['基本生物を選び、<b>5回進化</b>させる（1回 約4分）','途中で2回の実戦テスト、最後に<b>最終試験</b>','育てた生物は図鑑に入り、お世話・交配・対戦に使える'])}
   ${sec('2. 強くするコツ',['緑の「<b>有利</b>」と「<b>ふるさと</b>」を選ぶと最大+28%','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
   ${sec('3. 覚醒・神格化・超・神化',['格上の相手にピンチになると<b>覚醒</b>することがある','特殊進化した子で、最終試験をHP60%以上で合格→<b>神格化</b>','神が覚醒して勝つと<b>超・神化</b>'],'#a78bfa')}
-  ${sec('4. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（7文字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
+  ${sec('4. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
   ${sec('5. スマホで遊ぶ準備',['iPhone（Safari）：共有ボタン→「<b>ホーム画面に追加</b>」','Android（Chrome）：右上の︙→「<b>ホーム画面に追加</b>」','以後は<b>いつもホーム画面のアイコン</b>から遊ぶ（入口ごとに記録が別になるため）'])}
   ${sec('6. データの引っ越し（大切）',['記録は<b>この端末のブラウザだけ</b>に保存される','機種変更・ブラウザ変更・履歴削除の<b>前に</b>、必ず引っ越しコードを作って保管','新しい端末で、そのコードを読み込めば続きから遊べる'],'#fb923c')}
   <button class="btn move" onclick="showMove()">データの引っ越しを開く</button></div>`);
@@ -1356,8 +1356,8 @@ function showTeamMenu(){
 }
 function showJoinPage(){
   render(`<div class="panel"><h2>グループに参加する</h2>
-  <div class="todo"><b class="todoh">グループ番号を入れる</b><small class="note" style="display:block">仲間から聞いた英数字7文字の番号</small>
-  <input id="gno" maxlength="12" autocapitalize="off" autocomplete="off" placeholder="例：scu65cs" style="width:100%;font-size:22px;letter-spacing:.1em;margin-top:6px"><button class="btn main" onclick="joinByNumber()">参加する</button><p class="note" id="gnost"></p></div>
+  <div class="todo"><b class="todoh">グループ番号を入れる</b><small class="note" style="display:block">仲間から聞いた3桁の数字</small>
+  <input id="gno" maxlength="12" inputmode="numeric" autocapitalize="off" autocomplete="off" placeholder="例：123" style="width:100%;font-size:22px;letter-spacing:.1em;margin-top:6px"><button class="btn main" onclick="joinByNumber()">参加する</button><p class="note" id="gnost"></p></div>
   <p class="note">番号がなく、リンクだけ届いた場合は下から。</p>${pasteFold()}
   <button class="btn" onclick="showTeamMenu()">戻る</button></div>`);
 }
@@ -1478,10 +1478,12 @@ function fromFs(d){const o={};Object.entries((d&&d.fields)||{}).forEach(([k,v])=
 function onlineErr(e){return /auth400/.test(String(e))?'オンライン機能の準備ができていない（Firebaseの匿名ログインが無効かもしれない）':'通信できなかった。電波を確かめてもう一度試してね。claude.ai版ではオンライン機能が使えないことがある';}
 async function createOnlineGroup(){const n=($('#tn').value||'').trim().slice(0,16);if(!n){$('#tn').placeholder='グループ名を入れてください';return;}
   const st=$('#onst');if(st)st.textContent='作成中…';
-  const i=Math.random().toString(36).slice(2,9);
-  try{await fsReq('/groups?documentId='+i,{method:'POST',body:JSON.stringify(toFs({n,c:Date.now()}))});}catch(e){if(st)st.textContent=onlineErr(e);return;}
+  let i=null;
+  for(let t=0;t<25&&!i;t++){const c=String(Math.floor(Math.random()*1000)).padStart(3,'0');
+    try{await fsReq('/groups?documentId='+c,{method:'POST',body:JSON.stringify(toFs({n,c:Date.now()}))});i=c;}catch(e){if(!/fs409/.test(String(e))){if(st)st.textContent=onlineErr(e);return;}}}
+  if(!i){if(st)st.textContent='空いている番号が見つからなかった。少し時間をおいてもう一度試してね。';return;}
   saveGroup({i,n,e:{},h:[],o:1});showTeam(i,'できた！ 生物を出場させてから、参加用リンクを仲間に送ろう（送るのは1回だけ）');}
-async function joinByNumber(){const v=($('#gno').value||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(v.length<5){$('#gnost').textContent='番号は英数字7文字（例：scu65cs）。もう一度確かめてね。';return;}$('#gnost').textContent='さがしています…';openOnline(v,true);}
+async function joinByNumber(){const v=($('#gno').value||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(v.length<3){$('#gnost').textContent='番号は3桁の数字（例：123）。もう一度確かめてね。';return;}$('#gnost').textContent='さがしています…';openOnline(v,true);}
 async function openOnline(s,byNum){
   const id=String(s||'').replace(/[^a-z0-9]/g,'').slice(0,10);
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
