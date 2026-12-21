@@ -22,7 +22,7 @@ function Rd(b){let p=0,acc=0,bits=0;return {bits(n){let v=0;for(let k=0;k<n;k++)
 const T0=Date.UTC(2026,11,20,15,0,0);
 function dayIdx(d){return d?Math.round((Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8))-Date.UTC(2026,11,21))/864e5)+1:0;}
 function idxDay(n){if(!n)return '';const t=new Date(Date.UTC(2026,11,21)+(n-1)*864e5);return t.getUTCFullYear()+String(t.getUTCMonth()+1).padStart(2,'0')+String(t.getUTCDate()).padStart(2,'0');}
-function wCreature(w,c){w.bits(BKEYS.indexOf(BASES[c.base].hy?BASES[c.base].hy[0]:c.base),3);w.bits(c.evos.length,3);for(let k=0;k<5;k++)w.bits(k<c.evos.length?TAG_IDS.indexOf(c.evos[k]):0,4);w.bits(DKEYS.indexOf(c.dir),3);w.bits(Math.max(0,EKEYS.indexOf(c.env)),3);w.bits(c.mut>=0?c.mut:7,3);w.bits(c.god||0,2);w.bits(c.awk?1:0,1);w.bits(Math.min(10,c.bond||0),4);w.bits(c.pers>=0?c.pers:7,3);w.flush();}
+function wCreature(w,c){w.bits(BKEYS.indexOf(BASES[c.base].hy?BASES[c.base].hy[0]:c.base),3);w.bits(c.evos.length,3);for(let k=0;k<5;k++){const e=c.evos[k],x=e&&EVO[e]&&EVO[e].fb?EVO[e].fb:e;w.bits(k<c.evos.length?TAG_IDS.indexOf(x):0,4);}w.bits(DKEYS.indexOf(c.dir),3);w.bits(Math.max(0,EKEYS.indexOf(c.env)),3);w.bits(c.mut>=0?c.mut:7,3);w.bits(c.god||0,2);w.bits(c.awk?1:0,1);w.bits(Math.min(10,c.bond||0),4);w.bits(c.pers>=0?c.pers:7,3);w.flush();}
 function rCreature(r,ver){const base=BKEYS[r.bits(3)],n=r.bits(3),ev=[];for(let k=0;k<5;k++){const t=r.bits(4);if(k<n)ev.push(TAG_IDS[t]);}const dir=DKEYS[r.bits(3)],env=EKEYS[r.bits(3)],m=r.bits(3),god=ver>=3?r.bits(2):r.bits(1),awk=ver>=3?!!r.bits(1):false,bond=r.bits(4),pr=r.bits(3);r.align();
   return encodeCreature({base,evos:ev,dir,env,mut:m===7?-1:m,god,awk,bond,pers:pr===7?-1:pr,name:'',player:''});}
 async function packGroup(g){

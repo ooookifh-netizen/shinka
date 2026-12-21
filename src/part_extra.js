@@ -150,48 +150,120 @@ function regionOf(sp){const c=REG_BY_ENV[sp.env]||REGIONS.map(r=>r.id);const id=
 function placeOf(sp){const R=regionOf(sp);return R.places[hashStr(String(sp.k||'')+'p')%R.places.length];}
 function godTitle(sp){return GOD_T[elemsOf(sp.evos)[0]]||'守神';}
 function storyState(){return lsGet('ea_story',{c:[],g:{}});}
-function chapters(){return [...REGIONS,TAKAMA];}
-function chapterOpen(i){const st=storyState();return i===0||st.c.includes(chapters()[i-1].id)&&(i<8||REGIONS.every(r=>st.c.includes(r.id)));}
+// ---- 限定の進化（ストーリーの報酬。研究では出ない） ----
+const LIM_EVOS=[
+ {id:'mamoribi',name:'守り火',n:'守',c:'#fb923c',pre:'守火',fb:'regen',plus:'HP+10・回復+3',minus:'速度−1',fx:(s,k)=>{s.hp+=10*k;s.reg+=3*k;s.spd-=1*k;}},
+ {id:'ryuhyo',name:'流氷の牙',n:'氷牙',c:'#bae6fd',pre:'流氷',fb:'claw',plus:'攻撃+3・会心率+5%',minus:'HP−5',fx:(s,k)=>{s.atk+=3*k;s.crit+=0.05*k;s.hp-=5*k;}},
+ {id:'kodama',name:'木霊の声',n:'木霊',c:'#86efac',pre:'木霊',fb:'camo',plus:'回避+8%・回復+2',minus:'攻撃−1',fx:(s,k)=>{s.eva+=0.08*k;s.reg+=2*k;s.atk-=1*k;}},
+ {id:'raiun',name:'雷雲の翼',n:'雷翼',c:'#67e8f9',pre:'雷雲',fb:'wing',plus:'速度+2・貫通率+15%',minus:'防御−2',fx:(s,k)=>{s.spd+=2*k;s.pierce+=0.15*k;s.def-=2*k;}},
+ {id:'reiho',name:'霊峰の鎧',n:'霊峰',c:'#e2e8f0',pre:'霊峰',fb:'armor',plus:'防御+7・HP+10',minus:'速度−2',fx:(s,k)=>{s.def+=7*k;s.hp+=10*k;s.spd-=2*k;}},
+ {id:'yata',name:'八咫の導き',n:'八咫',c:'#fde68a',pre:'八咫',fb:'speed',plus:'命中+12%・特殊ゲージ+5',minus:'HP−5',fx:(s,k)=>{s.acc+=0.12*k;s.spGain+=5*k;s.hp-=5*k;}},
+ {id:'yatsukubi',name:'八つ首',n:'八首',c:'#a78bfa',pre:'八首',fb:'sonic',plus:'攻撃+2・通常攻撃が範囲攻撃に',minus:'防御−2',fx:(s,k)=>{s.atk+=2*k;s.sonic=true;s.def-=2*k;}},
+ {id:'seiryu',name:'清流の衣',n:'清流',c:'#7dd3fc',pre:'清流',fb:'camo',plus:'回復+4・氷河で減速しない',minus:'攻撃−1',fx:(s,k)=>{s.reg+=4*k;s.iceRes=true;s.atk-=1*k;}},
+ {id:'kazan',name:'火山の心臓',n:'火心',c:'#f97316',pre:'火山',fb:'horn',plus:'攻撃+5',minus:'HP−10',fx:(s,k)=>{s.atk+=5*k;s.hp-=10*k;}},
+ {id:'ryumyaku',name:'龍脈',n:'龍脈',c:'#fcd34d',pre:'龍脈',fb:'horn',plus:'HP・攻撃・防御+5%',minus:'なし',fx:(s,k)=>{s.hp*=1+0.05*k;s.atk*=1+0.05*k;s.def*=1+0.05*k;}},
+ {id:'sango',name:'珊瑚の盾',n:'珊瑚',c:'#fda4af',pre:'珊瑚',fb:'armor',plus:'防御+3・受けたダメージの12%を反射',minus:'速度−1',fx:(s,k)=>{s.def+=3*k;s.reflect+=0.12*k;s.spd-=1*k;}},
+ {id:'kojo',name:'古城の血',n:'古城',c:'#be123c',pre:'古城',fb:'armor',plus:'HP+25',minus:'速度−1',fx:(s,k)=>{s.hp+=25*k;s.spd-=1*k;}},
+ {id:'savanna',name:'サバンナの脚',n:'草原',c:'#facc15',pre:'草原',fb:'speed',plus:'速度+3・会心率+5%',minus:'HP−8',fx:(s,k)=>{s.spd+=3*k;s.crit+=0.05*k;s.hp-=8*k;}},
+ {id:'kyokoku',name:'峡谷の岩肌',n:'峡谷',c:'#c2410c',pre:'峡谷',fb:'armor',plus:'防御+6・受けたダメージの8%を反射',minus:'速度−2',fx:(s,k)=>{s.def+=6*k;s.reflect+=0.08*k;s.spd-=2*k;}},
+ {id:'yokuja',name:'翼蛇の鱗',n:'翼蛇',c:'#34d399',pre:'翼蛇',fb:'wing',plus:'回避+10%・命中で毒',minus:'防御−1',fx:(s,k)=>{s.eva+=0.10*k;s.poison+=0.5*k;s.def-=1*k;}},
+ {id:'gekko',name:'月光の衣',n:'月光',c:'#ddd6fe',pre:'月光',fb:'camo',plus:'回避+8%・回復+3',minus:'攻撃−1',fx:(s,k)=>{s.eva+=0.08*k;s.reg+=3*k;s.atk-=1*k;}},
+ {id:'sekisa',name:'赤砂の爪',n:'赤砂',c:'#ef4444',pre:'赤砂',fb:'claw',plus:'攻撃+4・会心率+6%',minus:'防御−2',fx:(s,k)=>{s.atk+=4*k;s.crit+=0.06*k;s.def-=2*k;}},
+ {id:'daisekihan',name:'大赤斑',n:'赤斑',c:'#fb7185',pre:'嵐渦',fb:'armor',plus:'HP+30・防御+3',minus:'速度−2',fx:(s,k)=>{s.hp+=30*k;s.def+=3*k;s.spd-=2*k;}},
+ {id:'wa',name:'環の守り',n:'星環',c:'#e9d5ff',pre:'星環',fb:'armor',plus:'防御+5・受けたダメージの10%を反射',minus:'速度−1',fx:(s,k)=>{s.def+=5*k;s.reflect+=0.10*k;s.spd-=1*k;}},
+ {id:'taiyo',name:'太陽核',n:'陽核',c:'#fde047',pre:'陽核',fb:'thunder',plus:'攻撃+5・特殊ゲージ+5',minus:'回復−2',fx:(s,k)=>{s.atk+=5*k;s.spGain+=5*k;s.reg-=2*k;}}];
+LIM_EVOS.forEach(e=>{TAGS[e.id]={n:e.n,c:e.c,pre:e.pre};const v={id:e.id,name:e.name,tag:e.id,load:2,plus:e.plus,minus:e.minus,fx:e.fx,lim:true,fb:e.fb};EVOS.push(v);EVO[e.id]=v;TAG_IDS.push(e.id);});
+function unlockedEvos(){return lsGet('ea_unl',[]).filter(id=>EVO[id]);}
+// ---- 章（第一部 日ノ本／第二部 世界／第三部 宇宙） ----
+const PRO_CH={id:'prologue',part:'jp',n:'序章',env:'forest',el:null,base:'slime',boss:'はぐれた欠片',evos:['regen'],g:0,bd:0,m:0.55,
+  intro:PROLOGUE+'\n\n研究所の裏山で、まだ形の定まらない欠片が暴れている。最初の研究として、鎮めてみよう。',
+  clear:'欠片は小さな火になって、君の手のひらで静かに揺れた。これが、主たちを起こす旅の始まりだった。',reward:{evo:'mamoribi'}};
+const JP_EVO={hokkaido:'ryuhyo',tohoku:'kodama',kanto:'raiun',chubu:'reiho',kinki:'yata',chugoku:'yatsukubi',shikoku:'seiryu',kyushu:'kazan'};
+const JP_M=[0.55,0.78,1.31,0.68,0.81,1.28,0.96,1.13];
+REGIONS.forEach((r,i)=>{r.part='jp';r.region=true;r.m=JP_M[i];r.g=i>=4?1:0;r.bd=i;r.reward={evo:JP_EVO[r.id]};});
+const GIFTS={
+  kanto:{base:'draco',evos:['eye','raiun','thunder','wing','speed'],god:1,name:'仔雷皇',env:'storm'},
+  chugoku:{base:'draco',evos:['poison','yatsukubi','claw','horn','speed'],god:1,name:'若き夜大蛇',env:'forest'},
+  takama:{base:'puff',evos:['light','eye','wing','speed','yata'],god:1,name:'大御神の使い',env:'storm'},
+  europe:{base:'draco',evos:['poison','kojo','horn','armor','claw'],god:1,name:'古竜の仔',env:'forest'},
+  wend:{base:'puff',evos:['light','poison','wing','camo','ryumyaku'],god:1,name:'極光の守り子',env:'glacier'},
+  jupiter:{base:'slime',evos:['eye','daisekihan','regen','armor','wa'],god:1,name:'星屑の子',env:'storm'},
+  send:{base:'draco',evos:['eye','light','poison','taiyo','wing'],god:1,name:'創世の星神',env:'storm'}};
+REGIONS[2].reward.char='kanto';REGIONS[5].reward.char='chugoku';
+TAKAMA.part='jp';TAKAMA.m=0.57;TAKAMA.g=2;TAKAMA.bd=8;TAKAMA.evos=['light','poison','eye','thunder','wing'];TAKAMA.reward={char:'takama'};TAKAMA.title='大御神の相棒';
+const WORLD_INTRO='大御神が生まれた夜、海の向こうからも同じ「眠りの声」が聞こえてきた。主を失ったのは日ノ本だけではなかった。世界の守り神たちもまた、人に忘れられ、荒ぶる夢の中にいる。君と大御神は海を渡る。';
+const WORLD=[
+ {id:'asia',n:'アジア',env:'storm',el:'light',base:'draco',boss:'天山ノ龍帝',intro:'雲を突く山脈の上で、龍帝が天を裂く光を放っている。大地を流れる龍脈が乱れ、川は向きを失った。',clear:'龍帝はひげを垂れ、笑った。「海の東から来た小さき神よ。龍脈はお前を通っても流れるようだ」',reward:{evo:'ryumyaku'}},
+ {id:'oceania',n:'オセアニア',env:'abyss',el:'ice',base:'shell',boss:'珊瑚海ノ大海亀',intro:'色を失った珊瑚の海。大海亀は眠ったまま沈み続け、島々を波で呑もうとしている。',clear:'大海亀が浮かび上がると、海に色が戻った。「忘れられても、海は覚えている。お前の足跡もな」',reward:{evo:'sango'}},
+ {id:'europe',n:'ヨーロッパ',env:'forest',el:'poison',base:'draco',boss:'黒き森ノ古竜',intro:'古い森と石の城。古竜は「物語の中だけの存在」にされたことを怒り、森を夜で閉ざしている。',clear:'古竜は城の塔に翼をたたんだ。「語り継ぐ者がいる限り、我らは本当にいる。忘れるな」',reward:{evo:'kojo',char:'europe'}},
+ {id:'africa',n:'アフリカ',env:'volcano',el:'fire',base:'beast',boss:'大地溝ノ獅子王',intro:'大地の裂け目から炎が噴き上がる。獅子王は、命が生まれた場所が忘れられていくことに吠えている。',clear:'獅子王の咆哮は、遠くまで響く朝の合図に変わった。「すべての命は、ここから歩き出した。お前も同じだ」',reward:{evo:'savanna'}},
+ {id:'namerica',n:'北アメリカ',env:'glacier',el:'crystal',base:'shell',boss:'大峡谷ノ岩巨人',intro:'赤い岩の峡谷で、岩巨人が雪をまとって立ち上がった。削られ続けた大地の痛みが、そのまま怒りになっている。',clear:'岩巨人は再び峡谷の壁に戻った。「急がなくていい。大地は、ゆっくり時間をかけて形を変える」',reward:{evo:'kyokoku'}},
+ {id:'samerica',n:'南アメリカ',env:'forest',el:'regen',base:'draco',boss:'密林ノ大翼蛇',intro:'世界で最も大きな森が、少しずつ小さくなっている。大翼蛇は空を覆い、森へ近づく者を拒んでいる。',clear:'大翼蛇は虹色の鱗を一枚、君の生物に落とした。「森は奪うものではなく、借りて返すものだ」',reward:{evo:'yokuja'}}];
+const WEND={id:'wend',n:'極光の座',env:'glacier',el:null,base:'puff',boss:'極光ノ双神',evos:['light','poison','wing','camo','ice'],intro:'世界の守り神たちが目を覚ましたとき、極北の空に光と影の双神が現れた。「人と神が並んで歩けるか、最後に確かめさせてもらう」',
+  clear:'双神は光と影を重ね、一つの極光になった。「お前たちなら、どこへでも行けるだろう」\n世界の守り神たちは口をそろえて言った。「我らの欠片は、もともと星から降ってきたものだ」',reward:{char:'wend'},title:'世界を結ぶ者'};
+const SPACE_INTRO='宇宙属性の生物だけが感じる、遠い呼び声がある。欠片はもともと、星から降ってきたものらしい。その源を確かめるため、君たちは空の向こうへ向かう。';
+const SPACE=[
+ {id:'moon',n:'月',env:'storm',el:'poison',base:'puff',boss:'月の裏ノ影兎',intro:'地球から決して見えない月の裏側。影兎は、ずっと誰にも見られなかった寂しさを抱えている。',clear:'影兎は初めて地球を見上げた。「……見える側にいるだけが、すべてじゃないんだね」',reward:{evo:'gekko'}},
+ {id:'mars',n:'火星',env:'volcano',el:'crystal',base:'beast',boss:'赤き荒野ノ砂竜',intro:'赤い砂の嵐の中、砂竜が眠っている。かつてここにも水と命があったことを、砂竜だけが覚えている。',clear:'砂竜は砂の上に、古い川の跡を描いた。「失ったものを覚えていることが、次の命を守る」',reward:{evo:'sekisa'}},
+ {id:'jupiter',n:'木星',env:'storm',el:'eye',base:'draco',boss:'大赤斑ノ嵐神',intro:'地球がいくつも入る巨大な嵐。その目の奥で、嵐神が数百年も回り続けている。',clear:'嵐神の渦がゆるみ、星屑が降った。「止まらぬことは強さだ。だが、たまには立ち止まれ」',reward:{evo:'daisekihan',char:'jupiter'}},
+ {id:'saturn',n:'土星',env:'glacier',el:'ice',base:'shell',boss:'環ノ番人',intro:'氷と岩の環を守る番人。環の欠片は、地球へ降った欠片と同じ光を放っている。',clear:'番人は環の欠片を一つ差し出した。「これは、お前たちの星へ旅立った兄弟たちの残り火だ」',reward:{evo:'wa'}},
+ {id:'sun',n:'太陽',env:'volcano',el:'fire',base:'beast',boss:'陽核ノ大獅子',intro:'すべての命を照らす星の中心。大獅子は燃え尽きることを恐れず、ただ輝き続けている。',clear:'大獅子は言った。「与え続けることは、失うことではない。お前たちの絆も同じだ」',reward:{evo:'taiyo'}}];
+const SEND={id:'send',n:'創世の座',env:'storm',el:null,base:'draco',boss:'始まりの星神',evos:['eye','light','poison','thunder','wing'],
+  intro:'星々の向こうに、静かな座があった。そこにいたのは、はるか昔、地球という星を好きになり、自らを砕いて欠片として降らせた「始まりの星神」だった。',
+  clear:'星神は穏やかに笑った。「わたしは砕けて、たくさんの命になった。その命が人と出会い、また神になって、ここまで来てくれた」\n「創ることは、ひとりではできない。だから、わたしはお前たちに託したのだ」\n欠片から始まった旅は、こうして星の始まりへとつながった。君の研究は、これからも続いていく。',reward:{char:'send'},title:'星を継ぐ者'};
+WORLD.forEach((c,i)=>{c.part='world';c.g=1;c.bd=6;c.m=[0.47,0.47,0.89,1.3,1.13,1.76][i];});WEND.part='world';WEND.g=1;WEND.bd=8;WEND.m=0.57;
+SPACE.forEach((c,i)=>{c.part='space';c.g=1;c.bd=8;c.m=[0.91,0.92,0.79,0.56,2][i];});SEND.part='space';SEND.g=1;SEND.bd=4;SEND.m=0.39;
+const PARTS=[{id:'jp',n:'第一部　日ノ本編'},{id:'world',n:'第二部　世界編',intro:WORLD_INTRO},{id:'space',n:'第三部　宇宙編',intro:SPACE_INTRO}];
+function chapters(){return [PRO_CH,...REGIONS,TAKAMA,...WORLD,WEND,...SPACE,SEND];}
+function chLabel(ch,i){if(ch.id==='prologue')return '序章';if(ch===TAKAMA||ch===WEND||ch===SEND)return '終章';const L=chapters().filter(c=>c.part===ch.part&&c.id!=='prologue'&&c!==TAKAMA&&c!==WEND&&c!==SEND);return '第'+(L.indexOf(ch)+1)+'章';}
+function chapterOpen(i){const st=storyState(),C=chapters();return i===0||st.c.includes(C[i].id)||st.c.includes(C[i-1].id);}
 function storyBoss(ch,i){const tr=['armor','claw','horn','speed','wing','thunder','sonic'];const rg=mulberry32(hashStr(ch.id));
-  const evos=ch.id==='takama'?['light','poison','eye','thunder','wing']:[ch.el,...Array.from({length:4},()=>tr[Math.floor(rg()*tr.length)])];
-  return {base:ch.base,evos,mut:-1,god:ch.id==='takama'?2:i>=4?1:0,bond:ch.id==='takama'?8:i,pers:0,dir:'endure',env:ch.env==='moon'?'storm':ch.env,name:(ch.id==='takama'?'':'荒ぶる')+ch.boss};}
+  const evos=ch.evos||[ch.el,...Array.from({length:4},()=>tr[Math.floor(rg()*tr.length)])];
+  return {base:ch.base,evos,mut:-1,god:ch.g||0,bond:ch.bd||0,pers:0,dir:'endure',env:ch.env==='moon'?'storm':ch.env,name:(ch.part==='jp'&&ch.region?'荒ぶる':'')+ch.boss};}
+function rewardText(ch){const r=ch.reward||{},o=[];if(r.evo)o.push('限定の進化「'+EVO[r.evo].name+'」');if(r.char)o.push('限定キャラ「'+GIFTS[r.char].name+'」');return o.join('・');}
 function showStory(){
   const st=storyState(),C=chapters();
-  render(`<div class="panel"><h2>日ノ本しんか録</h2>
-  <details class="fold" ${st.c.length?'':'open'}><summary>序章：眠れる主たち</summary><p class="story-t">${esc(PROLOGUE).replace(/\n/g,'<br>')}</p></details>
-  <div class="chaps">${C.map((ch,i)=>{const open=chapterOpen(i),done=st.c.includes(ch.id),god=st.g[ch.id];
-    return `<button class="chap ${done?'done':''}" ${open?`onclick="showChapter(${i})"`:'disabled'}><span>${i<8?'第'+(i+1)+'章':'終章'}</span><b>${open?ch.n:'？？？'}</b><small>${!open?'前の章を鎮めると開く':done?(god?'主：'+esc(god):'鎮めた／主の座は空席'):'荒ぶる主：'+ch.boss}</small></button>`;}).join('')}</div>
+  render(`<div class="panel"><h2>しんか録</h2>
+  ${PARTS.map(P=>{const idx=C.map((c,i)=>[c,i]).filter(([c])=>c.part===P.id);const anyOpen=idx.some(([c,i])=>chapterOpen(i));
+    return `<h3 class="parth">${anyOpen?P.n:'？？？'}</h3>${P.intro&&anyOpen?`<p class="story-t">${esc(P.intro)}</p>`:''}<div class="chaps">${idx.map(([ch,i])=>{const open=chapterOpen(i),done=st.c.includes(ch.id),god=st.g[ch.id];
+      return `<button class="chap ${done?'done':''}" ${open?`onclick="showChapter(${i})"`:'disabled'}><span>${chLabel(ch,i)}</span><b>${open?ch.n:'？？？'}</b><small>${!open?'前の章を鎮めると開く':done?(god?'主：'+esc(god):'鎮めた'):'相手：'+ch.boss}</small></button>`;}).join('')}</div>`;}).join('')}
   <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
 }
 function showChapter(i){
-  const ch=chapters()[i],st=storyState(),done=st.c.includes(ch.id),b=storyBoss(ch,i);
-  render(`<div class="panel"><h2>${i<8?'第'+(i+1)+'章':'終章'}　${ch.n}</h2>
-  <div class="csv sm">${creatureSVG(b.base,b.evos,{god:b.god,cls:'flip',mood:'angry'})}</div><p class="note" style="text-align:center"><b>${esc(b.name)}</b>（属性：${elemsOf(b.evos).map(e=>EL_NAME[e]).join('・')}）</p>
-  <p class="story-t">${esc(ch.intro)}</p>${done?`<details class="fold"><summary>鎮めたあとの物語</summary><p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p></details>`:''}
-  <p class="note">${i<8?'神格化した生物で勝つと、その子がこの地方の新しい「主」として祀られる。':'八つの主を束ねる最後の戦い。'}</p>
-  <button class="btn main" onclick="storyPick(${i})">${done?'もう一度挑む':'荒ぶる主に挑む'}</button><button class="btn" onclick="showStory()">章の一覧へ</button></div>`);
+  const ch=chapters()[i],st=storyState(),done=st.c.includes(ch.id),b=storyBoss(ch,i),rw=rewardText(ch);
+  render(`<div class="panel"><h2>${chLabel(ch,i)}　${ch.n}</h2>
+  <div class="csv sm">${creatureSVG(b.base,b.evos,{god:b.god,cls:'flip',mood:'angry'})}</div><p class="note" style="text-align:center"><b>${esc(b.name)}</b>（属性：${elemsOf(b.evos).map(e=>EL_NAME[e]).join('・')||'なし'}）</p>
+  <p class="story-t">${esc(ch.intro).replace(/\n/g,'<br>')}</p>${done?`<details class="fold"><summary>鎮めたあとの物語</summary><p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p></details>`:''}
+  ${rw?`<p class="env-note" style="--c:#fbbf24">${done?'獲得済み':'初めて勝つと'}：${rw}</p>`:''}
+  ${ch.region?'<p class="note">神格化した生物で勝つと、その子がこの地方の新しい「主」として祀られる。</p>':''}
+  <button class="btn main" onclick="storyPick(${i})">${done?'もう一度挑む':'挑む'}</button><button class="btn" onclick="showStory()">章の一覧へ</button></div>`);
 }
-function storyPick(i){S.pick={sort:true,title:'荒ぶる主に挑む生物を選ぶ（強い順）',label:'この子で挑む',back:()=>showChapter(i),fn:k=>{S.pick=null;storyMode(i,k);}};showZukan('mine');}
+function storyPick(i){S.pick={sort:true,title:'挑む生物を選ぶ（強い順）',label:'この子で挑む',back:()=>showChapter(i),fn:k=>{S.pick=null;storyMode(i,k);}};showZukan('mine');}
 function storyMode(i,k){const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);
   render(`<div class="panel"><h2>${esc(specName(sp))}で挑む</h2><p class="note">相手：${esc(storyBoss(ch,i).name)}</p>
   <button class="btn main" onclick="storyFight(${i},${k},true)">手動（コマンド）で戦う<small style="display:block;font-size:12px;font-weight:400">攻撃・防御・必殺技と作戦を自分で選ぶ。途中でオートやスキップもできる</small></button>
   <button class="btn" onclick="storyFight(${i},${k},false)">オートで戦う</button><button class="btn" onclick="showChapter(${i})">やめる</button></div>`);}
 function storyFight(i,k,manual){
-  sndInit();const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);const b=storyBoss(ch,i),seed=(Math.random()*4294967296)>>>0;
-  if(manual){const mult=[0.55,0.78,1.31,0.68,0.81,1.28,0.96,1.13,0.57][i],A=buildStats(sp.base,sp.evos,sp.mut,sp.god,sp.bond,sp.pers,sp.awk),B=buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk);B.hp=Math.round(B.hp*mult);B.atk*=1+(mult-1)/2;
+  sndInit();const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);const b=storyBoss(ch,i),seed=(Math.random()*4294967296)>>>0,mult=ch.m||1;
+  if(manual){const A=buildStats(sp.base,sp.evos,sp.mut,sp.god,sp.bond,sp.pers,sp.awk),B=buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk);B.hp=Math.round(B.hp*mult);B.atk*=1+(mult-1)/2;
     mbBegin(Object.assign({},sp,{dir:sp.dir||'first'}),b,A,B,b.env,true,specName(sp),b.name,{onEnd:()=>{const M=S.mb;if(M.ended)return;M.ended=true;storyEnd(i,k,M.res.winner===0);}});return;}
   S.run={seed,rng:mulberry32(seed),base:sp.base,evos:sp.evos.slice(),mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers,skin:sp.skin,lim:sp.lim,step:STEPS.length-1,rerolls:0,log:[],replay:true,myName:specName(sp)};
-  S.run.cur={env:b.env,opp:b,boss:true,chal:true,storyBoss:[0.55,0.78,1.31,0.68,0.81,1.28,0.96,1.13,0.57][i],oName:b.name};
+  S.run.cur={env:b.env,opp:b,boss:true,chal:true,storyBoss:mult,oName:b.name};
   S.onEnd=()=>storyEnd(i,k,S.run.cur.res.winner===0);startBattle(sp.dir||'first',seed);
 }
+function giveGift(id){const G=GIFTS[id];const a=lsGet('ea_spec',[]);const k='gift_'+id;if(a.some(s=>s.k===k))return false;
+  a.unshift({k,base:G.base,evos:G.evos.slice(),mut:-1,env:G.env,dir:'first',custom:G.name,fav:true,win:true,god:G.god,awk:false,pers:hashStr(k)%6,aff:BOND_T[2],gift:true,date:todayStr(),diary:[{d:todayStr(),t:'ストーリーの報酬として研究所にやって来た'}]});lsSet('ea_spec',a);return true;}
 function storyEnd(i,k,win){
   const ch=chapters()[i],st=storyState(),sp=loadSpecs()[k],first=win&&!st.c.includes(ch.id);let extra='';
   if(win)reqAdd('story');
-  if(win){if(first){st.c.push(ch.id);lsSet('ea_xp',xp()+(i<8?100:300));extra+=`研究ポイント+${i<8?100:300}。`;const tl=lsGet('ea_titles',[]);const t=i<8?ch.n+'を鎮めし者':'大御神の相棒';if(!tl.includes(t)){tl.push(t);lsSet('ea_titles',tl);}extra+=`称号「${t}」。`;}
-    if(i<8&&sp&&sp.god){st.g[ch.id]=specName(sp);extra+=`${specName(sp)}が${ch.n}の主として祀られた。`;addDiary(sp.k,ch.n+'の主として祀られた');}
+  if(win){if(first){st.c.push(ch.id);const pt=ch.part==='jp'?(ch===TAKAMA?300:100):ch.part==='world'?150:200;lsSet('ea_xp',xp()+pt);extra+=`研究ポイント+${pt}。`;
+      const tl=lsGet('ea_titles',[]);const t=ch.title||(ch.id==='prologue'?'見習いの鎮め手':ch.n+'を鎮めし者');if(!tl.includes(t)){tl.push(t);lsSet('ea_titles',tl);}extra+=`称号「${t}」。`;
+      const r=ch.reward||{};if(r.evo){const u=lsGet('ea_unl',[]);if(!u.includes(r.evo)){u.push(r.evo);lsSet('ea_unl',u);}extra+=`限定の進化「${EVO[r.evo].name}」が研究で選べるようになった。`;}
+      if(r.char&&giveGift(r.char))extra+=`限定キャラ「${GIFTS[r.char].name}」が研究所に来た。`;}
+    if(ch.region&&sp&&sp.god){st.g[ch.id]=specName(sp);extra+=`${specName(sp)}が${ch.n}の主として祀られた。`;addDiary(sp.k,ch.n+'の主として祀られた');}
     lsSet('ea_story',st);}
   render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'鎮めた！':'押し返された…'}</div>
-  ${win?`<p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p><p class="note">${esc(extra)}</p>`:'<p class="note">育てた生物を強くして、もう一度挑もう。相性の良い属性で挑むと有利。</p>'}
+  ${win?`<p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p>${extra?`<p class="env-note" style="--c:#fbbf24">${esc(extra)}</p>`:''}`:'<p class="note">育てた生物を強くして、もう一度挑もう。相性の良い属性で挑むと有利。</p>'}
   <button class="btn main" onclick="showStory()">章の一覧へ</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
 }
 
@@ -200,7 +272,7 @@ const PHANTOMS=[{id:'p_kirin',name:'麒麟',hy:['beast','draco'],c:'#fde68a'},{i
 (()=>{const K=Object.keys(BASES),avg=k=>K.reduce((a,b)=>a+BASES[b][k],0)/K.length;PHANTOMS.forEach(p=>{Object.defineProperty(BASES,p.id,{enumerable:false,value:{name:p.name,hp:Math.round(avg('hp')*1.12),atk:Math.round(avg('atk')*1.12*10)/10,def:Math.round(avg('def')*1.12*10)/10,spd:Math.round(avg('spd')*1.12*10)/10,reg:Math.round(avg('reg')*1.12*10)/10,c:p.c,hy:p.hy,ph:true,innate:'幻の種族：二つの種族の固有能力を7割ずつ持つ',role:'あらゆる戦い方'}});HKEYS.push(p.id);});})();
 COLL.push({id:'p1',n:'幻を見た者',d:'幻の種族を誕生させる（ハーフどうしの交配で、ごくまれに）',f:()=>lsGet('ea_phm',[]).length,need:1,pt:300,title:'幻を見た者'},
   {id:'p3',n:'幻獣博士',d:'幻の種族を3種すべて誕生させる',f:()=>lsGet('ea_phm',[]).length,need:3,pt:800,title:'幻獣博士'},
-  {id:'s8',n:'八つの主',d:'ストーリーで8地方すべてを鎮める',f:()=>storyState().c.filter(c=>c!=='takama').length,need:8,pt:300});
+  {id:'s8',n:'八つの主',d:'ストーリーで8地方すべてを鎮める',f:()=>storyState().c.filter(c=>REGIONS.some(r=>r.id===c)).length,need:8,pt:300});
 
 // ===================== ログインボーナス =====================
 function dayStr(off){const t=new Date(Date.now()+off*864e5);return t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');}

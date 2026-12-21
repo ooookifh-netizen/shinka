@@ -75,7 +75,7 @@ function showTitle(){
   ${evoLine()}
   ${rankBar()}${lsGet('ea_titles',[]).length?`<p class="titles">称号：${lsGet('ea_titles',[]).slice(-2).map(esc).join('・')}</p>`:''}${lsGet('ea_streak',0)>1?`<p class="streak">最終試験 ${lsGet('ea_streak',0)}連続合格中</p>`:''}
   <button class="btn main" onclick="newRun()">研究を始める</button>
-  <button class="btn storyb" onclick="showStory()">ストーリー「日ノ本しんか録」<small>${(()=>{const n=storyState().c.length;return n>=9?'全章クリア！':n?'第'+(n+1)+'章へ':'眠れる主たちを鎮めよう'})()}</small></button>
+  <button class="btn storyb" onclick="showStory()">ストーリー「しんか録」<small>${(()=>{const st=storyState(),C=chapters(),nx=C.find(c=>!st.c.includes(c.id));return nx?'次：'+nx.n:'全章クリア！';})()}</small></button>
   <button class="btn team" onclick="showTeamMenu()">仲間と対戦<small>グループ番号で友達とランキング勝負</small></button>
   <button class="btn helptop" onclick="showHelp()">遊び方・進化のコツ<small style="display:block;font-size:12px;font-weight:400">はじめての人・スマホの準備・友達との対戦方法</small></button>
   <button class="btn labbtn" onclick="showLab()">研究所<small>研究ポイント ${pts()}・設備／着せ替え／背景${collReady().length+reqReady().length?`・受け取れる報酬 ${collReady().length+reqReady().length}`:''}</small></button>
@@ -232,7 +232,7 @@ function sortCands(r){const base=powerOf(buildStats(r.base,r.evos,r.mut));r.cand
 function selCand(i){S.sel=i;showEvo();}
 function reroll(){const r=S.run;if(!r.rerolls)return;r.rerolls--;r.cands=genCandidates(r.rng,r.evos,r.cands.length,null,{wonLast:r.wonLast,lostLast:!!r.lastLoss,noLoss:!r.lostAny,streak:lsGet('ea_streak',0)});sortCands(r);S.sel=-1;showEvo();}
 function showNominate(){const r=S.run,els=elemsOf(r.evos),free=(r.noms==null?1:r.noms)>0;
-  const pool=els.length?TRAITS.filter(id=>!(id==='split'&&r.evos.includes('split'))):EL_COMMON;
+  const pool=els.length?TRAITS.concat(unlockedEvos()).filter(id=>!(id==='split'&&r.evos.includes('split'))):EL_COMMON;
   render(`${progress()}<div class="panel"><h2>特性を指名する</h2><p class="note">${els.length?'欲しい特性を1つ選ぶと、候補に加わって選ばれた状態になる。':'属性を1つ選ぶ（宇宙・光・闇は指名できない）。'}${free?'この育成では無料で1回使える。':'研究ポイント30を使う。'}</p>
   <div class="noms">${pool.map(id=>{const e=EVO[id],t=TAGS[e.tag],nw=synOf([...r.evos,id]).filter(x=>!synOf(r.evos).some(y=>y.id===x.id));return `<button class="nomb" style="--c:${t.c}" onclick="doNominate('${id}')"><b>${e.name}</b><small>${e.plus}</small>${nw.length?`<small class="good">ボーナス「${nw.map(x=>x.n).join('・')}」</small>`:''}</button>`;}).join('')}</div>
   <button class="btn" onclick="showEvo()">やめる</button></div>`);}
@@ -600,7 +600,7 @@ function showReplayResult(win,wb){
   <button class="btn main" onclick="newRun()">自分も育ててみる</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
 }
 // ---------- データの引っ越し（端末やURLが変わっても記録を持ち運ぶ） ----------
-const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed','ea_spent','ea_lab','ea_shop','ea_bg','ea_coll','ea_hyb','ea_cnt','ea_breedn','ea_story','ea_phm','ea_login','ea_req'];
+const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed','ea_spent','ea_lab','ea_shop','ea_bg','ea_coll','ea_hyb','ea_cnt','ea_breedn','ea_story','ea_phm','ea_login','ea_req','ea_unl'];
 async function makeMoveCode(){const o={};MOVE_KEYS.forEach(k=>{const v=lsGet(k,undefined);if(v!==undefined)o[k]=v;});
   let bytes=new TextEncoder().encode(JSON.stringify(o)),tag='0';if(window.CompressionStream){try{bytes=await zip(bytes,'c');tag='1';}catch(e){}}
   return 'SHINKA'+tag+'-'+b62enc(bytes);}
@@ -624,7 +624,7 @@ async function doMove(){
   ['ea_xp','ea_runs','ea_streak','ea_spent'].forEach(k=>{if(o[k]!=null)lsSet(k,Math.max(lsGet(k,0),o[k]));});
   ['ea_lab','ea_cnt'].forEach(k=>{if(o[k]){const c=lsGet(k,{});Object.entries(o[k]).forEach(([a,v])=>{c[a]=Math.max(c[a]||0,v);});lsSet(k,c);}});
   if(o.ea_story){const st=storyState();st.c=[...new Set([...st.c,...(o.ea_story.c||[])])];st.g=Object.assign({},o.ea_story.g||{},st.g);lsSet('ea_story',st);}
-  ['ea_titles','ea_ach','ea_tags','ea_shop','ea_coll','ea_hyb','ea_phm'].forEach(k=>{if(o[k])lsSet(k,[...new Set([...lsGet(k,[]),...o[k]])]);});
+  ['ea_titles','ea_ach','ea_tags','ea_shop','ea_coll','ea_hyb','ea_phm','ea_unl'].forEach(k=>{if(o[k])lsSet(k,[...new Set([...lsGet(k,[]),...o[k]])]);});
   if(o.ea_player&&!playerName())lsSet('ea_player',o.ea_player);
   if(o.ea_me&&(!lsGet('ea_me','')||!hadGroups))lsSet('ea_me',o.ea_me);
   ['ea_theme','ea_breed','ea_sound','ea_bgm','ea_speed','ea_bg','ea_breedn','ea_login','ea_req'].forEach(k=>{if(o[k]!=null&&lsGet(k,undefined)===undefined)lsSet(k,o[k]);});applyBg();

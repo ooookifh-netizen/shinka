@@ -329,7 +329,7 @@ function genCandidates(rng,evos,n,lossKey,o){
     const p=EL_COMMON.slice();for(let i=p.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[p[i],p[j]]=[p[j],p[i]];}
     const picks=p.slice(0,Math.min(n,4));if(picks.length<n)picks.push(EL_COMMON[Math.floor(rng()*4)]);if(rng()<(o.streak>=3?0.2:0.04))picks[picks.length-1]='eye';else if(rng()<0.03)picks[picks.length-1]='light';else if(rng()<0.03)picks[picks.length-1]='poison';
     return [...new Set(picks)].map(id=>({id,res:false,el:1,rare:EL_RARE.includes(id)||id==='eye'}));}
-  const pool=TRAITS.filter(id=>!(id==='split'&&evos.includes('split')));
+  const pool=TRAITS.concat(typeof unlockedEvos==='function'?unlockedEvos():[]).filter(id=>!(id==='split'&&evos.includes('split')));
   const picks=[]; const res={};const extra=[];
   if(els.length<2){ // レア：2つ目の属性
     if(!els.includes('light')&&rng()<(o.noLoss?0.25:0.03))extra.push('light');
@@ -378,10 +378,10 @@ const BKEYS=Object.keys(BASES),EKEYS=[...ENV5,'moon'],DKEYS=Object.keys(DIRECTIV
 function hexName(s){return Array.from(new TextEncoder().encode(s||'')).map(b=>b.toString(16).padStart(2,'0')).join('');}
 function unhexName(h){try{const a=(h.match(/../g)||[]).map(x=>parseInt(x,16));return new TextDecoder().decode(new Uint8Array(a));}catch(e){return '';}}
 function bEnc(b){const i=BKEYS.indexOf(b);return i>=0?String(i):'h'+'abcdefghijklm'[Math.max(0,HKEYS.indexOf(b))];}
-function encodeCreature(c){return bEnc(c.base)+c.evos.map(id=>{const i=TAG_IDS.indexOf(id);return i<10?String(i):'ABCDEF'[i-10];}).join('')+'k'+DKEYS.indexOf(c.dir||'first')+EKEYS.indexOf(c.env||'forest')+(c.mut>=0?c.mut:'n')+(c.god===2?'G':c.god?'g':'')+(c.awk?'a':'')+(c.bond>0?'b'+Math.min(9,c.bond-1):'')+(c.pers!=null&&c.pers>=0?'q'+c.pers:'')+(c.skin&&SKIN_IDS.includes(c.skin)?'s'+SKIN_IDS.indexOf(c.skin).toString(16):'')+'x'+hexName((c.name||'').slice(0,12))+(c.player?'p'+hexName(c.player.slice(0,12)):'');}
+function encodeCreature(c){return bEnc(c.base)+c.evos.map(id=>{const i=TAG_IDS.indexOf(id);return i<10?String(i):'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i-10];}).join('')+'k'+DKEYS.indexOf(c.dir||'first')+EKEYS.indexOf(c.env||'forest')+(c.mut>=0?c.mut:'n')+(c.god===2?'G':c.god?'g':'')+(c.awk?'a':'')+(c.bond>0?'b'+Math.min(9,c.bond-1):'')+(c.pers!=null&&c.pers>=0?'q'+c.pers:'')+(c.skin&&SKIN_IDS.includes(c.skin)?'s'+SKIN_IDS.indexOf(c.skin).toString(16):'')+'x'+hexName((c.name||'').slice(0,12))+(c.player?'p'+hexName(c.player.slice(0,12)):'');}
 function decodeCreature(code){
-  const m=/^([0-4]|h[a-m])([0-9A-F]{1,5})k([0-7])([0-5])([0-4n])([gG]?)(a?)(?:b([0-9]))?(?:q([0-5]))?(?:s([0-9a-f]))?x([0-9a-f]*)(?:p([0-9a-f]*))?$/.exec(code||'');if(!m)return null;
-  const evos=m[2].split('').map(ch=>TAG_IDS[/[0-9]/.test(ch)?+ch:10+'ABCDEF'.indexOf(ch)]);if(evos.some(e=>!e))return null;if(evos.filter(e=>e==='split').length>1)return null;
+  const m=/^([0-4]|h[a-m])([0-9A-Z]{1,5})k([0-7])([0-5])([0-4n])([gG]?)(a?)(?:b([0-9]))?(?:q([0-5]))?(?:s([0-9a-f]))?x([0-9a-f]*)(?:p([0-9a-f]*))?$/.exec(code||'');if(!m)return null;
+  const evos=m[2].split('').map(ch=>TAG_IDS[/[0-9]/.test(ch)?+ch:10+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(ch)]);if(evos.some(e=>!e))return null;if(evos.filter(e=>e==='split').length>1)return null;
   return {base:m[1].length>1?HKEYS['abcdefghijklm'.indexOf(m[1][1])]:BKEYS[+m[1]],evos,dir:DKEYS[+m[3]],env:EKEYS[+m[4]],mut:m[5]==='n'?-1:+m[5],god:m[6]==='G'?2:m[6]?1:0,awk:!!m[7],bond:m[8]!=null?+m[8]+1:0,pers:m[9]!=null?+m[9]:-1,skin:m[10]!=null?(SKIN_IDS[parseInt(m[10],16)]||null):null,name:unhexName(m[11]),player:unhexName(m[12]||'')};
 }
 if(typeof module!=='undefined')module.exports={envBonus,ENV_FAV,ENV_HOME,PERS,ENV5,powerOf,isGod,mulberry32,TAGS,BASES,EVOS,EVO,SPECIALS,ENVS,DIRECTIVES,LOAD_CAP,buildStats,simulate,reasons,genOpponent,genCandidates,findSpecial,loadOf,DEX,dexIds,encodeCreature,decodeCreature,creatureName,rarityOf,tagCounts,dominantTag,SUG,SUG_TAG};
