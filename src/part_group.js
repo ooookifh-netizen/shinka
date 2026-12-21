@@ -67,7 +67,7 @@ function teamRanking(ms){
   for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)ENV5.forEach(env=>{
     const o=ov[[L[i].x.key,L[j].x.key].sort().join('|')+'|'+env];
     if(o){const wi=o.win===L[i].x.key?i:j,lo=wi===i?j:i;L[wi].w++;L[lo].l++;L[wi].hp+=0.5;return;}
-    const a=L[i].c,b=L[j].c,res=simulate(buildStats(a.base,a.evos,a.mut,a.god,a.bond,a.pers,a.awk),buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk),env,hashStr(L[i].x.code+'|'+L[j].x.code+'|'+env),a.dir,b.dir);
+    const a=L[i].c,b=L[j].c,res=simulate(withHome(buildStats(a.base,a.evos,a.mut,a.god,a.bond,a.pers,a.awk),a),withHome(buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk),b),env,hashStr(L[i].x.code+'|'+L[j].x.code+'|'+env),a.dir,b.dir);
     const wi=res.winner===0?i:j,lo=res.winner===0?j:i;L[wi].w++;L[lo].l++;L[i].hp+=res.final[0];L[j].hp+=res.final[1];});
   return L.sort((p,q)=>q.w-p.w||q.hp-p.hp);
 }
@@ -149,7 +149,7 @@ function pickForTeam(){const id=S.team.id;S.pick={sort:true,title:'仲間との�
 function joinGroup(id,i){
   const sp=loadSpecs()[i];const g=groups()[id];if(!sp||!g)return showTeamMenu();
   const prev=g.e[myKey()]||{};
-  g.e[myKey()]=Object.assign({},prev,{k:myKey(),c:encodeCreature({base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers}),p:playerName(),m:specName(sp).slice(0,16),s:seasonNow(),u:Date.now()});
+  g.e[myKey()]=Object.assign({},prev,{k:myKey(),c:encodeCreature({win:sp.win,base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers}),p:playerName(),m:specName(sp).slice(0,16),s:seasonNow(),u:Date.now()});
   saveGroup(g);addDiary(sp.k,g.n+'で仲間との対戦に出場した');
   showTeam(id,g.o?'出場した！ 記録は自動でみんなに届く':'出場した！「最新のリンクをコピー」で仲間に送ってね');
 }
@@ -250,7 +250,7 @@ function showChallenge(ok,sel){
   const a=decodeCreature(me.code),b=decodeCreature(op.code),left=chalLeft(t.id,ok),ov=chalOverrides(t.members);
   const envRes=env=>{const o=ov[[me.key,op.key].sort().join('|')+'|'+env];if(o)return (o.win===me.key?'勝ち':'負け')+'（挑戦）';
     const[p,q]=t.members.indexOf(me)<t.members.indexOf(op)?[me,op]:[op,me];const pa=decodeCreature(p.code),qb=decodeCreature(q.code);
-    const r=simulate(buildStats(pa.base,pa.evos,pa.mut,pa.god,pa.bond,pa.pers,pa.awk),buildStats(qb.base,qb.evos,qb.mut,qb.god,qb.bond,qb.pers,qb.awk),env,hashStr(p.code+'|'+q.code+'|'+env),pa.dir,qb.dir);
+    const r=simulate(withHome(buildStats(pa.base,pa.evos,pa.mut,pa.god,pa.bond,pa.pers,pa.awk),pa),withHome(buildStats(qb.base,qb.evos,qb.mut,qb.god,qb.bond,qb.pers,qb.awk),qb),env,hashStr(p.code+'|'+q.code+'|'+env),pa.dir,qb.dir);
     return ((r.winner===0)===(p===me)?'勝ち':'負け')+'（オート）';};
   render(`<div class="panel"><h2>${esc(op.player)}に挑戦</h2>
   <div class="vs"><div><div class="csv sm">${creatureSVG(a.base,a.evos,{mut:a.mut,god:a.god,bond:a.bond,awk:a.awk,skin:a.skin,pers:a.pers})}</div><b>${esc(me.monster)}</b></div><div class="vst">VS</div><div><div class="csv sm">${creatureSVG(b.base,b.evos,{cls:'flip',mut:b.mut,god:b.god,bond:b.bond,awk:b.awk,skin:b.skin,pers:b.pers})}</div><b>${esc(op.monster)}</b></div></div>
@@ -278,7 +278,7 @@ function chalGo(ok){
   sndInit();const t=S.team,me=t.members.find(x=>x.key===myKey()),op=t.members.find(x=>x.key===ok),sel=S.chal;if(!me||!op||chalLeft(t.id,ok)<=0)return;
   chalUse(t.id,ok);
   const a=decodeCreature(me.code),b=decodeCreature(op.code);b.env=sel.env;
-  const A=buildStats(a.base,a.evos,a.mut,a.god,a.bond,a.pers,a.awk),B=buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk);
+  const A=withHome(buildStats(a.base,a.evos,a.mut,a.god,a.bond,a.pers,a.awk),a),B=withHome(buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk),b);
   mbBegin(a,b,A,B,sel.env,!!sel.manual,me.monster,op.monster,{teamBack:t.id,ok,op,me,sel});
 }
 function mbStep(cmd){
@@ -349,7 +349,7 @@ function tradeStart(id){const g=groups()[id],ms=members(g).filter(m=>m.key!==myK
   render(`<div class="panel"><h2>誰と交換する？</h2>${ms.map(m=>`<button class="btn" onclick="tradePick('${id}','${m.uid}','${esc(m.player).replace(/'/g,'')}')">${esc(m.player)}<small style="display:block;font-size:12px">${esc(m.monster)}</small></button>`).join('')||'<p class="note">交換できる相手がまだいない。</p>'}<button class="btn" onclick="showTeam('${id}')">戻る</button></div>`);}
 function tradePick(id,to,tp){S.pick={sort:true,title:tp+'に渡す生物を選ぶ',label:'この子を出す',back:()=>showTeam(id),fn:async i=>{S.pick=null;const sp=loadSpecs()[i];if(!sp)return;
   try{const t=await fbToken();await fsReq('/groups/'+id+'/t',{method:'POST',body:JSON.stringify(toFs({f:t.uid,fp:playerName().slice(0,12),fk:myKey(),fc:specCode(sp),fs:sp.k,to,tp,st:'open',bc:'',bs:'',u:Date.now()}))});toast('申し込んだ',tp+'の返事を待とう');}catch(e){toast('申し込めなかった',onlineErr(e));}showTeam(id);}};showZukan('mine');}
-function specCode(sp){return encodeCreature({base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers,skin:sp.skin,name:sp.custom||''});}
+function specCode(sp){return encodeCreature({win:sp.win,base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers,skin:sp.skin,name:sp.custom||''});}
 function tradeAcceptPick(id,tid){const x=((S.trades||{})[id]||[]).find(z=>z.id===tid);if(!x)return;
   S.pick={sort:true,title:x.fp+'に渡す生物を選ぶ',label:'この子と交換',back:()=>showTeam(id),fn:async i=>{S.pick=null;const sp=loadSpecs()[i];if(!sp)return;
     const y=Object.assign({},x,{st:'done',bc:specCode(sp),bs:sp.k});

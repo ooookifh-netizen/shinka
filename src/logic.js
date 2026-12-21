@@ -52,6 +52,7 @@ const EVOS=[
 const EVO=Object.fromEntries(EVOS.map(e=>[e.id,e]));
 // ===== 属性：炎(fire)・水(ice)・植物(regen)・土(crystal)・宇宙(eye)・光(light)・闇(poison)。それ以外は特性 =====
 const ELEMS=['fire','ice','regen','crystal','eye','light','poison'],EL_COMMON=['fire','ice','regen','crystal'],EL_RARE=['light','poison'];
+const ENV_EL={volcano:['fire','crystal'],glacier:['ice','crystal'],forest:['regen','crystal'],abyss:['ice','regen'],storm:['fire','ice'],moon:['regen','ice']};
 const EL_NAME={fire:'炎',ice:'水',regen:'植物',crystal:'土',eye:'宇宙',light:'光',poison:'闇'};
 const TRAITS=EVOS.map(e=>e.id).filter(id=>!ELEMS.includes(id));
 const SYN=[
@@ -178,7 +179,7 @@ function simulate(A,B,env,seed,dirA,dirB){return simGen(A,B,env,seed,dirA,dirB,n
 function* simGen(A,B,env,seed,dirA,dirB,ctl){
   const rng=mulberry32(seed);
   const mk=(s0,dir,side)=>{
-    const eb=envBonus(s0,env);const s=Object.assign({},s0,{hp:s0.hp*(1+eb),atk:s0.atk*(1+eb),def:s0.def*(1+eb)});if(!s.inn)s.inn=innOf(s.base);
+    const eb=envBonus(s0,env);const s=Object.assign({},s0,{hp:s0.hp*(1+eb),atk:s0.atk*(1+eb),def:s0.def*(1+eb)});if(!s.inn)s.inn=innOf(s.base);if(s0.home&&s0.home===env){s.hp*=1.1;s.atk*=1.1;s.def*=1.1;s.blessed=true;}
     const units=s.split?[s.hp*0.55,s.hp*0.55]:[s.hp];
     return {s,side,dir,units,umax:units[0],max:units.reduce((a,b)=>a+b,0),gauge:dir==='first'?50:0,sp:0,psn:0,psnSrc:0,guardT:0,guardRed:0,guardHeal:0,vanishT:0,blindT:0,blindAmt:0,slowT:0,firstUsed:false,revived:false,slimeUsed:false,
       eb,awoke:false,am:1,
@@ -191,6 +192,7 @@ function* simGen(A,B,env,seed,dirA,dirB,ctl){
   const alive=f=>f.units.some(u=>u>0);
   const snap=()=>[F[0].units.map(u=>Math.max(0,u)),F[1].units.map(u=>Math.max(0,u))];
   const push=(o)=>{o.t=Math.round(t*10)/10;o.hp=snap();o.sp=[F[0].sp,F[1].sp];ev.push(o);};
+  F.forEach(f=>{if(f.s.blessed)push({type:'status',side:f.side,label:'土地の加護'});});
   const spd=f=>{let v=f.s.spd*(f.awoke?1.2:1);if(env==='moon')v*=1.1;if(f.dir==='counter')v*=0.9;if(env==='glacier'&&!f.s.iceRes)v*=f.s.wing?0.9:0.75;if(f.dir==='endure')v*=0.95;if(f.slowT>0)v*=0.7;return v;};
   const defOf=f=>f.s.def*(f.awoke?1.15:1)*(f.dir==='first'?0.8:1)*(f.dir==='endure'?1.3:1)*(f.dir==='berserk'?0.7:1);
   const atkMul=f=>f.dir==='berserk'?1.12:f.dir==='evade'?0.9:f.dir==='guard'?0.85:f.dir==='last'?(hp(f)<f.max*0.5?1.25:0.92):1;
@@ -327,6 +329,7 @@ function genCandidates(rng,evos,n,lossKey,o){
   o=o||{};const els=elemsOf(evos);
   if(!els.length){ // 最初の進化：属性を決める（光・闇はレア）
     const p=EL_COMMON.slice();for(let i=p.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[p[i],p[j]]=[p[j],p[i]];}
+    const le=(ENV_EL[o.env]||[]).filter(e=>p.includes(e));le.forEach(e=>{p.splice(p.indexOf(e),1);p.unshift(e);});
     const picks=p.slice(0,Math.min(n,4));if(picks.length<n)picks.push(EL_COMMON[Math.floor(rng()*4)]);if(rng()<(o.streak>=3?0.2:0.04))picks[picks.length-1]='eye';else if(rng()<0.03)picks[picks.length-1]='light';else if(rng()<0.03)picks[picks.length-1]='poison';
     return [...new Set(picks)].map(id=>({id,res:false,el:1,rare:EL_RARE.includes(id)||id==='eye'}));}
   const pool=TRAITS.concat(typeof unlockedEvos==='function'?unlockedEvos():[]).filter(id=>!(id==='split'&&evos.includes('split')));
@@ -337,6 +340,8 @@ function genCandidates(rng,evos,n,lossKey,o){
     else if(!els.includes('eye')&&rng()<(o.streak>=3?0.1:0.02))extra.push('eye');
     else if(rng()<(o.wonLast?0.2:0.05)){const cs=EL_COMMON.filter(e=>!els.includes(e));extra.push(cs[Math.floor(rng()*cs.length)]);}}
   extra.forEach(id=>{picks.push(id);});
+  if(o.env){const ft=(ENV_FAV[o.env]||[]).filter(t=>pool.includes(t)&&!picks.includes(t));if(ft.length&&rng()<0.6)picks.push(ft[Math.floor(rng()*ft.length)]);}
+  (o.land||[]).forEach(id=>{if(!picks.includes(id)&&rng()<0.4)picks.push(id);});
   const c=tagCounts(evos);
   // combo progress candidate
   const prog=[];
@@ -378,10 +383,10 @@ const BKEYS=Object.keys(BASES),EKEYS=[...ENV5,'moon'],DKEYS=Object.keys(DIRECTIV
 function hexName(s){return Array.from(new TextEncoder().encode(s||'')).map(b=>b.toString(16).padStart(2,'0')).join('');}
 function unhexName(h){try{const a=(h.match(/../g)||[]).map(x=>parseInt(x,16));return new TextDecoder().decode(new Uint8Array(a));}catch(e){return '';}}
 function bEnc(b){const i=BKEYS.indexOf(b);return i>=0?String(i):'h'+'abcdefghijklm'[Math.max(0,HKEYS.indexOf(b))];}
-function encodeCreature(c){return bEnc(c.base)+c.evos.map(id=>{const i=TAG_IDS.indexOf(id);return i<10?String(i):'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i-10];}).join('')+'k'+DKEYS.indexOf(c.dir||'first')+EKEYS.indexOf(c.env||'forest')+(c.mut>=0?c.mut:'n')+(c.god===2?'G':c.god?'g':'')+(c.awk?'a':'')+(c.bond>0?'b'+Math.min(9,c.bond-1):'')+(c.pers!=null&&c.pers>=0?'q'+c.pers:'')+(c.skin&&SKIN_IDS.includes(c.skin)?'s'+SKIN_IDS.indexOf(c.skin).toString(16):'')+'x'+hexName((c.name||'').slice(0,12))+(c.player?'p'+hexName(c.player.slice(0,12)):'');}
+function encodeCreature(c){return bEnc(c.base)+c.evos.map(id=>{const i=TAG_IDS.indexOf(id);return i<10?String(i):'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i-10];}).join('')+'k'+DKEYS.indexOf(c.dir||'first')+EKEYS.indexOf(c.env||'forest')+(c.mut>=0?c.mut:'n')+(c.god===2?'G':c.god?'g':'')+(c.awk?'a':'')+(c.bond>0?'b'+Math.min(9,c.bond-1):'')+(c.pers!=null&&c.pers>=0?'q'+c.pers:'')+(c.skin&&SKIN_IDS.includes(c.skin)?'s'+SKIN_IDS.indexOf(c.skin).toString(16):'')+((c.win||c.home)?'w':'')+'x'+hexName((c.name||'').slice(0,12))+(c.player?'p'+hexName(c.player.slice(0,12)):'');}
 function decodeCreature(code){
-  const m=/^([0-4]|h[a-m])([0-9A-Z]{1,5})k([0-7])([0-5])([0-4n])([gG]?)(a?)(?:b([0-9]))?(?:q([0-5]))?(?:s([0-9a-f]))?x([0-9a-f]*)(?:p([0-9a-f]*))?$/.exec(code||'');if(!m)return null;
+  const m=/^([0-4]|h[a-m])([0-9A-Z]{1,5})k([0-7])([0-5])([0-4n])([gG]?)(a?)(?:b([0-9]))?(?:q([0-5]))?(?:s([0-9a-f]))?(w?)x([0-9a-f]*)(?:p([0-9a-f]*))?$/.exec(code||'');if(!m)return null;
   const evos=m[2].split('').map(ch=>TAG_IDS[/[0-9]/.test(ch)?+ch:10+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(ch)]);if(evos.some(e=>!e))return null;if(evos.filter(e=>e==='split').length>1)return null;
-  return {base:m[1].length>1?HKEYS['abcdefghijklm'.indexOf(m[1][1])]:BKEYS[+m[1]],evos,dir:DKEYS[+m[3]],env:EKEYS[+m[4]],mut:m[5]==='n'?-1:+m[5],god:m[6]==='G'?2:m[6]?1:0,awk:!!m[7],bond:m[8]!=null?+m[8]+1:0,pers:m[9]!=null?+m[9]:-1,skin:m[10]!=null?(SKIN_IDS[parseInt(m[10],16)]||null):null,name:unhexName(m[11]),player:unhexName(m[12]||'')};
+  return {base:m[1].length>1?HKEYS['abcdefghijklm'.indexOf(m[1][1])]:BKEYS[+m[1]],evos,dir:DKEYS[+m[3]],env:EKEYS[+m[4]],mut:m[5]==='n'?-1:+m[5],god:m[6]==='G'?2:m[6]?1:0,awk:!!m[7],bond:m[8]!=null?+m[8]+1:0,pers:m[9]!=null?+m[9]:-1,skin:m[10]!=null?(SKIN_IDS[parseInt(m[10],16)]||null):null,home:m[11]?EKEYS[+m[4]]:null,name:unhexName(m[12]),player:unhexName(m[13]||'')};
 }
 if(typeof module!=='undefined')module.exports={envBonus,ENV_FAV,ENV_HOME,PERS,ENV5,powerOf,isGod,mulberry32,TAGS,BASES,EVOS,EVO,SPECIALS,ENVS,DIRECTIVES,LOAD_CAP,buildStats,simulate,reasons,genOpponent,genCandidates,findSpecial,loadOf,DEX,dexIds,encodeCreature,decodeCreature,creatureName,rarityOf,tagCounts,dominantTag,SUG,SUG_TAG};

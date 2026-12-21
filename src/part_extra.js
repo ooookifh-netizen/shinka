@@ -245,7 +245,7 @@ function storyMode(i,k){const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return s
   <button class="btn" onclick="storyFight(${i},${k},false)">オートで戦う</button><button class="btn" onclick="showChapter(${i})">やめる</button></div>`);}
 function storyFight(i,k,manual){
   sndInit();const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);const b=storyBoss(ch,i),seed=(Math.random()*4294967296)>>>0,mult=ch.m||1;
-  if(manual){const A=buildStats(sp.base,sp.evos,sp.mut,sp.god,sp.bond,sp.pers,sp.awk),B=buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk);B.hp=Math.round(B.hp*mult);B.atk*=1+(mult-1)/2;
+  if(manual){const A=withHome(buildStats(sp.base,sp.evos,sp.mut,sp.god,sp.bond,sp.pers,sp.awk),sp),B=withHome(buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk),b);B.hp=Math.round(B.hp*mult);B.atk*=1+(mult-1)/2;
     mbBegin(Object.assign({},sp,{dir:sp.dir||'first'}),b,A,B,b.env,true,specName(sp),b.name,{onEnd:()=>{const M=S.mb;if(M.ended)return;M.ended=true;storyEnd(i,k,M.res.winner===0);}});return;}
   S.run={seed,rng:mulberry32(seed),base:sp.base,evos:sp.evos.slice(),mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers,skin:sp.skin,lim:sp.lim,step:STEPS.length-1,rerolls:0,log:[],replay:true,myName:specName(sp)};
   S.run.cur={env:b.env,opp:b,boss:true,chal:true,storyBoss:mult,oName:b.name};
