@@ -7,8 +7,8 @@ let PB=null;
 function skipBattle(){if(PB)PB.skip=true;}
 function floatTxt(side,txt,cls){const f=$('#f'+side);if(!f)return;const d=document.createElement('div');d.className='ft '+cls;d.textContent=txt;d.style.left=(30+Math.random()*40)+'%';f.appendChild(d);setTimeout(()=>d.remove(),900);}
 function anim(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
-function play(res){
-  const ev=res.events;let i=0,clock=0,last=performance.now();PB={skip:false};
+function play(res,o){o=o||{};
+  const ev=res.events;let i=0,clock=o.from||0,last=performance.now();PB={skip:false};
   const mx=[res.max[0],res.max[1]],lowest=[1,1],pinch=[false,false];
   const c=S.run.cur;
   function step(now){
@@ -17,7 +17,7 @@ function play(res){
     let budget=PB.skip?1e9:12;
     while(i<ev.length&&ev[i].t<=clock&&budget-->0){fx(ev[i]);i++;}
     const ce=$('.clock');if(ce)ce.textContent=Math.min(clock,res.dur).toFixed(1)+'秒';
-    if(i<ev.length)requestAnimationFrame(step);else setTimeout(()=>{const f=S.onEnd||showResult;S.onEnd=null;f();},PB.skip?50:900);
+    if(i<ev.length)requestAnimationFrame(step);else if(o.done)setTimeout(o.done,PB.skip?0:o.wait!=null?o.wait:250);else setTimeout(()=>{const f=S.onEnd||showResult;S.onEnd=null;f();},PB.skip?50:900);
   }
   function fx(e){
     if(!$('#hp0'))return;

@@ -54,16 +54,19 @@ async function groupURL(g){return PAGE_URL+'#'+(await packGroup(g));}
 // season roll-over: remember last season's winner, move my own entry forward
 function rollSeason(g){
   const n=seasonNow();const past=[...new Set(Object.values(g.e).map(x=>x.s).filter(s=>s<n))];
-  past.forEach(s=>{if(g.h.some(c=>c[0]===s))return;const R=teamRanking(Object.values(g.e).filter(x=>x.s===s).map(x=>({key:x.k,player:x.p,monster:monName(x),code:x.c})).sort((p,q)=>p.key<q.key?-1:1));if(R.length)g.h.push([s,R[0].x.player,R[0].x.monster,R[0].w,R.length]);});
+  past.forEach(s=>{if(g.h.some(c=>c[0]===s))return;const R=teamRanking(Object.values(g.e).filter(x=>x.s===s).map(x=>({key:x.k,player:x.p,monster:monName(x),code:x.c,s:x.s,x:x.x||''})).sort((p,q)=>p.key<q.key?-1:1));if(R.length)g.h.push([s,R[0].x.player,R[0].x.monster,R[0].w,R.length]);});
   g.h.sort((p,q)=>q[0]-p[0]);
   const me=g.e[myKey()];if(me&&me.s<n){me.s=n;me.u=Date.now();}
   return g;
 }
 function monName(x){if(x.m)return x.m;const c=decodeCreature(x.c);return c?creatureName(c.base,c.evos,c.mut,c.god):'？';}
-function members(g){return Object.values(g.e).filter(x=>x.s===seasonNow()).map(x=>({key:x.k,player:x.p,monster:monName(x),code:x.c})).sort((p,q)=>p.key<q.key?-1:1);}
+function members(g){return Object.values(g.e).filter(x=>x.s===seasonNow()).map(x=>({key:x.k,player:x.p,monster:monName(x),code:x.c,s:x.s,x:x.x||''})).sort((p,q)=>p.key<q.key?-1:1);}
 function teamRanking(ms){
   const L=ms.map(x=>({x,c:decodeCreature(x.code),w:0,l:0,hp:0}));
+  const ov=chalOverrides(ms);
   for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)ENV5.forEach(env=>{
+    const o=ov[[L[i].x.key,L[j].x.key].sort().join('|')+'|'+env];
+    if(o){const wi=o.win===L[i].x.key?i:j,lo=wi===i?j:i;L[wi].w++;L[lo].l++;L[wi].hp+=0.5;return;}
     const a=L[i].c,b=L[j].c,res=simulate(buildStats(a.base,a.evos,a.mut,a.god,a.bond,a.pers,a.awk),buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk),env,hashStr(L[i].x.code+'|'+L[j].x.code+'|'+env),a.dir,b.dir);
     const wi=res.winner===0?i:j,lo=res.winner===0?j:i;L[wi].w++;L[lo].l++;L[i].hp+=res.final[0];L[j].hp+=res.final[1];});
   return L.sort((p,q)=>q.w-p.w||q.hp-p.hp);
@@ -128,8 +131,8 @@ function showTeam(id,msg,synced){
   <button class="btn ${mine?'main':''}" onclick="copyGroup(this)">最新のリンクをコピー</button><textarea id="copybox" hidden readonly></textarea>
   <div class="st"><span>3</span><div><b>仲間から届いたリンクを開く</b><small>みんなの記録が自動でまとまり、順位が新しくなる。ホーム画面のアイコンから遊んでいる人は、下の「届いたリンクを貼り付ける」から開く</small></div></div></div>`}
   <h2>ランキング</h2>
-  <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span></div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
-  <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。${mine&&R.length>1?'他の人の行をタップすると対戦を見られる。':''}</p>
+  <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span>${g.o&&mine&&e.x.key!==me?`<button class="mini chal" onclick="event.stopPropagation();showChallenge('${e.x.key}')">挑戦</button>`:''}</div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
+  <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。${mine&&R.length>1?'他の人の行をタップすると対戦を見られる。':''}${g.o&&mine&&R.length>1?'<b>「挑戦」</b>で自分で戦うと、その相手・その環境の成績を上書きできる（同じ相手に1日5回まで）。':''}</p>
   <h2>今週のレイドボス</h2>${raid}
   ${pasteFold()}
   ${g.h.length?`<details class="fold"><summary>歴代チャンピオン（${g.h.length}）</summary><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div></details>`:''}
@@ -222,9 +225,85 @@ async function openOnline(s,byNum){
 async function syncOnline(id){
   let g=groups()[id];if(!g||!g.o)return;
   const j=await fsReq('/groups/'+id+'/e?pageSize=300');const b={e:{},h:[]};let mineRemote=null;const uid=lsGet('ea_fb',{}).uid;
-  ((j&&j.documents)||[]).forEach(d=>{const x=fromFs(d);if(!x.k||!decodeCreature(x.c))return;x.p=String(x.p||'').slice(0,12);x.m=String(x.m||'').slice(0,16);x.s=+x.s||1;x.u=+x.u||0;x.rw=+x.rw||0;x.rd=+x.rd||0;x.rl=x.rl||'';
+  ((j&&j.documents)||[]).forEach(d=>{const x=fromFs(d);if(!x.k||!decodeCreature(x.c))return;x.p=String(x.p||'').slice(0,12);x.m=String(x.m||'').slice(0,16);x.s=+x.s||1;x.u=+x.u||0;x.rw=+x.rw||0;x.rd=+x.rd||0;x.rl=x.rl||'';x.x=String(x.x||'').slice(0,8000);
     if(d.name.endsWith('/'+uid))mineRemote=x;if(!b.e[x.k]||x.u>b.e[x.k].u)b.e[x.k]=x;});
   g=mergeGroup(g,b);g.o=1;g=rollSeason(g);saveGroup(g);
   const me=g.e[myKey()];
-  if(me&&(!mineRemote||mineRemote.u<me.u||mineRemote.k!==me.k)){const t=await fbToken();await fsReq('/groups/'+id+'/e/'+t.uid,{method:'PATCH',body:JSON.stringify(toFs({k:me.k,c:me.c,p:me.p,m:me.m||'',s:me.s,u:me.u,rw:me.rw||0,rd:Math.round(me.rd||0),rl:me.rl||''}))});}
+  if(me&&(!mineRemote||mineRemote.u<me.u||mineRemote.k!==me.k)){const t=await fbToken();await fsReq('/groups/'+id+'/e/'+t.uid,{method:'PATCH',body:JSON.stringify(toFs({k:me.k,c:me.c,p:me.p,m:me.m||'',s:me.s,u:me.u,rw:me.rw||0,rd:Math.round(me.rd||0),rl:me.rl||'',x:me.x||''}))});}
+}
+
+// ---------- manual challenge (online groups): result overrides that pair+environment ----------
+const CHAL_MAX=5;
+function chalHash(a,b){return hashStr(a+'|'+b).toString(36);}
+function chalParse(x){return String(x||'').split(';').map(r=>r.split('~')).filter(p=>p.length===6).map(([k,env,w,h,s,ts])=>({k,env,w:w==='1',h,s:+s,ts:parseInt(ts,36)||0}));}
+function chalOverrides(ms){const ov={};
+  ms.forEach(m=>chalParse(m.x).forEach(r=>{const op=ms.find(z=>z.key===r.k);if(!op||r.s!==m.s||r.h!==chalHash(m.code,op.code)||!ENV5.includes(r.env))return;
+    const id=[m.key,op.key].sort().join('|')+'|'+r.env;if(!ov[id]||ov[id].ts<r.ts)ov[id]={ts:r.ts,win:r.w?m.key:op.key};}));
+  return ov;}
+function chalLeft(gid,ok){const c=lsGet('ea_chal',{});return CHAL_MAX-((c.d===todayStr()&&c.c&&c.c[gid+'|'+ok])||0);}
+function chalUse(gid,ok){let c=lsGet('ea_chal',{});if(c.d!==todayStr())c={d:todayStr(),c:{}};c.c[gid+'|'+ok]=(c.c[gid+'|'+ok]||0)+1;lsSet('ea_chal',c);}
+function showChallenge(ok,sel){
+  const t=S.team,g=groups()[t.id],me=t.members.find(x=>x.key===myKey()),op=t.members.find(x=>x.key===ok);if(!me||!op)return showTeam(t.id);
+  sel=sel||{env:ENV5[0],manual:true};S.chal=sel;
+  const a=decodeCreature(me.code),b=decodeCreature(op.code),left=chalLeft(t.id,ok),ov=chalOverrides(t.members);
+  const envRes=env=>{const o=ov[[me.key,op.key].sort().join('|')+'|'+env];if(o)return (o.win===me.key?'勝ち':'負け')+'（挑戦）';
+    const[p,q]=t.members.indexOf(me)<t.members.indexOf(op)?[me,op]:[op,me];const pa=decodeCreature(p.code),qb=decodeCreature(q.code);
+    const r=simulate(buildStats(pa.base,pa.evos,pa.mut,pa.god,pa.bond,pa.pers,pa.awk),buildStats(qb.base,qb.evos,qb.mut,qb.god,qb.bond,qb.pers,qb.awk),env,hashStr(p.code+'|'+q.code+'|'+env),pa.dir,qb.dir);
+    return ((r.winner===0)===(p===me)?'勝ち':'負け')+'（オート）';};
+  render(`<div class="panel"><h2>${esc(op.player)}に挑戦</h2>
+  <div class="vs"><div><div class="csv sm">${creatureSVG(a.base,a.evos,{mut:a.mut,god:a.god,bond:a.bond,awk:a.awk,skin:a.skin,pers:a.pers})}</div><b>${esc(me.monster)}</b></div><div class="vst">VS</div><div><div class="csv sm">${creatureSVG(b.base,b.evos,{cls:'flip',mut:b.mut,god:b.god,bond:b.bond,awk:b.awk,skin:b.skin,pers:b.pers})}</div><b>${esc(op.monster)}</b></div></div>
+  <p class="note">選んだ環境での勝敗が、この相手との成績として上書きされる。今日の残り：<b>${left}/${CHAL_MAX}回</b></p>
+  <h3>1. 環境を選ぶ</h3><div class="envpick">${ENV5.map(e=>`<button class="btn ${sel.env===e?'main':''}" onclick="showChallenge('${ok}',{env:'${e}',manual:${sel.manual}})">${ENVS[e].name}<small>今の成績：${envRes(e)}</small></button>`).join('')}</div>
+  <h3>2. 戦い方を選ぶ</h3><div class="row"><button class="btn ${sel.manual?'main':''}" onclick="showChallenge('${ok}',{env:'${sel.env}',manual:true})">手動（コマンド）</button><button class="btn ${sel.manual?'':'main'}" onclick="showChallenge('${ok}',{env:'${sel.env}',manual:false})">オート</button></div>
+  <p class="note">${sel.manual?'自分の番ごとに「攻撃・防御・必殺技」と作戦を選ぶ。途中でオートやスキップにも切り替えられる。':'今までどおり自動で戦う。'}</p>
+  <button class="btn main" ${left>0?'':'disabled'} onclick="chalGo('${ok}')">${left>0?'挑戦する':'今日の挑戦はおしまい'}</button>
+  <button class="btn" onclick="showTeam('${t.id}')">グループに戻る</button></div>`);
+}
+function chalGo(ok){
+  sndInit();const t=S.team,me=t.members.find(x=>x.key===myKey()),op=t.members.find(x=>x.key===ok),sel=S.chal;if(!me||!op||chalLeft(t.id,ok)<=0)return;
+  chalUse(t.id,ok);
+  const a=decodeCreature(me.code),b=decodeCreature(op.code);b.env=sel.env;
+  const A=buildStats(a.base,a.evos,a.mut,a.god,a.bond,a.pers,a.awk),B=buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk);
+  const seed=(Math.random()*4294967296)>>>0,ctl={manual:!!sel.manual},gen=simGen(A,B,sel.env,seed,a.dir,b.dir,ctl);
+  S.run={teamBack:t.id,seed,rng:mulberry32(seed),base:a.base,evos:a.evos,mut:a.mut,god:a.god,awk:a.awk,bond:a.bond,pers:a.pers,skin:a.skin,step:STEPS.length-1,log:[],replay:true,myName:me.monster};
+  const c=S.run.cur={env:sel.env,opp:b,oName:op.monster,A,B,res:{max:[A.hp,B.hp],units:[A.split?2:1,B.split?2:1],events:[]}};
+  S.mb={gen,ctl,ok,op,me,n:0,from:0,dir:a.dir||'',done:false,sel};
+  render(`<div class="arena env-${sel.env}"><div class="top"><span class="clock">0.0秒</span><span>${ENVS[sel.env].name}</span><button class="mini" onclick="toggleSound()" id="snd">${SND.on?'音あり':'音なし'}</button><button class="mini" onclick="toggleSpeed()" id="spd">${S.speed}倍速</button><button class="mini" onclick="mbSkip()">スキップ</button></div>
+  <div class="side s1"><div class="hpw"><b>${esc(op.monster)}</b><div class="hp" id="hp1"></div><div class="spb"><i id="sp1"></i></div></div><div class="fsv" id="f1">${creatureSVG(b.base,b.evos,{cls:'flip',mut:b.mut,god:b.god,bond:b.bond,awk:b.awk,skin:b.skin,pers:b.pers})}</div></div>
+  <div class="mid" id="msg"></div>
+  <div class="side s0"><div class="fsv" id="f0">${creatureSVG(a.base,a.evos,{mut:a.mut,god:a.god,bond:a.bond,awk:a.awk,skin:a.skin,pers:a.pers})}</div><div class="hpw"><b>${esc(me.monster)}</b><div class="hp" id="hp0"></div><div class="spb"><i id="sp0"></i></div></div></div>
+  <div class="mcmd" id="mcmd"></div><div class="flash" id="flash"></div></div>`);
+  drawHP([[A.hp],[B.hp]].map((h,i)=>Array(c.res.units[i]).fill(h[0]*(c.res.units[i]>1?0.55:1))));
+  mbStep(null);
+}
+function mbStep(cmd){
+  const M=S.mb;if(!M||M.done)return;const c=S.run.cur;
+  const r=M.gen.next(cmd);let ev,info=null;
+  if(r.done){M.done=true;M.res=r.value;ev=r.value.events;c.res=r.value;}else{info=r.value;ev=info.ev;c.res.max=info.max;c.res.units=info.units;}
+  const seg=ev.slice(M.n);M.n=ev.length;const from=M.from;M.from=seg.length?seg[seg.length-1].t:from;
+  const box=$('#mcmd');if(box)box.innerHTML='';
+  play({events:seg,max:c.res.max,units:c.res.units,dur:M.from},{from,wait:r.done?900:120,done:()=>r.done?chalEnd():mbPanel(info)});
+}
+function mbPanel(info){
+  const M=S.mb,box=$('#mcmd');if(!box)return;const c=S.run.cur,ab=c.A.ab,full=info.sp>=100;M.dir=info.dir||M.dir;
+  box.innerHTML=`<div class="mrow"><button class="btn main" onclick="mbCmd('atk')">攻撃</button><button class="btn" onclick="mbCmd('def')">防御<small>受けるダメージ半分</small></button><button class="btn spb2 ${full?'ready':''}" ${full?'':'disabled'} onclick="mbCmd('sp')">必殺技<small>${esc(ab.n)}${full?'':'（'+Math.floor(info.sp)+'%）'}</small></button></div>
+  <div class="mrow2"><label>作戦 <select id="mdir"><option value="" ${M.dir?'':'selected'}>ふつう</option>${Object.entries(DIRECTIVES).map(([k,d])=>`<option value="${k}" ${k===M.dir?'selected':''}>${d.name}</option>`).join('')}</select></label><button class="mini" onclick="mbAuto()">オートにする</button></div>
+  <p class="mdesc" id="mdd">${esc((DIRECTIVES[M.dir]||{}).desc||'作戦を選ぶと、次の行動から効果が変わる')}</p>`;
+  const sl=$('#mdir');if(sl)sl.onchange=()=>{$('#mdd').textContent=sl.value?DIRECTIVES[sl.value].desc:'特別な効果なし';};
+}
+function mbCmd(k){const sl=$('#mdir');const dir=sl?sl.value:null;S.mb.dir=dir||S.mb.dir;mbStep({k,dir});}
+function mbAuto(){const M=S.mb;M.ctl.manual=false;mbStep(null);}
+function mbSkip(){const M=S.mb;if(!M)return;if(PB)PB.skip=true;if(M.done)return;M.ctl.manual=false;
+  const r=M.gen.next(null);M.done=true;M.res=r.value;S.run.cur.res=r.value;const box=$('#mcmd');if(box)box.innerHTML='';setTimeout(chalEnd,60);}
+function chalEnd(){
+  const M=S.mb;if(!M||M.ended)return;M.ended=true;const t=S.team,g=groups()[t.id];const win=M.res.winner===0;
+  const e=g&&g.e[myKey()];
+  if(e){const rs=chalParse(e.x).filter(r=>!(r.k===M.ok&&r.env===M.sel.env)&&r.s===e.s);
+    rs.push({k:M.ok,env:M.sel.env,w:win,h:chalHash(M.me.code,M.op.code),s:e.s,ts:Math.floor(Date.now()/1000)});
+    e.x=rs.map(r=>[r.k,r.env,r.w?1:0,r.h,r.s,r.ts.toString(36)].join('~')).join(';').slice(0,8000);e.u=Date.now();saveGroup(g);}
+  const left=chalLeft(t.id,M.ok);
+  render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'勝利！':'敗北…'}</div>
+  <p class="note">${esc(M.op.player)}との「${ENVS[M.sel.env].name}」の成績を<b>${win?'勝ち':'負け'}</b>で上書きした。今日の残り挑戦：${left}/${CHAL_MAX}回</p>
+  ${left>0?`<button class="btn main" onclick="showChallenge('${M.ok}',S.chal)">もう一度挑戦する</button>`:''}
+  <button class="btn ${left>0?'':'main'}" onclick="showTeam('${t.id}')">グループに戻る（ランキングに反映）</button></div>`);
 }

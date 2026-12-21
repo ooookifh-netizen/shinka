@@ -12,11 +12,11 @@ const TAGS={
 };
 
 const BASES={
-  slime:{name:'スライム',hp:120,atk:8,def:5,spd:9,reg:10,c:'#7ee8d8',innate:'分体再生：HP30%以下で一度だけ最大HPの25%を回復',role:'回復が得意'},
-  beast:{name:'ビースト',hp:95,atk:13,def:5,spd:11,reg:3,c:'#ffa3a3',innate:'猛追：相手HP50%以下で攻撃+20%',role:'攻撃が得意'},
-  shell:{name:'シェル',hp:120,atk:10,def:14,spd:8,reg:4,c:'#ffd27a',innate:'殻ごもり：最大HPの15%を超える一撃を半減',role:'防御が得意'},
-  puff:{name:'ポム',hp:100,atk:9,def:4,spd:12,reg:5,c:'#f5c2ff',innate:'ふわり：回避+10%',role:'回避が得意'},
-  draco:{name:'ドラコ',hp:105,atk:11,def:8,spd:9,reg:4,c:'#a7f3a0',innate:'竜の息吹：特殊能力の威力+25%',role:'特殊が得意'}
+  slime:{name:'スライム',hp:155,atk:8,def:5,spd:8,reg:13,c:'#7ee8d8',innate:'分体再生：HP30%以下で一度だけ最大HPの30%を回復。防御すると回復2倍',role:'回復が得意'},
+  beast:{name:'ビースト',hp:85,atk:12,def:4,spd:11,reg:2,c:'#ffa3a3',innate:'猛追と連撃：相手HP50%以下で攻撃+20%。通常攻撃の20%でもう一撃',role:'攻撃が得意'},
+  shell:{name:'シェル',hp:140,atk:12,def:15,spd:7,reg:4,c:'#ffd27a',innate:'殻ごもり：最大HPの15%を超える一撃を半減。受けた攻撃の10%を跳ね返す',role:'防御が得意'},
+  puff:{name:'ポム',hp:92,atk:8.5,def:3,spd:13,reg:5,c:'#f5c2ff',innate:'ふわり：回避+12%。よけた直後、35%でふわり反撃',role:'回避が得意'},
+  draco:{name:'ドラコ',hp:105,atk:10,def:8,spd:9,reg:4,c:'#a7f3a0',innate:'竜の息吹：必殺技ゲージが速くたまり、威力+25%',role:'特殊が得意'}
 };
 
 // fx(s,k): k=1 first pick, 0.5 for repeats
@@ -111,7 +111,9 @@ function buildStats(baseId,evos,mut,god,bond,pers,awk){
   if(c.light){s.camoEva=0;s.firstDodge=false;}
   if(s.split)s.atk*=0.7;
   const over=Math.max(0,loadOf(evos)-LOAD_CAP); s.hp*=Math.max(0.3,1-0.08*over); s.over=over;
-  if(baseId==='puff')s.eva+=0.10;
+  if(baseId==='puff')s.eva+=0.12;
+  if(baseId==='shell')s.reflect+=0.10;
+  if(baseId==='draco')s.spGain+=10;
   if(god){const g=god===2?1.15:1.08;s.hp*=g;s.atk*=g;s.def*=g;}
   if(awk){s.hp*=1.1;s.atk*=1.1;s.spd*=1.05;}
   s.awk=!!awk;
@@ -134,7 +136,9 @@ function creatureName(baseId,evos,mut,god){
 function rarityOf(evos,mut,god){if(god===2)return 'ULTRA';if(god)return 'GOD';const sp=findSpecial(evos);const c=tagCounts(evos);if(sp&&sp.rank===3)return 'SSR';if(mut>=0||Object.values(c).some(v=>v>=3)||loadOf(evos)>LOAD_CAP)return 'SR';if(sp)return 'R';return 'N';}
 
 // ===== battle simulation =====
-function simulate(A,B,env,seed,dirA,dirB){
+function simulate(A,B,env,seed,dirA,dirB){return simGen(A,B,env,seed,dirA,dirB,null).next().value;}
+// ctl.manual: side 0 waits for a command each action (yield). cmd={k:'atk'|'def'|'sp',dir}
+function* simGen(A,B,env,seed,dirA,dirB,ctl){
   const rng=mulberry32(seed);
   const mk=(s0,dir,side)=>{
     const eb=envBonus(s0,env);const s=Object.assign({},s0,{hp:s0.hp*(1+eb),atk:s0.atk*(1+eb),def:s0.def*(1+eb)});
@@ -168,7 +172,7 @@ function simulate(A,B,env,seed,dirA,dirB){
       if(d.vanishT>0){d.st.dodges++;push({type:'miss',side:a.side,label:'消えた！'});return;}
       if(d.s.firstDodge&&!d.firstUsed){d.firstUsed=true;d.st.dodges++;push({type:'miss',side:a.side,label:'擬態で回避'});return;}
       const hit=Math.max(0.5,0.95-(env==='abyss'?0.05:0)-evaOf(d,a)-(a.blindT>0?a.blindAmt:0)-d.s.blind);
-      if(rng()>hit){d.st.dodges++;push({type:'miss',side:a.side,label:'回避'});return;}
+      if(rng()>hit){d.st.dodges++;push({type:'miss',side:a.side,label:'回避'});if(d.s.base==='puff'&&!opts.counter&&alive(d)&&rng()<0.35)strike(d,a,0.7,{counter:true,sure:true,label:'ふわり反撃'});return;}
     }
     let pen=0,pierced=false;
     if(opts.full){pen=1;pierced=true;} else if(opts.pen){pen=opts.pen;pierced=true;} else if(rng()<a.s.pierce){pen=0.5;pierced=true;}
@@ -180,6 +184,7 @@ function simulate(A,B,env,seed,dirA,dirB){
     let crit=false;if(!opts.counter&&rng()<0.08+(a.s.crit||0)){dmg*=1.5;crit=true;}
     if(d.guardT>0){d.st.blocked+=dmg*d.guardRed;dmg*=(1-d.guardRed);}
     if(d.s.base==='shell'&&dmg>d.max*0.15){d.st.blocked+=dmg/2;dmg/=2;}
+    if(d.defend){d.st.blocked+=dmg*0.5;dmg*=0.5;}
     const tot=dealTo(d,dmg,opts.area,a);
     a.st.dealt+=tot; if(pierced)a.st.pierce+=tot; if(opts.sp)a.st.spDmg+=tot;
     if(a.s.poison>0){d.psn=Math.min(4,d.psn+a.s.poison*0.4);}
@@ -204,14 +209,15 @@ function simulate(A,B,env,seed,dirA,dirB){
       default: {const n=ab.n2||2;for(let i=0;i<n;i++)strike(a,d,1*boost,{pen:ab.pierce?0.5:0,sp:1,label:ab.n});}
     }
   }
-  function act(a,d){
-    a.st.actions++;
-    a.sp=Math.min(100,a.sp+20+a.s.spGain);
-    const hold=a.dir==='hold'&&hp(d)>d.max*0.5;
-    if(a.sp>=100&&!hold){special(a,d);}
-    else{const n=a.s.split?a.units.filter(u=>u>0).length:1;for(let i=0;i<Math.max(1,n);i++){if(!alive(d))break;strike(a,d,1,a.s.sonic?{area:true}:undefined);} }
-    const r=a.s.reg*0.6*(env==='abyss'?1.5:1)*(a.dir==='guard'?1.8:1)*(a.psn>0?0.5:1)*Math.max(0,1-0.125*Math.max(0,t-12)); const h=healF(a,r); if(h>=1)push({type:'regen',side:a.side,amt:Math.round(h)});
-    if(false&&a.s.base==='slime'&&!a.slimeUsed&&hp(a)<a.max*0.3&&alive(a)){a.slimeUsed=true;const h2=healF(a,a.max*0.25);push({type:'heal',side:a.side,amt:Math.round(h2),label:'分体再生'});}
+  function act(a,d,cmd){
+    a.st.actions++;a.defend=false;
+    if(cmd&&cmd.dir!=null&&(cmd.dir===''||DIRECTIVES[cmd.dir]))a.dir=cmd.dir;
+    const k=cmd?cmd.k:null,hold=a.dir==='hold'&&hp(d)>d.max*0.5;
+    if(k==='def'){a.defend=true;push({type:'status',side:a.side,label:'防御'});}
+    else if(k==='sp'?a.sp>=100:(!k&&a.sp>=100&&!hold)){special(a,d);}
+    else{const n=a.s.split?a.units.filter(u=>u>0).length:1;for(let i=0;i<Math.max(1,n);i++){if(!alive(d))break;strike(a,d,1,a.s.sonic?{area:true}:undefined);}
+      if(a.s.base==='beast'&&alive(d)&&rng()<0.2)strike(a,d,0.8,{label:'連撃'});}
+    const r=a.s.reg*0.6*(env==='abyss'?1.5:1)*(a.dir==='guard'?1.8:1)*(k==='def'?(a.s.base==='slime'?2:1.4):1)*(a.psn>0?0.5:1)*Math.max(0,1-0.125*Math.max(0,t-12)); const h=healF(a,r); if(h>=1)push({type:'regen',side:a.side,amt:Math.round(h)});
   }
   let winner=-1, reason='ko';
   for(let tick=0;tick<=300;tick++){
@@ -223,11 +229,13 @@ function simulate(A,B,env,seed,dirA,dirB){
     if(env==='volcano'&&tick%50===0&&tick>0){F.forEach(f=>{if(!alive(f))return;const m=f.s.iceRes?1.5:1;let tot=0;f.units.forEach((u,j)=>{if(u>0){const a=f.umax*0.04*m;f.units[j]-=a;tot+=a;}});f.st.env+=tot;f.st.taken+=tot;push({type:'env',side:f.side,amt:Math.round(tot)});});}
     if(env==='storm'&&tick%60===0&&tick>0){const f=F[rng()<.5?0:1];if(f.s.tags.thunder){f.sp=Math.min(100,f.sp+30);push({type:'status',side:f.side,label:'落雷を吸収'});}else{let tot=0;f.units.forEach((u,j)=>{if(u>0){const a=f.umax*0.05;f.units[j]-=a;tot+=a;}});f.st.env+=tot;f.st.taken+=tot;push({type:'env',side:f.side,amt:Math.round(tot),label:'落雷'});}}
     F.forEach(f=>{if(alive(f)&&!f.awoke&&f.canAwk&&hp(f)<f.max*0.25){f.awoke=true;if(rng()<(f.under?0.5:0.25)){f.st.awaken=true;f.units=f.units.map(u=>u>0?u+f.umax*0.3:u);f.units=f.units.map(u=>Math.min(u,f.umax));f.sp=100;push({type:'awaken',side:f.side,god:f.s.god});}else{f.awoke=false;f.canAwk=false;}}
-      if(f.s.base==='slime'&&!f.slimeUsed&&alive(f)&&hp(f)<f.max*0.3){f.slimeUsed=true;const h2=healF(f,f.max*0.25);push({type:'heal',side:f.side,amt:Math.round(h2),label:'分体再生'});}});
+      if(f.s.base==='slime'&&!f.slimeUsed&&alive(f)&&hp(f)<f.max*0.3){f.slimeUsed=true;const h2=healF(f,f.max*0.3);push({type:'heal',side:f.side,amt:Math.round(h2),label:'分体再生'});}});
     if(!alive(F[0])||!alive(F[1]))break;
     F.forEach(f=>f.gauge+=spd(f));
     const order=F[0].gauge>=F[1].gauge?[0,1]:[1,0];
-    for(const i of order){const a=F[i],d=F[1-i];while(a.gauge>=100&&alive(a)&&alive(d)){a.gauge-=100;act(a,d);}}
+    for(const i of order){const a=F[i],d=F[1-i];while(a.gauge>=100&&alive(a)&&alive(d)){a.gauge-=100;a.sp=Math.min(100,a.sp+20+a.s.spGain);let cmd=null;
+      if(ctl&&ctl.manual&&a.side===0){push({type:'turn',side:0});cmd=yield {ev,t,sp:a.sp,dir:a.dir,max:[F[0].max,F[1].max],units:[F[0].units.length,F[1].units.length]};}
+      act(a,d,cmd);}}
     if(!alive(F[0])||!alive(F[1]))break;
   }
   const a0=alive(F[0]),a1=alive(F[1]);
