@@ -1,5 +1,5 @@
 // ---------- constants / storage ----------
-const PAGE_URL=(()=>{try{if(window.top===window.self&&/^https?:$/.test(location.protocol))return location.origin+location.pathname;}catch(e){}return 'https://claude.ai/artifact/AWvh36hvcszirY94oDNQwG';})();
+const PAGE_URL=(()=>{try{if(window.top===window.self&&/^https?:$/.test(location.protocol))return location.origin+location.pathname;}catch(e){}return 'https://ooookifh-netizen.github.io/shinka/';})();
 const CAT={base:'基本種',special:'特殊進化種',rare:'希少種',env:'環境変異種',god:'神格種',ultra:'超神種',limited:'限定種'};
 SPECIALS.forEach(sp=>DEX.push({id:'u:'+sp.id,cat:'ultra',name:'超神・'+sp.name,base:'draco',evos:sp.req.slice(),god:2,h1:'神をも超えた存在',h2:'神格化した'+sp.name+'が、戦いの中で覚醒して勝つ（または最終試験で神格化と覚醒が同時に起きる）',tags:sp.req}));
 DEX.push({id:'x:moon',cat:'limited',name:'月光種',base:'puff',evos:['wing'],h1:'シーズン1限定：月面に適応した姿',h2:'月面の最終試験に、翼を持って合格する',tags:['wing']});
