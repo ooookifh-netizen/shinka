@@ -60,7 +60,7 @@ em{font-style:normal;font-size:11px;margin-left:2px}em.up{color:var(--ok)}em.dn{
 .osv{width:240px;position:absolute;top:calc(50% - 170px)}.osv svg{width:240px}
 .osv.old{animation:oldf .9s forwards}.osv.new{opacity:0;animation:newf .9s .55s forwards}
 @keyframes oldf{0%{filter:brightness(1)}70%{filter:brightness(4) blur(2px);opacity:1}100%{opacity:0;filter:brightness(6) blur(6px)}}
-@keyframes newf{0%{opacity:0;transform:scale(.7);filter:brightness(4)}100%{opacity:1;transform:none;filter:drop-shadow(0 0 16px var(--c))}}
+@keyframes newf{0%{opacity:0;transform:scale(.7);filter:brightness(4) drop-shadow(0 0 0 var(--c))}100%{opacity:1;transform:none;filter:brightness(1) drop-shadow(0 0 16px var(--c))}}
 .otxt{margin-top:250px;text-align:center;opacity:0;animation:fin .4s .9s forwards}.otxt small{display:block;color:var(--c);letter-spacing:.2em}
 .otxt b{font-size:28px;display:block;text-shadow:0 0 16px var(--c)}.otxt span{font-size:14px;color:var(--mu)}
 .ovl.special .otxt b{font-size:36px;color:var(--c)}.ovl.special{background:radial-gradient(circle,color-mix(in srgb,var(--c) 25%,#03060c),#03060c 70%)}
@@ -171,7 +171,7 @@ em{font-style:normal;font-size:11px;margin-left:2px}em.up{color:var(--ok)}em.dn{
 .reveal.ultra .parts i:nth-child(3n){background:#f472b6}.reveal.ultra .parts i:nth-child(3n+1){background:#38bdf8}
 @keyframes part{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d))}}
 .reveal .rv{position:relative;width:250px;opacity:0;animation:rv 1s 2.1s cubic-bezier(.2,1.4,.4,1) forwards}.reveal .rv svg{width:250px}
-@keyframes rv{0%{opacity:0;transform:scale(.4);filter:brightness(8)}60%{opacity:1;filter:brightness(3)}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 24px var(--c))}}
+@keyframes rv{0%{opacity:0;transform:scale(.4);filter:brightness(8) drop-shadow(0 0 0 var(--c))}60%{opacity:1;filter:brightness(2) drop-shadow(0 0 16px var(--c))}100%{opacity:1;transform:scale(1);filter:brightness(1) drop-shadow(0 0 20px var(--c))}}
 .reveal .rtitle{position:relative;font-size:56px;font-weight:900;letter-spacing:.08em;margin-top:6px}
 .reveal .rtitle span{display:inline-block;opacity:0;color:var(--c);text-shadow:0 0 18px var(--c);animation:pop2 .45s cubic-bezier(.2,1.8,.4,1) forwards}
 .reveal.ultra .rtitle span{background:linear-gradient(90deg,#f472b6,#fde047,#4ade80,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px #fff)}
@@ -305,6 +305,7 @@ body[data-bg=aurora],.bgprev[data-bg=aurora]{background:linear-gradient(160deg,#
 .reci .dsv svg{width:90px}.reci .sil svg{filter:brightness(0) drop-shadow(0 0 4px #64748b)}.reci small{color:var(--mu);font-size:11px;line-height:1.5}
 .gaiden{background:linear-gradient(135deg,rgba(251,191,36,.1),rgba(244,114,182,.1));border:1px solid #fbbf24;border-radius:12px;padding:10px 12px;margin:10px 0}
 .gaiden>b{color:#fde68a}.gaiden small{display:block;color:var(--mu);font-size:12px;margin:4px 0 6px}.gdok{margin-left:8px;color:#4ade80;font-size:12px;font-weight:700}
+.bub small{display:block;font-size:10px;color:#64748b;font-weight:700;margin-bottom:1px}
 </style></head><body><div id="app"></div>
 <script>
 /*LOGIC*/

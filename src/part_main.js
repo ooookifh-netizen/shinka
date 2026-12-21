@@ -87,7 +87,7 @@ function showTitle(){
   <div class="movebox"><b>データの引っ越し</b><small>記録はこの端末のブラウザにしか保存されていない。機種変更・ブラウザ変更・履歴の削除・URLが変わる前に、必ずここで記録を持ち出してね。</small><button class="btn move" onclick="showMove()">データの引っ越しをする</button></div>
   ${(()=>{const rs=reqState(),q=reqToday(),d=q.filter(x=>rs.got.includes(x.id)).length;return `<div class="themes" onclick="showLab('req')"><small>今日の研究所の依頼（${d}/3 受け取り済み）・タップで確認</small>${q.map(x=>`<div class="${rs.got.includes(x.id)?'ok':''}">${rs.got.includes(x.id)?'✔':'・'} ${x.t}（${x.pt}pt）</div>`).join('')}</div>`;})()}
   <div class="row"><button class="btn" onclick="toggleBGM(this)">BGM：${BGM.on?'オン':'オフ'}</button><button class="btn" onclick="toggleSound();this.textContent='声・効果音：'+(SND.on?'オン':'オフ')">声・効果音：${SND.on?'オン':'オフ'}</button></div>
-  <p class="note">v2.5 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
+  <p class="note">v2.6 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
 }
 function evoLine(){
   const sp=SPECIALS[0],ev=sp.req.map(t=>Object.keys(EVO).find(k=>EVO[k].tag===t)),b=sp.base||'draco';

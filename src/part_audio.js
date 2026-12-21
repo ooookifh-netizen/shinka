@@ -62,15 +62,32 @@ var LINES={
 };
 function pline(kind,pers){const L=(LINES[kind]||[])[pers!=null?pers:3]||['…'];return L[Math.floor(Math.random()*L.length)];}
 function persOf(sp){return sp.pers!=null&&PERS[sp.pers]?sp.pers:hashStr(sp.k||'x')%PERS.length;}
+// なかまと話す：話題ごとのテンプレート（Bの返しは性格で変わる）
+var TALKS=[
+ [['A','{B}、見て見て！ 研究員さんにおやつもらったの'],['B',['おっ、いいな！ 半分こしようぜ！','わぁ〜…いいにおい〜…','え、ずるい！ いつ？ どこで？','よかったね。ちゃんとお礼は言った？','いいなぁ…わたしの分もある…？','ふーん。…それ、何味？']],['A','ふたつあるから、ひとつどうぞ！'],['B','わーい！ ……もぐもぐ。おいしいね！'],['A','えへへ、いっしょに食べるとおいしさ2倍だね']],
+ [['A','ねえ{B}、きのう変な夢を見たの'],['B',['どんな夢だ？ 戦う夢か？','ん〜…ゆめ〜？ きかせて〜','はやく教えて！ 気になる！','どんな夢だったの？ 落ち着いて話してね','こわい夢じゃなかった…？','夢うらないなら得意だよ、たぶん']],['A','空を飛んでて、雲がぜーんぶわたあめだったの'],['B','それ、絶対おいしいやつだ…！'],['A','今夜もその夢の続き、見られるといいな']],
+ [['A','見て！ この{ae}の力、ちょっとかっこよくない？'],['B',['かっこいい！ でもオレも負けてないぞ！','きらきらしてる〜','すごい！ ちょっと触ってもいい？','うん、よく似合ってると思うよ','すごい…近くで見てもいい？','まあまあかな。…うそ、かなりかっこいい']],['A','えへへ、研究員さんが選んでくれたんだ'],['B','じゃあ次は、ふたりでおそろいの進化しようよ！'],['A','いいね！ 約束だよ！']],
+ [['A','{B}、かくれんぼしよう！ 鬼はまかせて！'],['B',['よし、絶対見つからないぞ！','じゃあ〜ここで寝てるね〜','もう隠れた！ はやく探して！','時間は何分にする？','すぐ見つけてね…ひとりはさみしいから','やっぱり鬼やりたい。だめ？']],['A','いーち、にーい……もういいかい？'],['B','……もういいよ〜！'],['A','みーつけた！ しっぽが見えてたよ'],['B','あっ、しまった！ 次はもっとうまく隠れるもん']],
+ [['A','ねえ、研究員さんって、いつも何してるのかな'],['B',['きっとオレたちを強くする作戦を考えてるんだ！','おひるねじゃない〜？','いろんなところを走り回ってるよ、たぶん！','ノートにいっぱいメモしてるの、見たことあるよ','わたしたちのこと、考えてくれてるといいな','たぶん、おやつのことを考えてる']],['A','今度、こっそりのぞいてみようか'],['B','しーっ、聞こえちゃうよ！'],['A','ふふ、じゃあ今日はふたりのひみつね']],
+ [['A','今日はぽかぽかだね〜'],['B',['こんな日は外で特訓だな！','ひなたぼっこ日和だね〜…すやぁ','どこか遊びに行こうよ、いますぐ！','せんたくものがよく乾きそうだね','いっしょにひなたぼっこしよ？','雨のほうが好きだけど、今日は許す']],['A','あ、見て。雲が{B}の形してる！'],['B','ほんとだ！ ……ちょっと太ってない？'],['A','気のせい気のせい！']],
+ [['A','次の試験、ちょっとドキドキする…'],['B',['大丈夫だ！ オレがついてる！','なんとかなるよ〜','先に作戦決めちゃおう！ 速攻で！','相手の属性をよく見ておけば大丈夫','いっしょにがんばろうね','緊張するのは本気の証拠だよ']],['A','うん…{B}がそう言うなら、がんばれる気がする'],['B','終わったら、いっぱい遊ぼうね！'],['A','よーし、約束！']],
+ [['A','ふんふふ〜ん♪'],['B',['いい歌だな！ オレも歌うぞ！','その歌、ねむくなる〜…いい意味で','なんの歌？ はやく続き！','音程、ばっちりだね','もっと聞かせて…','その歌、わたしが作ったことにしていい？']],['A','{B}もいっしょに歌おう！ せーの！'],['B','ら〜らら〜♪'],['A','ふたりだと、もっといい歌になるね']],
+ [['A','じゃーん！ きれいな石を拾ったよ'],['B',['すげえ！ 光ってるな！','わぁ〜…まるいね〜','見せて見せて！ どこで拾ったの！？','きれいに磨いてあるね','きれい…','ふーん。…それ、けっこういいね']],['A','{B}にあげる。友だちのしるし！'],['B','いいの？ 大事にするね！'],['A','おそろいの石、もうひとつ探しに行こう']],
+ [['A','あの…この前はごめんね'],['B',['気にするな！ もう忘れたぜ！','ん〜？ なんのことだっけ〜','もういいよ！ それより遊ぼう！','ちゃんと言えてえらいね。こっちこそごめん','…うん。わたしも、ごめんね','許してあげる。今回だけね、ふふ']],['A','よかった…！ じゃあ、仲直りのぎゅー！'],['B','ぎゅー！']],
+ [['A','{B}は{bb}なんだよね。こっちは{ab}だから、ちょっとうらやましい'],['B',['でも、{ab}も強くてかっこいいぞ！','{ab}のほうがうらやましいな〜','えー！ {ab}のほうがすごいよ、絶対！','どっちにも、いいところがあるよ','{A}が{ab}でよかったと思う','ないものねだりってやつだね。よくある']],['A','そっか。ちがうから、いっしょにいると楽しいんだね'],['B','うん！ だから友だちなんだよ']],
+ [['A','大きくなったら、なにになりたい？'],['B',['世界一強い生物だ！','ふかふかのおふとん〜','いますぐ大人になりたい！','みんなを守れる、神さまみたいな存在かな','ずっと、みんなといっしょにいたい','ないしょ。でも、きっとびっくりするよ']],['A','すてき！ じゃあ、ずーっと応援するね'],['B','えへへ、ありがとう。{A}もいっしょにね']]];
 function chat(i){
   const a=loadSpecs(),A=a[i];if(!A||a.length<2)return;
   const others=a.filter((_,j)=>j!==i);const B=others[Math.floor(Math.random()*others.length)];
   const r=addAff(A.k,'talk');if(!r){const t=$('#talk');if(t)t.textContent='今日はもうたくさん話したよ';return;}
   addAff(B.k,'talk');const pa=persOf(A),pb=persOf(B);
-  const lines=[[A,pline('talkA',pa),pa],[B,pline('talkB',pb),pb],[A,pline('talkC',pa),pa]];
+  const nm=sp=>sp.custom||creatureName(sp.base,sp.evos,sp.mut,sp.god),el=sp=>(elemsOf(sp.evos).map(e=>EL_NAME[e])[0]||'ふつう'),bn=sp=>(BASES[sp.base]||{}).name||'';
+  let ti=Math.floor(Math.random()*TALKS.length);if(ti===lsGet('ea_lastt',-1))ti=(ti+1)%TALKS.length;lsSet('ea_lastt',ti);
+  const fill=t=>t.replace(/\{A\}/g,nm(A)).replace(/\{B\}/g,nm(B)).replace(/\{ae\}/g,el(A)).replace(/\{ab\}/g,bn(A)).replace(/\{bb\}/g,bn(B));
+  const lines=TALKS[ti].map(([w,t])=>{const sp=w==='A'?A:B,p=w==='A'?pa:pb;return [sp,fill(Array.isArray(t)?t[p]:t),p];});
   render(`<div class="panel care"><h2>${esc(specName(A))}と${esc(specName(B))}のおしゃべり</h2>
   <div class="duo"><div class="csv sm" id="ca">${creatureSVG(A.base,A.evos,{mut:A.mut,god:A.god,bond:A.bond,lim:A.lim})}</div><div class="csv sm" id="cbb">${creatureSVG(B.base,B.evos,{mut:B.mut,god:B.god,bond:B.bond,lim:B.lim,cls:'flip'})}</div></div>
   <div class="convo" id="convo"></div><p class="note">性格：${PERS[pa].n} と ${PERS[pb].n}／2体とも愛着度が上がった</p>
   <button class="btn main" onclick="showCare(${i})">もどる</button></div>`);
-  let delay=0;lines.forEach(([sp,txt,p],k)=>{setTimeout(()=>{const cv=$('#convo');if(!cv)return;const d=document.createElement('div');d.className='bub '+(k%2?'r':'l');d.textContent=specName(sp)+'「'+txt+'」';cv.appendChild(d);anim($(k%2?'#cbb':'#ca'),'squish');speak(txt,p,sp.base);},delay);delay+=1400+[...txt].length*60;});
+  let delay=0;lines.forEach(([sp,txt,p],k)=>{setTimeout(()=>{const cv=$('#convo');if(!cv)return;const d=document.createElement('div');const isB=sp===B;d.className='bub '+(isB?'r':'l');d.innerHTML=`<small>${esc(nm(sp))}</small>${esc(txt)}`;cv.appendChild(d);cv.scrollTop=cv.scrollHeight;anim($(isB?'#cbb':'#ca'),'squish');speak(txt,p,sp.base);},delay);delay+=1100+[...txt].length*55;});
 }
