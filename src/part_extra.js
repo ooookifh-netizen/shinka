@@ -10,7 +10,7 @@ function showBreed(sel){
   const od=sel.length===2?breedOdds(a[sel[0]],a[sel[1]]):null;
   render(`<div class="panel"><h2>交配</h2><p class="note">親を2体選ぶと子が生まれる。親の進化を2つずつ受け継ぎ、もう1つは新しい性質。<b>強い親どうしほど、強い子が生まれやすい</b>。別の種族どうしなら、まれに<b>ハーフ</b>が生まれる。今日の残り：<b>${Math.max(0,left)}/${breedLimit()}回</b></p>
   ${done?'<p class="env-note" style="--c:#f472b6">今日の交配はおしまい。また明日。</p>':''}
-  ${od?`<div class="odds"><b>この2体の交配</b><span>親の強さ ${'★'.repeat(1+Math.round(od.q*4))}${'☆'.repeat(4-Math.round(od.q*4))}</span><span>優性遺伝（何通りかの中から一番強い子が生まれる）${Math.round(od.dom*100)}%</span><span>突然変異 ${Math.round(od.mut*100)}%</span><span>血統（生まれつきのなつき度）Lv${Math.round(od.q*4)}</span>${a[sel[0]].god&&a[sel[1]].god?`<span>神の血 ${Math.round((0.1+0.2*od.q)*100)}%</span>`:''}${od.hyb?`<span>ハーフ誕生（${esc(BASES[hybridOf(a[sel[0]].base,a[sel[1]].base)].name)}）${Math.round(od.hyb*100)}%</span>`:''}</div>`:''}
+  ${od?`<div class="odds"><b>この2体の交配</b><span>親の強さ ${'★'.repeat(1+Math.round(od.q*4))}${'☆'.repeat(4-Math.round(od.q*4))}</span><span>優性遺伝（何通りかの中から一番強い子が生まれる）${Math.round(od.dom*100)}%</span><span>突然変異 ${Math.round(od.mut*100)}%</span><span>血統（生まれつきのなつき度）Lv${Math.round(od.q*4)}</span>${a[sel[0]].god&&a[sel[1]].god?`<span>神の血 ${Math.round((0.1+0.2*od.q)*100)}%</span>`:''}${BASES[a[sel[0]].base].hy&&BASES[a[sel[1]].base].hy&&!BASES[a[sel[0]].base].ph&&!BASES[a[sel[1]].base].ph?`<span>幻の種族 ${3+2*labLv('gene')}%</span>`:''}${od.hyb?`<span>ハーフ誕生（${esc(BASES[hybridOf(a[sel[0]].base,a[sel[1]].base)].name)}）${Math.round(od.hyb*100)}%</span>`:''}</div>`:''}
   <p class="note">戦闘力が高い順に並んでいる。</p><div class="specs">${a.map((sp,i)=>[sp,i,specPow(sp)]).sort((p,q)=>q[2]-p[2]).map(([sp,i])=>`<div class="spec pick ${sel.includes(i)?'picked':''}" onclick="${done?'':`breedPick(${i},[${sel}])`}"><div class="dsv">${creatureSVG(sp.base,sp.evos,{mut:sp.mut,god:sp.god,bond:sp.bond,lim:sp.lim,awk:sp.awk,skin:sp.skin,pers:sp.pers})}</div><div><b>${esc(specName(sp))}</b><span class="note">${BASES[sp.base].hy?'ハーフ・':''}戦闘力${specPow(sp)}</span><div class="chips">${chips(sp.evos)}</div></div></div>`).join('')}</div>
   <button class="btn main" ${sel.length===2&&!done&&a.length<SPEC_MAX?'':'disabled'} onclick="doBreed(${sel[0]},${sel[1]})">${a.length>=SPEC_MAX?'図鑑がいっぱい':'この2体で交配する'}</button>
   <button class="btn" onclick="showSpecs()">図鑑へ戻る</button></div>`);
@@ -36,18 +36,20 @@ function doBreed(i,j){
   const snap=P=>({k:P.k,n:specName(P),base:P.base,evos:P.evos,mut:P.mut,god:P.god,awk:P.awk,skin:P.skin,pers:P.pers,ps:(P.ps||[]).map(q=>({k:q.k,n:q.n,base:q.base,evos:q.evos,mut:q.mut,god:q.god,awk:q.awk,skin:q.skin,pers:q.pers}))});
   const mut=Math.random()<od.mut?4:-1;
   const hy=hybridOf(A.base,B.base),isH=hy&&R()<od.hyb;
-  const base=isH?hy:(Math.random()<.5?A.base:B.base);
+  const bothH=BASES[A.base].hy&&BASES[B.base].hy&&!BASES[A.base].ph&&!BASES[B.base].ph,isP=bothH&&R()<0.03+0.02*labLv('gene');
+  const base=isP?PHANTOMS[Math.floor(R()*PHANTOMS.length)].id:isH?hy:(Math.random()<.5?A.base:B.base);
   const gd=((A.god&&B.god&&R()<0.1+0.2*od.q)||(R()<0.03*od.q))?1:false;
   const blv=Math.round(od.q*4),aff0=blv?BOND_T[blv-1]:5;
   const child={k:Date.now().toString(36),base,evos,mut,env:A.env,dir:A.dir,custom:'',fav:false,win:false,god:gd,pers:Math.floor(Math.random()*PERS.length),aff:aff0,gen:Math.max(A.gen||1,B.gen||1)+1,parents:specName(A)+'×'+specName(B),pk:[A.k,B.k],ps:[snap(A),snap(B)],src,date:todayStr(),diary:[{d:todayStr(),t:`${specName(A)}と${specName(B)}の子として誕生`}]};
   const raw=lsGet('ea_spec',[]);raw.unshift(child);lsSet('ea_spec',raw);
   const bu=breedUsed()+1;lsSet('ea_breedn',{d:todayStr(),n:bu});if(bu>=breedLimit())lsSet('ea_breed',todayStr());cntAdd('breed');
+  if(isP){const pl=lsGet('ea_phm',[]);if(!pl.includes(base)){pl.push(base);lsSet('ea_phm',pl);}}
   if(isH){const hl=lsGet('ea_hyb',[]);if(!hl.includes(base)){hl.push(base);lsSet('ea_hyb',hl);}}
   addDiary(A.k,specName(child)+'が生まれた');addDiary(B.k,specName(child)+'が生まれた');
   const dex=loadDex();const found=[];dexIds(base,evos,mut,null,false,false).forEach(id=>{if(!dex[id]){found.push(id);dex[id]={c:0,w:0,base,evos,mut};}dex[id].c++;});saveDex(dex);setTimeout(checkAch,4200);
   const ov=document.createElement('div');ov.className='ovl special';ov.style.setProperty('--c','#f9a8d4');
   ov.innerHTML=`<div class="ring"></div><div class="osv old egg"><svg viewBox="0 0 200 200"><ellipse cx="100" cy="110" rx="52" ry="66" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="4"/><path d="M60 100 q20 12 40 0 t40 0" stroke="#f9a8d4" stroke-width="4" fill="none"/></svg></div><div class="osv new">${creatureSVG(base,evos,{mut,god:gd,mood:'happy'})}</div>
-  <div class="otxt"><small>${isH?'ハーフ誕生！':'誕生'}</small><b>${esc(creatureName(base,evos,mut,gd))}</b><span>${gA||gB?'優性遺伝！ ':''}${blv?'血統なつき度Lv'+blv+' ':''}${gd?'神の血を継いだ！ ':''}${mut>=0?'突然変異！ ':''}性格：${PERS[child.pers].n}${found.length?`／図鑑に新登録 ${found.length}種`:''}</span></div><div class="tap">タップで続ける</div>`;
+  <div class="otxt"><small>${isP?'幻の種族、誕生――！':isH?'ハーフ誕生！':'誕生'}</small><b>${esc(specName(child))}</b><span>${gA||gB?'優性遺伝！ ':''}${blv?'血統なつき度Lv'+blv+' ':''}${gd?'神の血を継いだ！ ':''}${mut>=0?'突然変異！ ':''}性格：${PERS[child.pers].n}${found.length?`／図鑑に新登録 ${found.length}種`:''}</span></div><div class="tap">タップで続ける</div>`;
   document.body.appendChild(ov);try{navigator.vibrate&&navigator.vibrate([20,40,20,40,80]);}catch(_){}
   setTimeout(()=>ov.onclick=()=>{ov.remove();showCare(0,'はじめまして！');},1000);
 }
@@ -110,3 +112,84 @@ function showLab(tab){
   <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
 }
 applyBg();
+
+// ===================== ストーリー「日ノ本しんか録」 =====================
+const REGIONS=[
+ {id:'hokkaido',n:'北海道',env:'glacier',el:'ice',base:'shell',boss:'氷海ノ大鯨',places:['石狩','十勝','知床','釧路','大雪','函館'],
+  intro:'最北の地。凍てつく海の底で、眠れる主「氷海ノ大鯨」が悪夢にうなされ、流氷を荒れ狂わせている。鎮めなければ、北の海は春を忘れてしまう。',
+  clear:'大鯨は静かに目を閉じ、流氷はゆっくりとほどけていった。去り際、主の声が響く。「人の子よ……まだ我らを覚えていたか」'},
+ {id:'tohoku',n:'東北',env:'forest',el:'regen',base:'puff',boss:'奥羽ノ森翁',places:['奥羽','陸奥','出羽','蔵王','磐梯','八甲田'],
+  intro:'奥羽の山々では、木々が人里へ向かって伸び続けている。森の主「奥羽ノ森翁」は、忘れられた怒りで山を閉ざそうとしていた。',
+  clear:'森翁は枝をおろし、山道に光が差した。「実りを分け合った日々を、お前たちはもう一度思い出せるか」'},
+ {id:'kanto',n:'関東',env:'storm',el:'eye',base:'draco',boss:'武蔵ノ雷皇',places:['武蔵','相模','秩父','房総','日光','筑波'],
+  intro:'人の灯りが最も多い地。だがその空には、星を呑むほどの雷雲が渦巻く。主「武蔵ノ雷皇」は、灯りの数ほど増えた人の“無関心”に怒っている。',
+  clear:'雷雲が割れ、夜空に星が戻った。雷皇は言う。「灯りの下にいても、空を見上げる者がいるなら……まだ間に合う」'},
+ {id:'chubu',n:'中部',env:'volcano',el:'crystal',base:'draco',boss:'富士ノ岩竜',places:['富士','信濃','飛騨','越後','木曽','立山'],
+  intro:'日ノ本の背骨たる山々が震えている。霊峰の主「富士ノ岩竜」は、眠りの中で大地を揺らし、自分の居場所を探していた。',
+  clear:'揺れが収まり、雲の上に白い頂が見えた。「我を見上げ、手を合わせる者がいる限り、この背骨は折れぬ」'},
+ {id:'kinki',n:'近畿',env:'forest',el:'light',base:'puff',boss:'熊野ノ八咫光',places:['吉野','熊野','比叡','大和','浪速','伊勢'],
+  intro:'古い祈りの地。熊野の森で、道を照らす主「熊野ノ八咫光」が光を失い、旅人を迷わせている。',
+  clear:'三本足の光が、再び森の道を示した。「迷うのは悪いことではない。道を探すのをやめることが、闇なのだ」'},
+ {id:'chugoku',n:'中国',env:'forest',el:'poison',base:'draco',boss:'出雲ノ夜大蛇',places:['出雲','吉備','大山','石見','隠岐','周防'],
+  intro:'神々が集うはずの出雲に、誰も来なくなって久しい。孤独に呑まれた主「出雲ノ夜大蛇」は、八つの首で夜を広げ続けている。',
+  clear:'大蛇の首が一つ、また一つと垂れ、夜明けが来た。「……待っていたのだ。誰かが会いに来るのを」'},
+ {id:'shikoku',n:'四国',env:'abyss',el:'regen',base:'slime',boss:'四万十ノ翠亀',places:['土佐','阿波','讃岐','伊予','石鎚','四万十'],
+  intro:'清流の地。主「四万十ノ翠亀」は濁っていく川を嘆き、甲羅に閉じこもって流れそのものを止めてしまった。',
+  clear:'翠亀が首を伸ばすと、川は再び海へ向かって歌いはじめた。「流れは人と同じ。止まれば濁り、動けば澄む」'},
+ {id:'kyushu',n:'九州・沖縄',env:'volcano',el:'fire',base:'beast',boss:'阿蘇ノ炎獅子',places:['阿蘇','霧島','桜島','高千穂','琉球','屋久島'],
+  intro:'火の国。阿蘇の大釜で、主「阿蘇ノ炎獅子」が吠え続けている。それは怒りではなく、誰にも届かなかった警告の叫びだった。',
+  clear:'炎獅子の咆哮が静まり、火山は穏やかな煙だけを吐いた。「よく来た。南の果てまで、お前の歩みは届いた」'}];
+const TAKAMA={id:'takama',n:'高天原',env:'moon',base:'draco',boss:'禍ツ大神',
+  intro:'八つの地に主が戻ったとき、空に階（きざはし）が現れた。その先、高天原に待っていたのは「禍ツ大神（まがつおおかみ）」。人が積み重ねてきた「どうせ誰かがやる」という諦めの塊だった。主たちを眠らせた本当の原因は、これだ。',
+  clear:'禍ツ大神が崩れたあと、そこに一柱の小さな神が残った。それは君が育てた生物の姿をしていた。\n「主たちが眠ったのは、人が神に頼りきり、自分で土地を守ることをやめたからだ。だから新しい神は、人と並んで歩く神でなければならない」\nこうして日ノ本に、人と共に歩む最初の神、大御神が生まれた。君はその相棒として、これからも研究を続けていく。'};
+const PROLOGUE='かつて日ノ本の各地には、土地を守る神「主（ぬし）」がいた。主の力の源は、人が土地に向ける想い。祈りや感謝、そこで生きる暮らしそのものだった。\nけれど人は便利さの中で土地を顧みなくなり、主たちは力を失って長い眠りについた。主のいない土地では地脈が乱れ、火山が鳴り、森は霧に沈み、季節外れの嵐が吹き荒れている。\n眠りの中で、主の力は小さな欠片となり、各地で生き物の姿をとって生まれ落ちた。それが「しんか生物」。欠片は自分の力だけでは神へ還れない。人と心を通わせ（なつき度）、土地の力を取り込んで（進化・属性）、初めて神に至る。\n君は、しんか研究所の研究者。主を眠らせたのが人ならば、起こせるのもまた人だけだ。';
+const REG_BY_ENV={glacier:['hokkaido','tohoku'],forest:['kinki','chugoku'],storm:['kanto'],volcano:['kyushu','chubu'],abyss:['shikoku']};
+const GOD_T={fire:'炎皇',ice:'水命',regen:'森主',crystal:'岩王',eye:'星皇',light:'天照',poison:'月詠'};
+function regionOf(sp){const c=REG_BY_ENV[sp.env]||REGIONS.map(r=>r.id);const id=c[hashStr(String(sp.k||''))%c.length];return REGIONS.find(r=>r.id===id);}
+function placeOf(sp){const R=regionOf(sp);return R.places[hashStr(String(sp.k||'')+'p')%R.places.length];}
+function godTitle(sp){return GOD_T[elemsOf(sp.evos)[0]]||'守神';}
+function storyState(){return lsGet('ea_story',{c:[],g:{}});}
+function chapters(){return [...REGIONS,TAKAMA];}
+function chapterOpen(i){const st=storyState();return i===0||st.c.includes(chapters()[i-1].id)&&(i<8||REGIONS.every(r=>st.c.includes(r.id)));}
+function storyBoss(ch,i){const tr=['armor','claw','horn','speed','wing','thunder','sonic'];const rg=mulberry32(hashStr(ch.id));
+  const evos=ch.id==='takama'?['light','poison','eye','thunder','wing']:[ch.el,...Array.from({length:4},()=>tr[Math.floor(rg()*tr.length)])];
+  return {base:ch.base,evos,mut:-1,god:ch.id==='takama'?2:i>=4?1:0,bond:ch.id==='takama'?8:i,pers:0,dir:'endure',env:ch.env==='moon'?'storm':ch.env,name:(ch.id==='takama'?'':'荒ぶる')+ch.boss};}
+function showStory(){
+  const st=storyState(),C=chapters();
+  render(`<div class="panel"><h2>日ノ本しんか録</h2>
+  <details class="fold" ${st.c.length?'':'open'}><summary>序章：眠れる主たち</summary><p class="story-t">${esc(PROLOGUE).replace(/\n/g,'<br>')}</p></details>
+  <div class="chaps">${C.map((ch,i)=>{const open=chapterOpen(i),done=st.c.includes(ch.id),god=st.g[ch.id];
+    return `<button class="chap ${done?'done':''}" ${open?`onclick="showChapter(${i})"`:'disabled'}><span>${i<8?'第'+(i+1)+'章':'終章'}</span><b>${open?ch.n:'？？？'}</b><small>${!open?'前の章を鎮めると開く':done?(god?'主：'+esc(god):'鎮めた／主の座は空席'):'荒ぶる主：'+ch.boss}</small></button>`;}).join('')}</div>
+  <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+}
+function showChapter(i){
+  const ch=chapters()[i],st=storyState(),done=st.c.includes(ch.id),b=storyBoss(ch,i);
+  render(`<div class="panel"><h2>${i<8?'第'+(i+1)+'章':'終章'}　${ch.n}</h2>
+  <div class="csv sm">${creatureSVG(b.base,b.evos,{god:b.god,cls:'flip',mood:'angry'})}</div><p class="note" style="text-align:center"><b>${esc(b.name)}</b>（属性：${elemsOf(b.evos).map(e=>EL_NAME[e]).join('・')}）</p>
+  <p class="story-t">${esc(ch.intro)}</p>${done?`<details class="fold"><summary>鎮めたあとの物語</summary><p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p></details>`:''}
+  <p class="note">${i<8?'神格化した生物で勝つと、その子がこの地方の新しい「主」として祀られる。':'八つの主を束ねる最後の戦い。'}</p>
+  <button class="btn main" onclick="storyPick(${i})">${done?'もう一度挑む':'荒ぶる主に挑む'}</button><button class="btn" onclick="showStory()">章の一覧へ</button></div>`);
+}
+function storyPick(i){S.pick={sort:true,title:'荒ぶる主に挑む生物を選ぶ（強い順）',label:'この子で挑む',back:()=>showChapter(i),fn:k=>{S.pick=null;storyFight(i,k);}};showZukan('mine');}
+function storyFight(i,k){
+  sndInit();const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);const b=storyBoss(ch,i),seed=(Math.random()*4294967296)>>>0;
+  S.run={seed,rng:mulberry32(seed),base:sp.base,evos:sp.evos.slice(),mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers,skin:sp.skin,lim:sp.lim,step:STEPS.length-1,rerolls:0,log:[],replay:true,myName:specName(sp)};
+  S.run.cur={env:b.env,opp:b,boss:true,chal:true,storyBoss:[0.55,0.78,1.31,0.68,0.81,1.28,0.96,1.13,0.57][i],oName:b.name};
+  S.onEnd=()=>storyEnd(i,k,S.run.cur.res.winner===0);startBattle(sp.dir||'first',seed);
+}
+function storyEnd(i,k,win){
+  const ch=chapters()[i],st=storyState(),sp=loadSpecs()[k],first=win&&!st.c.includes(ch.id);let extra='';
+  if(win){if(first){st.c.push(ch.id);lsSet('ea_xp',xp()+(i<8?100:300));extra+=`研究ポイント+${i<8?100:300}。`;const tl=lsGet('ea_titles',[]);const t=i<8?ch.n+'を鎮めし者':'大御神の相棒';if(!tl.includes(t)){tl.push(t);lsSet('ea_titles',tl);}extra+=`称号「${t}」。`;}
+    if(i<8&&sp&&sp.god){st.g[ch.id]=specName(sp);extra+=`${specName(sp)}が${ch.n}の主として祀られた。`;addDiary(sp.k,ch.n+'の主として祀られた');}
+    lsSet('ea_story',st);}
+  render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'鎮めた！':'押し返された…'}</div>
+  ${win?`<p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p><p class="note">${esc(extra)}</p>`:'<p class="note">育てた生物を強くして、もう一度挑もう。相性の良い属性で挑むと有利。</p>'}
+  <button class="btn main" onclick="showStory()">章の一覧へ</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+}
+
+// ===================== 幻の種族（ハーフどうしの交配で、ごくまれに） =====================
+const PHANTOMS=[{id:'p_kirin',name:'麒麟',hy:['beast','draco'],c:'#fde68a'},{id:'p_houou',name:'鳳凰',hy:['puff','draco'],c:'#fb7185'},{id:'p_mizuchi',name:'蛟',hy:['slime','draco'],c:'#67e8f9'}];
+(()=>{const K=Object.keys(BASES),avg=k=>K.reduce((a,b)=>a+BASES[b][k],0)/K.length;PHANTOMS.forEach(p=>{Object.defineProperty(BASES,p.id,{enumerable:false,value:{name:p.name,hp:Math.round(avg('hp')*1.12),atk:Math.round(avg('atk')*1.12*10)/10,def:Math.round(avg('def')*1.12*10)/10,spd:Math.round(avg('spd')*1.12*10)/10,reg:Math.round(avg('reg')*1.12*10)/10,c:p.c,hy:p.hy,ph:true,innate:'幻の種族：二つの種族の固有能力を7割ずつ持つ',role:'あらゆる戦い方'}});HKEYS.push(p.id);});})();
+COLL.push({id:'p1',n:'幻を見た者',d:'幻の種族を誕生させる（ハーフどうしの交配で、ごくまれに）',f:()=>lsGet('ea_phm',[]).length,need:1,pt:300,title:'幻を見た者'},
+  {id:'p3',n:'幻獣博士',d:'幻の種族を3種すべて誕生させる',f:()=>lsGet('ea_phm',[]).length,need:3,pt:800,title:'幻獣博士'},
+  {id:'s8',n:'八つの主',d:'ストーリーで8地方すべてを鎮める',f:()=>storyState().c.filter(c=>c!=='takama').length,need:8,pt:300});

@@ -27,7 +27,7 @@ const HKEYS=[];
     Object.defineProperty(BASES,id,{enumerable:false,value:{name:HYB_NAMES[a+'|'+b],hp:v('hp'),atk:v('atk'),def:v('def'),spd:v('spd'),reg:v('reg'),c:mx(A.c,B.c),hy:[a,b],
       innate:'ハーフ：'+A.name+'と'+B.name+'の固有能力を6割ずつ受け継ぐ',role:ROLE_W[a]+'と'+ROLE_W[b]+'が得意'}});HKEYS.push(id);}})();
 function hybridOf(a,b){if(!a||!b||a===b||BASES[a].hy||BASES[b].hy)return null;const K=Object.keys(BASES);const[x,y]=K.indexOf(a)<K.indexOf(b)?[a,b]:[b,a];return 'h_'+x+'_'+y;}
-function innOf(id){const H=BASES[id]&&BASES[id].hy;if(H)return {[H[0]]:0.6,[H[1]]:0.6};return {[id]:1};}
+function innOf(id){const H=BASES[id]&&BASES[id].hy,k=BASES[id]&&BASES[id].ph?0.7:0.6;if(H)return {[H[0]]:k,[H[1]]:k};return {[id]:1};}
 
 
 // fx(s,k): k=1 first pick, 0.5 for repeats
@@ -359,11 +359,11 @@ function isGod(evos,win,hpRatio){return !!(win&&findSpecial(evos)&&hpRatio>=0.6)
 const BKEYS=Object.keys(BASES),EKEYS=[...ENV5,'moon'],DKEYS=Object.keys(DIRECTIVES);
 function hexName(s){return Array.from(new TextEncoder().encode(s||'')).map(b=>b.toString(16).padStart(2,'0')).join('');}
 function unhexName(h){try{const a=(h.match(/../g)||[]).map(x=>parseInt(x,16));return new TextDecoder().decode(new Uint8Array(a));}catch(e){return '';}}
-function bEnc(b){const i=BKEYS.indexOf(b);return i>=0?String(i):'h'+'abcdefghij'[Math.max(0,HKEYS.indexOf(b))];}
+function bEnc(b){const i=BKEYS.indexOf(b);return i>=0?String(i):'h'+'abcdefghijklm'[Math.max(0,HKEYS.indexOf(b))];}
 function encodeCreature(c){return bEnc(c.base)+c.evos.map(id=>{const i=TAG_IDS.indexOf(id);return i<10?String(i):'ABCDEF'[i-10];}).join('')+'k'+DKEYS.indexOf(c.dir||'first')+EKEYS.indexOf(c.env||'forest')+(c.mut>=0?c.mut:'n')+(c.god===2?'G':c.god?'g':'')+(c.awk?'a':'')+(c.bond>0?'b'+Math.min(9,c.bond-1):'')+(c.pers!=null&&c.pers>=0?'q'+c.pers:'')+(c.skin&&SKIN_IDS.includes(c.skin)?'s'+SKIN_IDS.indexOf(c.skin).toString(16):'')+'x'+hexName((c.name||'').slice(0,12))+(c.player?'p'+hexName(c.player.slice(0,12)):'');}
 function decodeCreature(code){
-  const m=/^([0-4]|h[a-j])([0-9A-F]{1,5})k([0-7])([0-5])([0-4n])([gG]?)(a?)(?:b([0-9]))?(?:q([0-5]))?(?:s([0-9a-f]))?x([0-9a-f]*)(?:p([0-9a-f]*))?$/.exec(code||'');if(!m)return null;
+  const m=/^([0-4]|h[a-m])([0-9A-F]{1,5})k([0-7])([0-5])([0-4n])([gG]?)(a?)(?:b([0-9]))?(?:q([0-5]))?(?:s([0-9a-f]))?x([0-9a-f]*)(?:p([0-9a-f]*))?$/.exec(code||'');if(!m)return null;
   const evos=m[2].split('').map(ch=>TAG_IDS[/[0-9]/.test(ch)?+ch:10+'ABCDEF'.indexOf(ch)]);if(evos.some(e=>!e))return null;if(evos.filter(e=>e==='split').length>1)return null;
-  return {base:m[1].length>1?HKEYS['abcdefghij'.indexOf(m[1][1])]:BKEYS[+m[1]],evos,dir:DKEYS[+m[3]],env:EKEYS[+m[4]],mut:m[5]==='n'?-1:+m[5],god:m[6]==='G'?2:m[6]?1:0,awk:!!m[7],bond:m[8]!=null?+m[8]+1:0,pers:m[9]!=null?+m[9]:-1,skin:m[10]!=null?(SKIN_IDS[parseInt(m[10],16)]||null):null,name:unhexName(m[11]),player:unhexName(m[12]||'')};
+  return {base:m[1].length>1?HKEYS['abcdefghijklm'.indexOf(m[1][1])]:BKEYS[+m[1]],evos,dir:DKEYS[+m[3]],env:EKEYS[+m[4]],mut:m[5]==='n'?-1:+m[5],god:m[6]==='G'?2:m[6]?1:0,awk:!!m[7],bond:m[8]!=null?+m[8]+1:0,pers:m[9]!=null?+m[9]:-1,skin:m[10]!=null?(SKIN_IDS[parseInt(m[10],16)]||null):null,name:unhexName(m[11]),player:unhexName(m[12]||'')};
 }
 if(typeof module!=='undefined')module.exports={envBonus,ENV_FAV,ENV_HOME,PERS,ENV5,powerOf,isGod,mulberry32,TAGS,BASES,EVOS,EVO,SPECIALS,ENVS,DIRECTIVES,LOAD_CAP,buildStats,simulate,reasons,genOpponent,genCandidates,findSpecial,loadOf,DEX,dexIds,encodeCreature,decodeCreature,creatureName,rarityOf,tagCounts,dominantTag,SUG,SUG_TAG};

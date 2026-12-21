@@ -148,7 +148,7 @@ function pickForTeam(){const id=S.team.id;S.pick={sort:true,title:'仲間との�
 function joinGroup(id,i){
   const sp=loadSpecs()[i];const g=groups()[id];if(!sp||!g)return showTeamMenu();
   const prev=g.e[myKey()]||{};
-  g.e[myKey()]=Object.assign({},prev,{k:myKey(),c:encodeCreature({base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers}),p:playerName(),m:sp.custom?sp.custom.slice(0,12):'',s:seasonNow(),u:Date.now()});
+  g.e[myKey()]=Object.assign({},prev,{k:myKey(),c:encodeCreature({base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers}),p:playerName(),m:specName(sp).slice(0,16),s:seasonNow(),u:Date.now()});
   saveGroup(g);addDiary(sp.k,g.n+'で仲間との対戦に出場した');
   showTeam(id,g.o?'出場した！ 記録は自動でみんなに届く':'出場した！「最新のリンクをコピー」で仲間に送ってね');
 }

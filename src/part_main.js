@@ -20,7 +20,7 @@ function saveSpecs(a){lsSet('ea_spec',a);}
 function tagsUsed(){return lsGet('ea_tags',[]);}
 function addTags(evos){const u=new Set(tagsUsed());evos.forEach(t=>u.add(t));lsSet('ea_tags',[...u]);}
 function runsDone(){return lsGet('ea_runs',0);}
-function specName(sp){return sp.custom||((sp.lim?'月光・':'')+(sp.awk&&sp.god!==2?'覚醒':'')+creatureName(sp.base,sp.evos,sp.mut,sp.god));}
+function specName(sp){if(sp.custom)return sp.custom;const pl=placeOf(sp);if(sp.god===2)return '大御神・'+pl+'ノ'+godTitle(sp);if(sp.god)return regionOf(sp).n+'の主・'+pl+'ノ'+godTitle(sp);return pl+'の'+(sp.lim?'月光・':'')+(sp.awk?'覚醒':'')+creatureName(sp.base,sp.evos,sp.mut,sp.god);}
 function todayStr(){const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');}
 async function copyText(t,btn){
   let ok=false;
@@ -75,6 +75,7 @@ function showTitle(){
   ${evoLine()}
   ${rankBar()}${lsGet('ea_titles',[]).length?`<p class="titles">称号：${lsGet('ea_titles',[]).slice(-2).map(esc).join('・')}</p>`:''}${lsGet('ea_streak',0)>1?`<p class="streak">最終試験 ${lsGet('ea_streak',0)}連続合格中</p>`:''}
   <button class="btn main" onclick="newRun()">研究を始める</button>
+  <button class="btn storyb" onclick="showStory()">ストーリー「日ノ本しんか録」<small>${(()=>{const n=storyState().c.length;return n>=9?'全章クリア！':n?'第'+(n+1)+'章へ':'眠れる主たちを鎮めよう'})()}</small></button>
   <button class="btn team" onclick="showTeamMenu()">仲間と対戦<small>グループ番号で友達とランキング勝負</small></button>
   <button class="btn helptop" onclick="showHelp()">遊び方・進化のコツ<small style="display:block;font-size:12px;font-weight:400">はじめての人・スマホの準備・友達との対戦方法</small></button>
   <button class="btn labbtn" onclick="showLab()">研究所<small>研究ポイント ${pts()}・設備／着せ替え／背景${collReady().length?`・受け取れる報酬 ${collReady().length}`:''}</small></button>
@@ -265,7 +266,7 @@ function showPre(boss){
   <h2>戦術指令</h2>${(()=>{const rc=recommend(r);const best=Object.keys(rc).sort((a,b)=>rc[b]-rc[a])[0];
   return `<p class="note">試算：この環境・この相手に各戦術で16回戦った推定勝率。<b class="rec">★おすすめ「${DIRECTIVES[best].name}」</b></p><div class="dirs">${Object.entries(DIRECTIVES).map(([k,d])=>`<button class="btn dir ${k===best?'best':''}" onclick="startBattle('${k}')"><b>${k===best?'★':''}${d.name}<span class="pct">${rc[k]}%</span></b><small>${d.desc}</small></button>`).join('')}</div>`;})()}</div>`);
 }
-function oppStats(c){const B=buildStats(c.opp.base,c.opp.evos,c.opp.mut,c.opp.god,c.opp.bond,c.opp.pers,c.opp.awk);if(c.raidBoss){B.hp=4000;B.atk*=1.15;return B;}if(c.boss&&!c.chal){B.hp=Math.round(B.hp*1.1);B.atk*=1.08;}return B;}
+function oppStats(c){const B=buildStats(c.opp.base,c.opp.evos,c.opp.mut,c.opp.god,c.opp.bond,c.opp.pers,c.opp.awk);if(c.storyBoss){B.hp=Math.round(B.hp*c.storyBoss);B.atk*=1+(c.storyBoss-1)/2;return B;}if(c.raidBoss){B.hp=4000;B.atk*=1.15;return B;}if(c.boss&&!c.chal){B.hp=Math.round(B.hp*1.1);B.atk*=1.08;}return B;}
 function recommend(r){const c=r.cur,A=buildStats(r.base,r.evos,r.mut,r.god,r.bond,r.pers,r.awk),B=oppStats(c),out={};
   Object.keys(DIRECTIVES).forEach(d=>{let w=0;for(let i=0;i<16;i++){if(simulate(A,B,c.env,9001+i*7919,d,c.opp.dir).winner===0)w++;}out[d]=Math.round(w/16*100);});return out;}
 function startBattle(dir,fixedSeed){
@@ -549,7 +550,7 @@ function showReplayResult(win,wb){
   <button class="btn main" onclick="newRun()">自分も育ててみる</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
 }
 // ---------- データの引っ越し（端末やURLが変わっても記録を持ち運ぶ） ----------
-const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed','ea_spent','ea_lab','ea_shop','ea_bg','ea_coll','ea_hyb','ea_cnt','ea_breedn'];
+const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed','ea_spent','ea_lab','ea_shop','ea_bg','ea_coll','ea_hyb','ea_cnt','ea_breedn','ea_story','ea_phm'];
 async function makeMoveCode(){const o={};MOVE_KEYS.forEach(k=>{const v=lsGet(k,undefined);if(v!==undefined)o[k]=v;});
   let bytes=new TextEncoder().encode(JSON.stringify(o)),tag='0';if(window.CompressionStream){try{bytes=await zip(bytes,'c');tag='1';}catch(e){}}
   return 'SHINKA'+tag+'-'+b62enc(bytes);}
@@ -572,7 +573,8 @@ async function doMove(){
   const gs=groups();const hadGroups=Object.keys(gs).length>0;Object.values(o.ea_groups||{}).forEach(g=>{if(g&&g.i)gs[g.i]=gs[g.i]?mergeGroup(gs[g.i],g):g;});lsSet('ea_groups',gs);
   ['ea_xp','ea_runs','ea_streak','ea_spent'].forEach(k=>{if(o[k]!=null)lsSet(k,Math.max(lsGet(k,0),o[k]));});
   ['ea_lab','ea_cnt'].forEach(k=>{if(o[k]){const c=lsGet(k,{});Object.entries(o[k]).forEach(([a,v])=>{c[a]=Math.max(c[a]||0,v);});lsSet(k,c);}});
-  ['ea_titles','ea_ach','ea_tags','ea_shop','ea_coll','ea_hyb'].forEach(k=>{if(o[k])lsSet(k,[...new Set([...lsGet(k,[]),...o[k]])]);});
+  if(o.ea_story){const st=storyState();st.c=[...new Set([...st.c,...(o.ea_story.c||[])])];st.g=Object.assign({},o.ea_story.g||{},st.g);lsSet('ea_story',st);}
+  ['ea_titles','ea_ach','ea_tags','ea_shop','ea_coll','ea_hyb','ea_phm'].forEach(k=>{if(o[k])lsSet(k,[...new Set([...lsGet(k,[]),...o[k]])]);});
   if(o.ea_player&&!playerName())lsSet('ea_player',o.ea_player);
   if(o.ea_me&&(!lsGet('ea_me','')||!hadGroups))lsSet('ea_me',o.ea_me);
   ['ea_theme','ea_breed','ea_sound','ea_bgm','ea_speed','ea_bg','ea_breedn'].forEach(k=>{if(o[k]!=null&&lsGet(k,undefined)===undefined)lsSet(k,o[k]);});applyBg();
