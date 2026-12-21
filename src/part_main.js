@@ -521,6 +521,7 @@ function route(){
   const h=decodeURIComponent((location.hash||'').slice(1));
   if(h.startsWith('c-')){const c=decodeCreature(h.slice(2));if(c)return showChallenge(c);}
   if(h.startsWith('g-'))return openGroupLink(h.slice(2));
+  if(h.startsWith('o-'))return openOnline(h.slice(2));
   if(h.startsWith('m-'))return showMove(h.slice(2));
   if(h.startsWith('r-')){const p=h.slice(2).split('-');const a=decodeCreature(p[0]),b=decodeCreature(p[1]),seed=parseInt(p[2],36);if(a&&b&&!isNaN(seed))return startReplay(a,b,seed);}
   showTitle();
@@ -602,5 +603,5 @@ function setPlayer(){const v=($('#pn').value||'').trim().slice(0,12);if(!v){$('#
 function godOverlay(r){bigReveal(r.god===2?'ultra':'god',{base:r.base,evos:r.evos,mut:r.mut,god:r.god,awk:r.awk,skin:r.skin,pers:r.pers},creatureName(r.base,r.evos,r.mut,r.god),r.god===2?'神格化と覚醒が同時に起きた！ 全能力+15%':'特殊進化での圧勝 ― 全能力+8%');}
 
 /*GROUP*/
-addEventListener('hashchange',()=>{const h=location.hash;if(/^#[crgm]-/.test(h))route();});
+addEventListener('hashchange',()=>{const h=location.hash;if(/^#[crgmo]-/.test(h))route();});
 route();

@@ -1199,6 +1199,7 @@ function route(){
   const h=decodeURIComponent((location.hash||'').slice(1));
   if(h.startsWith('c-')){const c=decodeCreature(h.slice(2));if(c)return showChallenge(c);}
   if(h.startsWith('g-'))return openGroupLink(h.slice(2));
+  if(h.startsWith('o-'))return openOnline(h.slice(2));
   if(h.startsWith('m-'))return showMove(h.slice(2));
   if(h.startsWith('r-')){const p=h.slice(2).split('-');const a=decodeCreature(p[0]),b=decodeCreature(p[1]),seed=parseInt(p[2],36);if(a&&b&&!isNaN(seed))return startReplay(a,b,seed);}
   showTitle();
@@ -1325,7 +1326,7 @@ async function unpackGroup(s){
   return {i:String(o.i||'').replace(/[^a-z0-9]/g,'').slice(0,10),n:String(o.n||'なかま').slice(0,16),e,h:Array.isArray(o.h)?o.h.slice(0,20):[]};
 }
 function mergeGroup(a,b){
-  const g={i:a.i,n:a.n||b.n,e:Object.assign({},a.e),h:(a.h||[]).slice()};
+  const g={i:a.i,n:a.n||b.n,e:Object.assign({},a.e),h:(a.h||[]).slice()};if(a.o||b.o)g.o=1;
   const newer=(x,y)=>Math.floor(x.u/1000)>Math.floor(y.u/1000)||(Math.floor(x.u/1000)===Math.floor(y.u/1000)&&((x.rw||0)>(y.rw||0)||((x.rw||0)===(y.rw||0)&&(x.rd||0)>(y.rd||0))));
   Object.values(b.e).forEach(x=>{if(!g.e[x.k]||newer(x,g.e[x.k]))g.e[x.k]=x;});
   (b.h||[]).forEach(c=>{if(!g.h.some(d=>d[0]===c[0]))g.h.push(c);});g.h.sort((p,q)=>q[0]-p[0]);return g;
@@ -1354,8 +1355,8 @@ function showTeamMenu(){
   if(!playerName())return askPlayer(showTeamMenu);
   const gs=Object.values(groups());
   render(`<div class="panel"><h2>仲間と対戦</h2><p class="note">グループを作ってリンクを送るだけ。ログインはいらない。参加したみんなの生物が総当たりで戦い、ランキングが出る。2週間ごとのシーズン制。プレーヤー：<b>${esc(playerName())}</b> <button class="mini" onclick="askPlayer(showTeamMenu)">変更</button></p>
-  <h2>新しいグループを作る</h2><input id="tn" maxlength="16" placeholder="グループ名（例：第七実験区）" style="width:100%"><button class="btn main" onclick="createGroup()">グループを作る</button>
-  ${gs.length?`<h2>参加しているグループ</h2>${gs.map(g=>`<button class="btn" onclick="showTeam('${g.i}')">${esc(g.n)}（${members(g).length}人）</button>`).join('')}`:''}
+  <h2>新しいグループを作る</h2><input id="tn" maxlength="16" placeholder="グループ名（例：第七実験区）" style="width:100%"><button class="btn main" onclick="createOnlineGroup()">オンラインで作る（おすすめ）<small style="display:block;font-size:12px;font-weight:400">リンクを送るのは最初の1回だけ。大人数向け</small></button><p class="note" id="onst"></p><button class="btn" onclick="createGroup()">リンクだけで作る<small style="display:block;font-size:12px;font-weight:400">通信なし。リンクを送り合って記録をまとめる</small></button>
+  ${gs.length?`<h2>参加しているグループ</h2>${gs.map(g=>`<button class="btn" onclick="showTeam('${g.i}')">${esc(g.n)}（${members(g).length}人${g.o?'・オンライン':''}）</button>`).join('')}`:''}
   ${pasteFold()}
   <button class="btn" onclick="showTitle()">戻る</button></div>`);
 }
@@ -1370,7 +1371,7 @@ async function openGroupLink(s){
   if(!playerName())return askPlayer(()=>showTeam(g.i));
   showTeam(g.i,cur?'リンクの最新の記録を取り込んだ':`「${g.n}」へようこそ！ 図鑑から出場する生物を選ぼう`);
 }
-function showTeam(id,msg){
+function showTeam(id,msg,synced){
   let g=groups()[id];if(!g)return showTeamMenu();g=rollSeason(g);saveGroup(g);
   const ms=members(g),me=myKey(),mine=ms.find(x=>x.key===me),R=teamRanking(ms),top=R[0],sn=seasonNow();
   S.team={id,name:g.n,members:ms,season:sn,week:weekNow()};
@@ -1381,9 +1382,12 @@ function showTeam(id,msg){
   <div class="todo"><b class="todoh">やること</b>
   <div class="st ${mine?'done':'now'}"><span>${mine?'✔':'1'}</span><div><b>出場する生物を選ぶ</b><small>図鑑の中から1体。あとで変えられる</small></div></div>
   <button class="btn ${mine?'':'main'}" onclick="pickForTeam()">${mine?'出場する生物を変える':'図鑑から出場する生物を選ぶ'}</button>
-  <div class="st ${mine?'now':''}"><span>2</span><div><b>最新のリンクを仲間に送る</b><small>コピーしてLINEなどに貼るだけ。出場やレイドのあとは毎回送り直す</small></div></div>
+  ${g.o?`<div class="st ${mine?'now':''}"><span>2</span><div><b>参加用リンクを仲間に送る（1回だけ）</b><small>LINEのグループなどに1回貼れば十分。何度も送り直さなくていい</small></div></div>
+  <button class="btn ${mine?'main':''}" onclick="copyGroup(this)">参加用リンクをコピー</button><textarea id="copybox" hidden readonly></textarea>
+  <div class="st"><span>3</span><div><b>あとは自動</b><small>出場やレイドの記録は自動でみんなに届く。この画面を開くたびに最新の順位になる</small></div></div>
+  <button class="btn" onclick="showTeam('${id}')">ランキングを更新</button><p class="note" id="syncst">${synced?'最新の順位を表示中':'最新の記録を読み込み中…'}</p></div>`:`<div class="st ${mine?'now':''}"><span>2</span><div><b>最新のリンクを仲間に送る</b><small>コピーしてLINEなどに貼るだけ。出場やレイドのあとは毎回送り直す</small></div></div>
   <button class="btn ${mine?'main':''}" onclick="copyGroup(this)">最新のリンクをコピー</button><textarea id="copybox" hidden readonly></textarea>
-  <div class="st"><span>3</span><div><b>仲間から届いたリンクを開く</b><small>みんなの記録が自動でまとまり、順位が新しくなる。ホーム画面のアイコンから遊んでいる人は、下の「届いたリンクを貼り付ける」から開く</small></div></div></div>
+  <div class="st"><span>3</span><div><b>仲間から届いたリンクを開く</b><small>みんなの記録が自動でまとまり、順位が新しくなる。ホーム画面のアイコンから遊んでいる人は、下の「届いたリンクを貼り付ける」から開く</small></div></div></div>`}
   <h2>ランキング</h2>
   <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span></div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
   <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。${mine&&R.length>1?'他の人の行をタップすると対戦を見られる。':''}</p>
@@ -1391,10 +1395,11 @@ function showTeam(id,msg){
   <details class="fold"><summary>今週のレイドボス</summary>${raid}</details>
   ${g.h.length?`<details class="fold"><summary>歴代チャンピオン（${g.h.length}）</summary><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div></details>`:''}
   <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+  if(g.o&&!synced)syncOnline(id).then(()=>{if(S.team&&S.team.id===id&&$('#teampanel'))showTeam(id,msg,true);}).catch(e=>{const s=$('#syncst');if(s)s.textContent=onlineErr(e);});
 }
-async function copyGroup(btn){const g=groups()[S.team.id];const url=await groupURL(g);copyText(`しんか研究所「${g.n}」のランキング（${members(g).length}人参加中）\n${url}`,btn);}
+async function copyGroup(btn){const g=groups()[S.team.id];if(g.o)return copyText(`しんか研究所「${g.n}」で一緒に対戦しよう！（オンライン・このリンクを開いて生物を出場させるだけ）\n${PAGE_URL}#o-${g.i}`,btn);const url=await groupURL(g);copyText(`しんか研究所「${g.n}」のランキング（${members(g).length}人参加中）\n${url}`,btn);}
 function pasteFold(){return `<details class="fold"><summary>届いたリンクを貼り付ける</summary><p class="note">LINEで届いたリンクを長押し→コピーして、ここに貼り付ける。ホーム画面のアイコンから遊んでいる人は、この方法で開くと記録が混ざらない。</p><textarea id="pl" style="height:70px" placeholder="https://…#g-…"></textarea><button class="btn main" onclick="pasteLink()">このリンクを開く</button><p class="note" id="plr"></p></details>`;}
-function pasteLink(){const t=($('#pl').value||'').trim(),m=t.match(/#([crgm]-[^\s]+)/);if(!m){$('#plr').textContent='リンクが見つからない。#g- を含むリンク全体を貼り付けてね。';return;}
+function pasteLink(){const t=($('#pl').value||'').trim(),m=t.match(/#([crgmo]-[^\s]+)/);if(!m){$('#plr').textContent='リンクが見つからない。#g- を含むリンク全体を貼り付けてね。';return;}
   if(location.hash==='#'+m[1])route();else location.hash=m[1];}
 function pickForTeam(){const id=S.team.id;S.pick={sort:true,title:'仲間との対戦に出場させる生物を選ぶ（強い順）',label:'この子で出場',back:()=>showTeam(id),fn:i=>{S.pick=null;joinGroup(id,i);}};showZukan('mine');}
 function joinGroup(id,i){
@@ -1402,7 +1407,7 @@ function joinGroup(id,i){
   const prev=g.e[myKey()]||{};
   g.e[myKey()]=Object.assign({},prev,{k:myKey(),c:encodeCreature({base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers}),p:playerName(),m:sp.custom?sp.custom.slice(0,12):'',s:seasonNow(),u:Date.now()});
   saveGroup(g);addDiary(sp.k,g.n+'で仲間との対戦に出場した');
-  showTeam(id,'出場した！「最新のリンクをコピー」で仲間に送ってね');
+  showTeam(id,g.o?'出場した！ 記録は自動でみんなに届く':'出場した！「最新のリンクをコピー」で仲間に送ってね');
 }
 function watchTeam(key){
   const t=S.team,me=t.members.find(x=>x.key===myKey()),op=t.members.find(x=>x.key===key);if(!me||!op)return;
@@ -1435,7 +1440,50 @@ function showRaidResult(res){
   const r=S.run,dmg=Math.round(res.st[0].dealt),g=groups()[r.raid.id];
   if(g&&g.e[myKey()]){const e=g.e[myKey()];if(!(e.rw===r.raid.week&&e.rl===todayStr())){e.rd=(e.rw===r.raid.week?e.rd||0:0)+dmg;e.rw=r.raid.week;e.rl=todayStr();e.u=Date.now();saveGroup(g);
     const sp=loadSpecs().find(s=>specName(s)===r.myName||s.custom===r.myName);if(sp){addDiary(sp.k,`レイドボス${r.raid.name}に${dmg}ダメージ`);addAff(sp.k,'battle');if(res.awaken[0]&&res.final[0]>0)specUpgrade(sp.k);}}}
-  render(`<div class="panel res"><div class="big win">${dmg}ダメージ！</div><p class="note">${esc(r.raid.name)}に与えたダメージを記録した。リンクを送り直すと、仲間の画面にも反映される。</p><button class="btn main" onclick="showTeam('${r.raid.id}','レイドの記録を追加した。最新のリンクを送ってね')">グループに戻る</button></div>`);
+  render(`<div class="panel res"><div class="big win">${dmg}ダメージ！</div><p class="note">${esc(r.raid.name)}に与えたダメージを記録した。${g&&g.o?'グループ画面に戻ると、仲間の画面にも自動で反映される。':'リンクを送り直すと、仲間の画面にも反映される。'}</p><button class="btn main" onclick="showTeam('${r.raid.id}','レイドの記録を追加した。最新のリンクを送ってね')">グループに戻る</button></div>`);
+}
+
+// ---------- online groups (Firebase REST: the link carries only the group id) ----------
+const FB={key:'AIzaSyAyhwDrpuDHyPrdJXFBpMg4TKkeaRzWPlI',proj:'shinka-feba6'};
+const FS_URL='https://firestore.googleapis.com/v1/projects/'+FB.proj+'/databases/(default)/documents';
+async function fbToken(){
+  let t=lsGet('ea_fb',null);if(t&&t.exp>Date.now()+60000)return t;
+  const keep=(id,rt,uid,ex)=>{t={id,rt,uid,exp:Date.now()+(+ex||3600)*1000};lsSet('ea_fb',t);return t;};
+  if(t&&t.rt){try{const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(t.rt)});
+    if(r.ok){const j=await r.json();return keep(j.id_token,j.refresh_token,j.user_id,j.expires_in);}}catch(e){}}
+  const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
+  if(!r.ok)throw new Error('auth'+r.status);const j=await r.json();return keep(j.idToken,j.refreshToken,j.localId,j.expiresIn);
+}
+async function fsReq(path,opt){opt=opt||{};const t=await fbToken();
+  const r=await fetch(FS_URL+path,Object.assign({},opt,{headers:{'Authorization':'Bearer '+t.id,'Content-Type':'application/json'}}));
+  if(r.status===404)return null;if(!r.ok)throw new Error('fs'+r.status);return r.json();}
+function toFs(o){const f={};Object.entries(o).forEach(([k,v])=>{if(v==null)return;f[k]=typeof v==='number'?(Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v}):{stringValue:String(v)};});return {fields:f};}
+function fromFs(d){const o={};Object.entries((d&&d.fields)||{}).forEach(([k,v])=>{o[k]='integerValue' in v?+v.integerValue:'doubleValue' in v?+v.doubleValue:v.stringValue;});return o;}
+function onlineErr(e){return /auth400/.test(String(e))?'オンライン機能の準備ができていない（Firebaseの匿名ログインが無効かもしれない）':'通信できなかった。電波を確かめてもう一度試してね。claude.ai版ではオンライン機能が使えないことがある';}
+async function createOnlineGroup(){const n=($('#tn').value||'').trim().slice(0,16);if(!n){$('#tn').placeholder='グループ名を入れてください';return;}
+  const st=$('#onst');if(st)st.textContent='作成中…';
+  const i=Math.random().toString(36).slice(2,9);
+  try{await fsReq('/groups?documentId='+i,{method:'POST',body:JSON.stringify(toFs({n,c:Date.now()}))});}catch(e){if(st)st.textContent=onlineErr(e);return;}
+  saveGroup({i,n,e:{},h:[],o:1});showTeam(i,'できた！ 生物を出場させてから、参加用リンクを仲間に送ろう（送るのは1回だけ）');}
+async function openOnline(s){
+  const id=String(s||'').replace(/[^a-z0-9]/g,'').slice(0,10);
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  S.fromLink=true;
+  const fail=m=>render(`<div class="panel"><button class="btn hometop" onclick="showTitle()">タイトルへ</button><h2>グループを開けませんでした</h2><p class="note">${esc(m)}</p></div>`);
+  let d;try{d=await fsReq('/groups/'+id);}catch(e){return fail(onlineErr(e));}
+  if(!d)return fail('グループが見つからない。リンクが途中で切れていないか確かめてね。');
+  const cur=groups()[id];if(!cur)saveGroup({i:id,n:String(fromFs(d).n||'なかま').slice(0,16),e:{},h:[],o:1});else if(!cur.o){cur.o=1;saveGroup(cur);}
+  if(!playerName())return askPlayer(()=>showTeam(id));
+  showTeam(id,cur?'':`「${groups()[id].n}」へようこそ！ 図鑑から出場する生物を選ぼう`);
+}
+async function syncOnline(id){
+  let g=groups()[id];if(!g||!g.o)return;
+  const j=await fsReq('/groups/'+id+'/e?pageSize=300');const b={e:{},h:[]};let mineRemote=null;const uid=lsGet('ea_fb',{}).uid;
+  ((j&&j.documents)||[]).forEach(d=>{const x=fromFs(d);if(!x.k||!decodeCreature(x.c))return;x.p=String(x.p||'').slice(0,12);x.m=String(x.m||'').slice(0,16);x.s=+x.s||1;x.u=+x.u||0;x.rw=+x.rw||0;x.rd=+x.rd||0;x.rl=x.rl||'';
+    if(d.name.endsWith('/'+uid))mineRemote=x;if(!b.e[x.k]||x.u>b.e[x.k].u)b.e[x.k]=x;});
+  g=mergeGroup(g,b);g.o=1;g=rollSeason(g);saveGroup(g);
+  const me=g.e[myKey()];
+  if(me&&(!mineRemote||mineRemote.u<me.u||mineRemote.k!==me.k)){const t=await fbToken();await fsReq('/groups/'+id+'/e/'+t.uid,{method:'PATCH',body:JSON.stringify(toFs({k:me.k,c:me.c,p:me.p,m:me.m||'',s:me.s,u:me.u,rw:me.rw||0,rd:Math.round(me.rd||0),rl:me.rl||''}))});}
 }
 
 
@@ -1554,7 +1602,7 @@ function chat(i){
   let delay=0;lines.forEach(([sp,txt,p],k)=>{setTimeout(()=>{const cv=$('#convo');if(!cv)return;const d=document.createElement('div');d.className='bub '+(k%2?'r':'l');d.textContent=specName(sp)+'「'+txt+'」';cv.appendChild(d);anim($(k%2?'#cbb':'#ca'),'squish');speak(txt,p,sp.base);},delay);delay+=1400+[...txt].length*60;});
 }
 
-addEventListener('hashchange',()=>{const h=location.hash;if(/^#[crgm]-/.test(h))route();});
+addEventListener('hashchange',()=>{const h=location.hash;if(/^#[crgmo]-/.test(h))route();});
 route();
 function drawHP(hp){
   const c=S.run.cur,res=c.res;
