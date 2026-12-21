@@ -103,7 +103,7 @@ const DIRECTIVES={
   guard:{name:'守護',desc:'回復+80%／攻撃−15%'}
 };
 const LOAD_CAP=10;
-const SKIN_IDS=['pastel','night','gold','camo','plat','rainbow','moonc','ocean','sakura','shadow','mint','flame','amethyst'];
+const SKIN_IDS=['pastel','night','gold','camo','plat','rainbow','moonc','ocean','sakura','shadow','mint','flame','amethyst','nanairo'];
 const PERS=[
   {id:'brave',n:'勇敢',d:'攻撃+6%／防御−3%',f:s=>{s.atk*=1.06;s.def*=0.97;},lines:['どんな相手でも負けないぞ！','早く戦いたい！']},
   {id:'calm',n:'のんびり',d:'HP+6%／速度−4%',f:s=>{s.hp*=1.06;s.spd*=0.96;},lines:['ふわぁ…いい天気','ゆっくりいこうよ']},

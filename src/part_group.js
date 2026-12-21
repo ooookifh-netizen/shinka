@@ -60,7 +60,7 @@ function rollSeason(g){
   return g;
 }
 function monName(x){if(x.m)return x.m;const c=decodeCreature(x.c);return c?creatureName(c.base,c.evos,c.mut,c.god):'？';}
-function members(g){return Object.values(g.e).filter(x=>x.s===seasonNow()).map(x=>({key:x.k,player:x.p,monster:monName(x),code:x.c,s:x.s,x:x.x||''})).sort((p,q)=>p.key<q.key?-1:1);}
+function members(g){return Object.values(g.e).filter(x=>x.s===seasonNow()).map(x=>({key:x.k,player:x.p,monster:monName(x),code:x.c,s:x.s,x:x.x||'',uid:x.uid||''})).sort((p,q)=>p.key<q.key?-1:1);}
 function teamRanking(ms){
   const L=ms.map(x=>({x,c:decodeCreature(x.code),w:0,l:0,hp:0}));
   const ov=chalOverrides(ms);
@@ -134,6 +134,7 @@ function showTeam(id,msg,synced){
   <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span>${g.o&&mine&&e.x.key!==me?`<button class="mini chal" onclick="event.stopPropagation();showChallenge('${e.x.key}')">挑戦</button>`:''}</div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
   <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。${mine&&R.length>1?'他の人の行をタップすると対戦を見られる。':''}${g.o&&mine&&R.length>1?'<b>「挑戦」</b>で自分で戦うと、その相手・その環境の成績を上書きできる（同じ相手に1日5回まで）。':''}</p>
   <h2>今週のレイドボス</h2>${raid}
+  ${g.o?socialBlock(g,mine,synced):''}
   ${pasteFold()}
   ${g.h.length?`<details class="fold"><summary>歴代チャンピオン（${g.h.length}）</summary><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div></details>`:''}
   <button class="btn" onclick="showTitle()">タイトルへ</button>
@@ -226,8 +227,9 @@ async function syncOnline(id){
   let g=groups()[id];if(!g||!g.o)return;
   const j=await fsReq('/groups/'+id+'/e?pageSize=300');const b={e:{},h:[]};let mineRemote=null;const uid=lsGet('ea_fb',{}).uid;
   ((j&&j.documents)||[]).forEach(d=>{const x=fromFs(d);if(!x.k||!decodeCreature(x.c))return;x.p=String(x.p||'').slice(0,12);x.m=String(x.m||'').slice(0,16);x.s=+x.s||1;x.u=+x.u||0;x.rw=+x.rw||0;x.rd=+x.rd||0;x.rl=x.rl||'';x.x=String(x.x||'').slice(0,8000);
-    if(d.name.endsWith('/'+uid))mineRemote=x;if(!b.e[x.k]||x.u>b.e[x.k].u)b.e[x.k]=x;});
+    x.uid=d.name.split('/').pop();if(d.name.endsWith('/'+uid))mineRemote=x;if(!b.e[x.k]||x.u>b.e[x.k].u)b.e[x.k]=x;});
   g=mergeGroup(g,b);g.o=1;g=rollSeason(g);saveGroup(g);
+  try{await syncSocial(id);}catch(e){}
   const me=g.e[myKey()];
   if(me&&(!mineRemote||mineRemote.u<me.u||mineRemote.k!==me.k)){const t=await fbToken();await fsReq('/groups/'+id+'/e/'+t.uid,{method:'PATCH',body:JSON.stringify(toFs({k:me.k,c:me.c,p:me.p,m:me.m||'',s:me.s,u:me.u,rw:me.rw||0,rd:Math.round(me.rd||0),rl:me.rl||'',x:me.x||''}))});}
 }
@@ -301,10 +303,56 @@ function chalEnd(){
   if(e){const rs=chalParse(e.x).filter(r=>!(r.k===M.ok&&r.env===M.sel.env)&&r.s===e.s);
     rs.push({k:M.ok,env:M.sel.env,w:win,h:chalHash(M.me.code,M.op.code),s:e.s,ts:Math.floor(Date.now()/1000)});
     e.x=rs.map(r=>[r.k,r.env,r.w?1:0,r.h,r.s,r.ts.toString(36)].join('~')).join(';').slice(0,8000);e.u=Date.now();saveGroup(g);}
-  if(win&&M.sel.manual)cntAdd('mwin');
+  if(win&&M.sel.manual){cntAdd('mwin');reqAdd('mwin');}
+  if(win)postMsg(t.id,`${M.me.monster}が${M.op.player}の${M.op.monster}に勝利！（${ENVS[M.sel.env].name}）`,'').catch(()=>{});
   const left=chalLeft(t.id,M.ok);
   render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'勝利！':'敗北…'}</div>
   <p class="note">${esc(M.op.player)}との「${ENVS[M.sel.env].name}」の成績を<b>${win?'勝ち':'負け'}</b>で上書きした。今日の残り挑戦：${left}/${chalMax()}回</p>
   ${left>0?`<button class="btn main" onclick="showChallenge('${M.ok}',S.chal)">もう一度挑戦する</button>`:''}
   <button class="btn ${left>0?'':'main'}" onclick="showTeam('${t.id}')">グループに戻る（ランキングに反映）</button></div>`);
 }
+
+// ---------- 掲示板・スタンプ／生物の交換（オンライングループ） ----------
+const STAMPS=['👏','🔥','😭','🎉','💪','🙏','😆','👀'];
+async function syncSocial(id){
+  const m=await fsReq('/groups/'+id+'/m?pageSize=30&orderBy=u%20desc');
+  const t=await fsReq('/groups/'+id+'/t?pageSize=100');
+  S.board=S.board||{};S.board[id]=((m&&m.documents)||[]).map(d=>Object.assign(fromFs(d),{id:d.name.split('/').pop()}));
+  S.trades=S.trades||{};S.trades[id]=((t&&t.documents)||[]).map(d=>Object.assign(fromFs(d),{id:d.name.split('/').pop()}));
+  const uid=lsGet('ea_fb',{}).uid;
+  for(const x of S.trades[id])if(x.f===uid&&x.st==='done'){tradeReceive(x.bc,x.bs,x.tp,'交換で'+x.tp+'からやって来た');removeSpec(x.fs);x.st='fin';
+    await fsReq('/groups/'+id+'/t/'+x.id,{method:'PATCH',body:JSON.stringify(toFs(tradeDoc(x)))}).catch(()=>{});toast('交換成立！',`${x.tp}との交換で新しい仲間が来た`);}
+}
+function tradeDoc(x){return {f:x.f,fp:x.fp,fk:x.fk,fc:x.fc,fs:x.fs,to:x.to,tp:x.tp,st:x.st,bc:x.bc||'',bs:x.bs||'',u:x.u};}
+async function postMsg(id,text,stamp){const t=await fbToken();await fsReq('/groups/'+id+'/m',{method:'POST',body:JSON.stringify(toFs({a:t.uid,p:playerName().slice(0,12),t:String(text||'').slice(0,60),s:stamp||'',u:Date.now()}))});}
+async function sendMsg(id,stamp){const el=$('#bmsg'),txt=stamp?'':(el&&el.value||'').trim();if(!stamp&&!txt)return;
+  try{await postMsg(id,txt,stamp);if(el)el.value='';showTeam(id);}catch(e){toast('送れなかった',onlineErr(e));}}
+function socialBlock(g,mine,synced){
+  const id=g.i,uid=lsGet('ea_fb',{}).uid,B=(S.board&&S.board[id])||[],T=(S.trades&&S.trades[id])||[];
+  const ago=u=>{const m=Math.floor((Date.now()-u)/6e4);return m<1?'今':m<60?m+'分前':m<1440?Math.floor(m/60)+'時間前':Math.floor(m/1440)+'日前';};
+  const toMe=T.filter(x=>x.to===uid&&x.st==='open'),mineT=T.filter(x=>x.f===uid&&(x.st==='open'||x.st==='no'));
+  const cv=c=>{const d=decodeCreature(c);return d?creatureSVG(d.base,d.evos,{mut:d.mut,god:d.god,awk:d.awk,skin:d.skin,pers:d.pers}):'';};
+  const cn=c=>{const d=decodeCreature(c);return d?(d.name||creatureName(d.base,d.evos,d.mut,d.god)):'';};
+  return `<h2>掲示板</h2><div class="board">${B.length?B.slice(0,15).map(x=>`<div class="bm ${x.a===uid?'me':''}"><b>${esc(x.p)}</b>${x.s?`<span class="stp">${esc(x.s)}</span>`:''}${x.t?`<span>${esc(x.t)}</span>`:''}<small>${ago(x.u)}</small></div>`).join(''):`<p class="note">${synced?'まだ書き込みがない。最初のひとことを送ろう！':'読み込み中…'}</p>`}</div>
+  <div class="stamps">${STAMPS.map(s=>`<button onclick="sendMsg('${id}','${s}')">${s}</button>`).join('')}</div>
+  <div class="bform"><input id="bmsg" maxlength="40" placeholder="ひとこと（40文字まで）"><button class="mini buy" onclick="sendMsg('${id}')">送る</button></div>
+  <h2>生物の交換</h2>
+  ${toMe.map(x=>`<div class="trade"><div class="dsv">${cv(x.fc)}</div><div><b>${esc(x.fp)}から交換の申し込み</b><small>${esc(cn(x.fc))}</small><div class="row"><button class="mini buy" onclick="tradeAcceptPick('${id}','${x.id}')">自分の子を選んで交換</button><button class="mini" onclick="tradeDecline('${id}','${x.id}')">断る</button></div></div></div>`).join('')}
+  ${mineT.map(x=>`<div class="trade"><div class="dsv">${cv(x.fc)}</div><div><b>${esc(x.tp)}に申し込み中</b><small>${x.st==='no'?'断られた':'返事を待っている'}</small><button class="mini" onclick="tradeCancel('${id}','${x.id}')">${x.st==='no'?'閉じる':'取り消す'}</button></div></div>`).join('')}
+  ${mine&&members(g).length>1?`<button class="btn" onclick="tradeStart('${id}')">交換を申し込む</button>`:''}
+  <p class="note">お互いの生物を1体ずつ入れ替える。相手が承諾すると、次にこの画面を開いたときに届く。</p>`;
+}
+function tradeStart(id){const g=groups()[id],ms=members(g).filter(m=>m.key!==myKey()&&m.uid);
+  render(`<div class="panel"><h2>誰と交換する？</h2>${ms.map(m=>`<button class="btn" onclick="tradePick('${id}','${m.uid}','${esc(m.player).replace(/'/g,'')}')">${esc(m.player)}<small style="display:block;font-size:12px">${esc(m.monster)}</small></button>`).join('')||'<p class="note">交換できる相手がまだいない。</p>'}<button class="btn" onclick="showTeam('${id}')">戻る</button></div>`);}
+function tradePick(id,to,tp){S.pick={sort:true,title:tp+'に渡す生物を選ぶ',label:'この子を出す',back:()=>showTeam(id),fn:async i=>{S.pick=null;const sp=loadSpecs()[i];if(!sp)return;
+  try{const t=await fbToken();await fsReq('/groups/'+id+'/t',{method:'POST',body:JSON.stringify(toFs({f:t.uid,fp:playerName().slice(0,12),fk:myKey(),fc:specCode(sp),fs:sp.k,to,tp,st:'open',bc:'',bs:'',u:Date.now()}))});toast('申し込んだ',tp+'の返事を待とう');}catch(e){toast('申し込めなかった',onlineErr(e));}showTeam(id);}};showZukan('mine');}
+function specCode(sp){return encodeCreature({base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers,skin:sp.skin,name:sp.custom||''});}
+function tradeAcceptPick(id,tid){const x=((S.trades||{})[id]||[]).find(z=>z.id===tid);if(!x)return;
+  S.pick={sort:true,title:x.fp+'に渡す生物を選ぶ',label:'この子と交換',back:()=>showTeam(id),fn:async i=>{S.pick=null;const sp=loadSpecs()[i];if(!sp)return;
+    const y=Object.assign({},x,{st:'done',bc:specCode(sp),bs:sp.k});
+    try{await fsReq('/groups/'+id+'/t/'+tid,{method:'PATCH',body:JSON.stringify(toFs(tradeDoc(y)))});removeSpec(sp.k);tradeReceive(x.fc,x.fs,x.fp,'交換で'+x.fp+'からやって来た');toast('交換成立！',x.fp+'の子が仲間になった');}catch(e){toast('交換できなかった',onlineErr(e));}showTeam(id);}};showZukan('mine');}
+async function tradeDecline(id,tid){const x=((S.trades||{})[id]||[]).find(z=>z.id===tid);if(!x)return;try{await fsReq('/groups/'+id+'/t/'+tid,{method:'PATCH',body:JSON.stringify(toFs(tradeDoc(Object.assign({},x,{st:'no'}))))});}catch(e){}showTeam(id);}
+async function tradeCancel(id,tid){try{const t=await fbToken();await fetch(FS_URL+'/groups/'+id+'/t/'+tid,{method:'DELETE',headers:{'Authorization':'Bearer '+t.id}});}catch(e){}showTeam(id);}
+function removeSpec(k){const a=lsGet('ea_spec',[]);const i=a.findIndex(s=>s.k===k);if(i>=0){a.splice(i,1);lsSet('ea_spec',a);}}
+function tradeReceive(code,k,from,note){const d=decodeCreature(code);if(!d)return;const a=lsGet('ea_spec',[]);if(a.some(s=>s.k===k))k=k+'x';
+  a.unshift({k:k||Date.now().toString(36),base:d.base,evos:d.evos,mut:d.mut,env:d.env,dir:d.dir,custom:d.name||'',fav:false,win:true,god:d.god,awk:d.awk,pers:d.pers>=0?d.pers:0,skin:d.skin,aff:d.bond?BOND_T[d.bond-1]:5,date:todayStr(),diary:[{d:todayStr(),t:note}]});lsSet('ea_spec',a);}

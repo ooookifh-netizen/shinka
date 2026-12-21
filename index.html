@@ -249,6 +249,10 @@ body[data-bg=aurora],.bgprev[data-bg=aurora]{background:linear-gradient(160deg,#
 .btn.storyb{background:linear-gradient(135deg,rgba(253,224,71,.18),rgba(249,115,22,.18));border:1.5px solid #fbbf24;font-size:17px}.btn.storyb small{display:block;font-size:12px;font-weight:400;color:#fde68a}
 .story-t{font-size:14px;line-height:1.8;color:#e2e8f0;background:#0a1120;border-left:3px solid #fbbf24;border-radius:8px;padding:10px 12px}
 .chaps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.chap{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:10px 8px;color:var(--tx);text-align:left}.chap span{font-size:11px;color:#fbbf24}.chap b{display:block;font-size:16px}.chap small{display:block;font-size:11px;color:var(--mu)}.chap.done{border-color:#fbbf24;background:rgba(251,191,36,.1)}.chap:disabled{opacity:.45}
+.board{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:6px 8px;max-height:260px;overflow:auto}.bm{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:5px 2px;border-bottom:1px solid #16213a;font-size:14px}.bm b{color:#a5f3fc;font-size:13px}.bm.me b{color:#fde047}.bm small{margin-left:auto;color:var(--mu);font-size:11px}.bm .stp{font-size:22px}
+.stamps{display:flex;gap:4px;margin:6px 0;flex-wrap:wrap}.stamps button{font-size:22px;background:#0a1120;border:1px solid var(--ln);border-radius:10px;padding:4px 8px}
+.bform{display:flex;gap:6px}.bform input{flex:1;font-size:15px;padding:8px;border-radius:10px;border:1px solid var(--ln);background:#0a1120;color:var(--tx)}
+.trade{display:flex;gap:8px;align-items:center;background:#0a1120;border:1px solid #f9a8d4;border-radius:12px;padding:8px;margin:6px 0}.trade .dsv svg{width:64px}.trade small{display:block;color:var(--mu)}.trade .row{margin-top:4px}
 </style></head><body><div id="app"></div>
 <script>
 // ===== EVOLVE ARENA : game logic (pure) =====
@@ -356,7 +360,7 @@ const DIRECTIVES={
   guard:{name:'守護',desc:'回復+80%／攻撃−15%'}
 };
 const LOAD_CAP=10;
-const SKIN_IDS=['pastel','night','gold','camo','plat','rainbow','moonc','ocean','sakura','shadow','mint','flame','amethyst'];
+const SKIN_IDS=['pastel','night','gold','camo','plat','rainbow','moonc','ocean','sakura','shadow','mint','flame','amethyst','nanairo'];
 const PERS=[
   {id:'brave',n:'勇敢',d:'攻撃+6%／防御−3%',f:s=>{s.atk*=1.06;s.def*=0.97;},lines:['どんな相手でも負けないぞ！','早く戦いたい！']},
   {id:'calm',n:'のんびり',d:'HP+6%／速度−4%',f:s=>{s.hp*=1.06;s.spd*=0.96;},lines:['ふわぁ…いい天気','ゆっくりいこうよ']},
@@ -836,7 +840,7 @@ function nearMiss(evos){
 
 // ---------- title / help ----------
 function showTitle(){
-  S.fromLink=false;
+  S.fromLink=false;checkLogin();
   if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
   const dex=loadDex(),n=Object.keys(dex).length,sp=loadSpecs().length;
   render(`<div class="title"><div class="logo">しんか<br>研究所</div><div class="sub">進化させて、育てて、戦わせよう</div><p class="story">君は生物の研究者。生物を進化させて<b>超・神化</b>を目指し、仲間との対戦で頂点に立て！</p>
@@ -847,7 +851,7 @@ function showTitle(){
   <button class="btn storyb" onclick="showStory()">ストーリー「日ノ本しんか録」<small>${(()=>{const n=storyState().c.length;return n>=9?'全章クリア！':n?'第'+(n+1)+'章へ':'眠れる主たちを鎮めよう'})()}</small></button>
   <button class="btn team" onclick="showTeamMenu()">仲間と対戦<small>グループ番号で友達とランキング勝負</small></button>
   <button class="btn helptop" onclick="showHelp()">遊び方・進化のコツ<small style="display:block;font-size:12px;font-weight:400">はじめての人・スマホの準備・友達との対戦方法</small></button>
-  <button class="btn labbtn" onclick="showLab()">研究所<small>研究ポイント ${pts()}・設備／着せ替え／背景${collReady().length?`・受け取れる報酬 ${collReady().length}`:''}</small></button>
+  <button class="btn labbtn" onclick="showLab()">研究所<small>研究ポイント ${pts()}・設備／着せ替え／背景${collReady().length+reqReady().length?`・受け取れる報酬 ${collReady().length+reqReady().length}`:''}</small></button>
   <button class="btn" onclick="newRun('daily')">デイリー挑戦（${todayStr().slice(4,6)}/${todayStr().slice(6)}）</button>
   <button class="btn" onclick="showZukan('mine')">いきもの図鑑（所持${sp}・発見${n}/${DEX.length}）</button>
   <div class="movebox"><b>データの引っ越し</b><small>記録はこの端末のブラウザにしか保存されていない。機種変更・ブラウザ変更・履歴の削除・URLが変わる前に、必ずここで記録を持ち出してね。</small><button class="btn move" onclick="showMove()">データの引っ越しをする</button></div>
@@ -864,13 +868,15 @@ function showHelp(){
   const sec=(t,items,c)=>`<section class="hsec"${c?` style="--c:${c}"`:''}><h3>${t}</h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;
   render(`<div class="panel help hpad"><h2>遊び方</h2>
   ${sec('1. 遊び方の流れ',['基本生物を選び、<b>5回進化</b>させる（1回 約4分）','途中で2回の実戦テスト、最後に<b>最終試験</b>','育てた生物は図鑑に入り、お世話・交配・対戦に使える'])}
-  ${sec('2. 強くするコツ',['緑の「<b>有利</b>」と「<b>ふるさと</b>」を選ぶと最大+28%','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
-  ${sec('3. 覚醒・神格化・超・神化',['格上の相手にピンチになると<b>覚醒</b>することがある','特殊進化した子で、最終試験をHP60%以上で合格→<b>神格化</b>','神が覚醒して勝つと<b>超・神化</b>'],'#a78bfa')}
-  ${sec('4. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','ランキングの「<b>挑戦</b>」で相手と環境を選び、<b>手動（コマンド）かオート</b>で戦える。勝敗がその相手との成績に上書きされる（1日5回まで）','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
-  ${sec('5. 交配とハーフ',['図鑑の「<b>交配</b>」で2体を選ぶと子が生まれる（1日1回、研究所で増やせる）','<b>強い親どうし</b>ほど、強い子・突然変異・生まれつきなつく子が出やすい','<b>別の種族どうし</b>なら35%で<b>ハーフ</b>誕生（全10種）。両親の能力を少しずつ受け継ぐ','神格化した親どうしだと、まれに最初から神の子が生まれる'],'#f9a8d4')}
-  ${sec('6. 研究所（ポイントの使い道）',['タイトルの「<b>研究所</b>」で研究ポイントを使う。<b>使っても研究ランクは下がらない</b>','<b>設備</b>：交配回数・選び直し・なつき・挑戦回数などがずっと強化される','<b>コレクション</b>：目標を達成して「受け取る」と、ポイントと称号がもらえる','<b>着せ替え・背景</b>：色違いや画面の背景を買える'],'#a78bfa')}
-  ${sec('7. スマホで遊ぶ準備',['iPhone（Safari）：共有ボタン→「<b>ホーム画面に追加</b>」','Android（Chrome）：右上の︙→「<b>ホーム画面に追加</b>」','以後は<b>いつもホーム画面のアイコン</b>から遊ぶ（入口ごとに記録が別になるため）'])}
-  ${sec('8. データの引っ越し（大切）',['記録は<b>この端末のブラウザだけ</b>に保存される','機種変更・ブラウザ変更・履歴削除の<b>前に</b>、必ず引っ越しコードを作って保管','新しい端末で、そのコードを読み込めば続きから遊べる'],'#fb923c')}
+  ${sec('2. 物語：日ノ本しんか録',['日ノ本の土地神「<b>主</b>」は、人に忘れられて眠りについた','その力のかけらが「しんか生物」。人と心を通わせ、進化して初めて<b>神に還る</b>','タイトルの「<b>ストーリー</b>」で各地方の「荒ぶる主」を鎮めよう。<b>神格化した子で勝つと、その地方の主</b>になる','8地方を鎮めると、終章「高天原」が開く'],'#fbbf24')}
+  ${sec('3. 属性と相性',['1回目の進化で<b>属性</b>が決まる：炎・水・植物・土・宇宙（まれに<b>光・闇</b>）','2回目からは速さ・耐性・飛行などの<b>特性</b>を足していく','相性有利で与えるダメージ1.25倍：炎→植物、植物→水・土、水→炎・土、土→炎','<b>宇宙</b>はどの属性にも1.2倍。<b>光と闇</b>は互いに1.3倍、他の属性にも1.1倍','光は負けなしで、闇は負けた直後に出やすい。たまに<b>2つ目の属性</b>を宿せる'],'#818cf8')}
+  ${sec('4. 強くするコツ',['緑の「<b>有利</b>」と「<b>ふるさと</b>」を選ぶと最大+28%','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
+  ${sec('5. 覚醒・神格化・超・神化',['格上の相手にピンチになると<b>覚醒</b>することがある','特殊進化した子で、最終試験をHP60%以上で合格→<b>神格化</b>','神が覚醒して勝つと<b>超・神化</b>'],'#a78bfa')}
+  ${sec('6. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','ランキングの「<b>挑戦</b>」で相手と環境を選び、<b>手動（コマンド）かオート</b>で戦える。勝敗がその相手との成績に上書きされる（1日5回まで）','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
+  ${sec('7. 交配とハーフ',['図鑑の「<b>交配</b>」で2体を選ぶと子が生まれる（1日1回、研究所で増やせる）','<b>強い親どうし</b>ほど、強い子・突然変異・生まれつきなつく子が出やすい','<b>別の種族どうし</b>なら35%で<b>ハーフ</b>誕生（全10種）。両親の能力を少しずつ受け継ぐ','神格化した親どうしだと、まれに最初から神の子が生まれる','<b>ハーフどうし</b>の交配で、ごくまれに<b>幻の種族</b>（麒麟・鳳凰・蛟）が生まれる'],'#f9a8d4')}
+  ${sec('8. 研究所（ポイントの使い道）',['タイトルの「<b>研究所</b>」で研究ポイントを使う。<b>使っても研究ランクは下がらない</b>','<b>設備</b>：交配回数・選び直し・なつき・挑戦回数などがずっと強化される','<b>コレクション</b>：目標を達成して「受け取る」と、ポイントと称号がもらえる','<b>着せ替え・背景</b>：色違いや画面の背景を買える'],'#a78bfa')}
+  ${sec('9. スマホで遊ぶ準備',['iPhone（Safari）：共有ボタン→「<b>ホーム画面に追加</b>」','Android（Chrome）：右上の︙→「<b>ホーム画面に追加</b>」','以後は<b>いつもホーム画面のアイコン</b>から遊ぶ（入口ごとに記録が別になるため）'])}
+  ${sec('10. データの引っ越し（大切）',['記録は<b>この端末のブラウザだけ</b>に保存される','機種変更・ブラウザ変更・履歴削除の<b>前に</b>、必ず引っ越しコードを作って保管','新しい端末で、そのコードを読み込めば続きから遊べる'],'#fb923c')}
   <button class="btn move" onclick="showMove()">データの引っ越しを開く</button></div>`);
   fixBar('<button class="btn main" onclick="showTitle()">戻る</button>');
 }
@@ -1095,6 +1101,7 @@ function showResult(){
     const tl=lsGet('ea_theme',{});const done=tl.d===todayStr()?tl.done:[];const newly=themesToday().filter(t=>!done.includes(t.id)&&t.f(r.final,res));
     gain+=newly.length*30;lsSet('ea_theme',{d:todayStr(),done:[...done,...newly.map(t=>t.id)]});
     lsSet('ea_xp',xp()+gain);const after=rankOf(xp());
+    if(win){reqAdd('win');elemsOf(r.evos).forEach(e=>reqAdd('win_'+e));if(r.daily)reqAdd('dailywin');}try{if(powerOf(buildStats(r.base,r.evos,r.mut,r.god,r.bond,r.pers,r.awk))>=450)reqAdd('pow450');}catch(e){}
     if(!c.chal)lsSet('ea_streak',win?lsGet('ea_streak',0)+1:0);
     const nm=nearMiss(r.evos);
     prog=`<div class="gain">研究点 +${gain}${newly.length?`<small>テーマ達成：${newly.map(t=>t.t).join('、')}</small>`:''}</div>
@@ -1201,6 +1208,7 @@ function showCare(i,msg){
 function careDo(i,kind){
   const sp=loadSpecs()[i];if(!sp)return;const r=addAff(sp.k,kind);
   if(!r){const t=$('#talk');const s2=kind==='pet'?'えへへ、今日はもう満足！':'今日はもうおしまい、また明日ね';if(t)t.textContent=s2;speak(s2,persOf(sp),sp.base);return;}
+  reqAdd('care');
   let msg=pline(kind,persOf(sp));if(r.up)msg=`愛着度がLv${r.lv}になった！ 能力+${(r.lv*1.5).toFixed(1).replace('.0','')}%`;
   showCare(i,msg);speak(msg,persOf(sp),sp.base);const b=$('#cb');if(b){b.classList.add('happy');setTimeout(()=>b.classList.remove('happy'),1800);anim(b,kind==='play'?'hop':'squish');for(let k=0;k<(r.up?6:3);k++)setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.textContent='♥';h.style.left=(30+Math.random()*40)+'%';b.appendChild(h);setTimeout(()=>h.remove(),1100);},k*120);}
   try{navigator.vibrate&&navigator.vibrate(r.up?[30,40,60]:12);}catch(_){}
@@ -1319,7 +1327,7 @@ function showReplayResult(win,wb){
   <button class="btn main" onclick="newRun()">自分も育ててみる</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
 }
 // ---------- データの引っ越し（端末やURLが変わっても記録を持ち運ぶ） ----------
-const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed','ea_spent','ea_lab','ea_shop','ea_bg','ea_coll','ea_hyb','ea_cnt','ea_breedn','ea_story','ea_phm'];
+const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed','ea_spent','ea_lab','ea_shop','ea_bg','ea_coll','ea_hyb','ea_cnt','ea_breedn','ea_story','ea_phm','ea_login','ea_req'];
 async function makeMoveCode(){const o={};MOVE_KEYS.forEach(k=>{const v=lsGet(k,undefined);if(v!==undefined)o[k]=v;});
   let bytes=new TextEncoder().encode(JSON.stringify(o)),tag='0';if(window.CompressionStream){try{bytes=await zip(bytes,'c');tag='1';}catch(e){}}
   return 'SHINKA'+tag+'-'+b62enc(bytes);}
@@ -1346,7 +1354,7 @@ async function doMove(){
   ['ea_titles','ea_ach','ea_tags','ea_shop','ea_coll','ea_hyb','ea_phm'].forEach(k=>{if(o[k])lsSet(k,[...new Set([...lsGet(k,[]),...o[k]])]);});
   if(o.ea_player&&!playerName())lsSet('ea_player',o.ea_player);
   if(o.ea_me&&(!lsGet('ea_me','')||!hadGroups))lsSet('ea_me',o.ea_me);
-  ['ea_theme','ea_breed','ea_sound','ea_bgm','ea_speed','ea_bg','ea_breedn'].forEach(k=>{if(o[k]!=null&&lsGet(k,undefined)===undefined)lsSet(k,o[k]);});applyBg();
+  ['ea_theme','ea_breed','ea_sound','ea_bgm','ea_speed','ea_bg','ea_breedn','ea_login','ea_req'].forEach(k=>{if(o[k]!=null&&lsGet(k,undefined)===undefined)lsSet(k,o[k]);});applyBg();
   out.textContent=`引っ越し完了！ 生物${addS}体と図鑑${addD}種を追加した。`;toast('引っ越し完了',`生物${addS}体・図鑑${addD}種を追加`);
 }
 
@@ -1425,7 +1433,7 @@ function rollSeason(g){
   return g;
 }
 function monName(x){if(x.m)return x.m;const c=decodeCreature(x.c);return c?creatureName(c.base,c.evos,c.mut,c.god):'？';}
-function members(g){return Object.values(g.e).filter(x=>x.s===seasonNow()).map(x=>({key:x.k,player:x.p,monster:monName(x),code:x.c,s:x.s,x:x.x||''})).sort((p,q)=>p.key<q.key?-1:1);}
+function members(g){return Object.values(g.e).filter(x=>x.s===seasonNow()).map(x=>({key:x.k,player:x.p,monster:monName(x),code:x.c,s:x.s,x:x.x||'',uid:x.uid||''})).sort((p,q)=>p.key<q.key?-1:1);}
 function teamRanking(ms){
   const L=ms.map(x=>({x,c:decodeCreature(x.code),w:0,l:0,hp:0}));
   const ov=chalOverrides(ms);
@@ -1499,6 +1507,7 @@ function showTeam(id,msg,synced){
   <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span>${g.o&&mine&&e.x.key!==me?`<button class="mini chal" onclick="event.stopPropagation();showChallenge('${e.x.key}')">挑戦</button>`:''}</div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
   <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。${mine&&R.length>1?'他の人の行をタップすると対戦を見られる。':''}${g.o&&mine&&R.length>1?'<b>「挑戦」</b>で自分で戦うと、その相手・その環境の成績を上書きできる（同じ相手に1日5回まで）。':''}</p>
   <h2>今週のレイドボス</h2>${raid}
+  ${g.o?socialBlock(g,mine,synced):''}
   ${pasteFold()}
   ${g.h.length?`<details class="fold"><summary>歴代チャンピオン（${g.h.length}）</summary><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div></details>`:''}
   <button class="btn" onclick="showTitle()">タイトルへ</button>
@@ -1591,8 +1600,9 @@ async function syncOnline(id){
   let g=groups()[id];if(!g||!g.o)return;
   const j=await fsReq('/groups/'+id+'/e?pageSize=300');const b={e:{},h:[]};let mineRemote=null;const uid=lsGet('ea_fb',{}).uid;
   ((j&&j.documents)||[]).forEach(d=>{const x=fromFs(d);if(!x.k||!decodeCreature(x.c))return;x.p=String(x.p||'').slice(0,12);x.m=String(x.m||'').slice(0,16);x.s=+x.s||1;x.u=+x.u||0;x.rw=+x.rw||0;x.rd=+x.rd||0;x.rl=x.rl||'';x.x=String(x.x||'').slice(0,8000);
-    if(d.name.endsWith('/'+uid))mineRemote=x;if(!b.e[x.k]||x.u>b.e[x.k].u)b.e[x.k]=x;});
+    x.uid=d.name.split('/').pop();if(d.name.endsWith('/'+uid))mineRemote=x;if(!b.e[x.k]||x.u>b.e[x.k].u)b.e[x.k]=x;});
   g=mergeGroup(g,b);g.o=1;g=rollSeason(g);saveGroup(g);
+  try{await syncSocial(id);}catch(e){}
   const me=g.e[myKey()];
   if(me&&(!mineRemote||mineRemote.u<me.u||mineRemote.k!==me.k)){const t=await fbToken();await fsReq('/groups/'+id+'/e/'+t.uid,{method:'PATCH',body:JSON.stringify(toFs({k:me.k,c:me.c,p:me.p,m:me.m||'',s:me.s,u:me.u,rw:me.rw||0,rd:Math.round(me.rd||0),rl:me.rl||'',x:me.x||''}))});}
 }
@@ -1666,13 +1676,59 @@ function chalEnd(){
   if(e){const rs=chalParse(e.x).filter(r=>!(r.k===M.ok&&r.env===M.sel.env)&&r.s===e.s);
     rs.push({k:M.ok,env:M.sel.env,w:win,h:chalHash(M.me.code,M.op.code),s:e.s,ts:Math.floor(Date.now()/1000)});
     e.x=rs.map(r=>[r.k,r.env,r.w?1:0,r.h,r.s,r.ts.toString(36)].join('~')).join(';').slice(0,8000);e.u=Date.now();saveGroup(g);}
-  if(win&&M.sel.manual)cntAdd('mwin');
+  if(win&&M.sel.manual){cntAdd('mwin');reqAdd('mwin');}
+  if(win)postMsg(t.id,`${M.me.monster}が${M.op.player}の${M.op.monster}に勝利！（${ENVS[M.sel.env].name}）`,'').catch(()=>{});
   const left=chalLeft(t.id,M.ok);
   render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'勝利！':'敗北…'}</div>
   <p class="note">${esc(M.op.player)}との「${ENVS[M.sel.env].name}」の成績を<b>${win?'勝ち':'負け'}</b>で上書きした。今日の残り挑戦：${left}/${chalMax()}回</p>
   ${left>0?`<button class="btn main" onclick="showChallenge('${M.ok}',S.chal)">もう一度挑戦する</button>`:''}
   <button class="btn ${left>0?'':'main'}" onclick="showTeam('${t.id}')">グループに戻る（ランキングに反映）</button></div>`);
 }
+
+// ---------- 掲示板・スタンプ／生物の交換（オンライングループ） ----------
+const STAMPS=['👏','🔥','😭','🎉','💪','🙏','😆','👀'];
+async function syncSocial(id){
+  const m=await fsReq('/groups/'+id+'/m?pageSize=30&orderBy=u%20desc');
+  const t=await fsReq('/groups/'+id+'/t?pageSize=100');
+  S.board=S.board||{};S.board[id]=((m&&m.documents)||[]).map(d=>Object.assign(fromFs(d),{id:d.name.split('/').pop()}));
+  S.trades=S.trades||{};S.trades[id]=((t&&t.documents)||[]).map(d=>Object.assign(fromFs(d),{id:d.name.split('/').pop()}));
+  const uid=lsGet('ea_fb',{}).uid;
+  for(const x of S.trades[id])if(x.f===uid&&x.st==='done'){tradeReceive(x.bc,x.bs,x.tp,'交換で'+x.tp+'からやって来た');removeSpec(x.fs);x.st='fin';
+    await fsReq('/groups/'+id+'/t/'+x.id,{method:'PATCH',body:JSON.stringify(toFs(tradeDoc(x)))}).catch(()=>{});toast('交換成立！',`${x.tp}との交換で新しい仲間が来た`);}
+}
+function tradeDoc(x){return {f:x.f,fp:x.fp,fk:x.fk,fc:x.fc,fs:x.fs,to:x.to,tp:x.tp,st:x.st,bc:x.bc||'',bs:x.bs||'',u:x.u};}
+async function postMsg(id,text,stamp){const t=await fbToken();await fsReq('/groups/'+id+'/m',{method:'POST',body:JSON.stringify(toFs({a:t.uid,p:playerName().slice(0,12),t:String(text||'').slice(0,60),s:stamp||'',u:Date.now()}))});}
+async function sendMsg(id,stamp){const el=$('#bmsg'),txt=stamp?'':(el&&el.value||'').trim();if(!stamp&&!txt)return;
+  try{await postMsg(id,txt,stamp);if(el)el.value='';showTeam(id);}catch(e){toast('送れなかった',onlineErr(e));}}
+function socialBlock(g,mine,synced){
+  const id=g.i,uid=lsGet('ea_fb',{}).uid,B=(S.board&&S.board[id])||[],T=(S.trades&&S.trades[id])||[];
+  const ago=u=>{const m=Math.floor((Date.now()-u)/6e4);return m<1?'今':m<60?m+'分前':m<1440?Math.floor(m/60)+'時間前':Math.floor(m/1440)+'日前';};
+  const toMe=T.filter(x=>x.to===uid&&x.st==='open'),mineT=T.filter(x=>x.f===uid&&(x.st==='open'||x.st==='no'));
+  const cv=c=>{const d=decodeCreature(c);return d?creatureSVG(d.base,d.evos,{mut:d.mut,god:d.god,awk:d.awk,skin:d.skin,pers:d.pers}):'';};
+  const cn=c=>{const d=decodeCreature(c);return d?(d.name||creatureName(d.base,d.evos,d.mut,d.god)):'';};
+  return `<h2>掲示板</h2><div class="board">${B.length?B.slice(0,15).map(x=>`<div class="bm ${x.a===uid?'me':''}"><b>${esc(x.p)}</b>${x.s?`<span class="stp">${esc(x.s)}</span>`:''}${x.t?`<span>${esc(x.t)}</span>`:''}<small>${ago(x.u)}</small></div>`).join(''):`<p class="note">${synced?'まだ書き込みがない。最初のひとことを送ろう！':'読み込み中…'}</p>`}</div>
+  <div class="stamps">${STAMPS.map(s=>`<button onclick="sendMsg('${id}','${s}')">${s}</button>`).join('')}</div>
+  <div class="bform"><input id="bmsg" maxlength="40" placeholder="ひとこと（40文字まで）"><button class="mini buy" onclick="sendMsg('${id}')">送る</button></div>
+  <h2>生物の交換</h2>
+  ${toMe.map(x=>`<div class="trade"><div class="dsv">${cv(x.fc)}</div><div><b>${esc(x.fp)}から交換の申し込み</b><small>${esc(cn(x.fc))}</small><div class="row"><button class="mini buy" onclick="tradeAcceptPick('${id}','${x.id}')">自分の子を選んで交換</button><button class="mini" onclick="tradeDecline('${id}','${x.id}')">断る</button></div></div></div>`).join('')}
+  ${mineT.map(x=>`<div class="trade"><div class="dsv">${cv(x.fc)}</div><div><b>${esc(x.tp)}に申し込み中</b><small>${x.st==='no'?'断られた':'返事を待っている'}</small><button class="mini" onclick="tradeCancel('${id}','${x.id}')">${x.st==='no'?'閉じる':'取り消す'}</button></div></div>`).join('')}
+  ${mine&&members(g).length>1?`<button class="btn" onclick="tradeStart('${id}')">交換を申し込む</button>`:''}
+  <p class="note">お互いの生物を1体ずつ入れ替える。相手が承諾すると、次にこの画面を開いたときに届く。</p>`;
+}
+function tradeStart(id){const g=groups()[id],ms=members(g).filter(m=>m.key!==myKey()&&m.uid);
+  render(`<div class="panel"><h2>誰と交換する？</h2>${ms.map(m=>`<button class="btn" onclick="tradePick('${id}','${m.uid}','${esc(m.player).replace(/'/g,'')}')">${esc(m.player)}<small style="display:block;font-size:12px">${esc(m.monster)}</small></button>`).join('')||'<p class="note">交換できる相手がまだいない。</p>'}<button class="btn" onclick="showTeam('${id}')">戻る</button></div>`);}
+function tradePick(id,to,tp){S.pick={sort:true,title:tp+'に渡す生物を選ぶ',label:'この子を出す',back:()=>showTeam(id),fn:async i=>{S.pick=null;const sp=loadSpecs()[i];if(!sp)return;
+  try{const t=await fbToken();await fsReq('/groups/'+id+'/t',{method:'POST',body:JSON.stringify(toFs({f:t.uid,fp:playerName().slice(0,12),fk:myKey(),fc:specCode(sp),fs:sp.k,to,tp,st:'open',bc:'',bs:'',u:Date.now()}))});toast('申し込んだ',tp+'の返事を待とう');}catch(e){toast('申し込めなかった',onlineErr(e));}showTeam(id);}};showZukan('mine');}
+function specCode(sp){return encodeCreature({base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers,skin:sp.skin,name:sp.custom||''});}
+function tradeAcceptPick(id,tid){const x=((S.trades||{})[id]||[]).find(z=>z.id===tid);if(!x)return;
+  S.pick={sort:true,title:x.fp+'に渡す生物を選ぶ',label:'この子と交換',back:()=>showTeam(id),fn:async i=>{S.pick=null;const sp=loadSpecs()[i];if(!sp)return;
+    const y=Object.assign({},x,{st:'done',bc:specCode(sp),bs:sp.k});
+    try{await fsReq('/groups/'+id+'/t/'+tid,{method:'PATCH',body:JSON.stringify(toFs(tradeDoc(y)))});removeSpec(sp.k);tradeReceive(x.fc,x.fs,x.fp,'交換で'+x.fp+'からやって来た');toast('交換成立！',x.fp+'の子が仲間になった');}catch(e){toast('交換できなかった',onlineErr(e));}showTeam(id);}};showZukan('mine');}
+async function tradeDecline(id,tid){const x=((S.trades||{})[id]||[]).find(z=>z.id===tid);if(!x)return;try{await fsReq('/groups/'+id+'/t/'+tid,{method:'PATCH',body:JSON.stringify(toFs(tradeDoc(Object.assign({},x,{st:'no'}))))});}catch(e){}showTeam(id);}
+async function tradeCancel(id,tid){try{const t=await fbToken();await fetch(FS_URL+'/groups/'+id+'/t/'+tid,{method:'DELETE',headers:{'Authorization':'Bearer '+t.id}});}catch(e){}showTeam(id);}
+function removeSpec(k){const a=lsGet('ea_spec',[]);const i=a.findIndex(s=>s.k===k);if(i>=0){a.splice(i,1);lsSet('ea_spec',a);}}
+function tradeReceive(code,k,from,note){const d=decodeCreature(code);if(!d)return;const a=lsGet('ea_spec',[]);if(a.some(s=>s.k===k))k=k+'x';
+  a.unshift({k:k||Date.now().toString(36),base:d.base,evos:d.evos,mut:d.mut,env:d.env,dir:d.dir,custom:d.name||'',fav:false,win:true,god:d.god,awk:d.awk,pers:d.pers>=0?d.pers:0,skin:d.skin,aff:d.bond?BOND_T[d.bond-1]:5,date:todayStr(),diary:[{d:todayStr(),t:note}]});lsSet('ea_spec',a);}
 
 
 // ---------- breeding ----------
@@ -1718,7 +1774,7 @@ function doBreed(i,j){
   const blv=Math.round(od.q*4),aff0=blv?BOND_T[blv-1]:5;
   const child={k:Date.now().toString(36),base,evos,mut,env:A.env,dir:A.dir,custom:'',fav:false,win:false,god:gd,pers:Math.floor(Math.random()*PERS.length),aff:aff0,gen:Math.max(A.gen||1,B.gen||1)+1,parents:specName(A)+'×'+specName(B),pk:[A.k,B.k],ps:[snap(A),snap(B)],src,date:todayStr(),diary:[{d:todayStr(),t:`${specName(A)}と${specName(B)}の子として誕生`}]};
   const raw=lsGet('ea_spec',[]);raw.unshift(child);lsSet('ea_spec',raw);
-  const bu=breedUsed()+1;lsSet('ea_breedn',{d:todayStr(),n:bu});if(bu>=breedLimit())lsSet('ea_breed',todayStr());cntAdd('breed');
+  const bu=breedUsed()+1;lsSet('ea_breedn',{d:todayStr(),n:bu});if(bu>=breedLimit())lsSet('ea_breed',todayStr());cntAdd('breed');reqAdd('breed');
   if(isP){const pl=lsGet('ea_phm',[]);if(!pl.includes(base)){pl.push(base);lsSet('ea_phm',pl);}}
   if(isH){const hl=lsGet('ea_hyb',[]);if(!hl.includes(base)){hl.push(base);lsSet('ea_hyb',hl);}}
   addDiary(A.k,specName(child)+'が生まれた');addDiary(B.k,specName(child)+'が生まれた');
@@ -1776,9 +1832,10 @@ function claimColl(id){const c=COLL.find(x=>x.id===id),got=lsGet('ea_coll',[]);i
   lsSet('ea_coll',[...got,id]);lsSet('ea_xp',xp()+c.pt);if(c.title){const tl=lsGet('ea_titles',[]);if(!tl.includes(c.title)){tl.push(c.title);lsSet('ea_titles',tl);}}
   toast('コレクション達成！',`研究ポイント+${c.pt}${c.title?'・称号「'+c.title+'」':''}`);showLab('coll');}
 function showLab(tab){
-  tab=tab||'lab';const P=pts(),got=lsGet('ea_coll',[]),own=owned(),bg=lsGet('ea_bg','');
-  const tabs=[['lab','設備'],['coll','コレクション'+(collReady().length?`（${collReady().length}）`:'')],['skin','着せ替え'],['bg','背景']];
+  tab=tab||'req';const P=pts(),got=lsGet('ea_coll',[]),own=owned(),bg=lsGet('ea_bg','');
+  const tabs=[['req','依頼'+(reqReady().length?`（${reqReady().length}）`:'')],['lab','設備'],['coll','コレクション'+(collReady().length?`（${collReady().length}）`:'')],['skin','着せ替え'],['bg','背景']];
   let body='';
+  if(tab==='req')body=reqBody();
   if(tab==='lab')body=LAB.map(L=>{const lv=labLv(L.id),mx=L.cost.length,c=L.cost[lv];return `<div class="labc"><div><b>${L.n}</b> <span class="lv">Lv${lv}/${mx}</span><small>${L.d}</small></div>${lv<mx?`<button class="mini ${P>=c?'buy':''}" onclick="buyLab('${L.id}')">${c}pt</button>`:'<span class="lv">最大</span>'}</div>`;}).join('');
   if(tab==='coll')body=COLL.map(c=>{const v=Math.min(c.f(),c.need),ok=got.includes(c.id);return `<div class="labc ${ok?'done':''}"><div><b>${ok?'✔ ':''}${c.n}</b><small>${c.d}／報酬：${c.pt}pt${c.title?'・称号「'+c.title+'」':''}</small><div class="bar"><i style="width:${v/c.need*100}%"></i></div><small>${v}／${c.need}</small></div>${!ok&&v>=c.need?`<button class="mini buy" onclick="claimColl('${c.id}')">受け取る</button>`:''}</div>`;}).join('');
   if(tab==='skin')body=`<p class="note">買った色は、図鑑の生物の「お世話」画面で着せ替えできる。</p><div class="shopg">${SHOP_SKINS.map(z=>`<div class="shopi"><div class="dsv">${creatureSVG('slime',[],{skin:z.id})}</div><b>${z.n}</b>${own.includes(z.id)?'<small>持っている</small>':`<button class="mini ${P>=z.p?'buy':''}" onclick="buyItem('${z.id}',${z.p},'skin')">${z.p}pt</button>`}</div>`).join('')}</div>`;
@@ -1855,6 +1912,7 @@ function storyFight(i,k){
 }
 function storyEnd(i,k,win){
   const ch=chapters()[i],st=storyState(),sp=loadSpecs()[k],first=win&&!st.c.includes(ch.id);let extra='';
+  if(win)reqAdd('story');
   if(win){if(first){st.c.push(ch.id);lsSet('ea_xp',xp()+(i<8?100:300));extra+=`研究ポイント+${i<8?100:300}。`;const tl=lsGet('ea_titles',[]);const t=i<8?ch.n+'を鎮めし者':'大御神の相棒';if(!tl.includes(t)){tl.push(t);lsSet('ea_titles',tl);}extra+=`称号「${t}」。`;}
     if(i<8&&sp&&sp.god){st.g[ch.id]=specName(sp);extra+=`${specName(sp)}が${ch.n}の主として祀られた。`;addDiary(sp.k,ch.n+'の主として祀られた');}
     lsSet('ea_story',st);}
@@ -1869,6 +1927,27 @@ const PHANTOMS=[{id:'p_kirin',name:'麒麟',hy:['beast','draco'],c:'#fde68a'},{i
 COLL.push({id:'p1',n:'幻を見た者',d:'幻の種族を誕生させる（ハーフどうしの交配で、ごくまれに）',f:()=>lsGet('ea_phm',[]).length,need:1,pt:300,title:'幻を見た者'},
   {id:'p3',n:'幻獣博士',d:'幻の種族を3種すべて誕生させる',f:()=>lsGet('ea_phm',[]).length,need:3,pt:800,title:'幻獣博士'},
   {id:'s8',n:'八つの主',d:'ストーリーで8地方すべてを鎮める',f:()=>storyState().c.filter(c=>c!=='takama').length,need:8,pt:300});
+
+// ===================== ログインボーナス =====================
+function dayStr(off){const t=new Date(Date.now()+off*864e5);return t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');}
+function checkLogin(){const o=lsGet('ea_login',{}),d=todayStr();if(o.d===d)return;
+  const n=o.d===dayStr(-1)?(o.n||0)+1:1,gain=10+5*Math.min(6,n-1);lsSet('ea_login',{d,n});lsSet('ea_xp',xp()+gain);
+  let extra='';if(n%7===0&&!owned().includes('nanairo')){lsSet('ea_shop',[...owned(),'nanairo']);extra='・7日連続！限定の色「七彩」';}
+  setTimeout(()=>toast(`ログインボーナス ${n}日目`,`研究ポイント+${gain}${extra}`),600);}
+SKINS.push({id:'nanairo',n:'七彩',cat:'login',body:'#f0abfc',glow:true});
+
+// ===================== 研究所の依頼（毎日3件） =====================
+const REQ_POOL=[
+  ...EL_COMMON.map(e=>({id:'el_'+e,t:`${EL_NAME[e]}属性の生物で最終試験に合格`,k:'win_'+e,need:1,pt:40})),
+  {id:'win2',t:'最終試験に2回合格する',k:'win',need:2,pt:30},{id:'pow',t:'戦闘力450以上の生物を育てる',k:'pow450',need:1,pt:40},
+  {id:'breed',t:'交配を1回する',k:'breed',need:1,pt:25},{id:'care',t:'お世話を3回する',k:'care',need:3,pt:20},
+  {id:'mwin',t:'仲間への手動挑戦で1勝する',k:'mwin',need:1,pt:30},{id:'story',t:'ストーリーで荒ぶる主に勝つ',k:'story',need:1,pt:40},{id:'daily',t:'デイリー挑戦で合格する',k:'dailywin',need:1,pt:30}];
+function reqToday(){const rg=mulberry32(+todayStr()*13+7),p=REQ_POOL.slice(),o=[];while(o.length<3){o.push(p.splice(Math.floor(rg()*p.length),1)[0]);}return o;}
+function reqState(){const o=lsGet('ea_req',{});return o.d===todayStr()?o:{d:todayStr(),p:{},got:[]};}
+function reqAdd(k,n){const o=reqState();o.p[k]=(o.p[k]||0)+(n||1);lsSet('ea_req',o);const r=reqToday().find(q=>q.k===k&&!o.got.includes(q.id)&&o.p[k]===q.need);if(r)setTimeout(()=>toast('依頼達成！',r.t+'（研究所で受け取れる）'),1200);}
+function reqReady(){const o=reqState();return reqToday().filter(q=>!o.got.includes(q.id)&&(o.p[q.k]||0)>=q.need);}
+function claimReq(id){const o=reqState(),q=reqToday().find(x=>x.id===id);if(!q||o.got.includes(id)||(o.p[q.k]||0)<q.need)return;o.got.push(id);lsSet('ea_req',o);lsSet('ea_xp',xp()+q.pt);toast('依頼の報酬',`研究ポイント+${q.pt}`);showLab('req');}
+function reqBody(){const o=reqState();return `<p class="note">毎日3件の依頼が届く（日付が変わると入れ替わる）。</p>`+reqToday().map(q=>{const v=Math.min(o.p[q.k]||0,q.need),ok=o.got.includes(q.id);return `<div class="labc ${ok?'done':''}"><div><b>${ok?'✔ ':''}${q.t}</b><small>報酬：${q.pt}pt</small><div class="bar"><i style="width:${v/q.need*100}%"></i></div><small>${v}／${q.need}</small></div>${!ok&&v>=q.need?`<button class="mini buy" onclick="claimReq('${q.id}')">受け取る</button>`:''}</div>`;}).join('');}
 
 // ---------- audio: BGM sequencer + character voices (all synthesized) ----------
 var BGM={on:lsGet('ea_bgm',true),cur:null,want:'menu',timer:null,step:0,next:0};

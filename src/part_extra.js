@@ -42,7 +42,7 @@ function doBreed(i,j){
   const blv=Math.round(od.q*4),aff0=blv?BOND_T[blv-1]:5;
   const child={k:Date.now().toString(36),base,evos,mut,env:A.env,dir:A.dir,custom:'',fav:false,win:false,god:gd,pers:Math.floor(Math.random()*PERS.length),aff:aff0,gen:Math.max(A.gen||1,B.gen||1)+1,parents:specName(A)+'×'+specName(B),pk:[A.k,B.k],ps:[snap(A),snap(B)],src,date:todayStr(),diary:[{d:todayStr(),t:`${specName(A)}と${specName(B)}の子として誕生`}]};
   const raw=lsGet('ea_spec',[]);raw.unshift(child);lsSet('ea_spec',raw);
-  const bu=breedUsed()+1;lsSet('ea_breedn',{d:todayStr(),n:bu});if(bu>=breedLimit())lsSet('ea_breed',todayStr());cntAdd('breed');
+  const bu=breedUsed()+1;lsSet('ea_breedn',{d:todayStr(),n:bu});if(bu>=breedLimit())lsSet('ea_breed',todayStr());cntAdd('breed');reqAdd('breed');
   if(isP){const pl=lsGet('ea_phm',[]);if(!pl.includes(base)){pl.push(base);lsSet('ea_phm',pl);}}
   if(isH){const hl=lsGet('ea_hyb',[]);if(!hl.includes(base)){hl.push(base);lsSet('ea_hyb',hl);}}
   addDiary(A.k,specName(child)+'が生まれた');addDiary(B.k,specName(child)+'が生まれた');
@@ -100,9 +100,10 @@ function claimColl(id){const c=COLL.find(x=>x.id===id),got=lsGet('ea_coll',[]);i
   lsSet('ea_coll',[...got,id]);lsSet('ea_xp',xp()+c.pt);if(c.title){const tl=lsGet('ea_titles',[]);if(!tl.includes(c.title)){tl.push(c.title);lsSet('ea_titles',tl);}}
   toast('コレクション達成！',`研究ポイント+${c.pt}${c.title?'・称号「'+c.title+'」':''}`);showLab('coll');}
 function showLab(tab){
-  tab=tab||'lab';const P=pts(),got=lsGet('ea_coll',[]),own=owned(),bg=lsGet('ea_bg','');
-  const tabs=[['lab','設備'],['coll','コレクション'+(collReady().length?`（${collReady().length}）`:'')],['skin','着せ替え'],['bg','背景']];
+  tab=tab||'req';const P=pts(),got=lsGet('ea_coll',[]),own=owned(),bg=lsGet('ea_bg','');
+  const tabs=[['req','依頼'+(reqReady().length?`（${reqReady().length}）`:'')],['lab','設備'],['coll','コレクション'+(collReady().length?`（${collReady().length}）`:'')],['skin','着せ替え'],['bg','背景']];
   let body='';
+  if(tab==='req')body=reqBody();
   if(tab==='lab')body=LAB.map(L=>{const lv=labLv(L.id),mx=L.cost.length,c=L.cost[lv];return `<div class="labc"><div><b>${L.n}</b> <span class="lv">Lv${lv}/${mx}</span><small>${L.d}</small></div>${lv<mx?`<button class="mini ${P>=c?'buy':''}" onclick="buyLab('${L.id}')">${c}pt</button>`:'<span class="lv">最大</span>'}</div>`;}).join('');
   if(tab==='coll')body=COLL.map(c=>{const v=Math.min(c.f(),c.need),ok=got.includes(c.id);return `<div class="labc ${ok?'done':''}"><div><b>${ok?'✔ ':''}${c.n}</b><small>${c.d}／報酬：${c.pt}pt${c.title?'・称号「'+c.title+'」':''}</small><div class="bar"><i style="width:${v/c.need*100}%"></i></div><small>${v}／${c.need}</small></div>${!ok&&v>=c.need?`<button class="mini buy" onclick="claimColl('${c.id}')">受け取る</button>`:''}</div>`;}).join('');
   if(tab==='skin')body=`<p class="note">買った色は、図鑑の生物の「お世話」画面で着せ替えできる。</p><div class="shopg">${SHOP_SKINS.map(z=>`<div class="shopi"><div class="dsv">${creatureSVG('slime',[],{skin:z.id})}</div><b>${z.n}</b>${own.includes(z.id)?'<small>持っている</small>':`<button class="mini ${P>=z.p?'buy':''}" onclick="buyItem('${z.id}',${z.p},'skin')">${z.p}pt</button>`}</div>`).join('')}</div>`;
@@ -179,6 +180,7 @@ function storyFight(i,k){
 }
 function storyEnd(i,k,win){
   const ch=chapters()[i],st=storyState(),sp=loadSpecs()[k],first=win&&!st.c.includes(ch.id);let extra='';
+  if(win)reqAdd('story');
   if(win){if(first){st.c.push(ch.id);lsSet('ea_xp',xp()+(i<8?100:300));extra+=`研究ポイント+${i<8?100:300}。`;const tl=lsGet('ea_titles',[]);const t=i<8?ch.n+'を鎮めし者':'大御神の相棒';if(!tl.includes(t)){tl.push(t);lsSet('ea_titles',tl);}extra+=`称号「${t}」。`;}
     if(i<8&&sp&&sp.god){st.g[ch.id]=specName(sp);extra+=`${specName(sp)}が${ch.n}の主として祀られた。`;addDiary(sp.k,ch.n+'の主として祀られた');}
     lsSet('ea_story',st);}
@@ -193,3 +195,24 @@ const PHANTOMS=[{id:'p_kirin',name:'麒麟',hy:['beast','draco'],c:'#fde68a'},{i
 COLL.push({id:'p1',n:'幻を見た者',d:'幻の種族を誕生させる（ハーフどうしの交配で、ごくまれに）',f:()=>lsGet('ea_phm',[]).length,need:1,pt:300,title:'幻を見た者'},
   {id:'p3',n:'幻獣博士',d:'幻の種族を3種すべて誕生させる',f:()=>lsGet('ea_phm',[]).length,need:3,pt:800,title:'幻獣博士'},
   {id:'s8',n:'八つの主',d:'ストーリーで8地方すべてを鎮める',f:()=>storyState().c.filter(c=>c!=='takama').length,need:8,pt:300});
+
+// ===================== ログインボーナス =====================
+function dayStr(off){const t=new Date(Date.now()+off*864e5);return t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');}
+function checkLogin(){const o=lsGet('ea_login',{}),d=todayStr();if(o.d===d)return;
+  const n=o.d===dayStr(-1)?(o.n||0)+1:1,gain=10+5*Math.min(6,n-1);lsSet('ea_login',{d,n});lsSet('ea_xp',xp()+gain);
+  let extra='';if(n%7===0&&!owned().includes('nanairo')){lsSet('ea_shop',[...owned(),'nanairo']);extra='・7日連続！限定の色「七彩」';}
+  setTimeout(()=>toast(`ログインボーナス ${n}日目`,`研究ポイント+${gain}${extra}`),600);}
+SKINS.push({id:'nanairo',n:'七彩',cat:'login',body:'#f0abfc',glow:true});
+
+// ===================== 研究所の依頼（毎日3件） =====================
+const REQ_POOL=[
+  ...EL_COMMON.map(e=>({id:'el_'+e,t:`${EL_NAME[e]}属性の生物で最終試験に合格`,k:'win_'+e,need:1,pt:40})),
+  {id:'win2',t:'最終試験に2回合格する',k:'win',need:2,pt:30},{id:'pow',t:'戦闘力450以上の生物を育てる',k:'pow450',need:1,pt:40},
+  {id:'breed',t:'交配を1回する',k:'breed',need:1,pt:25},{id:'care',t:'お世話を3回する',k:'care',need:3,pt:20},
+  {id:'mwin',t:'仲間への手動挑戦で1勝する',k:'mwin',need:1,pt:30},{id:'story',t:'ストーリーで荒ぶる主に勝つ',k:'story',need:1,pt:40},{id:'daily',t:'デイリー挑戦で合格する',k:'dailywin',need:1,pt:30}];
+function reqToday(){const rg=mulberry32(+todayStr()*13+7),p=REQ_POOL.slice(),o=[];while(o.length<3){o.push(p.splice(Math.floor(rg()*p.length),1)[0]);}return o;}
+function reqState(){const o=lsGet('ea_req',{});return o.d===todayStr()?o:{d:todayStr(),p:{},got:[]};}
+function reqAdd(k,n){const o=reqState();o.p[k]=(o.p[k]||0)+(n||1);lsSet('ea_req',o);const r=reqToday().find(q=>q.k===k&&!o.got.includes(q.id)&&o.p[k]===q.need);if(r)setTimeout(()=>toast('依頼達成！',r.t+'（研究所で受け取れる）'),1200);}
+function reqReady(){const o=reqState();return reqToday().filter(q=>!o.got.includes(q.id)&&(o.p[q.k]||0)>=q.need);}
+function claimReq(id){const o=reqState(),q=reqToday().find(x=>x.id===id);if(!q||o.got.includes(id)||(o.p[q.k]||0)<q.need)return;o.got.push(id);lsSet('ea_req',o);lsSet('ea_xp',xp()+q.pt);toast('依頼の報酬',`研究ポイント+${q.pt}`);showLab('req');}
+function reqBody(){const o=reqState();return `<p class="note">毎日3件の依頼が届く（日付が変わると入れ替わる）。</p>`+reqToday().map(q=>{const v=Math.min(o.p[q.k]||0,q.need),ok=o.got.includes(q.id);return `<div class="labc ${ok?'done':''}"><div><b>${ok?'✔ ':''}${q.t}</b><small>報酬：${q.pt}pt</small><div class="bar"><i style="width:${v/q.need*100}%"></i></div><small>${v}／${q.need}</small></div>${!ok&&v>=q.need?`<button class="mini buy" onclick="claimReq('${q.id}')">受け取る</button>`:''}</div>`;}).join('');}
