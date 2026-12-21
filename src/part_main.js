@@ -152,8 +152,8 @@ function showZukan(tab,o){
   let body='';
   if(tab==='mine'){
     let list=a.map((sp,i)=>[sp,i]).filter(([sp])=>zfMatch(sp));
-    if(S.pick&&S.pick.sort)list=list.map(x=>[x[0],x[1],specPow(x[0])]).sort((p,q)=>q[2]-p[2]);
-    body=a.length?`${zfBlock(a,list.length)}${S.pick&&S.pick.sort?'<p class="note">戦闘力が高い順に並んでいる。</p>':''}<div class="specs">${list.map(([sp,i])=>specRow(sp,i,o.edit)).join('')||'<p class="note">条件に合う生物がいない。チェックを外してみてね。</p>'}</div>`:'<p class="note">まだ生物がいない。育成を終えると自動でここに登録される。</p>';
+    list=list.map(x=>[x[0],x[1],specPow(x[0])]).sort((p,q)=>q[2]-p[2]);
+    body=a.length?`${zfBlock(a,list.length)}<p class="note">戦闘力が高い順に並んでいる。</p><div class="specs">${list.map(([sp,i])=>specRow(sp,i,o.edit)).join('')||'<p class="note">条件に合う生物がいない。チェックを外してみてね。</p>'}</div>`:'<p class="note">まだ生物がいない。育成を終えると自動でここに登録される。</p>';
   }else{
     const list=DEX.filter(e=>e.cat===tab);
     body=`<div class="dex">${list.map(e=>{const d=dex[e.id];
@@ -161,7 +161,7 @@ function showZukan(tab,o){
         return `<div class="dexi ${o.sp===e.id?'open':''}" onclick="showZukan('${tab}',{sp:'${e.id}'})"><div class="dsv">${creatureSVG(ex.base,ex.evos,{mut:ex.mut,god:ex.god,bond:ex.bond,lim:ex.lim,awk:ex.awk,skin:ex.skin,pers:ex.pers})}</div><b>${esc(e.name)}</b><small>${own.length?`所持 ${own.length}体`:'所持なし'}／発見${d.c}回</small></div>`;}
       const h2=e.cat==='rare'?runs>=3:e.tags.some(t=>used.has(t));
       return `<div class="dexi unk"><div class="dsv sil">${creatureSVG(e.base,e.evos)}</div><b>？？？</b><small>${esc(e.h1)}</small>${h2?`<small class="h2">ヒント：${esc(e.h2)}</small>`:''}</div>`;}).join('')}</div>`;
-    if(o.sp){const e=DEX.find(x=>x.id===o.sp);const own=a.map((sp,i)=>[sp,i]).filter(([sp])=>specIds(sp).includes(o.sp));
+    if(o.sp){const e=DEX.find(x=>x.id===o.sp);const own=a.map((sp,i)=>[sp,i]).filter(([sp])=>specIds(sp).includes(o.sp)).sort((p,q)=>specPow(q[0])-specPow(p[0]));
       body=`<h2 id="spsel">${esc(e.name)}　所持${own.length}体</h2>${own.length?`<div class="specs">${own.map(([sp,i])=>specRow(sp,i)).join('')}</div>`:'<p class="note">今は持っていない（発見の記録だけが残っている）。</p>'}`+body;}
   }
   render(`<div class="panel"><h2>いきもの図鑑　発見 ${Object.keys(dex).length}/${DEX.length}</h2>${head}${!S.pick&&a.length>=2?'<div class="row"><button class="btn main" onclick="showBreed()">交配（1日1回）</button><button class="btn" onclick="showTactics()">戦術別ランキング</button></div>':''}${S.pick?'':achBlock()}${tabs}${body}

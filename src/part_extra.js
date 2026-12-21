@@ -5,7 +5,7 @@ function showBreed(sel){
   const done=lsGet('ea_breed','')===todayStr();
   render(`<div class="panel"><h2>交配</h2><p class="note">親を2体選ぶと子が生まれる。親の進化を2つずつ受け継ぎ、もう1つは新しい性質。まれに突然変異する。1日1回。</p>
   ${done?'<p class="env-note" style="--c:#f472b6">今日の交配はおしまい。また明日。</p>':''}
-  <div class="specs">${a.map((sp,i)=>`<div class="spec pick ${sel.includes(i)?'picked':''}" onclick="${done?'':`breedPick(${i},[${sel}])`}"><div class="dsv">${creatureSVG(sp.base,sp.evos,{mut:sp.mut,god:sp.god,bond:sp.bond,lim:sp.lim,awk:sp.awk,skin:sp.skin,pers:sp.pers})}</div><div class="spi"><b>${sel.includes(i)?'♥ ':''}${esc(specName(sp))}</b><div class="chips">${chips(sp.evos)}</div></div></div>`).join('')}</div>
+  <p class="note">戦闘力が高い順に並んでいる。</p><div class="specs">${a.map((sp,i)=>[sp,i,specPow(sp)]).sort((p,q)=>q[2]-p[2]).map(([sp,i])=>`<div class="spec pick ${sel.includes(i)?'picked':''}" onclick="${done?'':`breedPick(${i},[${sel}])`}"><div class="dsv">${creatureSVG(sp.base,sp.evos,{mut:sp.mut,god:sp.god,bond:sp.bond,lim:sp.lim,awk:sp.awk,skin:sp.skin,pers:sp.pers})}</div><div class="spi"><b>${sel.includes(i)?'♥ ':''}${esc(specName(sp))}</b><div class="chips">${chips(sp.evos)}</div></div></div>`).join('')}</div>
   <button class="btn main" ${sel.length===2&&!done&&a.length<SPEC_MAX?'':'disabled'} onclick="doBreed(${sel[0]},${sel[1]})">${a.length>=SPEC_MAX?'図鑑がいっぱい':'この2体で交配する'}</button>
   <button class="btn" onclick="showSpecs()">図鑑へ戻る</button></div>`);
 }
