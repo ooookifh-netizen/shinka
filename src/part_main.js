@@ -77,12 +77,13 @@ function showTitle(){
   <button class="btn main" onclick="newRun()">研究を始める</button>
   <button class="btn team" onclick="showTeamMenu()">仲間と対戦<small>グループ番号で友達とランキング勝負</small></button>
   <button class="btn helptop" onclick="showHelp()">遊び方・進化のコツ<small style="display:block;font-size:12px;font-weight:400">はじめての人・スマホの準備・友達との対戦方法</small></button>
+  <button class="btn labbtn" onclick="showLab()">研究所<small>研究ポイント ${pts()}・設備／着せ替え／背景${collReady().length?`・受け取れる報酬 ${collReady().length}`:''}</small></button>
   <button class="btn" onclick="newRun('daily')">デイリー挑戦（${todayStr().slice(4,6)}/${todayStr().slice(6)}）</button>
   <button class="btn" onclick="showZukan('mine')">いきもの図鑑（所持${sp}・発見${n}/${DEX.length}）</button>
   <div class="movebox"><b>データの引っ越し</b><small>記録はこの端末のブラウザにしか保存されていない。機種変更・ブラウザ変更・履歴の削除・URLが変わる前に、必ずここで記録を持ち出してね。</small><button class="btn move" onclick="showMove()">データの引っ越しをする</button></div>
   ${themeList()}
   <div class="row"><button class="btn" onclick="toggleBGM(this)">BGM：${BGM.on?'オン':'オフ'}</button><button class="btn" onclick="toggleSound();this.textContent='声・効果音：'+(SND.on?'オン':'オフ')">声・効果音：${SND.on?'オン':'オフ'}</button></div>
-  <p class="note">v1.9 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
+  <p class="note">v2.0 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
 }
 function evoLine(){
   const sp=SPECIALS[0],ev=sp.req.map(t=>Object.keys(EVO).find(k=>EVO[k].tag===t)),b=sp.base||'draco';
@@ -95,7 +96,7 @@ function showHelp(){
   ${sec('1. 遊び方の流れ',['基本生物を選び、<b>5回進化</b>させる（1回 約4分）','途中で2回の実戦テスト、最後に<b>最終試験</b>','育てた生物は図鑑に入り、お世話・交配・対戦に使える'])}
   ${sec('2. 強くするコツ',['緑の「<b>有利</b>」と「<b>ふるさと</b>」を選ぶと最大+28%','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
   ${sec('3. 覚醒・神格化・超・神化',['格上の相手にピンチになると<b>覚醒</b>することがある','特殊進化した子で、最終試験をHP60%以上で合格→<b>神格化</b>','神が覚醒して勝つと<b>超・神化</b>'],'#a78bfa')}
-  ${sec('4. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
+  ${sec('4. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','ランキングの「<b>挑戦</b>」で相手と環境を選び、<b>手動（コマンド）かオート</b>で戦える。勝敗がその相手との成績に上書きされる（1日5回まで）','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
   ${sec('5. スマホで遊ぶ準備',['iPhone（Safari）：共有ボタン→「<b>ホーム画面に追加</b>」','Android（Chrome）：右上の︙→「<b>ホーム画面に追加</b>」','以後は<b>いつもホーム画面のアイコン</b>から遊ぶ（入口ごとに記録が別になるため）'])}
   ${sec('6. データの引っ越し（大切）',['記録は<b>この端末のブラウザだけ</b>に保存される','機種変更・ブラウザ変更・履歴削除の<b>前に</b>、必ず引っ越しコードを作って保管','新しい端末で、そのコードを読み込めば続きから遊べる'],'#fb923c')}
   <button class="btn move" onclick="showMove()">データの引っ越しを開く</button></div>`);
@@ -177,7 +178,7 @@ function newRun(mode,extra){
   const seed=daily?+todayStr():(Date.now()^Math.floor(Math.random()*1e9))>>>0;
   const rng=mulberry32(seed);const envs=ENV5;
   const lv=rankOf(xp()).lv;
-  S.run=Object.assign({seed,rng,base:null,evos:[],mut:-1,step:0,rerolls:lv>=3?2:1,firstBonus:lv>=5,envPick:lv>=7&&!daily,lastLoss:null,wonLast:false,boss:(limitedEnv()&&rng()<1/3)?limitedEnv():envs[Math.floor(rng()*envs.length)],cands:null,log:[],daily:daily?todayStr():null},extra||{});
+  S.run=Object.assign({seed,rng,base:null,evos:[],mut:-1,step:0,rerolls:(lv>=3?2:1)+labLv('obs'),firstBonus:lv>=5,envPick:lv>=7&&!daily,lastLoss:null,wonLast:false,boss:(limitedEnv()&&rng()<1/3)?limitedEnv():envs[Math.floor(rng()*envs.length)],cands:null,log:[],daily:daily?todayStr():null},extra||{});
   if(S.run.challenge){S.run.boss=S.run.challenge.env;S.run.envPick=false;}
   showSelect();
 }
@@ -400,7 +401,7 @@ function bondLv(a){let l=0;BOND_T.forEach((t,i)=>{if(a>=t)l=i+1;});return l;}
 const CARE={pet:{n:'なでる',max:5,pt:2},food:{n:'ごはんをあげる',max:1,pt:6},play:{n:'いっしょに遊ぶ',max:1,pt:6},battle:{n:'いっしょに戦う',max:3,pt:3},talk:{n:'なかまと話す',max:1,pt:4}};
 const TALK={pet:['えへへ、くすぐったい','もっとなでて！','うれしいな','ごろごろ…'],food:['おいしい！','もぐもぐ…しあわせ','これ大好き！'],play:['たのしかった！','もう一回！','いっしょだと元気が出る'],battle:['いっしょに戦えてうれしい','もっと強くなるね']};
 function addAff(k,kind){const a=lsGet('ea_spec',[]);const sp=a.find(x=>x.k===k);if(!sp)return null;const d=todayStr();if(!sp.care||sp.care.d!==d)sp.care={d,pet:0,food:0,play:0,battle:0};
-  sp.care[kind]=sp.care[kind]||0;if(sp.care[kind]>=CARE[kind].max)return null;const before=bondLv(sp.aff||0);sp.care[kind]++;sp.aff=(sp.aff||0)+CARE[kind].pt;sp.last=Date.now();const up=bondLv(sp.aff)>before;if(up){sp.diary=sp.diary||[];sp.diary.push({d,t:'愛着度がLv'+bondLv(sp.aff)+'になった'});}lsSet('ea_spec',a);return {up,lv:bondLv(sp.aff)};}
+  sp.care[kind]=sp.care[kind]||0;if(sp.care[kind]>=CARE[kind].max)return null;const before=bondLv(sp.aff||0);sp.care[kind]++;sp.aff=(sp.aff||0)+Math.round(CARE[kind].pt*(1+0.5*labLv('care')));sp.last=Date.now();const up=bondLv(sp.aff)>before;if(up){sp.diary=sp.diary||[];sp.diary.push({d,t:'愛着度がLv'+bondLv(sp.aff)+'になった'});}lsSet('ea_spec',a);return {up,lv:bondLv(sp.aff)};}
 function specUpgrade(k){const a=lsGet('ea_spec',[]);const sp=a.find(x=>x.k===k);if(!sp)return;let kind=null;
   if(sp.god===1||sp.god===true){sp.god=2;kind='ultra';}else if(!sp.awk){sp.awk=true;kind='awaken';}
   if(!kind)return;sp.diary=sp.diary||[];sp.diary.push({d:todayStr(),t:kind==='ultra'?'超・神化した':'覚醒体になった'});lsSet('ea_spec',a);
@@ -442,7 +443,7 @@ function achList(){const dex=loadDex(),n=Object.keys(dex).filter(k=>DEX.some(e=>
     out.push({id:'h'+k,kind:'skin',label:`${nm}を半分発見`,reward:'色違い「'+sk.n+'」',skin:sk.id,cur:got,need:Math.ceil(all/2)});
     out.push({id:'f'+k,kind:'title',label:`${nm}をすべて発見`,reward:'称号「'+nm+'マスター」',title:nm+'マスター',cur:got,need:all});});
   return out;}
-function skinsUnlocked(){const a=lsGet('ea_ach',[]);return SKINS.filter(z=>a.includes('h'+z.cat));}
+function skinsUnlocked(){const a=lsGet('ea_ach',[]),o=lsGet('ea_shop',[]);return SKINS.filter(z=>a.includes('h'+z.cat)||o.includes(z.id));}
 function checkAch(){const got=lsGet('ea_ach',[]);const fresh=achList().filter(a=>a.cur>=a.need&&!got.includes(a.id));if(!fresh.length)return;
   lsSet('ea_ach',got.concat(fresh.map(a=>a.id)));const tl=lsGet('ea_titles',[]);fresh.forEach(a=>{if(a.title&&!tl.includes(a.title))tl.push(a.title);});lsSet('ea_titles',tl);
   fresh.forEach((a,i)=>setTimeout(()=>toast(`図鑑ボーナス！ ${a.label}`,a.reward+(a.kind==='skin'?' が使えるようになった（お世話の画面で変更）':' を手に入れた')),i*2600));}
@@ -546,7 +547,7 @@ function showReplayResult(win,wb){
   <button class="btn main" onclick="newRun()">自分も育ててみる</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
 }
 // ---------- データの引っ越し（端末やURLが変わっても記録を持ち運ぶ） ----------
-const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed'];
+const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed','ea_spent','ea_lab','ea_shop','ea_bg','ea_coll','ea_hyb','ea_cnt','ea_breedn'];
 async function makeMoveCode(){const o={};MOVE_KEYS.forEach(k=>{const v=lsGet(k,undefined);if(v!==undefined)o[k]=v;});
   let bytes=new TextEncoder().encode(JSON.stringify(o)),tag='0';if(window.CompressionStream){try{bytes=await zip(bytes,'c');tag='1';}catch(e){}}
   return 'SHINKA'+tag+'-'+b62enc(bytes);}
@@ -567,11 +568,12 @@ async function doMove(){
   const spec=lsGet('ea_spec',[]),have=new Set(spec.map(s=>s.k));let addS=0;(o.ea_spec||[]).forEach(s=>{if(s&&s.k&&!have.has(s.k)){spec.push(s);have.add(s.k);addS++;}});lsSet('ea_spec',spec.slice(0,Math.max(SPEC_MAX,spec.length)));
   const dex=loadDex();let addD=0;Object.entries(o.ea_dex2||{}).forEach(([k,v])=>{if(!dex[k]){dex[k]=v;addD++;}else{dex[k].c=Math.max(dex[k].c||0,v.c||0);dex[k].w=Math.max(dex[k].w||0,v.w||0);}});saveDex(dex);
   const gs=groups();const hadGroups=Object.keys(gs).length>0;Object.values(o.ea_groups||{}).forEach(g=>{if(g&&g.i)gs[g.i]=gs[g.i]?mergeGroup(gs[g.i],g):g;});lsSet('ea_groups',gs);
-  ['ea_xp','ea_runs','ea_streak'].forEach(k=>{if(o[k]!=null)lsSet(k,Math.max(lsGet(k,0),o[k]));});
-  ['ea_titles','ea_ach','ea_tags'].forEach(k=>{if(o[k])lsSet(k,[...new Set([...lsGet(k,[]),...o[k]])]);});
+  ['ea_xp','ea_runs','ea_streak','ea_spent'].forEach(k=>{if(o[k]!=null)lsSet(k,Math.max(lsGet(k,0),o[k]));});
+  ['ea_lab','ea_cnt'].forEach(k=>{if(o[k]){const c=lsGet(k,{});Object.entries(o[k]).forEach(([a,v])=>{c[a]=Math.max(c[a]||0,v);});lsSet(k,c);}});
+  ['ea_titles','ea_ach','ea_tags','ea_shop','ea_coll','ea_hyb'].forEach(k=>{if(o[k])lsSet(k,[...new Set([...lsGet(k,[]),...o[k]])]);});
   if(o.ea_player&&!playerName())lsSet('ea_player',o.ea_player);
   if(o.ea_me&&(!lsGet('ea_me','')||!hadGroups))lsSet('ea_me',o.ea_me);
-  ['ea_theme','ea_breed','ea_sound','ea_bgm','ea_speed'].forEach(k=>{if(o[k]!=null&&lsGet(k,undefined)===undefined)lsSet(k,o[k]);});
+  ['ea_theme','ea_breed','ea_sound','ea_bgm','ea_speed','ea_bg','ea_breedn'].forEach(k=>{if(o[k]!=null&&lsGet(k,undefined)===undefined)lsSet(k,o[k]);});applyBg();
   out.textContent=`引っ越し完了！ 生物${addS}体と図鑑${addD}種を追加した。`;toast('引っ越し完了',`生物${addS}体・図鑑${addD}種を追加`);
 }
 

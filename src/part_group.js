@@ -22,7 +22,7 @@ function Rd(b){let p=0,acc=0,bits=0;return {bits(n){let v=0;for(let k=0;k<n;k++)
 const T0=Date.UTC(2026,11,20,15,0,0);
 function dayIdx(d){return d?Math.round((Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8))-Date.UTC(2026,11,21))/864e5)+1:0;}
 function idxDay(n){if(!n)return '';const t=new Date(Date.UTC(2026,11,21)+(n-1)*864e5);return t.getUTCFullYear()+String(t.getUTCMonth()+1).padStart(2,'0')+String(t.getUTCDate()).padStart(2,'0');}
-function wCreature(w,c){w.bits(BKEYS.indexOf(c.base),3);w.bits(c.evos.length,3);for(let k=0;k<5;k++)w.bits(k<c.evos.length?TAG_IDS.indexOf(c.evos[k]):0,4);w.bits(DKEYS.indexOf(c.dir),3);w.bits(Math.max(0,EKEYS.indexOf(c.env)),3);w.bits(c.mut>=0?c.mut:7,3);w.bits(c.god||0,2);w.bits(c.awk?1:0,1);w.bits(Math.min(10,c.bond||0),4);w.bits(c.pers>=0?c.pers:7,3);w.flush();}
+function wCreature(w,c){w.bits(BKEYS.indexOf(BASES[c.base].hy?BASES[c.base].hy[0]:c.base),3);w.bits(c.evos.length,3);for(let k=0;k<5;k++)w.bits(k<c.evos.length?TAG_IDS.indexOf(c.evos[k]):0,4);w.bits(DKEYS.indexOf(c.dir),3);w.bits(Math.max(0,EKEYS.indexOf(c.env)),3);w.bits(c.mut>=0?c.mut:7,3);w.bits(c.god||0,2);w.bits(c.awk?1:0,1);w.bits(Math.min(10,c.bond||0),4);w.bits(c.pers>=0?c.pers:7,3);w.flush();}
 function rCreature(r,ver){const base=BKEYS[r.bits(3)],n=r.bits(3),ev=[];for(let k=0;k<5;k++){const t=r.bits(4);if(k<n)ev.push(TAG_IDS[t]);}const dir=DKEYS[r.bits(3)],env=EKEYS[r.bits(3)],m=r.bits(3),god=ver>=3?r.bits(2):r.bits(1),awk=ver>=3?!!r.bits(1):false,bond=r.bits(4),pr=r.bits(3);r.align();
   return encodeCreature({base,evos:ev,dir,env,mut:m===7?-1:m,god,awk,bond,pers:pr===7?-1:pr,name:'',player:''});}
 async function packGroup(g){
@@ -233,14 +233,14 @@ async function syncOnline(id){
 }
 
 // ---------- manual challenge (online groups): result overrides that pair+environment ----------
-const CHAL_MAX=5;
+function chalMax(){return 5+labLv('arena');}
 function chalHash(a,b){return hashStr(a+'|'+b).toString(36);}
 function chalParse(x){return String(x||'').split(';').map(r=>r.split('~')).filter(p=>p.length===6).map(([k,env,w,h,s,ts])=>({k,env,w:w==='1',h,s:+s,ts:parseInt(ts,36)||0}));}
 function chalOverrides(ms){const ov={};
   ms.forEach(m=>chalParse(m.x).forEach(r=>{const op=ms.find(z=>z.key===r.k);if(!op||r.s!==m.s||r.h!==chalHash(m.code,op.code)||!ENV5.includes(r.env))return;
     const id=[m.key,op.key].sort().join('|')+'|'+r.env;if(!ov[id]||ov[id].ts<r.ts)ov[id]={ts:r.ts,win:r.w?m.key:op.key};}));
   return ov;}
-function chalLeft(gid,ok){const c=lsGet('ea_chal',{});return CHAL_MAX-((c.d===todayStr()&&c.c&&c.c[gid+'|'+ok])||0);}
+function chalLeft(gid,ok){const c=lsGet('ea_chal',{});return chalMax()-((c.d===todayStr()&&c.c&&c.c[gid+'|'+ok])||0);}
 function chalUse(gid,ok){let c=lsGet('ea_chal',{});if(c.d!==todayStr())c={d:todayStr(),c:{}};c.c[gid+'|'+ok]=(c.c[gid+'|'+ok]||0)+1;lsSet('ea_chal',c);}
 function showChallenge(ok,sel){
   const t=S.team,g=groups()[t.id],me=t.members.find(x=>x.key===myKey()),op=t.members.find(x=>x.key===ok);if(!me||!op)return showTeam(t.id);
@@ -252,7 +252,7 @@ function showChallenge(ok,sel){
     return ((r.winner===0)===(p===me)?'勝ち':'負け')+'（オート）';};
   render(`<div class="panel"><h2>${esc(op.player)}に挑戦</h2>
   <div class="vs"><div><div class="csv sm">${creatureSVG(a.base,a.evos,{mut:a.mut,god:a.god,bond:a.bond,awk:a.awk,skin:a.skin,pers:a.pers})}</div><b>${esc(me.monster)}</b></div><div class="vst">VS</div><div><div class="csv sm">${creatureSVG(b.base,b.evos,{cls:'flip',mut:b.mut,god:b.god,bond:b.bond,awk:b.awk,skin:b.skin,pers:b.pers})}</div><b>${esc(op.monster)}</b></div></div>
-  <p class="note">選んだ環境での勝敗が、この相手との成績として上書きされる。今日の残り：<b>${left}/${CHAL_MAX}回</b></p>
+  <p class="note">選んだ環境での勝敗が、この相手との成績として上書きされる。今日の残り：<b>${left}/${chalMax()}回</b></p>
   <h3>1. 環境を選ぶ</h3><div class="envpick">${ENV5.map(e=>`<button class="btn ${sel.env===e?'main':''}" onclick="showChallenge('${ok}',{env:'${e}',manual:${sel.manual}})">${ENVS[e].name}<small>今の成績：${envRes(e)}</small></button>`).join('')}</div>
   <h3>2. 戦い方を選ぶ</h3><div class="row"><button class="btn ${sel.manual?'main':''}" onclick="showChallenge('${ok}',{env:'${sel.env}',manual:true})">手動（コマンド）</button><button class="btn ${sel.manual?'':'main'}" onclick="showChallenge('${ok}',{env:'${sel.env}',manual:false})">オート</button></div>
   <p class="note">${sel.manual?'自分の番ごとに「攻撃・防御・必殺技」と作戦を選ぶ。途中でオートやスキップにも切り替えられる。':'今までどおり自動で戦う。'}</p>
@@ -301,9 +301,10 @@ function chalEnd(){
   if(e){const rs=chalParse(e.x).filter(r=>!(r.k===M.ok&&r.env===M.sel.env)&&r.s===e.s);
     rs.push({k:M.ok,env:M.sel.env,w:win,h:chalHash(M.me.code,M.op.code),s:e.s,ts:Math.floor(Date.now()/1000)});
     e.x=rs.map(r=>[r.k,r.env,r.w?1:0,r.h,r.s,r.ts.toString(36)].join('~')).join(';').slice(0,8000);e.u=Date.now();saveGroup(g);}
+  if(win&&M.sel.manual)cntAdd('mwin');
   const left=chalLeft(t.id,M.ok);
   render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'勝利！':'敗北…'}</div>
-  <p class="note">${esc(M.op.player)}との「${ENVS[M.sel.env].name}」の成績を<b>${win?'勝ち':'負け'}</b>で上書きした。今日の残り挑戦：${left}/${CHAL_MAX}回</p>
+  <p class="note">${esc(M.op.player)}との「${ENVS[M.sel.env].name}」の成績を<b>${win?'勝ち':'負け'}</b>で上書きした。今日の残り挑戦：${left}/${chalMax()}回</p>
   ${left>0?`<button class="btn main" onclick="showChallenge('${M.ok}',S.chal)">もう一度挑戦する</button>`:''}
   <button class="btn ${left>0?'':'main'}" onclick="showTeam('${t.id}')">グループに戻る（ランキングに反映）</button></div>`);
 }

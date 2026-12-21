@@ -31,10 +31,17 @@ function creatureSVG(baseId,evos,opts){
   opts=opts||{};
   const id='c'+(svgN++), c=tagCounts(evos), sp=findSpecial(evos), dom=dominantTag(evos);
   const SK=opts.skin&&typeof SKINS!=='undefined'?SKINS.find(z=>z.id===opts.skin):null;
-  const G=GEO[baseId], base=BASES[baseId].c, body=SK&&SK.body!=='rainbow'?SK.body:dom?mix(base,TAGS[dom].c,.3):base, stroke=mix(body,'#3b1d4a',.55);
+  const HY=BASES[baseId].hy,shp=HY?HY[0]:baseId;
+  const G=GEO[shp], base=BASES[baseId].c, body=SK&&SK.body!=='rainbow'?SK.body:dom?mix(base,TAGS[dom].c,.3):base, stroke=mix(body,'#3b1d4a',.55);
   const T=G.top, cy=G.cy, glow=`filter="url(#${id}g)"`;
   const lv=t=>c[t]||0;
   let back='',front='';
+  if(HY){const hc=BASES[HY[1]].c,hs=mix(hc,'#3b1d4a',.5),k=HY[1];
+    if(k==='beast')front+=`<path d="M${100-30} ${T+8} L${100-38} ${T-18} L${100-14} ${T+2}Z M${100+30} ${T+8} L${100+38} ${T-18} L${100+14} ${T+2}Z" fill="${hc}" stroke="${hs}" stroke-width="2"/>`;
+    if(k==='shell')back+=`<path d="M34 ${cy+22} Q38 ${cy-56} 100 ${cy-58} Q162 ${cy-56} 166 ${cy+22}Z" fill="${hc}" stroke="${hs}" stroke-width="2"/><path d="M100 ${cy-58} V${cy+20} M64 ${cy-44} Q80 ${cy-10} 70 ${cy+20} M136 ${cy-44} Q120 ${cy-10} 130 ${cy+20}" stroke="${hs}" fill="none" opacity=".5"/>`;
+    if(k==='puff')back+=`<g fill="${hc}" stroke="${hs}" stroke-width="1.5">${[0,1,2,3,4,5,6,7].map(i=>{const a=Math.PI*(1.05+i/7*0.9);return `<circle cx="${100+Math.cos(a)*64}" cy="${cy+Math.sin(a)*58}" r="14"/>`;}).join('')}</g>`;
+    if(k==='slime')front+=`<g fill="${hc}" stroke="${hs}" stroke-width="1.5" opacity=".9"><path d="M54 ${cy+20} q-6 18 2 24 q8 -4 6 -24z"/><path d="M142 ${cy+16} q-4 20 4 24 q8 -6 2 -24z"/></g>`;
+    if(k==='draco')back+=`<path d="M146 ${cy+22} q40 0 42 -30 q-12 14 -34 12z" fill="${hc}" stroke="${hs}" stroke-width="2"/>`+`<path d="M58 ${cy-30} L44 ${cy-54} L70 ${cy-38}Z M142 ${cy-30} L156 ${cy-54} L130 ${cy-38}Z" fill="${mix(hc,'#ffffff',.3)}" stroke="${hs}" stroke-width="2"/>`;}
   if(lv('wing')){const w=TAGS.wing.c;const big=lv('wing')>1?1.25:1;const wp=`d="M72 ${cy-10} Q14 ${cy-84} 4 ${cy+2} Q22 ${cy-6} 30 ${cy+8} Q46 ${cy-2} 50 ${cy+14} Q62 ${cy+4} 72 ${cy+14}Z"`;
     back+=`<g opacity=".92" ${glow}>${[big,-big].map(sx=>`<path transform="translate(100 ${cy-20}) scale(${sx} ${big}) translate(-100 ${-(cy-20)})" ${wp} fill="url(#${id}w)" stroke="${mix(w,'#ffffff',.5)}" stroke-width="1.5"/>`).join('')}</g>`;}
   if(lv('speed')){back+=`<g stroke="${TAGS.speed.c}" stroke-width="4" stroke-linecap="round" opacity=".85" ${glow}><path d="M8 ${cy-8}h30M2 ${cy+8}h38M12 ${cy+24}h26"/>${lv('speed')>1?`<path d="M4 ${cy-24}h26"/>`:''}</g>`;}
@@ -57,7 +64,7 @@ function creatureSVG(baseId,evos,opts){
   if(lv('eye')){const ey=G.eyes[0][1]-17;front+=`<g ${glow}><ellipse cx="100" cy="${ey}" rx="7" ry="5" fill="#fff" stroke="#9f1239" stroke-width="1.2"/><ellipse cx="100" cy="${ey}" rx="2.2" ry="4.2" fill="#e11d48"/></g>`;}
   const pat=dom&&PATTERN[dom]?PATTERN[dom](mix(TAGS[dom].c,'#ffffff',.2),cy):'';
   const ec=opts.god===2?'#a78bfa':opts.god?'#d97706':opts.awk?'#e11d48':sp?TAGS[sp.req[0]].c:'#1e1b4b';
-  const er=baseId==='beast'?8.5:10.5;
+  const er=shp==='beast'?8.5:10.5;
   const P=opts.pers!=null&&PERS[opts.pers]?PERS[opts.pers].id:null;
   const mood=opts.awk&&opts.god!==2?'angry':opts.god?'serene':P;
   const eyeN=e=>`<ellipse cx="${e[0]}" cy="${e[1]}" rx="${er}" ry="${er+1.5}" fill="#f8fafc" stroke="${stroke}" stroke-width="1"/><circle cx="${e[0]+1}" cy="${e[1]+1.5}" r="${er-3}" fill="${ec}" ${sp?glow:''}/><circle cx="${e[0]-2}" cy="${e[1]-2.5}" r="${mood==='lonely'?3.6:2.8}" fill="#fff"/><circle cx="${e[0]+3}" cy="${e[1]+4}" r="${mood==='lonely'?2:1.3}" fill="#fff"/>`;
@@ -66,7 +73,7 @@ function creatureSVG(baseId,evos,opts){
   const eyes=`<g class="blink">`+G.eyes.map((e,k)=>mood==='whim'&&k===1?eyeHappy(e):eyeN(e)+(mood==='calm'?lid(e):'')).join('')+`</g>`;
   const BR={angry:[-2,4],lonely:[3,-4],hasty:[-3,-3],steady:[0,0],brave:[-1,3]}[mood];
   const brows=BR?G.eyes.map(e=>{const s=e[0]<100?1:-1,y=e[1]-er-6;return `<path d="M${e[0]-s*7} ${y+BR[0]} L${e[0]+s*6} ${y+BR[1]}" stroke="${stroke}" stroke-width="2.6" stroke-linecap="round"/>`;}).join(''):'';
-  const my=G.eyes[0][1]+(baseId==='beast'?16:15),bk=baseId==='beast'?5:4;
+  const my=G.eyes[0][1]+(shp==='beast'?16:15),bk=shp==='beast'?5:4;
   const M={brave:`<path d="M92 ${my-1} q8 10 16 0z" fill="#7f1d1d" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/><path d="M96 ${my+3} q4 3 8 0" fill="#fb7185"/>`,
    calm:`<path d="M94 ${my} q3 3 6 0 q3 3 6 0" stroke="${stroke}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
    hasty:`<ellipse cx="100" cy="${my+2}" rx="4" ry="5" fill="#7f1d1d" stroke="${stroke}" stroke-width="1.4"/><path d="M${G.eyes[1][0]+er+4} ${G.eyes[1][1]-10} q4 6 0 9 q-4 -3 0 -9z" fill="#7dd3fc" opacity=".9"/>`,
@@ -75,10 +82,10 @@ function creatureSVG(baseId,evos,opts){
    angry:`<path d="M93 ${my+3} q7 -6 14 0" stroke="${stroke}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
    serene:`<path d="M93 ${my} q7 ${bk+2} 14 0" stroke="${stroke}" stroke-width="2" fill="none" stroke-linecap="round"/>`}[mood]||`<path d="M94 ${my} q6 ${bk} 12 0" stroke="${stroke}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
   const face=eyes+brows+M+G.eyes.map(e=>`<ellipse cx="${e[0]+(e[0]<100?-8:8)}" cy="${e[1]+11}" rx="6" ry="3" fill="#fb7185" opacity=".45"/>`).join('');
-  const hl=`<ellipse cx="${baseId==='shell'?72:76}" cy="${cy-24}" rx="14" ry="8" fill="#fff" opacity=".28" transform="rotate(-25 76 ${cy-24})"/>`;
+  const hl=`<ellipse cx="${shp==='shell'?72:76}" cy="${cy-24}" rx="14" ry="8" fill="#fff" opacity=".28" transform="rotate(-25 76 ${cy-24})"/>`;
   const camo=lv('camo')&&!lv('light');
   const skinGlow=SK&&SK.glow?`filter="drop-shadow(0 0 6px #818cf8)"`:'';
-  let one=`<g class="idle" ${skinGlow}><g ${camo?'opacity=".55"':''}>${back}${bodyPath(baseId,SK&&SK.body==='rainbow'?`url(#${id}rb)`:`url(#${id}b)`,stroke)}${pat}${hl}${front}${face}${camo?`<path d="M30 150 Q100 30 170 150Z" fill="none" stroke="${TAGS.camo.c}" stroke-dasharray="4 6" opacity=".8"/>`:''}</g></g>`;
+  let one=`<g class="idle" ${skinGlow}><g ${camo?'opacity=".55"':''}>${back}${bodyPath(shp,SK&&SK.body==='rainbow'?`url(#${id}rb)`:`url(#${id}b)`,stroke)}${pat}${hl}${front}${face}${camo?`<path d="M30 150 Q100 30 170 150Z" fill="none" stroke="${TAGS.camo.c}" stroke-dasharray="4 6" opacity=".8"/>`:''}</g></g>`;
   if(c.split){one=`<g transform="translate(-30 18) scale(.72)">${one}</g><g transform="translate(86 4) scale(.72)">${one}</g>`;}
   const auraC=sp?TAGS[sp.req[0]].c:'#000';
   const aura=sp?`<circle cx="100" cy="110" r="92" fill="url(#${id}a)"/>${[0,1,2,3,4].map(i=>`<circle class="mote" style="animation-delay:${i*.7}s" cx="${30+i*35}" cy="${150-(i%2)*30}" r="2.5" fill="${auraC}"/>`).join('')}`:'';
@@ -96,8 +103,8 @@ function creatureSVG(baseId,evos,opts){
   const halo=opts.god?`<ellipse cx="100" cy="${T-26}" rx="${opts.god===2?30:24}" ry="${opts.god===2?8:6}" fill="none" stroke="${opts.god===2?`url(#${id}r)`:'#fde047'}" stroke-width="4" filter="url(#${id}g)" class="pulse"/>`:'';
   const bl=opts.bond||0;let acc='';
   const limM=opts.lim==='moon'?`<path d="M150 26 a22 22 0 1 0 22 30 a17 17 0 1 1 -22 -30z" fill="#f5f3ff" opacity=".9" filter="url(#${id}g)"/>`:'';
-  if(bl>=3)acc+=`<g transform="translate(${baseId==='beast'?74:70} ${T+(baseId==='beast'?14:10)}) rotate(-20)"><path d="M0 0 l-14 -9 l0 18z M0 0 l14 -9 l0 18z" fill="#fb7185" stroke="#be123c" stroke-width="1.2"/><circle r="4" fill="#fda4af" stroke="#be123c" stroke-width="1"/></g>`;
-  if(bl>=6)acc+=`<path transform="translate(${baseId==='draco'?122:126} ${cy+12}) scale(.9)" d="M0 4 C-8 -6 -16 4 0 14 C16 4 8 -6 0 4z" fill="#f472b6" stroke="#fff" stroke-width="1.5" class="pulse"/>`;
+  if(bl>=3)acc+=`<g transform="translate(${shp==='beast'?74:70} ${T+(shp==='beast'?14:10)}) rotate(-20)"><path d="M0 0 l-14 -9 l0 18z M0 0 l14 -9 l0 18z" fill="#fb7185" stroke="#be123c" stroke-width="1.2"/><circle r="4" fill="#fda4af" stroke="#be123c" stroke-width="1"/></g>`;
+  if(bl>=6)acc+=`<path transform="translate(${shp==='draco'?122:126} ${cy+12}) scale(.9)" d="M0 4 C-8 -6 -16 4 0 14 C16 4 8 -6 0 4z" fill="#f472b6" stroke="#fff" stroke-width="1.5" class="pulse"/>`;
   if(bl>=10)acc+=`<g transform="translate(100 ${T-2})">${[-28,-14,0,14,28].map((x,i)=>`<circle cx="${x}" cy="${Math.abs(x)/5}" r="6" fill="${['#fde047','#f9a8d4','#a7f3d0','#f9a8d4','#fde047'][i]}" stroke="#fff" stroke-width="1"/>`).join('')}</g>`;
   if(acc)one=one.replace(/<\/g><\/g>$/,acc+'</g></g>');
   return `<svg viewBox="0 0 200 200" class="${opts.cls||''}" xmlns="http://www.w3.org/2000/svg"><defs>
