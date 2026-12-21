@@ -116,6 +116,14 @@ function showTeam(id,msg,synced){
   let g=groups()[id];if(!g)return showTeamMenu();g=rollSeason(g);saveGroup(g);
   const ms=members(g),me=myKey(),mine=ms.find(x=>x.key===me),R=teamRanking(ms),top=R[0],sn=seasonNow();
   S.team={id,name:g.n,members:ms,season:sn,week:weekNow()};
+  if(!mine&&!loadSpecs().length){lsSet('ea_pendg',id);
+    render(`<div class="panel firstg"><h2 class="gname">${esc(g.n)}</h2><p class="sline">参加${R.length}人${top?`・いまの1位：${esc(top.x.p||'')}`:''}</p>
+    <div class="newfind">ようこそ！ 仲間と対戦するには、まず自分の生物を1体育てよう</div>
+    <div class="todo"><b class="todoh">はじめての人へ（3ステップ）</b>
+    <div class="st now"><span>1</span><div><b>生物を1体育てる（約4分）</b><small>下のボタンを押して、出てくる選択肢から好きなものを選ぶだけ</small></div></div>
+    <div class="st"><span>2</span><div><b>育ったら「この子で「${esc(g.n)}」に出場する」を押す</b><small>育成が終わった画面にボタンが出る</small></div></div>
+    <div class="st"><span>3</span><div><b>あとは自動で順位が決まる</b><small>ほかの仲間の生物と総当たりで戦う</small></div></div></div>
+    <button class="btn main big2" onclick="newRun()">最初の1体を育てる</button></div>`);return;}
   const raid=raidBlock(g,mine).replace('<h2>今週のレイドボス</h2>','');
   render(`<div class="panel" id="teampanel">${S.fromLink?'<button class="btn hometop" onclick="showTitle()">タイトルへ<small>自分の生物を育てる・図鑑を見る・遊び方</small></button>':''}
   <h2 class="gname">${esc(g.n)}</h2><p class="sline">シーズン${sn}・残り${seasonLeft(sn)}日・参加${R.length}人<small>2週間ごとに順位をリセットし、1位を殿堂入りとして記録</small></p>

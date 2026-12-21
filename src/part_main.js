@@ -87,7 +87,7 @@ function showTitle(){
   <div class="movebox"><b>データの引っ越し</b><small>記録はこの端末のブラウザにしか保存されていない。機種変更・ブラウザ変更・履歴の削除・URLが変わる前に、必ずここで記録を持ち出してね。</small><button class="btn move" onclick="showMove()">データの引っ越しをする</button></div>
   ${(()=>{const rs=reqState(),q=reqToday(),d=q.filter(x=>rs.got.includes(x.id)).length;return `<div class="themes" onclick="showLab('req')"><small>今日の研究所の依頼（${d}/3 受け取り済み）・タップで確認</small>${q.map(x=>`<div class="${rs.got.includes(x.id)?'ok':''}">${rs.got.includes(x.id)?'✔':'・'} ${x.t}（${x.pt}pt）</div>`).join('')}</div>`;})()}
   <div class="row"><button class="btn" onclick="toggleBGM(this)">BGM：${BGM.on?'オン':'オフ'}</button><button class="btn" onclick="toggleSound();this.textContent='声・効果音：'+(SND.on?'オン':'オフ')">声・効果音：${SND.on?'オン':'オフ'}</button></div>
-  <p class="note">v2.2 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
+  <p class="note">v2.3 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
 }
 function evoLine(){
   const sp=SPECIALS[0],ev=sp.req.map(t=>Object.keys(EVO).find(k=>EVO[k].tag===t)),b=sp.base||'draco';
@@ -365,7 +365,7 @@ function showResult(){
   let actions='';
   if(c.chal){actions=`<button class="btn main" onclick="copyResultLink(this)">結果リンクをコピーして送る</button>`;}
   if(r.daily){actions+=`<button class="btn main" onclick="copyDaily(this)">デイリー結果をコピー</button>`;}
-  if(!r.fromSpec){const ok=saveSpecimen();actions+=ok?`<p class="newfind">図鑑に登録した（お世話・カード・仲間との対戦に使える）</p><button class="btn" onclick="showCare(0)">この子のお世話をする</button>`:`<p class="note warn">図鑑がいっぱい（${SPEC_MAX}体）なので登録できなかった。図鑑で手放してから育成してね。</p>`;}
+  if(!r.fromSpec){const ok=saveSpecimen();actions+=ok?`<p class="newfind">図鑑に登録した（お世話・カード・仲間との対戦に使える）</p>${pendBtn()}<button class="btn" onclick="showCare(0)">この子のお世話をする</button>`:`<p class="note warn">図鑑がいっぱい（${SPEC_MAX}体）なので登録できなかった。図鑑で手放してから育成してね。</p>`;}
   render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${title}</div>
   ${newNames.length?`<div class="newfind">図鑑に新登録：${newNames.map(esc).join('、')}</div>`:''}
   <div class="card r${rar}"><div class="cardh"><span class="rar r${rar}">${rar}</span>${newNames.length?'<span class="new">新発見</span>':''}</div><div class="csv">${creatureSVG(r.base,r.evos,{mut:r.mut,god:r.god,bond:r.bond,lim:r.lim,awk:r.awk,skin:r.skin,pers:r.pers})}</div><h3>${esc(name)}</h3>
@@ -387,6 +387,8 @@ function copyDaily(btn){
 }
 
 // ---------- specimens ----------
+function pendBtn(){const id=lsGet('ea_pendg',null),g=id&&groups()[id];if(!g)return '';return `<button class="btn main big2" onclick="joinPending()">この子で「${esc(g.n)}」に出場する</button>`;}
+function joinPending(){const id=lsGet('ea_pendg',null);lsSet('ea_pendg',null);S.fromLink=true;if(groups()[id])joinGroup(id,0);else showTitle();}
 function saveSpecimen(){
   const r=S.run,f=r.final,a=loadSpecs();
   if(r.saved)return true;if(a.length>=SPEC_MAX)return false;r.saved=true;
