@@ -1,0 +1,149 @@
+// ---------- 仲間と対戦 (no login: the whole group lives inside the shared link) ----------
+function myKey(){let k=lsGet('ea_me','');if(!k){k=Math.random().toString(36).slice(2,8);lsSet('ea_me',k);}return k;}
+const SEASON_EPOCH=Date.UTC(2026,11,20,15,0,0),SEASON_LEN=14*864e5;
+function seasonNow(){return Math.max(1,Math.floor((Date.now()-SEASON_EPOCH)/SEASON_LEN)+1);}
+function seasonLeft(n){return Math.max(0,Math.ceil((SEASON_EPOCH+n*SEASON_LEN-Date.now())/864e5));}
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function groups(){return lsGet('ea_groups',{});}
+function saveGroup(g){const a=groups();a[g.i]=g;lsSet('ea_groups',a);}
+
+// link codec: JSON -> UTF-8 -> deflate (when the browser has it) -> base32 [0-9a-v]
+const B32='0123456789abcdefghijklmnopqrstuv';
+function b32enc(bytes){let out='',bits=0,val=0;for(const b of bytes){val=(val<<8)|b;bits+=8;while(bits>=5){out+=B32[(val>>>(bits-5))&31];bits-=5;}val&=(1<<bits)-1;}if(bits>0)out+=B32[(val<<(5-bits))&31];return out;}
+function b32dec(s){const out=[];let bits=0,val=0;for(const ch of s){const v=B32.indexOf(ch);if(v<0)throw new Error('bad');val=(val<<5)|v;bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8;}val&=(1<<bits)-1;}return new Uint8Array(out);}
+async function zip(bytes,dir){const S2=dir==='c'?CompressionStream:DecompressionStream;const s=new Blob([bytes]).stream().pipeThrough(new S2('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer());}
+// compact binary format (v2): ~45 chars per member
+const B62='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const B62L=[0,2,3,5,6,7];
+function b62enc(bytes){let out='';for(let i=0;i<bytes.length;i+=5){const n=Math.min(5,bytes.length-i);let v=0;for(let k=0;k<n;k++)v=v*256+bytes[i+k];let s='';for(let k=0;k<B62L[n];k++){s=B62[v%62]+s;v=Math.floor(v/62);}out+=s;}return out;}
+function b62dec(str){const out=[];const LEN={2:1,3:2,5:3,6:4,7:5};for(let i=0;i<str.length;i+=7){const c=str.slice(i,i+7);const n=LEN[c.length];if(!n)throw new Error('bad');let v=0;for(const ch of c){const d=B62.indexOf(ch);if(d<0)throw new Error('bad');v=v*62+d;}const b=[];for(let k=0;k<n;k++){b.unshift(v%256);v=Math.floor(v/256);}out.push(...b);}return new Uint8Array(out);}
+function Wr(){const a=[];let acc=0,bits=0;return {bits(v,n){for(let k=n-1;k>=0;k--){acc=(acc<<1)|((v>>>k)&1);bits++;if(bits===8){a.push(acc);acc=0;bits=0;}}},flush(){if(bits){a.push(acc<<(8-bits));acc=0;bits=0;}},u8(v){this.flush();a.push(v&255);},u16(v){this.u8(v>>8);this.u8(v);},u24(v){this.u8(v>>16);this.u16(v&65535);},str(s){s=[...String(s||'')].slice(0,16).join('');this.u8(s.length);for(let i=0;i<s.length;i++)this.u16(s.charCodeAt(i));},asc(s){this.u8(s.length);for(const ch of s)this.u8(ch.charCodeAt(0));},out(){this.flush();return new Uint8Array(a);}};}
+function Rd(b){let p=0,acc=0,bits=0;return {bits(n){let v=0;for(let k=0;k<n;k++){if(!bits){acc=b[p++];bits=8;}v=(v<<1)|((acc>>(bits-1))&1);bits--;}return v;},align(){bits=0;},u8(){this.align();if(p>=b.length)throw new Error('eof');return b[p++];},u16(){return this.u8()*256+this.u8();},u24(){return this.u8()*65536+this.u16();},str(){const n=this.u8();let s='';for(let i=0;i<n;i++)s+=String.fromCharCode(this.u16());return s;},asc(){const n=this.u8();let s='';for(let i=0;i<n;i++)s+=String.fromCharCode(this.u8());return s;}};}
+const T0=Date.UTC(2026,11,20,15,0,0);
+function dayIdx(d){return d?Math.round((Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8))-Date.UTC(2026,11,21))/864e5)+1:0;}
+function idxDay(n){if(!n)return '';const t=new Date(Date.UTC(2026,11,21)+(n-1)*864e5);return t.getUTCFullYear()+String(t.getUTCMonth()+1).padStart(2,'0')+String(t.getUTCDate()).padStart(2,'0');}
+function wCreature(w,c){w.bits(BKEYS.indexOf(c.base),3);w.bits(c.evos.length,3);for(let k=0;k<5;k++)w.bits(k<c.evos.length?TAG_IDS.indexOf(c.evos[k]):0,4);w.bits(DKEYS.indexOf(c.dir),3);w.bits(Math.max(0,EKEYS.indexOf(c.env)),3);w.bits(c.mut>=0?c.mut:7,3);w.bits(c.god||0,2);w.bits(c.awk?1:0,1);w.bits(Math.min(10,c.bond||0),4);w.bits(c.pers>=0?c.pers:7,3);w.flush();}
+function rCreature(r,ver){const base=BKEYS[r.bits(3)],n=r.bits(3),ev=[];for(let k=0;k<5;k++){const t=r.bits(4);if(k<n)ev.push(TAG_IDS[t]);}const dir=DKEYS[r.bits(3)],env=EKEYS[r.bits(3)],m=r.bits(3),god=ver>=3?r.bits(2):r.bits(1),awk=ver>=3?!!r.bits(1):false,bond=r.bits(4),pr=r.bits(3);r.align();
+  return encodeCreature({base,evos:ev,dir,env,mut:m===7?-1:m,god,awk,bond,pers:pr===7?-1:pr,name:'',player:''});}
+async function packGroup(g){
+  const w=Wr();w.u8(3);w.asc(g.i);w.str(g.n);
+  const h=(g.h||[]).slice(0,5);w.u8(h.length);h.forEach(c=>{w.u8(c[0]);w.str(c[1]);w.str(c[2]);w.u8(Math.min(255,c[3]));w.u8(Math.min(255,c[4]));});
+  const es=Object.values(g.e);w.u8(es.length);
+  es.forEach(x=>{w.asc(x.k);wCreature(w,decodeCreature(x.c));w.u8(x.s);w.u8(x.rw||0);w.u16(Math.min(65535,Math.round(x.rd||0)));w.u16(dayIdx(x.rl));w.u16(Math.floor(Math.max(0,(x.u-T0)/1000)/65536));w.u16(Math.floor(Math.max(0,(x.u-T0)/1000))%65536);w.str(x.p);w.str(x.m||'');});
+  return 'g-b'+b62enc(w.out());
+}
+async function unpackGroup(s){
+  const tag=s[0];
+  if(tag==='b'){const r=Rd(b62dec(s.slice(1)));const ver=r.u8();if(ver!==2&&ver!==3)throw new Error('ver');const o={i:r.asc().replace(/[^a-z0-9]/g,'').slice(0,10),n:r.str().slice(0,16)||'なかま',e:{},h:[]};
+    const nh=r.u8();for(let k=0;k<nh;k++)o.h.push([r.u8(),r.str(),r.str(),r.u8(),r.u8()]);
+    const ne=r.u8();for(let k=0;k<ne;k++){const x={k:r.asc(),c:rCreature(r,ver),s:r.u8(),rw:r.u8(),rd:r.u16(),rl:idxDay(r.u16()),u:T0+(r.u16()*65536+r.u16())*1000,p:r.str().slice(0,12),m:r.str().slice(0,16)};if(x.k&&decodeCreature(x.c))o.e[x.k]=x;}
+    return o;}
+  let bytes=b32dec(s.slice(1));if(tag==='z')bytes=await zip(bytes,'d');
+  const o=JSON.parse(new TextDecoder().decode(bytes));const e={};
+  (o.e||[]).forEach(a=>{if(a&&a[0]&&decodeCreature(a[1]))e[a[0]]={k:a[0],c:a[1],p:String(a[2]||'').slice(0,12),m:String(a[3]||'').slice(0,16),s:+a[4]||1,rw:+a[5]||0,rd:+a[6]||0,rl:a[7]||'',u:+a[8]||0};});
+  return {i:String(o.i||'').replace(/[^a-z0-9]/g,'').slice(0,10),n:String(o.n||'なかま').slice(0,16),e,h:Array.isArray(o.h)?o.h.slice(0,20):[]};
+}
+function mergeGroup(a,b){
+  const g={i:a.i,n:a.n||b.n,e:Object.assign({},a.e),h:(a.h||[]).slice()};
+  const newer=(x,y)=>Math.floor(x.u/1000)>Math.floor(y.u/1000)||(Math.floor(x.u/1000)===Math.floor(y.u/1000)&&((x.rw||0)>(y.rw||0)||((x.rw||0)===(y.rw||0)&&(x.rd||0)>(y.rd||0))));
+  Object.values(b.e).forEach(x=>{if(!g.e[x.k]||newer(x,g.e[x.k]))g.e[x.k]=x;});
+  (b.h||[]).forEach(c=>{if(!g.h.some(d=>d[0]===c[0]))g.h.push(c);});g.h.sort((p,q)=>q[0]-p[0]);return g;
+}
+async function groupURL(g){return PAGE_URL+'#'+(await packGroup(g));}
+
+// season roll-over: remember last season's winner, move my own entry forward
+function rollSeason(g){
+  const n=seasonNow();const past=[...new Set(Object.values(g.e).map(x=>x.s).filter(s=>s<n))];
+  past.forEach(s=>{if(g.h.some(c=>c[0]===s))return;const R=teamRanking(Object.values(g.e).filter(x=>x.s===s).map(x=>({key:x.k,player:x.p,monster:monName(x),code:x.c})).sort((p,q)=>p.key<q.key?-1:1));if(R.length)g.h.push([s,R[0].x.player,R[0].x.monster,R[0].w,R.length]);});
+  g.h.sort((p,q)=>q[0]-p[0]);
+  const me=g.e[myKey()];if(me&&me.s<n){me.s=n;me.u=Date.now();}
+  return g;
+}
+function monName(x){if(x.m)return x.m;const c=decodeCreature(x.c);return c?creatureName(c.base,c.evos,c.mut,c.god):'？';}
+function members(g){return Object.values(g.e).filter(x=>x.s===seasonNow()).map(x=>({key:x.k,player:x.p,monster:monName(x),code:x.c})).sort((p,q)=>p.key<q.key?-1:1);}
+function teamRanking(ms){
+  const L=ms.map(x=>({x,c:decodeCreature(x.code),w:0,l:0,hp:0}));
+  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)ENV5.forEach(env=>{
+    const a=L[i].c,b=L[j].c,res=simulate(buildStats(a.base,a.evos,a.mut,a.god,a.bond,a.pers,a.awk),buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk),env,hashStr(L[i].x.code+'|'+L[j].x.code+'|'+env),a.dir,b.dir);
+    const wi=res.winner===0?i:j,lo=res.winner===0?j:i;L[wi].w++;L[lo].l++;L[i].hp+=res.final[0];L[j].hp+=res.final[1];});
+  return L.sort((p,q)=>q.w-p.w||q.hp-p.hp);
+}
+
+function showTeamMenu(){
+  if(!playerName())return askPlayer(showTeamMenu);
+  const gs=Object.values(groups());
+  render(`<div class="panel"><h2>仲間と対戦</h2><p class="note">グループを作ってリンクを送るだけ。ログインはいらない。参加したみんなの生物が総当たりで戦い、ランキングが出る。2週間ごとのシーズン制。プレーヤー：<b>${esc(playerName())}</b> <button class="mini" onclick="askPlayer(showTeamMenu)">変更</button></p>
+  <h2>新しいグループを作る</h2><input id="tn" maxlength="16" placeholder="グループ名（例：第七実験区）" style="width:100%"><button class="btn main" onclick="createGroup()">グループを作る</button>
+  ${gs.length?`<h2>参加しているグループ</h2>${gs.map(g=>`<button class="btn" onclick="showTeam('${g.i}')">${esc(g.n)}（${members(g).length}人）</button>`).join('')}`:''}
+  <button class="btn" onclick="showTitle()">戻る</button></div>`);
+}
+function createGroup(){const n=($('#tn').value||'').trim().slice(0,16);if(!n){$('#tn').placeholder='グループ名を入れてください';return;}
+  const g={i:Math.random().toString(36).slice(2,9),n,e:{},h:[]};saveGroup(g);showTeam(g.i,'できた！ 生物を出場させてから、リンクを仲間に送ろう');}
+async function openGroupLink(s){
+  let inc;try{inc=await unpackGroup(s);}catch(e){render(`<div class="panel"><h2>リンクを読み取れませんでした</h2><p class="note">リンクが途中で切れているかもしれない。もう一度コピーしてもらってね。</p><button class="btn main" onclick="showTitle()">タイトルへ</button></div>`);return;}
+  if(!inc.i)return showTitle();
+  const cur=groups()[inc.i];const g=cur?mergeGroup(cur,inc):inc;saveGroup(g);
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  if(!playerName())return askPlayer(()=>showTeam(g.i));
+  showTeam(g.i,cur?'リンクの最新の記録を取り込んだ':`「${g.n}」へようこそ！ 図鑑から出場する生物を選ぼう`);
+}
+function showTeam(id,msg){
+  let g=groups()[id];if(!g)return showTeamMenu();g=rollSeason(g);saveGroup(g);
+  const ms=members(g),me=myKey(),mine=ms.find(x=>x.key===me),R=teamRanking(ms),top=R[0],sn=seasonNow();
+  S.team={id,name:g.n,members:ms,season:sn,week:weekNow()};
+  render(`<div class="panel" id="teampanel"><h2>${esc(g.n)}</h2>${msg?`<div class="newfind">${esc(msg)}</div>`:''}
+  <div class="season"><b>シーズン${sn}</b><span>残り${seasonLeft(sn)}日</span><small>2週間ごとに順位をリセットし、1位を殿堂入りとして記録する</small></div>
+  ${top&&R.length>1?`<div class="crown"><div class="csv sm">${creatureSVG(top.c.base,top.c.evos,{mut:top.c.mut,god:top.c.god,bond:top.c.bond,awk:top.c.awk,skin:top.c.skin})}</div><div><small>現在の1位</small><b>${esc(top.x.player)}</b><span>${esc(top.x.monster)}</span></div></div>`:''}
+  <p class="note">参加 ${R.length}人 ／ 全員と5つの環境で総当たり。勝ち数で順位が決まる。</p>
+  <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span></div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
+  ${mine&&R.length>1?'<p class="note">他の人の行をタップすると、あなたの生物との対戦を見られる。</p>':''}
+  <button class="btn ${mine?'':'main'}" onclick="pickForTeam()">${mine?'出場する生物を変える':'図鑑から出場する生物を選ぶ'}</button>
+  <div class="share"><b>このリンクを仲間に送ろう</b><small>参加やレイドのあとは、リンクを送り直すとみんなのランキングが新しくなる。届いたリンクを開くと、記録は自動でまとまる。</small>
+  <button class="btn main" onclick="copyGroup(this)">最新のリンクをコピー</button><textarea id="copybox" hidden readonly></textarea></div>
+  ${raidBlock(g,mine)}
+  ${g.h.length?`<h2>歴代チャンピオン</h2><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div>`:''}
+  <details class="guide"><summary>はじめての仲間へ</summary><ol class="steps"><li>リンクを開いて、プレーヤー名を決める</li><li>「研究を始める」で1回育成すると、生物が図鑑に入る</li><li>もう一度リンクを開き、「図鑑から出場する生物を選ぶ」</li><li>表示された最新のリンクを、グループに送り返す</li></ol></details>
+  <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+}
+async function copyGroup(btn){const g=groups()[S.team.id];const url=await groupURL(g);copyText(`しんか研究所「${g.n}」のランキング（${members(g).length}人参加中）\n${url}`,btn);}
+function pickForTeam(){const id=S.team.id;S.pick={title:'仲間との対戦に出場させる生物を選ぶ',label:'この子で出場',back:()=>showTeam(id),fn:i=>{S.pick=null;joinGroup(id,i);}};showZukan('mine');}
+function joinGroup(id,i){
+  const sp=loadSpecs()[i];const g=groups()[id];if(!sp||!g)return showTeamMenu();
+  const prev=g.e[myKey()]||{};
+  g.e[myKey()]=Object.assign({},prev,{k:myKey(),c:encodeCreature({base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers}),p:playerName(),m:sp.custom?sp.custom.slice(0,12):'',s:seasonNow(),u:Date.now()});
+  saveGroup(g);addDiary(sp.k,g.n+'で仲間との対戦に出場した');
+  showTeam(id,'出場した！「最新のリンクをコピー」で仲間に送ってね');
+}
+function watchTeam(key){
+  const t=S.team,me=t.members.find(x=>x.key===myKey()),op=t.members.find(x=>x.key===key);if(!me||!op)return;
+  const env=ENV5[hashStr(me.key+op.key)%5];
+  const[p,q]=t.members.indexOf(me)<t.members.indexOf(op)?[me,op]:[op,me];
+  const a=decodeCreature(p.code),b=decodeCreature(q.code);b.env=env;
+  startReplay(a,b,hashStr(p.code+'|'+q.code+'|'+env),{teamBack:t.id,an:p.player,bn:q.player});
+}
+
+// ---------- raid boss (weekly, per group; damage travels in the link too) ----------
+function raidTarget(n){return 1500*Math.max(3,n);}
+function raidBlock(g,mine){
+  const w=weekNow(),b=raidBoss(w),es=Object.values(g.e).filter(x=>x.rw===w),tot=Math.round(es.reduce((s,x)=>s+(x.rd||0),0)),T=raidTarget(members(g).length),beat=tot>=T;
+  const meR=g.e[myKey()];const tried=meR&&meR.rw===w&&meR.rl===todayStr();
+  if(beat&&meR&&meR.rw===w){const tl=lsGet('ea_titles',[]);const nm=b.name+'討伐者';if(!tl.includes(nm)){tl.push(nm);lsSet('ea_titles',tl);}}
+  const top=es.slice().sort((p,q)=>q.rd-p.rd).slice(0,5);
+  return `<h2>今週のレイドボス</h2><div class="raid ${beat?'beat':''}"><div class="csv sm">${creatureSVG(b.base,b.evos,{god:true})}</div><div class="rinfo"><b>${esc(b.name)}</b><small>${ENVS[b.env].name}に出現／残り${Math.max(0,Math.ceil((RAID_EPOCH+w*7*864e5-Date.now())/864e5))}日</small>
+  <div class="bar boss"><i style="width:${Math.min(100,tot/T*100)}%"></i></div><small>${beat?'討伐達成！ 参加者全員に称号':'みんなの合計'} ${tot}／${T}</small></div></div>
+  ${top.length?`<div class="champs">${top.map((x,i)=>`<div><span>${i+1}</span><b>${esc(x.p)}</b><small>${Math.round(x.rd)}ダメージ</small></div>`).join('')}</div>`:''}
+  ${mine?`<button class="btn ${tried||beat?'':'main'}" ${tried||beat?'disabled':''} onclick="raidAttack()">${beat?'討伐済み':tried?'今日は挑戦済み（また明日）':'レイドに挑む（1日1回・30秒）'}</button>`:'<p class="note">出場するとレイドに挑める。</p>'}`;
+}
+function raidAttack(){
+  const t=S.team,me=t.members.find(x=>x.key===myKey());if(!me)return;
+  const a=decodeCreature(me.code),b=raidBoss(weekNow());
+  S.run={seed:1,rng:mulberry32(1),base:a.base,evos:a.evos,mut:a.mut,god:a.god,awk:a.awk,bond:a.bond,pers:a.pers,step:STEPS.length-1,log:[],fromSpec:true,replay:false,raid:{id:t.id,week:weekNow(),name:b.name},myName:me.monster};
+  S.run.cur={env:b.env,opp:b,boss:true,chal:true,raidBoss:true,oName:b.name};
+  startBattle(a.dir,hashStr(myKey()+todayStr()+weekNow()));
+}
+function showRaidResult(res){
+  const r=S.run,dmg=Math.round(res.st[0].dealt),g=groups()[r.raid.id];
+  if(g&&g.e[myKey()]){const e=g.e[myKey()];if(!(e.rw===r.raid.week&&e.rl===todayStr())){e.rd=(e.rw===r.raid.week?e.rd||0:0)+dmg;e.rw=r.raid.week;e.rl=todayStr();e.u=Date.now();saveGroup(g);
+    const sp=loadSpecs().find(s=>specName(s)===r.myName||s.custom===r.myName);if(sp){addDiary(sp.k,`レイドボス${r.raid.name}に${dmg}ダメージ`);addAff(sp.k,'battle');if(res.awaken[0]&&res.final[0]>0)specUpgrade(sp.k);}}}
+  render(`<div class="panel res"><div class="big win">${dmg}ダメージ！</div><p class="note">${esc(r.raid.name)}に与えたダメージを記録した。リンクを送り直すと、仲間の画面にも反映される。</p><button class="btn main" onclick="showTeam('${r.raid.id}','レイドの記録を追加した。最新のリンクを送ってね')">グループに戻る</button></div>`);
+}
