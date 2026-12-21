@@ -38,15 +38,15 @@ const EVOS=[
   {id:'speed',name:'高速移動',tag:'speed',load:2,plus:'速度+3',minus:'HP−15',fx:(s,k)=>{s.spd+=3*k;s.hp-=15*k;}},
   {id:'wing',name:'翼',tag:'wing',load:3,plus:'回避+18%',minus:'防御−3',fx:(s,k)=>{s.eva+=0.18*k;s.def-=3*k;}},
   {id:'camo',name:'擬態',tag:'camo',load:2,plus:'回避+10%・初撃を必ず回避',minus:'HP−5',fx:(s,k)=>{s.camoEva+=0.10*k;s.firstDodge=true;s.hp-=5*k;}},
-  {id:'poison',name:'闇の力',tag:'poison',load:2,plus:'命中で闇の毒（毎秒ダメージ）',minus:'防御−2',fx:(s,k)=>{s.poison+=1*k;s.def-=2*k;}},
-  {id:'light',name:'光の力',tag:'light',load:2,plus:'相手の命中−10%・特殊が溜まりやすい',minus:'自分の擬態が無効',fx:(s,k)=>{s.blind+=0.10*k;s.spGain+=4*k;}},
+  {id:'poison',name:'闇の力',tag:'poison',load:2,plus:'攻撃+4・HP+10・命中で強い闇の毒（毎秒ダメージ）',minus:'防御−1',fx:(s,k)=>{s.poison+=1.4*k;s.atk+=4*k;s.hp+=10*k;s.def-=1*k;}},
+  {id:'light',name:'光の力',tag:'light',load:2,plus:'攻撃+3・回避+6%・相手の命中−12%・特殊がとても溜まりやすい',minus:'自分の擬態が無効',fx:(s,k)=>{s.atk+=3*k;s.eva+=0.06*k;s.blind+=0.12*k;s.spGain+=7*k;}},
   {id:'split',name:'分裂',tag:'split',load:4,plus:'2体に分かれ攻撃回数×2',minus:'1体ごとの攻撃−30%・範囲攻撃に弱い',fx:(s,k)=>{s.split=true;}},
   {id:'fire',name:'炎の力',tag:'fire',load:3,plus:'攻撃+4',minus:'防御−1',fx:(s,k)=>{s.atk+=4*k;s.def-=1*k;}},
   {id:'claw',name:'鋭い爪',tag:'claw',load:2,plus:'会心率+10%・速度+1',minus:'HP−5',fx:(s,k)=>{s.crit+=0.10*k;s.spd+=1*k;s.hp-=5*k;}},
   {id:'horn',name:'大角',tag:'horn',load:3,plus:'攻撃+3・防御+2',minus:'速度−2',fx:(s,k)=>{s.atk+=3*k;s.def+=2*k;s.spd-=2*k;}},
   {id:'crystal',name:'大地の力',tag:'crystal',load:3,plus:'防御+5・HP+15・攻撃+2・受けたダメージの15%を反射',minus:'速度−1',fx:(s,k)=>{s.def+=5*k;s.hp+=15*k;s.atk+=2*k;s.reflect+=0.15*k;s.spd-=1*k;}},
   {id:'sonic',name:'音波器官',tag:'sonic',load:2,plus:'通常攻撃が範囲攻撃に・相手の命中−5%',minus:'攻撃−1',fx:(s,k)=>{s.sonic=true;s.blind+=0.05*k;s.atk-=1*k;}},
-  {id:'eye',name:'宇宙の力',tag:'eye',load:2,plus:'命中+12%・特殊が溜まりやすい',minus:'HP−5',fx:(s,k)=>{s.acc+=0.12*k;s.spGain+=3*k;s.hp-=5*k;}},
+  {id:'eye',name:'宇宙の力',tag:'eye',load:2,plus:'HP+20・攻撃+4・防御+4・速度+1・命中+15%・特殊が溜まりやすい',minus:'なし',fx:(s,k)=>{s.hp+=20*k;s.atk+=4*k;s.def+=4*k;s.spd+=1*k;s.acc+=0.15*k;s.spGain+=6*k;}},
   {id:'ice',name:'水の力',tag:'ice',load:2,plus:'HP+12・回復+2・氷河で減速しない',minus:'火山の熱ダメージ+50%',fx:(s,k)=>{s.hp+=12*k;s.reg+=2*k;s.iceRes=true;}}
 ];
 const EVO=Object.fromEntries(EVOS.map(e=>[e.id,e]));
@@ -56,7 +56,7 @@ const EL_NAME={fire:'炎',ice:'水',regen:'植物',crystal:'土',eye:'宇宙',li
 const TRAITS=EVOS.map(e=>e.id).filter(id=>!ELEMS.includes(id));
 function elemsOf(evos){const o=[];evos.forEach(e=>{const t=EVO[e]&&EVO[e].tag;if(ELEMS.includes(t)&&!o.includes(t))o.push(t);});return o;}
 const EL_BEAT={fire:['regen'],regen:['ice','crystal'],ice:['fire','crystal'],crystal:['fire']};
-function elAdv(a,d){if(a===d)return 1;if(EL_RARE.includes(a)&&EL_RARE.includes(d))return 1.3;if(EL_RARE.includes(a))return 1.1;if(a==='eye')return 1.2;return (EL_BEAT[a]||[]).includes(d)?1.25:1;}
+function elAdv(a,d){if(a===d)return 1;if(EL_RARE.includes(a)&&EL_RARE.includes(d))return 1.4;if(a==='eye')return 1.35;if(EL_RARE.includes(a))return 1.2;return (EL_BEAT[a]||[]).includes(d)?1.25:1;}
 function elemMult(A,D){if(!A||!D||!A.length||!D.length)return 1;let m=1;A.forEach(a=>D.forEach(d=>{m=Math.max(m,elAdv(a,d));}));return m;}
 
 const SPECIALS=[
