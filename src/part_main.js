@@ -84,7 +84,7 @@ function showTitle(){
   <div class="movebox"><b>データの引っ越し</b><small>記録はこの端末のブラウザにしか保存されていない。機種変更・ブラウザ変更・履歴の削除・URLが変わる前に、必ずここで記録を持ち出してね。</small><button class="btn move" onclick="showMove()">データの引っ越しをする</button></div>
   ${(()=>{const rs=reqState(),q=reqToday(),d=q.filter(x=>rs.got.includes(x.id)).length;return `<div class="themes" onclick="showLab('req')"><small>今日の研究所の依頼（${d}/3 受け取り済み）・タップで確認</small>${q.map(x=>`<div class="${rs.got.includes(x.id)?'ok':''}">${rs.got.includes(x.id)?'✔':'・'} ${x.t}（${x.pt}pt）</div>`).join('')}</div>`;})()}
   <div class="row"><button class="btn" onclick="toggleBGM(this)">BGM：${BGM.on?'オン':'オフ'}</button><button class="btn" onclick="toggleSound();this.textContent='声・効果音：'+(SND.on?'オン':'オフ')">声・効果音：${SND.on?'オン':'オフ'}</button></div>
-  <p class="note">v2.0 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
+  <p class="note">v2.1 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
 }
 function evoLine(){
   const sp=SPECIALS[0],ev=sp.req.map(t=>Object.keys(EVO).find(k=>EVO[k].tag===t)),b=sp.base||'draco';
@@ -95,13 +95,13 @@ function showHelp(){
   const sec=(t,items,c)=>`<section class="hsec"${c?` style="--c:${c}"`:''}><h3>${t}</h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;
   render(`<div class="panel help hpad"><h2>遊び方</h2>
   ${sec('1. 遊び方の流れ',['基本生物を選び、<b>5回進化</b>させる（1回 約4分）','途中で2回の実戦テスト、最後に<b>最終試験</b>','育てた生物は図鑑に入り、お世話・交配・対戦に使える'])}
-  ${sec('2. 物語：日ノ本しんか録',['日ノ本の土地神「<b>主</b>」は、人に忘れられて眠りについた','その力のかけらが「しんか生物」。人と心を通わせ、進化して初めて<b>神に還る</b>','タイトルの「<b>ストーリー</b>」で各地方の「荒ぶる主」を鎮めよう。<b>神格化した子で勝つと、その地方の主</b>になる','8地方を鎮めると、終章「高天原」が開く'],'#fbbf24')}
+  ${sec('2. 物語：しんか録',['日ノ本の土地神「<b>主</b>」は、人に忘れられて眠りについた','その力のかけらが「しんか生物」。人と心を通わせ、進化して初めて<b>神に還る</b>','タイトルの「<b>ストーリー</b>」で各地方の「荒ぶる主」を鎮めよう。<b>神格化した子で勝つと、その地方の主</b>になる','8地方を鎮めると終章「高天原」、その先に第二部「世界編」と第三部「宇宙編」が続く。章をクリアすると限定の進化や限定キャラがもらえる'],'#fbbf24')}
   ${sec('3. 属性と相性',['1回目の進化で<b>属性</b>が決まる：炎・水・植物・土（まれに<b>宇宙・光・闇</b>。宇宙は最終試験に3連続合格中だと出やすい）','2回目からは速さ・耐性・飛行などの<b>特性</b>を足していく','相性有利で与えるダメージ1.25倍：炎→植物、植物→水・土、水→炎・土、土→炎','<b>宇宙</b>は能力も高く、どの属性にも1.35倍。<b>光と闇</b>は互いに1.4倍、他の属性にも1.2倍','光は負けなしで、闇は負けた直後に出やすい。たまに<b>2つ目の属性</b>を宿せる','特性の組み合わせで<b>ボーナス</b>（例：翼＋速さ＝疾風）。進化の画面で「特性を指名」すると、欲しい特性を確実に取れる（1回の育成で1回無料、以降30pt）','進化の画面に<b>次の相手</b>（属性・特性・相性）が表示される。相性を見て育てよう','<b>実戦テストは勝たないと次の進化へ進めない</b>。同じ相手に3回まで挑めて、3回負けると研究失敗（育てた子は図鑑に残る）'],'#818cf8')}
-  ${sec('4. 強くするコツ',['緑の「<b>有利</b>」と「<b>ふるさと</b>」を選ぶと最大+28%','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
+  ${sec('4. 強くするコツ',['最終試験の環境で<b>有利</b>な性質と、<b>ふるさと</b>の種族を選ぶと、その環境で最大+28%','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
   ${sec('5. 覚醒・神格化・超・神化',['格上の相手にピンチになると<b>覚醒</b>することがある','特殊進化した子で、最終試験をHP60%以上で合格→<b>神格化</b>','神が覚醒して勝つと<b>超・神化</b>'],'#a78bfa')}
   ${sec('6. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','ランキングの「<b>挑戦</b>」で相手と環境を選び、<b>手動（コマンド）かオート</b>で戦える。勝敗がその相手との成績に上書きされる（1日5回まで）','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
-  ${sec('7. 交配とハーフ',['図鑑の「<b>交配</b>」で2体を選ぶと子が生まれる（1日1回、研究所で増やせる）','<b>強い親どうし</b>ほど、強い子・突然変異・生まれつきなつく子が出やすい','<b>別の種族どうし</b>なら35%で<b>ハーフ</b>誕生（全10種）。両親の能力を少しずつ受け継ぐ','神格化した親どうしだと、まれに最初から神の子が生まれる','<b>ハーフどうし</b>の交配で、ごくまれに<b>幻の種族</b>（麒麟・鳳凰・蛟）が生まれる'],'#f9a8d4')}
-  ${sec('8. 研究所（ポイントの使い道）',['タイトルの「<b>研究所</b>」で研究ポイントを使う。<b>使っても研究ランクは下がらない</b>','<b>設備</b>：交配回数・選び直し・なつき・挑戦回数などがずっと強化される','<b>コレクション</b>：目標を達成して「受け取る」と、ポイントと称号がもらえる','<b>着せ替え・背景</b>：色違いや画面の背景を買える'],'#a78bfa')}
+  ${sec('7. 交配とハーフ',['図鑑の「<b>交配</b>」で2体を選ぶと子が生まれる（1日1回、研究所で増やせる）','<b>強い親どうし</b>ほど、強い子・突然変異・生まれつき愛着度が高い子が出やすい','<b>別の種族どうし</b>なら35%で<b>ハーフ</b>誕生（全10種）。両親の能力を少しずつ受け継ぐ','神格化した親どうしだと、まれに最初から神の子が生まれる','<b>ハーフどうし</b>の交配で、ごくまれに<b>幻の種族</b>（麒麟・鳳凰・蛟）が生まれる'],'#f9a8d4')}
+  ${sec('8. 研究所（ポイントの使い道）',['タイトルの「<b>研究所</b>」で研究ポイントを使う。<b>使っても研究ランクは下がらない</b>','<b>設備</b>：交配回数・選び直し・愛着度・挑戦回数などがずっと強化される','<b>コレクション</b>：目標を達成して「受け取る」と、ポイントと称号がもらえる','<b>着せ替え・背景</b>：色違いや画面の背景を買える'],'#a78bfa')}
   ${sec('9. スマホで遊ぶ準備',['iPhone（Safari）：共有ボタン→「<b>ホーム画面に追加</b>」','Android（Chrome）：右上の︙→「<b>ホーム画面に追加</b>」','以後は<b>いつもホーム画面のアイコン</b>から遊ぶ（入口ごとに記録が別になるため）'])}
   ${sec('10. データの引っ越し（大切）',['記録は<b>この端末のブラウザだけ</b>に保存される','機種変更・ブラウザ変更・履歴削除の<b>前に</b>、必ず引っ越しコードを作って保管','新しい端末で、そのコードを読み込めば続きから遊べる'],'#fb923c')}
   <button class="btn move" onclick="showMove()">データの引っ越しを開く</button></div>`);
@@ -352,7 +352,7 @@ function showResult(){
     if(win){reqAdd('win');elemsOf(r.evos).forEach(e=>reqAdd('win_'+e));if(r.daily)reqAdd('dailywin');}try{if(powerOf(buildStats(r.base,r.evos,r.mut,r.god,r.bond,r.pers,r.awk))>=450)reqAdd('pow450');}catch(e){}
     if(!c.chal)lsSet('ea_streak',win?lsGet('ea_streak',0)+1:0);
     const nm=nearMiss(r.evos);
-    prog=`<div class="gain">研究点 +${gain}${newly.length?`<small>テーマ達成：${newly.map(t=>t.t).join('、')}</small>`:''}</div>
+    prog=`<div class="gain">研究ポイント +${gain}${newly.length?`<small>テーマ達成：${newly.map(t=>t.t).join('、')}</small>`:''}</div>
     ${after.lv>before.lv?`<div class="rankup">研究ランクUP！ Lv${after.lv} ${after.name}${PERKS[after.lv]?`<small>解放：${PERKS[after.lv]}</small>`:''}</div>`:''}
     ${nm.length?`<div class="near"><small>惜しい！</small>${nm.map(esc).join('<br>')}</div>`:''}`;
   }
@@ -362,7 +362,7 @@ function showResult(){
   let actions='';
   if(c.chal){actions=`<button class="btn main" onclick="copyResultLink(this)">結果リンクをコピーして送る</button>`;}
   if(r.daily){actions+=`<button class="btn main" onclick="copyDaily(this)">デイリー結果をコピー</button>`;}
-  if(!r.fromSpec){const ok=saveSpecimen();actions+=ok?`<p class="newfind">図鑑に登録した（お世話・カード・仲間との対戦に使える）</p><button class="btn" onclick="showCare(0)">この子のお世話をする</button>`:`<p class="note warn">図鑑がいっぱい（${SPEC_MAX}体）なので登録できなかった。図鑑で手放してから育成してください。</p>`;}
+  if(!r.fromSpec){const ok=saveSpecimen();actions+=ok?`<p class="newfind">図鑑に登録した（お世話・カード・仲間との対戦に使える）</p><button class="btn" onclick="showCare(0)">この子のお世話をする</button>`:`<p class="note warn">図鑑がいっぱい（${SPEC_MAX}体）なので登録できなかった。図鑑で手放してから育成してね。</p>`;}
   render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${title}</div>
   ${newNames.length?`<div class="newfind">図鑑に新登録：${newNames.map(esc).join('、')}</div>`:''}
   <div class="card r${rar}"><div class="cardh"><span class="rar r${rar}">${rar}</span>${newNames.length?'<span class="new">新発見</span>':''}</div><div class="csv">${creatureSVG(r.base,r.evos,{mut:r.mut,god:r.god,bond:r.bond,lim:r.lim,awk:r.awk,skin:r.skin,pers:r.pers})}</div><h3>${esc(name)}</h3>
@@ -405,7 +405,7 @@ function tacticTable(specs,dir){
 }
 function showTactics(tab){
   const specs=loadSpecs();tab=tab||'all';
-  if(specs.length<2){render(`<div class="panel"><h2>戦術別ランキング</h2><p class="note">生物が2体以上必要です。</p><button class="btn main" onclick="showSpecs()">図鑑へ戻る</button></div>`);return;}
+  if(specs.length<2){render(`<div class="panel"><h2>戦術別ランキング</h2><p class="note">生物が2体以上いると使える。</p><button class="btn main" onclick="showSpecs()">図鑑へ戻る</button></div>`);return;}
   const sig=specSig(specs);if(!S.tac||S.tac.sig!==sig)S.tac={sig,t:{}};
   const D=Object.keys(DIRECTIVES);
   const tabs=`<div class="ttabs">${[['all','総合'],...D.map(d=>[d,DIRECTIVES[d].name])].map(([k,n])=>`<button class="${k===tab?'on':''}" onclick="showTactics('${k}')">${n}</button>`).join('')}</div>`;
@@ -532,7 +532,7 @@ function showCard(i){
   <button class="btn main" onclick="copyChallenge(${i},this)">挑戦リンクをコピー</button><textarea id="copybox" hidden readonly></textarea>
   
   <button class="btn" onclick="showSpecs()">図鑑へ戻る</button></div>`);
-  cardPNG(sp).then(u=>{const c=$('#ci');if(c)c.innerHTML=`<img src="${u}" alt="${esc(specName(sp))}のカード">`;}).catch(()=>{const c=$('#ci');if(c)c.innerHTML='<p class="note">この端末ではカード画像を作れませんでした。</p>';});
+  cardPNG(sp).then(u=>{const c=$('#ci');if(c)c.innerHTML=`<img src="${u}" alt="${esc(specName(sp))}のカード">`;}).catch(()=>{const c=$('#ci');if(c)c.innerHTML='<p class="note">この端末ではカード画像を作れなかった。</p>';});
 }
 function copyChallenge(i,btn){if(!playerName())return askPlayer(()=>showCard(i));const sp=loadSpecs()[i];copyText(`${playerName()}の「${specName(sp)}」に勝てる？\nしんか研究所 挑戦状\n${challengeURL(sp)}`,btn);}
 function svgImg(svg,size){return new Promise((ok,ng)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ng;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ',`<svg width="${size}" height="${size}" `));});}
@@ -639,7 +639,7 @@ function askPlayer(next){
   <input id="pn" maxlength="12" value="${esc(playerName())}" placeholder="例：はなわ" style="width:100%"><button class="btn main" onclick="setPlayer()">決定</button><button class="btn" onclick="showTitle()">戻る</button></div>`);
   setTimeout(()=>{const n=$('#pn');if(n)n.focus();},50);
 }
-function setPlayer(){const v=($('#pn').value||'').trim().slice(0,12);if(!v){$('#pn').placeholder='名前を入れてください';return;}lsSet('ea_player',v);const f=S.afterName;S.afterName=null;(f||showTitle)();}
+function setPlayer(){const v=($('#pn').value||'').trim().slice(0,12);if(!v){$('#pn').placeholder='名前を入れてね';return;}lsSet('ea_player',v);const f=S.afterName;S.afterName=null;(f||showTitle)();}
 
 // ---------- god evolution ----------
 function godOverlay(r){bigReveal(r.god===2?'ultra':'god',{base:r.base,evos:r.evos,mut:r.mut,god:r.god,awk:r.awk,skin:r.skin,pers:r.pers},creatureName(r.base,r.evos,r.mut,r.god),r.god===2?'神格化と覚醒が同時に起きた！ 全能力+15%':'特殊進化での圧勝 ― 全能力+8%');}

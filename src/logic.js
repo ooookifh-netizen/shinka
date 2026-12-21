@@ -102,7 +102,7 @@ const DEFAULT_AB={k:'double',n2:2,n:'連撃'};
 
 const ENVS={
   volcano:{name:'火山',desc:'5秒ごとに熱ダメージ（最大HPの4%）',c:'#f97316'},
-  glacier:{name:'氷河',desc:'全員の速度−25%（氷耐性は無効、翼は−10%）',c:'#7dd3fc'},
+  glacier:{name:'氷河',desc:'全員の速度−25%（水の力を持つ子は減速しない。翼は−10%）',c:'#7dd3fc'},
   forest:{name:'森林',desc:'擬態の回避+15%。光は相手の擬態を半減',c:'#4ade80'},
   abyss:{name:'深海',desc:'回復量+50%、全員の命中−5%',c:'#818cf8'},
   moon:{name:'月面',limited:true,desc:'期間限定。全員の速度+10%・回避+8%',c:'#e9d5ff'},
@@ -284,7 +284,7 @@ function* simGen(A,B,env,seed,dirA,dirB,ctl){
 }
 
 // reasons from perspective of side x (0=player)
-const SUG={pierce:'再生で長期戦に持ち込むか、高速移動・翼で雷撃を避ける',heal:'毒で相手の回復を半減させる',speed:'高速移動か擬態で先手・回避を取る',dodge:'毒か発光器官で、回避を無視して削る',poison:'鋼鉄の甲羅を捨て、高火力か再生細胞で短期決戦',clone:'発光器官や雷の器官の範囲攻撃で分身ごと叩く',env:'環境に合う進化を選ぶ（火山は再生、氷河は氷耐性）',block:'雷の器官（貫通）か毒で、防御の上から削る',sp:'特殊が溜まる前に倒す高速・高火力の構成',power:'攻撃と速度のバランスを見直す'};
+const SUG={pierce:'植物の力（回復）で長期戦に持ち込むか、高速移動・翼で雷撃を避ける',heal:'闇の力（毒）で相手の回復を半減させる',speed:'高速移動か擬態で先手・回避を取る',dodge:'闇の力（毒）か光の力で、回避を無視して削る',poison:'鋼鉄の甲羅を外し、高火力か植物の力で短期決戦に持ち込む',clone:'光の力や音波器官の範囲攻撃で分身ごと叩く',env:'環境に合う進化を選ぶ（火山は植物の力、氷河は水の力）',block:'雷の器官（貫通）か闇の毒で、防御の上から削る',sp:'特殊が溜まる前に倒す高速・高火力の構成',power:'攻撃と速度のバランスを見直す'};
 const SUG_TAG={pierce:'regen',heal:'poison',speed:'speed',dodge:'poison',poison:'regen',clone:'light',env:null,block:'thunder',sp:'speed',power:'thunder'};
 function reasons(res,x,env,sx,sy){
   const X=res.st[x],Y=res.st[1-x];const out=[];
@@ -292,7 +292,7 @@ function reasons(res,x,env,sx,sy){
   if(X.healed>20&&X.healed>=0.5*Y.dealt)out.push({k:'heal',w:X.healed/(Y.dealt+1),t:'回復能力が長期戦で有効だった'});
   if(X.actions-Y.actions>=5)out.push({k:'speed',w:(X.actions-Y.actions)/10,t:'速度差によって先手を取り続けた'});
   if(X.dodges>=5)out.push({k:'dodge',w:X.dodges/8,t:'回避で攻撃を'+X.dodges+'回しのいだ'});
-  if(X.poison>0&&X.poison>=0.25*X.dealt)out.push({k:'poison',w:X.poison/X.dealt+.2,t:'毒がじわじわ効いた'});
+  if(X.poison>0&&X.poison>=0.25*X.dealt)out.push({k:'poison',w:X.poison/X.dealt+.2,t:'闇の毒がじわじわ効いた'});
   if(sx.split&&res.clones[x]>0&&res.winner===x)out.push({k:'clone',w:.6,t:'分身を相手が処理しきれなかった'});
   if(Y.env>0&&Y.env>=0.2*Y.taken)out.push({k:'env',w:Y.env/Y.taken+.2,t:'相手が'+ENVS[env].name+'の環境に体力を削られた'});
   if(X.blocked>0.5*Y.dealt&&X.blocked>30)out.push({k:'block',w:X.blocked/(Y.dealt+X.blocked),t:'防御が攻撃を受け止めた'});
