@@ -157,7 +157,7 @@ em{font-style:normal;font-size:11px;margin-left:2px}em.up{color:var(--ok)}em.dn{
 .awk-ov .kanji{position:relative;font-size:84px;font-weight:900;color:#fff;letter-spacing:.1em;text-shadow:0 0 20px #f43f5e,0 0 50px #f97316;opacity:0;animation:slam .5s .85s cubic-bezier(.2,1.6,.4,1) forwards}
 .awk-ov.godawk .kanji{font-size:64px;text-shadow:0 0 20px #fde047,0 0 50px #f59e0b}
 @keyframes slam{0%{transform:scale(3);opacity:0}100%{transform:scale(1);opacity:1}}
-.awk-ov .awsub{position:relative;font-weight:900;color:#fecdd3;opacity:0;animation:fin .4s 1.3s forwards}
+.awk-ov .awsub{position:relative;font-weight:900;color:#fecdd3;opacity:0;animation:fin .4s 1.9s forwards}
 .reveal{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;animation:shake2 .6s 2.1s}
 @keyframes shake2{20%{transform:translate(-10px,6px)}40%{transform:translate(10px,-6px)}60%{transform:translate(-6px,4px)}80%{transform:translate(4px,-2px)}}
 .reveal .pre{position:absolute;top:44%;color:#94a3b8;letter-spacing:.3em;animation:pre 1.4s forwards}@keyframes pre{0%{opacity:0}30%{opacity:1}90%{opacity:1}100%{opacity:0}}
@@ -198,12 +198,12 @@ em{font-style:normal;font-size:11px;margin-left:2px}em.up{color:var(--ok)}em.dn{
 .evo-ov .eold{animation:charge .75s forwards}@keyframes charge{0%{filter:brightness(1)}60%{transform:translateX(-3px);filter:brightness(2.5) drop-shadow(0 0 12px var(--c))}70%{transform:translateX(3px)}100%{opacity:0;filter:brightness(8);transform:scale(1.1)}}
 .evo-ov .eflash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash2 .5s .7s forwards}@keyframes flash2{0%{opacity:0}15%{opacity:.95}100%{opacity:0}}
 .evo-ov .ewave{position:absolute;top:calc(50% - 90px);width:20px;height:20px;border-radius:50%;border:4px solid var(--c);opacity:0;animation:wave .8s .75s ease-out forwards}@keyframes wave{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(30)}}
-.evo-ov .enew{opacity:0;animation:enew .6s .75s cubic-bezier(.2,1.5,.4,1) forwards}@keyframes enew{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 18px var(--c))}}
+.evo-ov .enew{opacity:0;animation:enew 1.2s .75s cubic-bezier(.2,1.3,.4,1) forwards}@keyframes enew{0%{opacity:0;transform:scale(.6);filter:brightness(0) drop-shadow(0 0 10px var(--c))}40%{opacity:1;transform:scale(1.06);filter:brightness(0) drop-shadow(0 0 22px var(--c))}62%{filter:brightness(2.6) drop-shadow(0 0 30px #fff)}100%{opacity:1;transform:scale(1);filter:brightness(1) drop-shadow(0 0 18px var(--c))}}
 .evo-ov .etxt{position:absolute;top:calc(50% + 70px);text-align:center;width:100%}
-.evo-ov .etag{font-size:14px;color:#e2e8f0;opacity:0;animation:slidein .4s 1s forwards;display:flex;gap:6px;justify-content:center;align-items:center}@keyframes slidein{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.evo-ov .etag{font-size:14px;color:#e2e8f0;opacity:0;animation:slidein .4s 1.6s forwards;display:flex;gap:6px;justify-content:center;align-items:center}@keyframes slidein{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
 .evo-ov .etxt b{display:block;font-size:32px;font-weight:900;margin-top:6px;background:linear-gradient(180deg,#fff,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px var(--c));opacity:0;animation:pop2 .45s 1.1s cubic-bezier(.2,1.8,.4,1) forwards}
-.evo-ov.sp .etxt b{font-size:40px}.evo-ov .etxt span{display:block;color:var(--c);font-weight:700;opacity:0;animation:fin .4s 1.3s forwards}
-.evo-ov .tap{position:absolute;bottom:40px;color:var(--mu);font-size:13px;opacity:0;animation:fin .3s 1.3s forwards}
+.evo-ov.sp .etxt b{font-size:40px}.evo-ov .etxt span{display:block;color:var(--c);font-weight:700;opacity:0;animation:fin .4s 1.9s forwards}
+.evo-ov .tap{position:absolute;bottom:40px;color:var(--mu);font-size:13px;opacity:0;animation:fin .3s 2s forwards}
 
 .help h3{font-size:15px;margin:14px 0 4px;color:#a5f3fc}.tips li{margin:6px 0;font-size:14px}.tips b{color:#fde68a}
 .btn.helptop{background:#13244a;border-color:#38e1ff;color:#a5f3fc;margin:0 0 6px}
@@ -283,6 +283,28 @@ body[data-bg=aurora],.bgprev[data-bg=aurora]{background:linear-gradient(160deg,#
 .elbox{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin:6px 0 10px;font-size:13px}
 .elbox small{display:block;color:var(--mu);margin-top:4px;line-height:1.5}
 .elg{display:grid;grid-template-columns:auto auto 1fr;gap:2px 8px;margin:6px 0;font-weight:700}.elg i{color:#4ade80;font-style:normal}
+.evo-ov{animation:eshake .45s .72s}
+@keyframes eshake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,4px)}}
+.evo-ov .enewb{position:absolute;top:calc(50% - 215px);right:calc(50% - 150px);background:#f43f5e;color:#fff;font-weight:900;font-size:15px;padding:4px 12px;border-radius:999px;transform:rotate(8deg);box-shadow:0 0 16px #f43f5e;opacity:0;animation:pop2 .45s 1.75s forwards;z-index:2}
+.evo-ov.rc::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg,#f43f5e,#fbbf24,#4ade80,#38bdf8,#a78bfa,#f43f5e);opacity:0;animation:rcspin 4s linear infinite,rcfade 1s 1.3s forwards;mix-blend-mode:screen}
+@keyframes rcspin{to{transform:rotate(360deg)}}@keyframes rcfade{to{opacity:.22}}
+.wrp{font-size:12px;color:var(--mu);margin-top:4px}.wrp b{font-size:14px;color:#e2e8f0}.wrp.up b{color:#4ade80}.wrp.dn b{color:#f87171}
+.rch{color:#f0abfc!important;font-weight:700}
+.treeb{display:block;margin:0 0 8px auto}
+.tree-ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.75);overflow:auto;padding:16px 10px}
+.tree-ov .panel{max-width:520px;margin:0 auto}
+.tree{display:flex;flex-direction:column;align-items:center}
+.tnode{display:flex;align-items:center;gap:8px;background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:4px 12px;min-width:200px}
+.tnode .dsv svg{width:48px}.tnode small{display:block;color:var(--mu);font-size:11px}.tnode b{font-size:14px}.tnode.cand{border-color:var(--ac)}
+.tline{color:var(--mu);font-size:12px;margin:4px 0}.tline.now{color:#fde047;font-weight:700;margin-top:10px}
+.tbrs{display:grid;gap:8px;width:100%}.tbr{display:flex;flex-direction:column;align-items:center;border-left:3px solid var(--ac);padding-left:8px}
+.tnote{color:#f0abfc;font-size:12px;margin-top:3px;text-align:center}
+.recg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+.reci{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
+.reci.ok{border-color:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 40%,transparent)}
+.reci .dsv svg{width:90px}.reci .sil svg{filter:brightness(0) drop-shadow(0 0 4px #64748b)}.reci small{color:var(--mu);font-size:11px;line-height:1.5}
+.gaiden{background:linear-gradient(135deg,rgba(251,191,36,.1),rgba(244,114,182,.1));border:1px solid #fbbf24;border-radius:12px;padding:10px 12px;margin:10px 0}
+.gaiden>b{color:#fde68a}.gaiden small{display:block;color:var(--mu);font-size:12px;margin:4px 0 6px}.gdok{margin-left:8px;color:#4ade80;font-size:12px;font-weight:700}
 </style></head><body><div id="app"></div>
 <script>
 // ===== EVOLVE ARENA : game logic (pure) =====
@@ -430,7 +452,7 @@ function buildStats(baseId,evos,mut,god,bond,pers,awk){
   s.hp+=10*evos.length;s.atk+=1*evos.length;s.def+=1*evos.length;s.reg+=0.5*evos.length;
   const seen={};evos.forEach((id,i)=>{EVO[id].fx(s,(seen[id]?0.5:1)*(i===mut?1.5:1));seen[id]=1;});
   const sp=findSpecial(evos); if(sp)sp.bonus(s);
-  s.syn=synOf(evos);s.syn.forEach(x=>x.f(s));
+  s.syn=synOf(evos);s.syn.forEach(x=>x.f(s));const rc=recipeOf(baseId,evos);if(rc){s.recipe=rc.id;s.hp*=1.06;s.atk*=1.06;s.def*=1.06;}
   const c=tagCounts(evos);
   if(c.light){s.camoEva=0;s.firstDodge=false;}
   if(s.split)s.atk*=0.7;
@@ -449,7 +471,23 @@ function buildStats(baseId,evos,mut,god,bond,pers,awk){
   return s;
 }
 function powerOf(s){return Math.round(s.hp*0.5+s.atk*6+s.def*4+s.spd*5+s.reg*4+(s.eva+s.camoEva)*150+s.pierce*60+s.poison*25+s.blind*120+(s.split?45:0)+s.crit*100+s.reflect*120+(s.sonic?20:0)+s.acc*100+(s.special?40:0)+(s.god===2?60:s.god?30:0)+(s.awk?25:0));}
+// ---- 秘伝レシピ（種族＋最初の3進化の順番で、姿が大きく変わる隠し形態） ----
+const RECIPES=[
+ {id:'guren',name:'紅蓮獅子',b:'beast',ev:['fire','claw','horn'],c:'#f97316'},
+ {id:'hyoka',name:'氷華の精',b:'puff',ev:['ice','wing','camo'],c:'#7dd3fc'},
+ {id:'shinra',name:'森羅大蛇',b:'draco',ev:['regen','sonic','horn'],c:'#4ade80'},
+ {id:'kongo',name:'金剛甲',b:'shell',ev:['crystal','armor','horn'],c:'#d6d3d1'},
+ {id:'hoshiyomi',name:'星詠み',b:'slime',ev:['eye','split','sonic'],c:'#c084fc'},
+ {id:'akatsuki',name:'暁の鳳',b:'puff',ev:['light','wing','speed'],c:'#fde047'},
+ {id:'meifu',name:'冥府の番犬',b:'beast',ev:['poison','claw','speed'],c:'#a855f7'},
+ {id:'raimei',name:'雷鳴竜',b:'draco',ev:['fire','thunder','wing'],c:'#facc15'},
+ {id:'mizukagami',name:'水鏡',b:'slime',ev:['ice','camo','split'],c:'#38bdf8'},
+ {id:'koke',name:'苔むす古亀',b:'shell',ev:['regen','armor','camo'],c:'#84cc16'},
+ {id:'sajin',name:'砂塵狼',b:'beast',ev:['crystal','speed','sonic'],c:'#fbbf24'},
+ {id:'tsukikage',name:'月影',b:'puff',ev:['poison','camo','wing'],c:'#818cf8'}];
+function recipeOf(base,evos){return evos&&evos.length>=3?RECIPES.find(r=>r.b===base&&r.ev.every((e,i)=>evos[i]===e))||null:null;}
 function creatureName(baseId,evos,mut,god){
+  const rc=recipeOf(baseId,evos);if(rc)return (god===2?'超神・':god?'神・':'')+rc.name;
   const sp=findSpecial(evos); if(sp)return (god===2?'超神・':god?'神・':'')+sp.name;
   const els=elemsOf(evos),b=BASES[baseId].name,c=tagCounts(evos),m=mut>=0?'変異':'';
   const d=els.length?null:dominantTag(evos);
@@ -812,7 +850,7 @@ function creatureSVG(baseId,evos,opts){
   <linearGradient id="${id}w" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".9"/><stop offset="1" stop-color="${TAGS.wing.c}" stop-opacity=".35"/></linearGradient>
   <linearGradient id="${id}rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbcfe8"/><stop offset=".3" stop-color="#fef08a"/><stop offset=".6" stop-color="#bbf7d0"/><stop offset="1" stop-color="#bfdbfe"/></linearGradient>
   <radialGradient id="${id}a"><stop offset="0" stop-color="${auraC}" stop-opacity=".38"/><stop offset="1" stop-color="${auraC}" stop-opacity="0"/></radialGradient>
-  </defs>${godDefs}${ultM}${godM}${limM}${aura}${awkM}${mutM}<ellipse cx="100" cy="182" rx="60" ry="8" fill="#000" opacity=".35"/>${one}${crown}${halo}</svg>`;
+  </defs>${godDefs}${ultM}${godM}${limM}${(()=>{const rc=recipeOf(baseId,evos||[]);if(!rc)return '';const st=Array.from({length:16},(_,i)=>{const a=-Math.PI/2+i*Math.PI/8,r=i%2?62:94;return (100+Math.cos(a)*r).toFixed(1)+','+(104+Math.sin(a)*r).toFixed(1);}).join(' ');return `<g class="spin" opacity=".6"><polygon points="${st}" fill="${rc.c}" fill-opacity=".14" stroke="${rc.c}" stroke-width="2.5"/><circle cx="100" cy="104" r="97" fill="none" stroke="${rc.c}" stroke-width="1.5" stroke-dasharray="2 6"/></g>`;})()}${aura}${awkM}${mutM}<ellipse cx="100" cy="182" rx="60" ry="8" fill="#000" opacity=".35"/>${one}${crown}${halo}${(()=>{const rc=recipeOf(baseId,evos||[]);return rc?`<g class="pulse"><path d="M100 6 L109 20 L100 34 L91 20Z" fill="${rc.c}" stroke="#fff" stroke-width="1.5"/><circle cx="100" cy="20" r="3" fill="#fff"/></g>`:'';})()}</svg>`;
 }
 // ---------- helpers ----------
 function chips(evos){return evos.map(id=>{const t=TAGS[EVO[id].tag];return `<span class="chip" style="--c:${t.c}">${t.n}</span>`;}).join('');}
@@ -918,7 +956,7 @@ function showTitle(){
   <div class="movebox"><b>データの引っ越し</b><small>記録はこの端末のブラウザにしか保存されていない。機種変更・ブラウザ変更・履歴の削除・URLが変わる前に、必ずここで記録を持ち出してね。</small><button class="btn move" onclick="showMove()">データの引っ越しをする</button></div>
   ${(()=>{const rs=reqState(),q=reqToday(),d=q.filter(x=>rs.got.includes(x.id)).length;return `<div class="themes" onclick="showLab('req')"><small>今日の研究所の依頼（${d}/3 受け取り済み）・タップで確認</small>${q.map(x=>`<div class="${rs.got.includes(x.id)?'ok':''}">${rs.got.includes(x.id)?'✔':'・'} ${x.t}（${x.pt}pt）</div>`).join('')}</div>`;})()}
   <div class="row"><button class="btn" onclick="toggleBGM(this)">BGM：${BGM.on?'オン':'オフ'}</button><button class="btn" onclick="toggleSound();this.textContent='声・効果音：'+(SND.on?'オン':'オフ')">声・効果音：${SND.on?'オン':'オフ'}</button></div>
-  <p class="note">v2.4 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
+  <p class="note">v2.5 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
 }
 function evoLine(){
   const sp=SPECIALS[0],ev=sp.req.map(t=>Object.keys(EVO).find(k=>EVO[k].tag===t)),b=sp.base||'draco';
@@ -1058,9 +1096,10 @@ function showEvo(){
 <span>🪨土</span><i>→</i><span>🔥炎</span></div>
 <small>ふつうの有利は<b>1.25倍</b>。まれに出る<b>🌌宇宙</b>はどの属性にも1.35倍、<b>☀光と🌑闇</b>は互いに1.4倍・ほかの属性にも1.2倍。</small>
 <small>ここで決めた属性はこのあと変わらない。最終試験の環境（土地）に合う属性を選ぶと有利。</small></div>`}
+  <button class="mini treeb" onclick="showEvoTree()">🌳 進化ツリーを見る</button>
   <div class="cands">${r.cands.map((c,i)=>{const e=EVO[c.id];const t=TAGS[e.tag];const rep=r.evos.includes(c.id);const over=loadOf([...r.evos,c.id])>LOAD_CAP;
     return `<div class="cand ${S.sel===i?'sel':''} ${c.res?'res':''} ${c.mut?'mutc':''}" style="--c:${c.mut?'#fde047':t.c}" onclick="selCand(${i})"><div class="ct"><b>${c.mut?'変異・':''}${e.name}${rep?'Ⅱ':''}</b><span class="chip" style="--c:${t.c}">${c.el?'属性:':''}${t.n}</span><span class="gain ${c.gain>=0?'':'neg'}">総合${c.gain>=0?'+':''}${c.gain}</span><span class="ld">負荷${e.load+(rep?1:0)}</span></div>
-    <div class="pm"><span class="p">＋ ${e.plus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span><span class="m">− ${e.minus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span></div>${c.el&&elemsOf(r.evos).length?`<div class="resn">レア！ 2つ目の属性「${EL_NAME[c.id]}」を宿せる</div>`:c.el&&EL_RARE.includes(c.id)?`<div class="resn">レア属性「${EL_NAME[c.id]}」の兆し</div>`:''}${(()=>{const was=synOf(r.evos).map(x=>x.id),nw=synOf([...r.evos,c.id]).filter(x=>!was.includes(x.id));return nw.map(x=>`<div class="envb">組み合わせボーナス「${x.n}」成立：${x.d}</div>`).join('');})()}${c.res?'<div class="resn">何かが共鳴している…</div>':''}${(ENV_FAV[r.boss]||[]).includes(e.tag)?`<div class="envb">最終試験の${ENVS[r.boss].name}で有利（+6%）</div>`:''}${c.mut?'<div class="resn">突然変異の兆し</div>':''}${over?'<div class="ovr">暴走進化：HPが減少する</div>':''}</div>`;}).join('')}</div>
+    <div class="pm"><span class="p">＋ ${e.plus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span><span class="m">− ${e.minus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span></div>${c.el&&elemsOf(r.evos).length?`<div class="resn">レア！ 2つ目の属性「${EL_NAME[c.id]}」を宿せる</div>`:c.el&&EL_RARE.includes(c.id)?`<div class="resn">レア属性「${EL_NAME[c.id]}」の兆し</div>`:''}${(()=>{const was=synOf(r.evos).map(x=>x.id),nw=synOf([...r.evos,c.id]).filter(x=>!was.includes(x.id));return nw.map(x=>`<div class="envb">組み合わせボーナス「${x.n}」成立：${x.d}</div>`).join('');})()}${c.res?'<div class="resn">何かが共鳴している…</div>':''}${(ENV_FAV[r.boss]||[]).includes(e.tag)?`<div class="envb">最終試験の${ENVS[r.boss].name}で有利（+6%）</div>`:''}${c.mut?'<div class="resn">突然変異の兆し</div>':''}${(()=>{const w0=candWR(r,null),w1=candWR(r,c.id);return w0==null?'':`<div class="wrp ${w1>w0?'up':w1<w0?'dn':''}">次の相手への勝率 ${w0}% → <b>${w1}%</b></div>`;})()}${(()=>{const h=recStep(r.base,r.evos,c.id);return h?`<div class="envb rch">${h}</div>`:'';})()}${over?'<div class="ovr">暴走進化：HPが減少する</div>':''}</div>`;}).join('')}</div>
   ${(()=>{const U=upcoming(r);if(!U)return '';const o=U.opp,ob=withHome(buildStats(o.base,o.evos,o.mut,o.god,o.bond,o.pers,o.awk),o),oe=elemsOf(o.evos),me=elemsOf(nE);
     const adv=elemMult(me,oe),dis=elemMult(oe,me);
     return `<div class="nextopp"><b>次の相手（${STEPS[U.i]==='boss'?'最終試験':'実戦テスト'}・${ENVS[U.env].name}）</b><div class="no-row"><div class="dsv">${creatureSVG(o.base,o.evos,{cls:'flip',god:o.god})}</div><div><span>${esc(o.name||creatureName(o.base,o.evos,o.mut,o.god))}</span><small>属性：${oe.map(e=>EL_NAME[e]).join('・')||'なし'}／戦闘力${powerOf(ob)}</small><div class="chips">${chips(o.evos)}</div><small class="${adv>1?'good':dis>1?'bad':''}">${adv>1?'相性有利！（与えるダメージ×'+adv+'）':dis>1?'相性不利（受けるダメージ×'+dis+'）':'相性は五分'}</small></div></div></div>`;})()}
@@ -1068,6 +1107,20 @@ function showEvo(){
   <div class="row"><button class="btn main" ${selId?'':'disabled'} onclick="confirmEvo()">この進化にする</button></div>
   </div>`);
 }
+function candWR(r,id){const U=upcoming(r);if(!U||U.i!==r.step+1)return null;if(!r.wrc||r.wrc.i!==U.i||r.wrc.n!==r.evos.length)r.wrc={i:U.i,n:r.evos.length,v:{}};const key=id||'_';if(r.wrc.v[key]!=null)return r.wrc.v[key];
+  const o=U.opp,B=withHome(buildStats(o.base,o.evos,o.mut,o.god,o.bond,o.pers,o.awk),o),A=buildStats(r.base,id?[...r.evos,id]:r.evos,r.mut);let w=0;for(let k=0;k<40;k++)if(simulate(A,B,U.env,k*97+11,'first','first').winner===0)w++;return r.wrc.v[key]=Math.round(w/40*100);}
+function recStep(base,evos,id){if(evos.length>=3)return '';const got=lsGet('ea_rec',[]);for(const rc of RECIPES){if(rc.b!==base||!evos.every((e,i)=>rc.ev[i]===e)||rc.ev[evos.length]!==id)continue;const nm=got.includes(rc.id)?'「'+rc.name+'」':'？？？';return evos.length===2?`秘伝レシピ${nm}が成立する！`:`秘伝レシピ${nm}に近づく（あと${2-evos.length}つ）`;}return '';}
+function showEvoTree(){const r=S.run;if(!r)return;const rest=STEPS.slice(r.step).filter(x=>x==='evo').length;
+  const node=(ev,lab,cls)=>`<div class="tnode ${cls||''}"><div class="dsv">${creatureSVG(r.base,ev,{mut:r.mut})}</div><div><small>${lab}</small><b>${(()=>{const rc=recipeOf(r.base,ev);return rc&&!lsGet('ea_rec',[]).includes(rc.id)?'？？？':esc(creatureName(r.base,ev,r.mut));})()}</b></div></div>`;
+  let h=node([],'はじまり');r.evos.forEach((e,i)=>{h+=`<div class="tline">↓ 第${i+1}進化：${esc(EVO[e].name)}</div>`+node(r.evos.slice(0,i+1),i===r.evos.length-1?'いまの姿':'第'+(i+1)+'進化','');});
+  const br=r.cands.map(c=>{const ev=[...r.evos,c.id],sp=findSpecial(ev),sp0=findSpecial(r.evos),was=synOf(r.evos).map(x=>x.id),nw=synOf(ev).filter(x=>!was.includes(x.id)),rh=recStep(r.base,r.evos,c.id),o=[];
+    if(rh)o.push(rh);if(sp&&(!sp0||sp0.id!==sp.id))o.push('特殊進化「'+sp.name+'」');nw.forEach(x=>o.push('ボーナス「'+x.n+'」'));
+    return `<div class="tbr"><div class="tline">→ ${esc(EVO[c.id].name)}</div>${node(ev,'この候補を選ぶと','cand')}${o.length?`<small class="tnote">${o.map(esc).join('／')}</small>`:''}</div>`;}).join('');
+  const L=lsGet('ea_rec',[]),near=RECIPES.filter(rc=>rc.b===r.base&&r.evos.length<3&&r.evos.every((e,i)=>rc.ev[i]===e));
+  const ov=document.createElement('div');ov.className='tree-ov';ov.onclick=e=>{if(e.target===ov)ov.remove();};
+  ov.innerHTML=`<div class="panel"><h2>🌳 進化ツリー</h2><div class="tree">${h}<div class="tline now">▼ ここから分かれる（残りの進化 ${rest}回）</div><div class="tbrs">${br}</div></div>
+  ${near.length?`<p class="note">この種族・この順番で進むと、秘伝レシピ ${near.map(rc=>L.includes(rc.id)?'「'+rc.name+'」':'？？？').join('・')} にたどり着ける可能性がある。</p>`:''}
+  <button class="btn" onclick="this.closest('.tree-ov').remove()">閉じる</button></div>`;document.body.appendChild(ov);}
 function sortCands(r){const base=powerOf(buildStats(r.base,r.evos,r.mut));r.cands.forEach(c=>{const nm=c.mut?r.evos.length:r.mut;c.gain=powerOf(buildStats(r.base,[...r.evos,c.id],nm))-base;});r.cands.sort((a,b)=>b.gain-a.gain);}
 function selCand(i){S.sel=i;showEvo();}
 function reroll(){const r=S.run;if(!r.rerolls)return;r.rerolls--;r.cands=genCandidates(r.rng,r.evos,r.cands.length,null,{wonLast:r.wonLast,lostLast:!!r.lastLoss,noLoss:!r.lostAny,streak:lsGet('ea_streak',0),env:r.boss,land:landEvos(r.boss)});sortCands(r);S.sel=-1;showEvo();}
@@ -1081,20 +1134,22 @@ function doNominate(id){const r=S.run;const free=(r.noms==null?1:r.noms)>0;if(!f
 function confirmEvo(){
   const r=S.run;const cand=r.cands[S.sel];const id=cand.id;const before=r.evos.slice();const mB=r.mut;const spB=findSpecial(before);
   if(cand.mut)r.mut=r.evos.length;
-  r.evos.push(id);const spA=findSpecial(r.evos);const newSp=spA&&(!spB||spA.id!==spB.id)?spA:null;
+  r.evos.push(id);const spA=findSpecial(r.evos);const newSp=spA&&(!spB||spA.id!==spB.id)?spA:null;const rcA=recipeOf(r.base,r.evos),newRc=rcA&&!recipeOf(r.base,before)?rcA:null;
+  if(newRc){const L=lsGet('ea_rec',[]);if(!L.includes(newRc.id)){L.push(newRc.id);lsSet('ea_rec',L);}}
+  const fnm=newRc?newRc.name:newSp?newSp.name:creatureName(r.base,r.evos,r.mut),seenF=lsGet('ea_seenf',[]),isNew=!seenF.includes(fnm);if(isNew){seenF.push(fnm);lsSet('ea_seenf',seenF);}
   const e=EVO[id];const t=TAGS[e.tag];
-  const col=newSp?TAGS[newSp.req[0]].c:cand.mut?'#fde047':t.c;
-  const ov=document.createElement('div');ov.className='evo-ov'+(newSp?' sp':'');ov.style.setProperty('--c',col);
+  const col=newRc?newRc.c:newSp?TAGS[newSp.req[0]].c:cand.mut?'#fde047':t.c;
+  const ov=document.createElement('div');ov.className='evo-ov'+(newSp||newRc?' sp':'')+(newRc?' rc':'');ov.style.setProperty('--c',col);
   const runes='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
   const parts=Array.from({length:24},(_,k)=>`<i style="--a:${k*15}deg;--d:${110+(k%3)*30}px;animation-delay:${(k%6)*.05}s"></i>`).join('');
   ov.innerHTML=`<div class="ecircle"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="${col}" stroke-width="2"/><circle cx="100" cy="100" r="78" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="3 5"/>${[...runes].slice(0,16).map((ch,k)=>{const a=k*22.5*Math.PI/180;return `<text x="${100+Math.cos(a)*85}" y="${104+Math.sin(a)*85}" fill="${col}" font-size="11" text-anchor="middle">${ch}</text>`;}).join('')}<path d="M100 22 L168 140 L32 140Z M100 178 L32 60 L168 60Z" fill="none" stroke="${col}" stroke-width="1.2" opacity=".7"/></svg></div>
   <div class="eparts">${parts}</div><div class="eold">${creatureSVG(r.base,before,{mut:mB})}</div><div class="eflash"></div><div class="ewave"></div><div class="enew">${creatureSVG(r.base,r.evos,{mut:r.mut})}</div>
-  <div class="etxt"><div class="etag"><span class="chip" style="--c:${t.c}">${t.n}</span>${newSp?'特殊進化':cand.mut?'突然変異':'進化'} ― ${e.name}</div><b>${newSp?newSp.name:creatureName(r.base,r.evos,r.mut)}</b>${newSp?`<span>特殊能力「${newSp.ab.n}」を獲得</span>`:''}</div><div class="tap">タップで続ける</div>`;
+  ${isNew?'<div class="enewb">新発見！</div>':''}<div class="etxt"><div class="etag"><span class="chip" style="--c:${t.c}">${t.n}</span>${newRc?'秘伝レシピ発見！':newSp?'特殊進化':cand.mut?'突然変異':'進化'} ― ${e.name}</div><b>${fnm}</b>${newRc?'<span>姿が大きく変わった！ HP・攻撃・防御+6%</span>':newSp?`<span>特殊能力「${newSp.ab.n}」を獲得</span>`:isNew?'<span>初めて見る姿だ</span>':''}</div><div class="tap">タップで続ける</div>`;
   document.body.appendChild(ov);
-  beep(180,.5,'sine',.05,true);setTimeout(()=>chime(newSp?[523,659,784,1047,1319]:[523,784,1047],70,.045),700);
+  beep(180,.5,'sine',.05,true);setTimeout(()=>chime(newRc?[523,659,784,1047,1319,1568,2093]:newSp?[523,659,784,1047,1319]:[523,784,1047],70,.045),1100);
   try{navigator.vibrate&&navigator.vibrate(newSp?[30,40,30,40,120]:[20,30,60]);}catch(_){}
   let done=false;const go=()=>{if(done)return;done=true;ov.remove();r.step++;r.wonLast=false;nextStep();};
-  setTimeout(()=>ov.onclick=go,1300);
+  setTimeout(()=>ov.onclick=go,2000);
 }
 
 // ---------- battle setup ----------
@@ -1442,7 +1497,7 @@ function showReplayResult(win,wb){
   <button class="btn main" onclick="newRun()">自分も育ててみる</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
 }
 // ---------- データの引っ越し（端末やURLが変わっても記録を持ち運ぶ） ----------
-const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed','ea_spent','ea_lab','ea_shop','ea_bg','ea_coll','ea_hyb','ea_cnt','ea_breedn','ea_story','ea_phm','ea_login','ea_req','ea_unl'];
+const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed','ea_spent','ea_lab','ea_shop','ea_bg','ea_coll','ea_hyb','ea_cnt','ea_breedn','ea_story','ea_phm','ea_login','ea_req','ea_unl','ea_rec','ea_rh','ea_seenf'];
 async function makeMoveCode(){const o={};MOVE_KEYS.forEach(k=>{const v=lsGet(k,undefined);if(v!==undefined)o[k]=v;});
   let bytes=new TextEncoder().encode(JSON.stringify(o)),tag='0';if(window.CompressionStream){try{bytes=await zip(bytes,'c');tag='1';}catch(e){}}
   return 'SHINKA'+tag+'-'+b62enc(bytes);}
@@ -1933,6 +1988,7 @@ const LAB=[
   {id:'care',n:'飼育室',d:'お世話で上がる愛着度が+50%',cost:[100,300]},
   {id:'arena',n:'訓練場',d:'同じ相手への手動挑戦が1日+1回',cost:[120,350]}];
 function labLv(id){return (lsGet('ea_lab',{})[id])||0;}
+function buyRecHint(id){const H=lsGet('ea_rh',{}),lv=H[id]||0,c=[60,120][lv];if(c==null)return;if(!spend(c))return toast('研究ポイントが足りない',`あと${c-pts()}ポイント`);H[id]=lv+1;lsSet('ea_rh',H);showLab('rec');}
 function buyLab(id){const L=LAB.find(x=>x.id===id),lv=labLv(id);if(!L||lv>=L.cost.length)return;if(!spend(L.cost[lv]))return toast('研究ポイントが足りない',`あと${L.cost[lv]-pts()}ポイント`);
   const o=lsGet('ea_lab',{});o[id]=lv+1;lsSet('ea_lab',o);toast(L.n+' Lv'+(lv+1),L.d);showLab('lab');}
 const SHOP_SKINS=[{id:'ocean',n:'海色',body:'#38bdf8',p:120},{id:'sakura',n:'桜色',body:'#fda4af',p:120},{id:'mint',n:'ミント',body:'#86efac',p:120},{id:'flame',n:'炎色',body:'#fb923c',p:150},{id:'shadow',n:'影色',body:'#475569',p:180},{id:'amethyst',n:'紫水晶',body:'#c4b5fd',p:200,glow:true}];
@@ -1957,11 +2013,13 @@ function claimColl(id){const c=COLL.find(x=>x.id===id),got=lsGet('ea_coll',[]);i
   toast('コレクション達成！',`研究ポイント+${c.pt}${c.title?'・称号「'+c.title+'」':''}`);showLab('coll');}
 function showLab(tab){
   tab=tab||'req';const P=pts(),got=lsGet('ea_coll',[]),own=owned(),bg=lsGet('ea_bg','');
-  const tabs=[['req','依頼'+(reqReady().length?`（${reqReady().length}）`:'')],['lab','設備'],['coll','コレクション'+(collReady().length?`（${collReady().length}）`:'')],['skin','着せ替え'],['bg','背景']];
+  const tabs=[['req','依頼'+(reqReady().length?`（${reqReady().length}）`:'')],['lab','設備'],['coll','コレクション'+(collReady().length?`（${collReady().length}）`:'')],['rec','秘伝レシピ'],['skin','着せ替え'],['bg','背景']];
   let body='';
   if(tab==='req')body=reqBody();
   if(tab==='lab')body=LAB.map(L=>{const lv=labLv(L.id),mx=L.cost.length,c=L.cost[lv];return `<div class="labc"><div><b>${L.n}</b> <span class="lv">Lv${lv}/${mx}</span><small>${L.d}</small></div>${lv<mx?`<button class="mini ${P>=c?'buy':''}" onclick="buyLab('${L.id}')">${c}pt</button>`:'<span class="lv">最大</span>'}</div>`;}).join('');
   if(tab==='coll')body=COLL.map(c=>{const v=Math.min(c.f(),c.need),ok=got.includes(c.id);return `<div class="labc ${ok?'done':''}"><div><b>${ok?'✔ ':''}${c.n}</b><small>${c.d}／報酬：${c.pt}pt${c.title?'・称号「'+c.title+'」':''}</small><div class="bar"><i style="width:${v/c.need*100}%"></i></div><small>${v}／${c.need}</small></div>${!ok&&v>=c.need?`<button class="mini buy" onclick="claimColl('${c.id}')">受け取る</button>`:''}</div>`;}).join('');
+  if(tab==='rec'){const got=lsGet('ea_rec',[]),H=lsGet('ea_rh',{});body=`<p class="note">決まった<b>種族</b>で、最初の3回の進化を<b>決まった順番</b>で選ぶと、姿が大きく変わる秘伝の形態になる（HP・攻撃・防御+6%）。研究ポイントでヒントを買える。発見 ${got.length}／${RECIPES.length}</p><div class="recg">${RECIPES.map(rc=>{const ok=got.includes(rc.id),lv=ok?3:(H[rc.id]||0),cost=[60,120][lv];
+    return `<div class="reci ${ok?'ok':''}" style="--c:${rc.c}"><div class="dsv ${ok?'':'sil'}">${creatureSVG(rc.b,rc.ev,{})}</div><b>${ok?rc.name:'？？？'}</b><small>種族：${BASES[rc.b].name}</small><small>${rc.ev.map((e,i)=>i<lv?'第'+(i+1)+'：'+EVO[e].name:'第'+(i+1)+'：？').join('<br>')}</small>${!ok&&lv<2?`<button class="mini ${P>=cost?'buy':''}" onclick="buyRecHint('${rc.id}')">ヒント ${cost}pt</button>`:''}</div>`;}).join('')}</div>`;}
   if(tab==='skin')body=`<p class="note">買った色は、図鑑の生物の「お世話」画面で着せ替えできる。</p><div class="shopg">${SHOP_SKINS.map(z=>`<div class="shopi"><div class="dsv">${creatureSVG('slime',[],{skin:z.id})}</div><b>${z.n}</b>${own.includes(z.id)?'<small>持っている</small>':`<button class="mini ${P>=z.p?'buy':''}" onclick="buyItem('${z.id}',${z.p},'skin')">${z.p}pt</button>`}</div>`).join('')}</div>`;
   if(tab==='bg')body=`<p class="note">買った背景は、ゲーム全体の背景になる。</p><div class="shopg">${BGS.map(b=>{const has=!b.p||own.includes('bg_'+b.id);return `<div class="shopi"><div class="bgprev" data-bg="${b.id}"></div><b>${b.n}</b>${has?(bg===b.id?'<small>使用中</small>':`<button class="mini" onclick="setBg('${b.id}')">使う</button>`):`<button class="mini ${P>=b.p?'buy':''}" onclick="buyItem('bg_${b.id}',${b.p},'bg')">${b.p}pt</button>`}</div>`;}).join('')}</div>`;
   render(`<div class="panel"><h2>研究所</h2><div class="ptbox">使える研究ポイント<b>${P}</b><small>使っても研究ランクは下がらない</small></div>
@@ -2069,11 +2127,50 @@ const SEND={id:'send',n:'創世の座',env:'storm',el:null,base:'draco',boss:'�
   clear:'星神は穏やかに笑った。「わたしは砕けて、たくさんの命になった。その命が人と出会い、また神になって、ここまで来てくれた」\n「創ることは、ひとりではできない。だから、わたしはお前たちに託したのだ」\n欠片から始まった旅は、こうして星の始まりへとつながった。君の研究は、これからも続いていく。',reward:{char:'send'},title:'星を継ぐ者'};
 WORLD.forEach((c,i)=>{c.part='world';c.g=1;c.bd=6;c.m=[0.47,0.47,0.89,1.3,1.13,1.76][i];});WEND.part='world';WEND.g=1;WEND.bd=8;WEND.m=0.57;
 SPACE.forEach((c,i)=>{c.part='space';c.g=1;c.bd=8;c.m=[0.91,0.92,0.79,0.56,2][i];});SEND.part='space';SEND.g=1;SEND.bd=4;SEND.m=0.39;
-const PARTS=[{id:'jp',n:'第一部　日ノ本編'},{id:'world',n:'第二部　世界編',intro:WORLD_INTRO},{id:'space',n:'第三部　宇宙編',intro:SPACE_INTRO}];
-function chapters(){return [PRO_CH,...REGIONS,TAKAMA,...WORLD,WEND,...SPACE,SEND];}
-function chLabel(ch,i){if(ch.id==='prologue')return '序章';if(ch===TAKAMA||ch===WEND||ch===SEND)return '終章';const L=chapters().filter(c=>c.part===ch.part&&c.id!=='prologue'&&c!==TAKAMA&&c!==WEND&&c!==SEND);return '第'+(L.indexOf(ch)+1)+'章';}
+const ABYSS_INTRO='星神のもとから戻ると、足もとの深くから古い鼓動が響いていた。欠片が星から降るより前から、この星の内側には「深きものたち」が眠っていたのだ。';
+const ABYSS=[
+ {id:'trench',n:'海溝',env:'abyss',el:'ice',base:'shell',boss:'万尋ノ大烏賊',intro:'光の届かない海の底の、さらに深い裂け目。大烏賊は、地上の誰にも知られずに海の底を支えてきた。',clear:'大烏賊は墨のかわりに、青く光る粒を吐いた。「見えない場所で支える者がいる。それを覚えていてくれ」'},
+ {id:'magma',n:'地殻の裂け目',env:'volcano',el:'fire',base:'beast',boss:'溶岩ノ巨獣',intro:'大地の下を流れる溶岩の川。巨獣は、星の熱を絶やさないよう、ずっと川を泳ぎ続けている。',clear:'巨獣はひと息つき、溶岩の流れが穏やかになった。「熱は奪うためでなく、命を温めるためにある」'},
+ {id:'cave',n:'白き鍾乳洞',env:'glacier',el:'crystal',base:'slime',boss:'鍾乳ノ白蛇',intro:'一滴ずつ、何万年もかけて伸びた石の柱。白蛇は、その時間を壊されることを何よりも恐れている。',clear:'白蛇は石の柱にからまり、静かに目を閉じた。「急がなくていい。一滴ずつで、ここまで来られる」'},
+ {id:'roots',n:'根の国',env:'forest',el:'regen',base:'draco',boss:'根の国ノ大樹竜',intro:'地上のすべての森は、地の底で一本の根につながっていた。大樹竜は、その根が枯れはじめたことに苦しんでいる。',clear:'根に光が戻り、地上の森がいっせいにざわめいた。「上と下は、見えないところでつながっている」',reward:{char:'roots'}},
+ {id:'core',n:'星の核',env:'storm',el:'eye',base:'puff',boss:'星核ノ守り火',intro:'星の中心で、小さな火が燃えている。それは、星神が砕けたときに最初に落ちた欠片だった。',clear:'守り火は君の生物にそっと触れた。「わたしは最初の欠片。お前たちは、最後でも最新の欠片だ」'}];
+const AEND={id:'aend',n:'深淵の座',env:'abyss',el:null,base:'shell',boss:'原初ノ海神',evos:['ice','poison','armor','regen','split'],intro:'すべての深きものたちの奥で、原初の海神が目を開いた。命はもともと海から生まれた。海神はそれを、誰よりも長く見てきた。',
+  clear:'海神は大きな波をひとつ起こし、それは静かな凪に変わった。「欠片も、星も、我らも、時の流れの中にいる。その果てを見たければ、行くがいい」',reward:{char:'aend'},title:'深淵を照らす者'};
+const TIME_INTRO='海神の言葉に導かれ、君たちは過去と未来が交わる場所へ向かう。そこでは、星の始まりから終わりまでのすべての時間が、同じ場所に流れていた。';
+const TIME=[
+ {id:'kodai',n:'太古の大地',env:'forest',el:'regen',base:'draco',boss:'原始ノ大竜',intro:'まだ人がいなかった時代。大竜は、自分たちの時代がいつか終わることを知りながら、森を歩いている。',clear:'大竜は空を見上げた。「終わることは怖くない。次の命に場所をゆずるだけだ」'},
+ {id:'hyogaki',n:'氷河期',env:'glacier',el:'ice',base:'beast',boss:'氷河期ノ大牙獣',intro:'星全体が氷に覆われた時代。大牙獣は、寒さの中で仲間と身を寄せ合うことで生き延びてきた。',clear:'大牙獣は牙をおさめ、君の生物の隣に座った。「ひとりなら凍える。並べば、少しだけ暖かい」'},
+ {id:'mirai',n:'未来の都',env:'storm',el:'light',base:'slime',boss:'光都ノ守護神',intro:'光の塔が並ぶ遠い未来。守護神は、人と生物がまた離ればなれになることを恐れ、都を閉ざしている。',clear:'都の門が開いた。「未来は決まっていない。今日、君たちが並んで歩いたことが、明日をつくる」',reward:{char:'mirai'}},
+ {id:'shuen',n:'星の終わり',env:'volcano',el:'fire',base:'puff',boss:'終焉ノ赤色巨星',intro:'はるか未来、太陽は大きくふくらみ、赤く燃え尽きようとしている。赤色巨星は、最後の光を誰に託すか迷っている。',clear:'赤い光は小さな種火になり、君の生物の胸に宿った。「終わりは、次の始まりの火種になる」'},
+ {id:'hazama',n:'時の狭間',env:'abyss',el:'poison',base:'shell',boss:'刻喰ライ',intro:'過去でも未来でもない、時間の隙間。刻喰ライは、忘れられた時間を食べ続け、大きくなりすぎてしまった。',clear:'刻喰ライは、食べた時間を少しずつ返していった。「忘れられた時間にも、誰かの大切な一日があった」'}];
+const TEND={id:'tend',n:'時の座',env:'storm',el:null,base:'puff',boss:'時ノ大神',evos:['eye','light','poison','sonic','speed'],intro:'すべての時間を見渡す座に、時ノ大神がいた。星神が砕けた日も、君が最初の欠片を鎮めた日も、大神はここから見ていた。',
+  clear:'大神は砂時計をひっくり返した。「始まりも終わりも、ひとつの輪の中にある。君の研究も、その輪の一部だ」\n「さあ、戻りなさい。君の研究所には、まだ出会っていない命が待っている」\n星の内側から時の果てまで続いた旅は、こうして輪になって、研究所へ帰ってきた。',reward:{char:'tend'},title:'時を結ぶ者'};
+ABYSS.forEach((c,i)=>{c.part='abyss';c.g=1;c.bd=8;c.m=[1.61,1.41,1.52,1.54,0.54][i];});AEND.part='abyss';AEND.g=1;AEND.bd=8;AEND.m=1.64;
+TIME.forEach((c,i)=>{c.part='time';c.g=1;c.bd=8;c.m=[1.95,0.75,1.27,2.31,2.15][i];});TEND.part='time';TEND.g=1;TEND.bd=8;TEND.m=0.99;
+Object.assign(GIFTS,{roots:{base:'draco',evos:['regen','kodama','yatsukubi','armor','horn'],god:1,name:'根の国の若竜',env:'forest'},
+  aend:{base:'shell',evos:['ice','sango','wa','armor','regen'],god:1,name:'深淵の仔',env:'abyss'},
+  mirai:{base:'slime',evos:['light','taiyo','thunder','split','speed'],god:1,name:'光都の子',env:'storm'},
+  tend:{base:'puff',evos:['eye','light','gekko','sonic','speed'],god:1,name:'時の御子',env:'storm'},
+  gaiden:{base:'slime',evos:['light','mamoribi','kodama','ryuhyo','raiun'],god:1,name:'八百万の子',env:'forest'}});
+const PARTS=[{id:'jp',n:'第一部　日ノ本編'},{id:'world',n:'第二部　世界編',intro:WORLD_INTRO},{id:'space',n:'第三部　宇宙編',intro:SPACE_INTRO},{id:'abyss',n:'第四部　深淵編',intro:ABYSS_INTRO},{id:'time',n:'第五部　時の果て編',intro:TIME_INTRO}];
+// ---- 外伝（鎮めた主たちのその後。強くなった主と再戦） ----
+const GAIDEN={
+ hokkaido:{i:'流氷の季節、大鯨がまた海の上に現れた。「あれから、北の海はにぎやかになった。だが、わしも少し強くなりすぎてな。相手をしてくれ」',c:'大鯨は満足そうに潮を吹いた。「次の冬も、流氷と一緒に待っている」'},
+ tohoku:{i:'森翁が、山のふもとまで下りてきた。「人がまた森を歩くようになった。うれしくて、つい力があふれてしまう」',c:'森翁は君の生物の頭に、木の実をひとつ乗せた。「実りは、分け合うと増えるのだよ」'},
+ kanto:{i:'都会の空に、雷皇の稲光が走った。「忙しい人々は、空を見上げる暇もない。ならば、目を引くまで光るだけだ」',c:'雷皇は笑い、雷を小さな光に変えて街に散らした。「たまには空を見ろ。そう伝えてくれ」'},
+ chubu:{i:'霊峰の岩竜が、山頂から君を呼んだ。「登る者が増えて、山がにぎやかだ。だが、山の厳しさも忘れてほしくない」',c:'岩竜は雲の上で翼を広げた。「敬う心があれば、山はいつでも迎えてくれる」'},
+ kinki:{i:'八咫光が、古い道の上で羽を休めていた。「道に迷う者を導くのが役目だが、迷うことも旅のうちだ。試させてもらおう」',c:'八咫光は三本の足で道を指した。「迷ったら、また来い。何度でも道を照らそう」'},
+ chugoku:{i:'夜大蛇の八つの首が、そろって君を見た。「縁を結ぶ神々が集まる季節だ。お前との縁が本物か、確かめたい」',c:'八つの首が、順番にうなずいた。「よい縁だ。切れぬよう、大事にしろ」'},
+ shikoku:{i:'清流の翠亀が、川の真ん中に浮かんでいた。「川はきれいになった。だが、きれいさを保つほうが難しい」',c:'翠亀は甲羅に君の生物を乗せ、ゆっくり川を下った。「急がず、止まらず。それが流れだ」'},
+ kyushu:{i:'炎獅子のたてがみが、南の島々まで照らしている。「火山は眠らない。わしもだ。もう一度、全力で来い」',c:'炎獅子は空に向かって吠え、噴煙が虹色に光った。「熱い心は、南の海よりも遠くまで届く」'}};
+const GD_M={hokkaido:1.14,tohoku:1.45,kanto:1,chubu:0.93,kinki:0.8,chugoku:1.74,shikoku:1.09,kyushu:1.41};
+function gdState(){const st=storyState();return st.gd||[];}
+function ENDS(){return [TAKAMA,WEND,SEND,AEND,TEND];}
+function chapters(){return [PRO_CH,...REGIONS,TAKAMA,...WORLD,WEND,...SPACE,SEND,...ABYSS,AEND,...TIME,TEND];}
+function chLabel(ch,i){if(ch.id==='prologue')return '序章';if(ENDS().includes(ch))return '終章';const L=chapters().filter(c=>c.part===ch.part&&c.id!=='prologue'&&!ENDS().includes(c));return '第'+(L.indexOf(ch)+1)+'章';}
 function chapterOpen(i){const st=storyState(),C=chapters();return i===0||st.c.includes(C[i].id)||st.c.includes(C[i-1].id);}
-function storyBoss(ch,i){const tr=['armor','claw','horn','speed','wing','thunder','sonic'];const rg=mulberry32(hashStr(ch.id));
+function storyBoss(ch,i){const o=storyBoss0(ch,i);if(S.gd&&ch.region){o.god=1;o.bond=(ch.bd||0)+3;o.name='真・'+ch.boss;}return o;}
+function storyBoss0(ch,i){const tr=['armor','claw','horn','speed','wing','thunder','sonic'];const rg=mulberry32(hashStr(ch.id));
   const evos=ch.evos||[ch.el,...Array.from({length:4},()=>tr[Math.floor(rg()*tr.length)])];
   return {base:ch.base,evos,mut:-1,god:ch.g||0,bond:ch.bd||0,pers:0,dir:'endure',env:ch.env==='moon'?'storm':ch.env,name:(ch.part==='jp'&&ch.region?'荒ぶる':'')+ch.boss};}
 function rewardText(ch){const r=ch.reward||{},o=[];if(r.evo)o.push('限定の進化「'+EVO[r.evo].name+'」');if(r.char)o.push('限定キャラ「'+GIFTS[r.char].name+'」');return o.join('・');}
@@ -2091,16 +2188,17 @@ function showChapter(i){
   <div class="csv sm">${creatureSVG(b.base,b.evos,{god:b.god,cls:'flip',mood:'angry'})}</div><p class="note" style="text-align:center"><b>${esc(b.name)}</b>（属性：${elemsOf(b.evos).map(e=>EL_NAME[e]).join('・')||'なし'}）</p>
   <p class="story-t">${esc(ch.intro).replace(/\n/g,'<br>')}</p>${done?`<details class="fold"><summary>鎮めたあとの物語</summary><p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p></details>`:''}
   ${rw?`<p class="env-note" style="--c:#fbbf24">${done?'獲得済み':'初めて勝つと'}：${rw}</p>`:''}
+  ${ch.region&&done&&GAIDEN[ch.id]?`<div class="gaiden"><b>外伝　${esc(ch.n)}の主のその後</b>${gdState().includes(ch.id)?'<span class="gdok">✔ 外伝クリア</span>':''}<p class="story-t">${esc(GAIDEN[ch.id].i)}</p><small>強くなった「真・${esc(ch.boss)}」と再戦。初めて勝つと研究ポイント+120・称号「${esc(ch.n)}の友」。8地方すべての外伝で限定キャラ「八百万の子」</small><button class="btn" onclick="storyPick(${i},true)">外伝に挑む</button></div>`:''}
   ${ch.region?'<p class="note">神格化した生物で勝つと、その子がこの地方の新しい「主」として祀られる。</p>':''}
-  <button class="btn main" onclick="storyPick(${i})">${done?'もう一度挑む':'挑む'}</button><button class="btn" onclick="showStory()">章の一覧へ</button></div>`);
+  <button class="btn main" onclick="storyPick(${i},false)">${done?'もう一度挑む':'挑む'}</button><button class="btn" onclick="showStory()">章の一覧へ</button></div>`);
 }
-function storyPick(i){S.pick={sort:true,title:'挑む生物を選ぶ（強い順）',label:'この子で挑む',back:()=>showChapter(i),fn:k=>{S.pick=null;storyMode(i,k);}};showZukan('mine');}
+function storyPick(i,gd){S.gd=!!gd;S.pick={sort:true,title:'挑む生物を選ぶ（強い順）',label:'この子で挑む',back:()=>showChapter(i),fn:k=>{S.pick=null;storyMode(i,k);}};showZukan('mine');}
 function storyMode(i,k){const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);
   render(`<div class="panel"><h2>${esc(specName(sp))}で挑む</h2><p class="note">相手：${esc(storyBoss(ch,i).name)}</p>
   <button class="btn main" onclick="storyFight(${i},${k},true)">手動（コマンド）で戦う<small style="display:block;font-size:12px;font-weight:400">攻撃・防御・必殺技と作戦を自分で選ぶ。途中でオートやスキップもできる</small></button>
   <button class="btn" onclick="storyFight(${i},${k},false)">オートで戦う</button><button class="btn" onclick="showChapter(${i})">やめる</button></div>`);}
 function storyFight(i,k,manual){
-  sndInit();const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);const b=storyBoss(ch,i),seed=(Math.random()*4294967296)>>>0,mult=ch.m||1;
+  sndInit();const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);const b=storyBoss(ch,i),seed=(Math.random()*4294967296)>>>0,mult=S.gd&&ch.region?GD_M[ch.id]:(ch.m||1);
   if(manual){const A=withHome(buildStats(sp.base,sp.evos,sp.mut,sp.god,sp.bond,sp.pers,sp.awk),sp),B=withHome(buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk),b);B.hp=Math.round(B.hp*mult);B.atk*=1+(mult-1)/2;
     mbBegin(Object.assign({},sp,{dir:sp.dir||'first'}),b,A,B,b.env,true,specName(sp),b.name,{onEnd:()=>{const M=S.mb;if(M.ended)return;M.ended=true;storyEnd(i,k,M.res.winner===0);}});return;}
   S.run={seed,rng:mulberry32(seed),base:sp.base,evos:sp.evos.slice(),mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers,skin:sp.skin,lim:sp.lim,step:STEPS.length-1,rerolls:0,log:[],replay:true,myName:specName(sp)};
@@ -2111,8 +2209,10 @@ function giveGift(id){const G=GIFTS[id];const a=lsGet('ea_spec',[]);const k='gif
   a.unshift({k,base:G.base,evos:G.evos.slice(),mut:-1,env:G.env,dir:'first',custom:G.name,fav:true,win:true,god:G.god,awk:false,pers:hashStr(k)%6,aff:BOND_T[2],gift:true,date:todayStr(),diary:[{d:todayStr(),t:'ストーリーの報酬として研究所にやって来た'}]});lsSet('ea_spec',a);return true;}
 function storyEnd(i,k,win){
   const ch=chapters()[i],st=storyState(),sp=loadSpecs()[k],first=win&&!st.c.includes(ch.id);let extra='';
+  if(S.gd&&ch.region){S.gd=false;let ex='';if(win){reqAdd('story');if(!(st.gd||[]).includes(ch.id)){st.gd=(st.gd||[]).concat(ch.id);lsSet('ea_story',st);lsSet('ea_xp',xp()+120);ex+='研究ポイント+120。';const tl=lsGet('ea_titles',[]),t=ch.n+'の友';if(!tl.includes(t)){tl.push(t);lsSet('ea_titles',tl);}ex+=`称号「${t}」。`;if(st.gd.length>=8&&giveGift('gaiden'))ex+='8地方の外伝をすべてクリア！ 限定キャラ「八百万の子」が研究所に来た。';}}
+    return render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'外伝クリア！':'押し返された…'}</div>${win?`<p class="story-t">${esc(GAIDEN[ch.id].c)}</p>${ex?`<p class="env-note" style="--c:#fbbf24">${esc(ex)}</p>`:''}`:'<p class="note">外伝の主は本編より強い。育てた生物を鍛えて、もう一度挑もう。</p>'}<button class="btn main" onclick="showChapter(${i})">章へ戻る</button><button class="btn" onclick="showStory()">章の一覧へ</button></div>`);}
   if(win)reqAdd('story');
-  if(win){if(first){st.c.push(ch.id);const pt=ch.part==='jp'?(ch===TAKAMA?300:100):ch.part==='world'?150:200;lsSet('ea_xp',xp()+pt);extra+=`研究ポイント+${pt}。`;
+  if(win){if(first){st.c.push(ch.id);const pt=ch.part==='jp'?(ch===TAKAMA?300:100):ch.part==='world'?150:ch.part==='space'?200:ch.part==='abyss'?250:300;lsSet('ea_xp',xp()+pt);extra+=`研究ポイント+${pt}。`;
       const tl=lsGet('ea_titles',[]);const t=ch.title||(ch.id==='prologue'?'見習いの鎮め手':ch.n+'を鎮めし者');if(!tl.includes(t)){tl.push(t);lsSet('ea_titles',tl);}extra+=`称号「${t}」。`;
       const r=ch.reward||{};if(r.evo){const u=lsGet('ea_unl',[]);if(!u.includes(r.evo)){u.push(r.evo);lsSet('ea_unl',u);}extra+=`限定の進化「${EVO[r.evo].name}」が研究で選べるようになった。`;}
       if(r.char&&giveGift(r.char))extra+=`限定キャラ「${GIFTS[r.char].name}」が研究所に来た。`;}

@@ -77,6 +77,7 @@ const LAB=[
   {id:'care',n:'飼育室',d:'お世話で上がる愛着度が+50%',cost:[100,300]},
   {id:'arena',n:'訓練場',d:'同じ相手への手動挑戦が1日+1回',cost:[120,350]}];
 function labLv(id){return (lsGet('ea_lab',{})[id])||0;}
+function buyRecHint(id){const H=lsGet('ea_rh',{}),lv=H[id]||0,c=[60,120][lv];if(c==null)return;if(!spend(c))return toast('研究ポイントが足りない',`あと${c-pts()}ポイント`);H[id]=lv+1;lsSet('ea_rh',H);showLab('rec');}
 function buyLab(id){const L=LAB.find(x=>x.id===id),lv=labLv(id);if(!L||lv>=L.cost.length)return;if(!spend(L.cost[lv]))return toast('研究ポイントが足りない',`あと${L.cost[lv]-pts()}ポイント`);
   const o=lsGet('ea_lab',{});o[id]=lv+1;lsSet('ea_lab',o);toast(L.n+' Lv'+(lv+1),L.d);showLab('lab');}
 const SHOP_SKINS=[{id:'ocean',n:'海色',body:'#38bdf8',p:120},{id:'sakura',n:'桜色',body:'#fda4af',p:120},{id:'mint',n:'ミント',body:'#86efac',p:120},{id:'flame',n:'炎色',body:'#fb923c',p:150},{id:'shadow',n:'影色',body:'#475569',p:180},{id:'amethyst',n:'紫水晶',body:'#c4b5fd',p:200,glow:true}];
@@ -101,11 +102,13 @@ function claimColl(id){const c=COLL.find(x=>x.id===id),got=lsGet('ea_coll',[]);i
   toast('コレクション達成！',`研究ポイント+${c.pt}${c.title?'・称号「'+c.title+'」':''}`);showLab('coll');}
 function showLab(tab){
   tab=tab||'req';const P=pts(),got=lsGet('ea_coll',[]),own=owned(),bg=lsGet('ea_bg','');
-  const tabs=[['req','依頼'+(reqReady().length?`（${reqReady().length}）`:'')],['lab','設備'],['coll','コレクション'+(collReady().length?`（${collReady().length}）`:'')],['skin','着せ替え'],['bg','背景']];
+  const tabs=[['req','依頼'+(reqReady().length?`（${reqReady().length}）`:'')],['lab','設備'],['coll','コレクション'+(collReady().length?`（${collReady().length}）`:'')],['rec','秘伝レシピ'],['skin','着せ替え'],['bg','背景']];
   let body='';
   if(tab==='req')body=reqBody();
   if(tab==='lab')body=LAB.map(L=>{const lv=labLv(L.id),mx=L.cost.length,c=L.cost[lv];return `<div class="labc"><div><b>${L.n}</b> <span class="lv">Lv${lv}/${mx}</span><small>${L.d}</small></div>${lv<mx?`<button class="mini ${P>=c?'buy':''}" onclick="buyLab('${L.id}')">${c}pt</button>`:'<span class="lv">最大</span>'}</div>`;}).join('');
   if(tab==='coll')body=COLL.map(c=>{const v=Math.min(c.f(),c.need),ok=got.includes(c.id);return `<div class="labc ${ok?'done':''}"><div><b>${ok?'✔ ':''}${c.n}</b><small>${c.d}／報酬：${c.pt}pt${c.title?'・称号「'+c.title+'」':''}</small><div class="bar"><i style="width:${v/c.need*100}%"></i></div><small>${v}／${c.need}</small></div>${!ok&&v>=c.need?`<button class="mini buy" onclick="claimColl('${c.id}')">受け取る</button>`:''}</div>`;}).join('');
+  if(tab==='rec'){const got=lsGet('ea_rec',[]),H=lsGet('ea_rh',{});body=`<p class="note">決まった<b>種族</b>で、最初の3回の進化を<b>決まった順番</b>で選ぶと、姿が大きく変わる秘伝の形態になる（HP・攻撃・防御+6%）。研究ポイントでヒントを買える。発見 ${got.length}／${RECIPES.length}</p><div class="recg">${RECIPES.map(rc=>{const ok=got.includes(rc.id),lv=ok?3:(H[rc.id]||0),cost=[60,120][lv];
+    return `<div class="reci ${ok?'ok':''}" style="--c:${rc.c}"><div class="dsv ${ok?'':'sil'}">${creatureSVG(rc.b,rc.ev,{})}</div><b>${ok?rc.name:'？？？'}</b><small>種族：${BASES[rc.b].name}</small><small>${rc.ev.map((e,i)=>i<lv?'第'+(i+1)+'：'+EVO[e].name:'第'+(i+1)+'：？').join('<br>')}</small>${!ok&&lv<2?`<button class="mini ${P>=cost?'buy':''}" onclick="buyRecHint('${rc.id}')">ヒント ${cost}pt</button>`:''}</div>`;}).join('')}</div>`;}
   if(tab==='skin')body=`<p class="note">買った色は、図鑑の生物の「お世話」画面で着せ替えできる。</p><div class="shopg">${SHOP_SKINS.map(z=>`<div class="shopi"><div class="dsv">${creatureSVG('slime',[],{skin:z.id})}</div><b>${z.n}</b>${own.includes(z.id)?'<small>持っている</small>':`<button class="mini ${P>=z.p?'buy':''}" onclick="buyItem('${z.id}',${z.p},'skin')">${z.p}pt</button>`}</div>`).join('')}</div>`;
   if(tab==='bg')body=`<p class="note">買った背景は、ゲーム全体の背景になる。</p><div class="shopg">${BGS.map(b=>{const has=!b.p||own.includes('bg_'+b.id);return `<div class="shopi"><div class="bgprev" data-bg="${b.id}"></div><b>${b.n}</b>${has?(bg===b.id?'<small>使用中</small>':`<button class="mini" onclick="setBg('${b.id}')">使う</button>`):`<button class="mini ${P>=b.p?'buy':''}" onclick="buyItem('bg_${b.id}',${b.p},'bg')">${b.p}pt</button>`}</div>`;}).join('')}</div>`;
   render(`<div class="panel"><h2>研究所</h2><div class="ptbox">使える研究ポイント<b>${P}</b><small>使っても研究ランクは下がらない</small></div>
@@ -213,11 +216,50 @@ const SEND={id:'send',n:'創世の座',env:'storm',el:null,base:'draco',boss:'�
   clear:'星神は穏やかに笑った。「わたしは砕けて、たくさんの命になった。その命が人と出会い、また神になって、ここまで来てくれた」\n「創ることは、ひとりではできない。だから、わたしはお前たちに託したのだ」\n欠片から始まった旅は、こうして星の始まりへとつながった。君の研究は、これからも続いていく。',reward:{char:'send'},title:'星を継ぐ者'};
 WORLD.forEach((c,i)=>{c.part='world';c.g=1;c.bd=6;c.m=[0.47,0.47,0.89,1.3,1.13,1.76][i];});WEND.part='world';WEND.g=1;WEND.bd=8;WEND.m=0.57;
 SPACE.forEach((c,i)=>{c.part='space';c.g=1;c.bd=8;c.m=[0.91,0.92,0.79,0.56,2][i];});SEND.part='space';SEND.g=1;SEND.bd=4;SEND.m=0.39;
-const PARTS=[{id:'jp',n:'第一部　日ノ本編'},{id:'world',n:'第二部　世界編',intro:WORLD_INTRO},{id:'space',n:'第三部　宇宙編',intro:SPACE_INTRO}];
-function chapters(){return [PRO_CH,...REGIONS,TAKAMA,...WORLD,WEND,...SPACE,SEND];}
-function chLabel(ch,i){if(ch.id==='prologue')return '序章';if(ch===TAKAMA||ch===WEND||ch===SEND)return '終章';const L=chapters().filter(c=>c.part===ch.part&&c.id!=='prologue'&&c!==TAKAMA&&c!==WEND&&c!==SEND);return '第'+(L.indexOf(ch)+1)+'章';}
+const ABYSS_INTRO='星神のもとから戻ると、足もとの深くから古い鼓動が響いていた。欠片が星から降るより前から、この星の内側には「深きものたち」が眠っていたのだ。';
+const ABYSS=[
+ {id:'trench',n:'海溝',env:'abyss',el:'ice',base:'shell',boss:'万尋ノ大烏賊',intro:'光の届かない海の底の、さらに深い裂け目。大烏賊は、地上の誰にも知られずに海の底を支えてきた。',clear:'大烏賊は墨のかわりに、青く光る粒を吐いた。「見えない場所で支える者がいる。それを覚えていてくれ」'},
+ {id:'magma',n:'地殻の裂け目',env:'volcano',el:'fire',base:'beast',boss:'溶岩ノ巨獣',intro:'大地の下を流れる溶岩の川。巨獣は、星の熱を絶やさないよう、ずっと川を泳ぎ続けている。',clear:'巨獣はひと息つき、溶岩の流れが穏やかになった。「熱は奪うためでなく、命を温めるためにある」'},
+ {id:'cave',n:'白き鍾乳洞',env:'glacier',el:'crystal',base:'slime',boss:'鍾乳ノ白蛇',intro:'一滴ずつ、何万年もかけて伸びた石の柱。白蛇は、その時間を壊されることを何よりも恐れている。',clear:'白蛇は石の柱にからまり、静かに目を閉じた。「急がなくていい。一滴ずつで、ここまで来られる」'},
+ {id:'roots',n:'根の国',env:'forest',el:'regen',base:'draco',boss:'根の国ノ大樹竜',intro:'地上のすべての森は、地の底で一本の根につながっていた。大樹竜は、その根が枯れはじめたことに苦しんでいる。',clear:'根に光が戻り、地上の森がいっせいにざわめいた。「上と下は、見えないところでつながっている」',reward:{char:'roots'}},
+ {id:'core',n:'星の核',env:'storm',el:'eye',base:'puff',boss:'星核ノ守り火',intro:'星の中心で、小さな火が燃えている。それは、星神が砕けたときに最初に落ちた欠片だった。',clear:'守り火は君の生物にそっと触れた。「わたしは最初の欠片。お前たちは、最後でも最新の欠片だ」'}];
+const AEND={id:'aend',n:'深淵の座',env:'abyss',el:null,base:'shell',boss:'原初ノ海神',evos:['ice','poison','armor','regen','split'],intro:'すべての深きものたちの奥で、原初の海神が目を開いた。命はもともと海から生まれた。海神はそれを、誰よりも長く見てきた。',
+  clear:'海神は大きな波をひとつ起こし、それは静かな凪に変わった。「欠片も、星も、我らも、時の流れの中にいる。その果てを見たければ、行くがいい」',reward:{char:'aend'},title:'深淵を照らす者'};
+const TIME_INTRO='海神の言葉に導かれ、君たちは過去と未来が交わる場所へ向かう。そこでは、星の始まりから終わりまでのすべての時間が、同じ場所に流れていた。';
+const TIME=[
+ {id:'kodai',n:'太古の大地',env:'forest',el:'regen',base:'draco',boss:'原始ノ大竜',intro:'まだ人がいなかった時代。大竜は、自分たちの時代がいつか終わることを知りながら、森を歩いている。',clear:'大竜は空を見上げた。「終わることは怖くない。次の命に場所をゆずるだけだ」'},
+ {id:'hyogaki',n:'氷河期',env:'glacier',el:'ice',base:'beast',boss:'氷河期ノ大牙獣',intro:'星全体が氷に覆われた時代。大牙獣は、寒さの中で仲間と身を寄せ合うことで生き延びてきた。',clear:'大牙獣は牙をおさめ、君の生物の隣に座った。「ひとりなら凍える。並べば、少しだけ暖かい」'},
+ {id:'mirai',n:'未来の都',env:'storm',el:'light',base:'slime',boss:'光都ノ守護神',intro:'光の塔が並ぶ遠い未来。守護神は、人と生物がまた離ればなれになることを恐れ、都を閉ざしている。',clear:'都の門が開いた。「未来は決まっていない。今日、君たちが並んで歩いたことが、明日をつくる」',reward:{char:'mirai'}},
+ {id:'shuen',n:'星の終わり',env:'volcano',el:'fire',base:'puff',boss:'終焉ノ赤色巨星',intro:'はるか未来、太陽は大きくふくらみ、赤く燃え尽きようとしている。赤色巨星は、最後の光を誰に託すか迷っている。',clear:'赤い光は小さな種火になり、君の生物の胸に宿った。「終わりは、次の始まりの火種になる」'},
+ {id:'hazama',n:'時の狭間',env:'abyss',el:'poison',base:'shell',boss:'刻喰ライ',intro:'過去でも未来でもない、時間の隙間。刻喰ライは、忘れられた時間を食べ続け、大きくなりすぎてしまった。',clear:'刻喰ライは、食べた時間を少しずつ返していった。「忘れられた時間にも、誰かの大切な一日があった」'}];
+const TEND={id:'tend',n:'時の座',env:'storm',el:null,base:'puff',boss:'時ノ大神',evos:['eye','light','poison','sonic','speed'],intro:'すべての時間を見渡す座に、時ノ大神がいた。星神が砕けた日も、君が最初の欠片を鎮めた日も、大神はここから見ていた。',
+  clear:'大神は砂時計をひっくり返した。「始まりも終わりも、ひとつの輪の中にある。君の研究も、その輪の一部だ」\n「さあ、戻りなさい。君の研究所には、まだ出会っていない命が待っている」\n星の内側から時の果てまで続いた旅は、こうして輪になって、研究所へ帰ってきた。',reward:{char:'tend'},title:'時を結ぶ者'};
+ABYSS.forEach((c,i)=>{c.part='abyss';c.g=1;c.bd=8;c.m=[1.61,1.41,1.52,1.54,0.54][i];});AEND.part='abyss';AEND.g=1;AEND.bd=8;AEND.m=1.64;
+TIME.forEach((c,i)=>{c.part='time';c.g=1;c.bd=8;c.m=[1.95,0.75,1.27,2.31,2.15][i];});TEND.part='time';TEND.g=1;TEND.bd=8;TEND.m=0.99;
+Object.assign(GIFTS,{roots:{base:'draco',evos:['regen','kodama','yatsukubi','armor','horn'],god:1,name:'根の国の若竜',env:'forest'},
+  aend:{base:'shell',evos:['ice','sango','wa','armor','regen'],god:1,name:'深淵の仔',env:'abyss'},
+  mirai:{base:'slime',evos:['light','taiyo','thunder','split','speed'],god:1,name:'光都の子',env:'storm'},
+  tend:{base:'puff',evos:['eye','light','gekko','sonic','speed'],god:1,name:'時の御子',env:'storm'},
+  gaiden:{base:'slime',evos:['light','mamoribi','kodama','ryuhyo','raiun'],god:1,name:'八百万の子',env:'forest'}});
+const PARTS=[{id:'jp',n:'第一部　日ノ本編'},{id:'world',n:'第二部　世界編',intro:WORLD_INTRO},{id:'space',n:'第三部　宇宙編',intro:SPACE_INTRO},{id:'abyss',n:'第四部　深淵編',intro:ABYSS_INTRO},{id:'time',n:'第五部　時の果て編',intro:TIME_INTRO}];
+// ---- 外伝（鎮めた主たちのその後。強くなった主と再戦） ----
+const GAIDEN={
+ hokkaido:{i:'流氷の季節、大鯨がまた海の上に現れた。「あれから、北の海はにぎやかになった。だが、わしも少し強くなりすぎてな。相手をしてくれ」',c:'大鯨は満足そうに潮を吹いた。「次の冬も、流氷と一緒に待っている」'},
+ tohoku:{i:'森翁が、山のふもとまで下りてきた。「人がまた森を歩くようになった。うれしくて、つい力があふれてしまう」',c:'森翁は君の生物の頭に、木の実をひとつ乗せた。「実りは、分け合うと増えるのだよ」'},
+ kanto:{i:'都会の空に、雷皇の稲光が走った。「忙しい人々は、空を見上げる暇もない。ならば、目を引くまで光るだけだ」',c:'雷皇は笑い、雷を小さな光に変えて街に散らした。「たまには空を見ろ。そう伝えてくれ」'},
+ chubu:{i:'霊峰の岩竜が、山頂から君を呼んだ。「登る者が増えて、山がにぎやかだ。だが、山の厳しさも忘れてほしくない」',c:'岩竜は雲の上で翼を広げた。「敬う心があれば、山はいつでも迎えてくれる」'},
+ kinki:{i:'八咫光が、古い道の上で羽を休めていた。「道に迷う者を導くのが役目だが、迷うことも旅のうちだ。試させてもらおう」',c:'八咫光は三本の足で道を指した。「迷ったら、また来い。何度でも道を照らそう」'},
+ chugoku:{i:'夜大蛇の八つの首が、そろって君を見た。「縁を結ぶ神々が集まる季節だ。お前との縁が本物か、確かめたい」',c:'八つの首が、順番にうなずいた。「よい縁だ。切れぬよう、大事にしろ」'},
+ shikoku:{i:'清流の翠亀が、川の真ん中に浮かんでいた。「川はきれいになった。だが、きれいさを保つほうが難しい」',c:'翠亀は甲羅に君の生物を乗せ、ゆっくり川を下った。「急がず、止まらず。それが流れだ」'},
+ kyushu:{i:'炎獅子のたてがみが、南の島々まで照らしている。「火山は眠らない。わしもだ。もう一度、全力で来い」',c:'炎獅子は空に向かって吠え、噴煙が虹色に光った。「熱い心は、南の海よりも遠くまで届く」'}};
+const GD_M={hokkaido:1.14,tohoku:1.45,kanto:1,chubu:0.93,kinki:0.8,chugoku:1.74,shikoku:1.09,kyushu:1.41};
+function gdState(){const st=storyState();return st.gd||[];}
+function ENDS(){return [TAKAMA,WEND,SEND,AEND,TEND];}
+function chapters(){return [PRO_CH,...REGIONS,TAKAMA,...WORLD,WEND,...SPACE,SEND,...ABYSS,AEND,...TIME,TEND];}
+function chLabel(ch,i){if(ch.id==='prologue')return '序章';if(ENDS().includes(ch))return '終章';const L=chapters().filter(c=>c.part===ch.part&&c.id!=='prologue'&&!ENDS().includes(c));return '第'+(L.indexOf(ch)+1)+'章';}
 function chapterOpen(i){const st=storyState(),C=chapters();return i===0||st.c.includes(C[i].id)||st.c.includes(C[i-1].id);}
-function storyBoss(ch,i){const tr=['armor','claw','horn','speed','wing','thunder','sonic'];const rg=mulberry32(hashStr(ch.id));
+function storyBoss(ch,i){const o=storyBoss0(ch,i);if(S.gd&&ch.region){o.god=1;o.bond=(ch.bd||0)+3;o.name='真・'+ch.boss;}return o;}
+function storyBoss0(ch,i){const tr=['armor','claw','horn','speed','wing','thunder','sonic'];const rg=mulberry32(hashStr(ch.id));
   const evos=ch.evos||[ch.el,...Array.from({length:4},()=>tr[Math.floor(rg()*tr.length)])];
   return {base:ch.base,evos,mut:-1,god:ch.g||0,bond:ch.bd||0,pers:0,dir:'endure',env:ch.env==='moon'?'storm':ch.env,name:(ch.part==='jp'&&ch.region?'荒ぶる':'')+ch.boss};}
 function rewardText(ch){const r=ch.reward||{},o=[];if(r.evo)o.push('限定の進化「'+EVO[r.evo].name+'」');if(r.char)o.push('限定キャラ「'+GIFTS[r.char].name+'」');return o.join('・');}
@@ -235,16 +277,17 @@ function showChapter(i){
   <div class="csv sm">${creatureSVG(b.base,b.evos,{god:b.god,cls:'flip',mood:'angry'})}</div><p class="note" style="text-align:center"><b>${esc(b.name)}</b>（属性：${elemsOf(b.evos).map(e=>EL_NAME[e]).join('・')||'なし'}）</p>
   <p class="story-t">${esc(ch.intro).replace(/\n/g,'<br>')}</p>${done?`<details class="fold"><summary>鎮めたあとの物語</summary><p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p></details>`:''}
   ${rw?`<p class="env-note" style="--c:#fbbf24">${done?'獲得済み':'初めて勝つと'}：${rw}</p>`:''}
+  ${ch.region&&done&&GAIDEN[ch.id]?`<div class="gaiden"><b>外伝　${esc(ch.n)}の主のその後</b>${gdState().includes(ch.id)?'<span class="gdok">✔ 外伝クリア</span>':''}<p class="story-t">${esc(GAIDEN[ch.id].i)}</p><small>強くなった「真・${esc(ch.boss)}」と再戦。初めて勝つと研究ポイント+120・称号「${esc(ch.n)}の友」。8地方すべての外伝で限定キャラ「八百万の子」</small><button class="btn" onclick="storyPick(${i},true)">外伝に挑む</button></div>`:''}
   ${ch.region?'<p class="note">神格化した生物で勝つと、その子がこの地方の新しい「主」として祀られる。</p>':''}
-  <button class="btn main" onclick="storyPick(${i})">${done?'もう一度挑む':'挑む'}</button><button class="btn" onclick="showStory()">章の一覧へ</button></div>`);
+  <button class="btn main" onclick="storyPick(${i},false)">${done?'もう一度挑む':'挑む'}</button><button class="btn" onclick="showStory()">章の一覧へ</button></div>`);
 }
-function storyPick(i){S.pick={sort:true,title:'挑む生物を選ぶ（強い順）',label:'この子で挑む',back:()=>showChapter(i),fn:k=>{S.pick=null;storyMode(i,k);}};showZukan('mine');}
+function storyPick(i,gd){S.gd=!!gd;S.pick={sort:true,title:'挑む生物を選ぶ（強い順）',label:'この子で挑む',back:()=>showChapter(i),fn:k=>{S.pick=null;storyMode(i,k);}};showZukan('mine');}
 function storyMode(i,k){const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);
   render(`<div class="panel"><h2>${esc(specName(sp))}で挑む</h2><p class="note">相手：${esc(storyBoss(ch,i).name)}</p>
   <button class="btn main" onclick="storyFight(${i},${k},true)">手動（コマンド）で戦う<small style="display:block;font-size:12px;font-weight:400">攻撃・防御・必殺技と作戦を自分で選ぶ。途中でオートやスキップもできる</small></button>
   <button class="btn" onclick="storyFight(${i},${k},false)">オートで戦う</button><button class="btn" onclick="showChapter(${i})">やめる</button></div>`);}
 function storyFight(i,k,manual){
-  sndInit();const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);const b=storyBoss(ch,i),seed=(Math.random()*4294967296)>>>0,mult=ch.m||1;
+  sndInit();const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);const b=storyBoss(ch,i),seed=(Math.random()*4294967296)>>>0,mult=S.gd&&ch.region?GD_M[ch.id]:(ch.m||1);
   if(manual){const A=withHome(buildStats(sp.base,sp.evos,sp.mut,sp.god,sp.bond,sp.pers,sp.awk),sp),B=withHome(buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk),b);B.hp=Math.round(B.hp*mult);B.atk*=1+(mult-1)/2;
     mbBegin(Object.assign({},sp,{dir:sp.dir||'first'}),b,A,B,b.env,true,specName(sp),b.name,{onEnd:()=>{const M=S.mb;if(M.ended)return;M.ended=true;storyEnd(i,k,M.res.winner===0);}});return;}
   S.run={seed,rng:mulberry32(seed),base:sp.base,evos:sp.evos.slice(),mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers,skin:sp.skin,lim:sp.lim,step:STEPS.length-1,rerolls:0,log:[],replay:true,myName:specName(sp)};
@@ -255,8 +298,10 @@ function giveGift(id){const G=GIFTS[id];const a=lsGet('ea_spec',[]);const k='gif
   a.unshift({k,base:G.base,evos:G.evos.slice(),mut:-1,env:G.env,dir:'first',custom:G.name,fav:true,win:true,god:G.god,awk:false,pers:hashStr(k)%6,aff:BOND_T[2],gift:true,date:todayStr(),diary:[{d:todayStr(),t:'ストーリーの報酬として研究所にやって来た'}]});lsSet('ea_spec',a);return true;}
 function storyEnd(i,k,win){
   const ch=chapters()[i],st=storyState(),sp=loadSpecs()[k],first=win&&!st.c.includes(ch.id);let extra='';
+  if(S.gd&&ch.region){S.gd=false;let ex='';if(win){reqAdd('story');if(!(st.gd||[]).includes(ch.id)){st.gd=(st.gd||[]).concat(ch.id);lsSet('ea_story',st);lsSet('ea_xp',xp()+120);ex+='研究ポイント+120。';const tl=lsGet('ea_titles',[]),t=ch.n+'の友';if(!tl.includes(t)){tl.push(t);lsSet('ea_titles',tl);}ex+=`称号「${t}」。`;if(st.gd.length>=8&&giveGift('gaiden'))ex+='8地方の外伝をすべてクリア！ 限定キャラ「八百万の子」が研究所に来た。';}}
+    return render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'外伝クリア！':'押し返された…'}</div>${win?`<p class="story-t">${esc(GAIDEN[ch.id].c)}</p>${ex?`<p class="env-note" style="--c:#fbbf24">${esc(ex)}</p>`:''}`:'<p class="note">外伝の主は本編より強い。育てた生物を鍛えて、もう一度挑もう。</p>'}<button class="btn main" onclick="showChapter(${i})">章へ戻る</button><button class="btn" onclick="showStory()">章の一覧へ</button></div>`);}
   if(win)reqAdd('story');
-  if(win){if(first){st.c.push(ch.id);const pt=ch.part==='jp'?(ch===TAKAMA?300:100):ch.part==='world'?150:200;lsSet('ea_xp',xp()+pt);extra+=`研究ポイント+${pt}。`;
+  if(win){if(first){st.c.push(ch.id);const pt=ch.part==='jp'?(ch===TAKAMA?300:100):ch.part==='world'?150:ch.part==='space'?200:ch.part==='abyss'?250:300;lsSet('ea_xp',xp()+pt);extra+=`研究ポイント+${pt}。`;
       const tl=lsGet('ea_titles',[]);const t=ch.title||(ch.id==='prologue'?'見習いの鎮め手':ch.n+'を鎮めし者');if(!tl.includes(t)){tl.push(t);lsSet('ea_titles',tl);}extra+=`称号「${t}」。`;
       const r=ch.reward||{};if(r.evo){const u=lsGet('ea_unl',[]);if(!u.includes(r.evo)){u.push(r.evo);lsSet('ea_unl',u);}extra+=`限定の進化「${EVO[r.evo].name}」が研究で選べるようになった。`;}
       if(r.char&&giveGift(r.char))extra+=`限定キャラ「${GIFTS[r.char].name}」が研究所に来た。`;}

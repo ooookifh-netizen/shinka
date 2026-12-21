@@ -143,7 +143,7 @@ function buildStats(baseId,evos,mut,god,bond,pers,awk){
   s.hp+=10*evos.length;s.atk+=1*evos.length;s.def+=1*evos.length;s.reg+=0.5*evos.length;
   const seen={};evos.forEach((id,i)=>{EVO[id].fx(s,(seen[id]?0.5:1)*(i===mut?1.5:1));seen[id]=1;});
   const sp=findSpecial(evos); if(sp)sp.bonus(s);
-  s.syn=synOf(evos);s.syn.forEach(x=>x.f(s));
+  s.syn=synOf(evos);s.syn.forEach(x=>x.f(s));const rc=recipeOf(baseId,evos);if(rc){s.recipe=rc.id;s.hp*=1.06;s.atk*=1.06;s.def*=1.06;}
   const c=tagCounts(evos);
   if(c.light){s.camoEva=0;s.firstDodge=false;}
   if(s.split)s.atk*=0.7;
@@ -162,7 +162,23 @@ function buildStats(baseId,evos,mut,god,bond,pers,awk){
   return s;
 }
 function powerOf(s){return Math.round(s.hp*0.5+s.atk*6+s.def*4+s.spd*5+s.reg*4+(s.eva+s.camoEva)*150+s.pierce*60+s.poison*25+s.blind*120+(s.split?45:0)+s.crit*100+s.reflect*120+(s.sonic?20:0)+s.acc*100+(s.special?40:0)+(s.god===2?60:s.god?30:0)+(s.awk?25:0));}
+// ---- 秘伝レシピ（種族＋最初の3進化の順番で、姿が大きく変わる隠し形態） ----
+const RECIPES=[
+ {id:'guren',name:'紅蓮獅子',b:'beast',ev:['fire','claw','horn'],c:'#f97316'},
+ {id:'hyoka',name:'氷華の精',b:'puff',ev:['ice','wing','camo'],c:'#7dd3fc'},
+ {id:'shinra',name:'森羅大蛇',b:'draco',ev:['regen','sonic','horn'],c:'#4ade80'},
+ {id:'kongo',name:'金剛甲',b:'shell',ev:['crystal','armor','horn'],c:'#d6d3d1'},
+ {id:'hoshiyomi',name:'星詠み',b:'slime',ev:['eye','split','sonic'],c:'#c084fc'},
+ {id:'akatsuki',name:'暁の鳳',b:'puff',ev:['light','wing','speed'],c:'#fde047'},
+ {id:'meifu',name:'冥府の番犬',b:'beast',ev:['poison','claw','speed'],c:'#a855f7'},
+ {id:'raimei',name:'雷鳴竜',b:'draco',ev:['fire','thunder','wing'],c:'#facc15'},
+ {id:'mizukagami',name:'水鏡',b:'slime',ev:['ice','camo','split'],c:'#38bdf8'},
+ {id:'koke',name:'苔むす古亀',b:'shell',ev:['regen','armor','camo'],c:'#84cc16'},
+ {id:'sajin',name:'砂塵狼',b:'beast',ev:['crystal','speed','sonic'],c:'#fbbf24'},
+ {id:'tsukikage',name:'月影',b:'puff',ev:['poison','camo','wing'],c:'#818cf8'}];
+function recipeOf(base,evos){return evos&&evos.length>=3?RECIPES.find(r=>r.b===base&&r.ev.every((e,i)=>evos[i]===e))||null:null;}
 function creatureName(baseId,evos,mut,god){
+  const rc=recipeOf(baseId,evos);if(rc)return (god===2?'超神・':god?'神・':'')+rc.name;
   const sp=findSpecial(evos); if(sp)return (god===2?'超神・':god?'神・':'')+sp.name;
   const els=elemsOf(evos),b=BASES[baseId].name,c=tagCounts(evos),m=mut>=0?'変異':'';
   const d=els.length?null:dominantTag(evos);

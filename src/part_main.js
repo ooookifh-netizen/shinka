@@ -87,7 +87,7 @@ function showTitle(){
   <div class="movebox"><b>データの引っ越し</b><small>記録はこの端末のブラウザにしか保存されていない。機種変更・ブラウザ変更・履歴の削除・URLが変わる前に、必ずここで記録を持ち出してね。</small><button class="btn move" onclick="showMove()">データの引っ越しをする</button></div>
   ${(()=>{const rs=reqState(),q=reqToday(),d=q.filter(x=>rs.got.includes(x.id)).length;return `<div class="themes" onclick="showLab('req')"><small>今日の研究所の依頼（${d}/3 受け取り済み）・タップで確認</small>${q.map(x=>`<div class="${rs.got.includes(x.id)?'ok':''}">${rs.got.includes(x.id)?'✔':'・'} ${x.t}（${x.pt}pt）</div>`).join('')}</div>`;})()}
   <div class="row"><button class="btn" onclick="toggleBGM(this)">BGM：${BGM.on?'オン':'オフ'}</button><button class="btn" onclick="toggleSound();this.textContent='声・効果音：'+(SND.on?'オン':'オフ')">声・効果音：${SND.on?'オン':'オフ'}</button></div>
-  <p class="note">v2.4 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
+  <p class="note">v2.5 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
 }
 function evoLine(){
   const sp=SPECIALS[0],ev=sp.req.map(t=>Object.keys(EVO).find(k=>EVO[k].tag===t)),b=sp.base||'draco';
@@ -227,9 +227,10 @@ function showEvo(){
 <span>🪨土</span><i>→</i><span>🔥炎</span></div>
 <small>ふつうの有利は<b>1.25倍</b>。まれに出る<b>🌌宇宙</b>はどの属性にも1.35倍、<b>☀光と🌑闇</b>は互いに1.4倍・ほかの属性にも1.2倍。</small>
 <small>ここで決めた属性はこのあと変わらない。最終試験の環境（土地）に合う属性を選ぶと有利。</small></div>`}
+  <button class="mini treeb" onclick="showEvoTree()">🌳 進化ツリーを見る</button>
   <div class="cands">${r.cands.map((c,i)=>{const e=EVO[c.id];const t=TAGS[e.tag];const rep=r.evos.includes(c.id);const over=loadOf([...r.evos,c.id])>LOAD_CAP;
     return `<div class="cand ${S.sel===i?'sel':''} ${c.res?'res':''} ${c.mut?'mutc':''}" style="--c:${c.mut?'#fde047':t.c}" onclick="selCand(${i})"><div class="ct"><b>${c.mut?'変異・':''}${e.name}${rep?'Ⅱ':''}</b><span class="chip" style="--c:${t.c}">${c.el?'属性:':''}${t.n}</span><span class="gain ${c.gain>=0?'':'neg'}">総合${c.gain>=0?'+':''}${c.gain}</span><span class="ld">負荷${e.load+(rep?1:0)}</span></div>
-    <div class="pm"><span class="p">＋ ${e.plus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span><span class="m">− ${e.minus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span></div>${c.el&&elemsOf(r.evos).length?`<div class="resn">レア！ 2つ目の属性「${EL_NAME[c.id]}」を宿せる</div>`:c.el&&EL_RARE.includes(c.id)?`<div class="resn">レア属性「${EL_NAME[c.id]}」の兆し</div>`:''}${(()=>{const was=synOf(r.evos).map(x=>x.id),nw=synOf([...r.evos,c.id]).filter(x=>!was.includes(x.id));return nw.map(x=>`<div class="envb">組み合わせボーナス「${x.n}」成立：${x.d}</div>`).join('');})()}${c.res?'<div class="resn">何かが共鳴している…</div>':''}${(ENV_FAV[r.boss]||[]).includes(e.tag)?`<div class="envb">最終試験の${ENVS[r.boss].name}で有利（+6%）</div>`:''}${c.mut?'<div class="resn">突然変異の兆し</div>':''}${over?'<div class="ovr">暴走進化：HPが減少する</div>':''}</div>`;}).join('')}</div>
+    <div class="pm"><span class="p">＋ ${e.plus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span><span class="m">− ${e.minus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span></div>${c.el&&elemsOf(r.evos).length?`<div class="resn">レア！ 2つ目の属性「${EL_NAME[c.id]}」を宿せる</div>`:c.el&&EL_RARE.includes(c.id)?`<div class="resn">レア属性「${EL_NAME[c.id]}」の兆し</div>`:''}${(()=>{const was=synOf(r.evos).map(x=>x.id),nw=synOf([...r.evos,c.id]).filter(x=>!was.includes(x.id));return nw.map(x=>`<div class="envb">組み合わせボーナス「${x.n}」成立：${x.d}</div>`).join('');})()}${c.res?'<div class="resn">何かが共鳴している…</div>':''}${(ENV_FAV[r.boss]||[]).includes(e.tag)?`<div class="envb">最終試験の${ENVS[r.boss].name}で有利（+6%）</div>`:''}${c.mut?'<div class="resn">突然変異の兆し</div>':''}${(()=>{const w0=candWR(r,null),w1=candWR(r,c.id);return w0==null?'':`<div class="wrp ${w1>w0?'up':w1<w0?'dn':''}">次の相手への勝率 ${w0}% → <b>${w1}%</b></div>`;})()}${(()=>{const h=recStep(r.base,r.evos,c.id);return h?`<div class="envb rch">${h}</div>`:'';})()}${over?'<div class="ovr">暴走進化：HPが減少する</div>':''}</div>`;}).join('')}</div>
   ${(()=>{const U=upcoming(r);if(!U)return '';const o=U.opp,ob=withHome(buildStats(o.base,o.evos,o.mut,o.god,o.bond,o.pers,o.awk),o),oe=elemsOf(o.evos),me=elemsOf(nE);
     const adv=elemMult(me,oe),dis=elemMult(oe,me);
     return `<div class="nextopp"><b>次の相手（${STEPS[U.i]==='boss'?'最終試験':'実戦テスト'}・${ENVS[U.env].name}）</b><div class="no-row"><div class="dsv">${creatureSVG(o.base,o.evos,{cls:'flip',god:o.god})}</div><div><span>${esc(o.name||creatureName(o.base,o.evos,o.mut,o.god))}</span><small>属性：${oe.map(e=>EL_NAME[e]).join('・')||'なし'}／戦闘力${powerOf(ob)}</small><div class="chips">${chips(o.evos)}</div><small class="${adv>1?'good':dis>1?'bad':''}">${adv>1?'相性有利！（与えるダメージ×'+adv+'）':dis>1?'相性不利（受けるダメージ×'+dis+'）':'相性は五分'}</small></div></div></div>`;})()}
@@ -237,6 +238,20 @@ function showEvo(){
   <div class="row"><button class="btn main" ${selId?'':'disabled'} onclick="confirmEvo()">この進化にする</button></div>
   </div>`);
 }
+function candWR(r,id){const U=upcoming(r);if(!U||U.i!==r.step+1)return null;if(!r.wrc||r.wrc.i!==U.i||r.wrc.n!==r.evos.length)r.wrc={i:U.i,n:r.evos.length,v:{}};const key=id||'_';if(r.wrc.v[key]!=null)return r.wrc.v[key];
+  const o=U.opp,B=withHome(buildStats(o.base,o.evos,o.mut,o.god,o.bond,o.pers,o.awk),o),A=buildStats(r.base,id?[...r.evos,id]:r.evos,r.mut);let w=0;for(let k=0;k<40;k++)if(simulate(A,B,U.env,k*97+11,'first','first').winner===0)w++;return r.wrc.v[key]=Math.round(w/40*100);}
+function recStep(base,evos,id){if(evos.length>=3)return '';const got=lsGet('ea_rec',[]);for(const rc of RECIPES){if(rc.b!==base||!evos.every((e,i)=>rc.ev[i]===e)||rc.ev[evos.length]!==id)continue;const nm=got.includes(rc.id)?'「'+rc.name+'」':'？？？';return evos.length===2?`秘伝レシピ${nm}が成立する！`:`秘伝レシピ${nm}に近づく（あと${2-evos.length}つ）`;}return '';}
+function showEvoTree(){const r=S.run;if(!r)return;const rest=STEPS.slice(r.step).filter(x=>x==='evo').length;
+  const node=(ev,lab,cls)=>`<div class="tnode ${cls||''}"><div class="dsv">${creatureSVG(r.base,ev,{mut:r.mut})}</div><div><small>${lab}</small><b>${(()=>{const rc=recipeOf(r.base,ev);return rc&&!lsGet('ea_rec',[]).includes(rc.id)?'？？？':esc(creatureName(r.base,ev,r.mut));})()}</b></div></div>`;
+  let h=node([],'はじまり');r.evos.forEach((e,i)=>{h+=`<div class="tline">↓ 第${i+1}進化：${esc(EVO[e].name)}</div>`+node(r.evos.slice(0,i+1),i===r.evos.length-1?'いまの姿':'第'+(i+1)+'進化','');});
+  const br=r.cands.map(c=>{const ev=[...r.evos,c.id],sp=findSpecial(ev),sp0=findSpecial(r.evos),was=synOf(r.evos).map(x=>x.id),nw=synOf(ev).filter(x=>!was.includes(x.id)),rh=recStep(r.base,r.evos,c.id),o=[];
+    if(rh)o.push(rh);if(sp&&(!sp0||sp0.id!==sp.id))o.push('特殊進化「'+sp.name+'」');nw.forEach(x=>o.push('ボーナス「'+x.n+'」'));
+    return `<div class="tbr"><div class="tline">→ ${esc(EVO[c.id].name)}</div>${node(ev,'この候補を選ぶと','cand')}${o.length?`<small class="tnote">${o.map(esc).join('／')}</small>`:''}</div>`;}).join('');
+  const L=lsGet('ea_rec',[]),near=RECIPES.filter(rc=>rc.b===r.base&&r.evos.length<3&&r.evos.every((e,i)=>rc.ev[i]===e));
+  const ov=document.createElement('div');ov.className='tree-ov';ov.onclick=e=>{if(e.target===ov)ov.remove();};
+  ov.innerHTML=`<div class="panel"><h2>🌳 進化ツリー</h2><div class="tree">${h}<div class="tline now">▼ ここから分かれる（残りの進化 ${rest}回）</div><div class="tbrs">${br}</div></div>
+  ${near.length?`<p class="note">この種族・この順番で進むと、秘伝レシピ ${near.map(rc=>L.includes(rc.id)?'「'+rc.name+'」':'？？？').join('・')} にたどり着ける可能性がある。</p>`:''}
+  <button class="btn" onclick="this.closest('.tree-ov').remove()">閉じる</button></div>`;document.body.appendChild(ov);}
 function sortCands(r){const base=powerOf(buildStats(r.base,r.evos,r.mut));r.cands.forEach(c=>{const nm=c.mut?r.evos.length:r.mut;c.gain=powerOf(buildStats(r.base,[...r.evos,c.id],nm))-base;});r.cands.sort((a,b)=>b.gain-a.gain);}
 function selCand(i){S.sel=i;showEvo();}
 function reroll(){const r=S.run;if(!r.rerolls)return;r.rerolls--;r.cands=genCandidates(r.rng,r.evos,r.cands.length,null,{wonLast:r.wonLast,lostLast:!!r.lastLoss,noLoss:!r.lostAny,streak:lsGet('ea_streak',0),env:r.boss,land:landEvos(r.boss)});sortCands(r);S.sel=-1;showEvo();}
@@ -250,20 +265,22 @@ function doNominate(id){const r=S.run;const free=(r.noms==null?1:r.noms)>0;if(!f
 function confirmEvo(){
   const r=S.run;const cand=r.cands[S.sel];const id=cand.id;const before=r.evos.slice();const mB=r.mut;const spB=findSpecial(before);
   if(cand.mut)r.mut=r.evos.length;
-  r.evos.push(id);const spA=findSpecial(r.evos);const newSp=spA&&(!spB||spA.id!==spB.id)?spA:null;
+  r.evos.push(id);const spA=findSpecial(r.evos);const newSp=spA&&(!spB||spA.id!==spB.id)?spA:null;const rcA=recipeOf(r.base,r.evos),newRc=rcA&&!recipeOf(r.base,before)?rcA:null;
+  if(newRc){const L=lsGet('ea_rec',[]);if(!L.includes(newRc.id)){L.push(newRc.id);lsSet('ea_rec',L);}}
+  const fnm=newRc?newRc.name:newSp?newSp.name:creatureName(r.base,r.evos,r.mut),seenF=lsGet('ea_seenf',[]),isNew=!seenF.includes(fnm);if(isNew){seenF.push(fnm);lsSet('ea_seenf',seenF);}
   const e=EVO[id];const t=TAGS[e.tag];
-  const col=newSp?TAGS[newSp.req[0]].c:cand.mut?'#fde047':t.c;
-  const ov=document.createElement('div');ov.className='evo-ov'+(newSp?' sp':'');ov.style.setProperty('--c',col);
+  const col=newRc?newRc.c:newSp?TAGS[newSp.req[0]].c:cand.mut?'#fde047':t.c;
+  const ov=document.createElement('div');ov.className='evo-ov'+(newSp||newRc?' sp':'')+(newRc?' rc':'');ov.style.setProperty('--c',col);
   const runes='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
   const parts=Array.from({length:24},(_,k)=>`<i style="--a:${k*15}deg;--d:${110+(k%3)*30}px;animation-delay:${(k%6)*.05}s"></i>`).join('');
   ov.innerHTML=`<div class="ecircle"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="${col}" stroke-width="2"/><circle cx="100" cy="100" r="78" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="3 5"/>${[...runes].slice(0,16).map((ch,k)=>{const a=k*22.5*Math.PI/180;return `<text x="${100+Math.cos(a)*85}" y="${104+Math.sin(a)*85}" fill="${col}" font-size="11" text-anchor="middle">${ch}</text>`;}).join('')}<path d="M100 22 L168 140 L32 140Z M100 178 L32 60 L168 60Z" fill="none" stroke="${col}" stroke-width="1.2" opacity=".7"/></svg></div>
   <div class="eparts">${parts}</div><div class="eold">${creatureSVG(r.base,before,{mut:mB})}</div><div class="eflash"></div><div class="ewave"></div><div class="enew">${creatureSVG(r.base,r.evos,{mut:r.mut})}</div>
-  <div class="etxt"><div class="etag"><span class="chip" style="--c:${t.c}">${t.n}</span>${newSp?'特殊進化':cand.mut?'突然変異':'進化'} ― ${e.name}</div><b>${newSp?newSp.name:creatureName(r.base,r.evos,r.mut)}</b>${newSp?`<span>特殊能力「${newSp.ab.n}」を獲得</span>`:''}</div><div class="tap">タップで続ける</div>`;
+  ${isNew?'<div class="enewb">新発見！</div>':''}<div class="etxt"><div class="etag"><span class="chip" style="--c:${t.c}">${t.n}</span>${newRc?'秘伝レシピ発見！':newSp?'特殊進化':cand.mut?'突然変異':'進化'} ― ${e.name}</div><b>${fnm}</b>${newRc?'<span>姿が大きく変わった！ HP・攻撃・防御+6%</span>':newSp?`<span>特殊能力「${newSp.ab.n}」を獲得</span>`:isNew?'<span>初めて見る姿だ</span>':''}</div><div class="tap">タップで続ける</div>`;
   document.body.appendChild(ov);
-  beep(180,.5,'sine',.05,true);setTimeout(()=>chime(newSp?[523,659,784,1047,1319]:[523,784,1047],70,.045),700);
+  beep(180,.5,'sine',.05,true);setTimeout(()=>chime(newRc?[523,659,784,1047,1319,1568,2093]:newSp?[523,659,784,1047,1319]:[523,784,1047],70,.045),1100);
   try{navigator.vibrate&&navigator.vibrate(newSp?[30,40,30,40,120]:[20,30,60]);}catch(_){}
   let done=false;const go=()=>{if(done)return;done=true;ov.remove();r.step++;r.wonLast=false;nextStep();};
-  setTimeout(()=>ov.onclick=go,1300);
+  setTimeout(()=>ov.onclick=go,2000);
 }
 
 // ---------- battle setup ----------
@@ -611,7 +628,7 @@ function showReplayResult(win,wb){
   <button class="btn main" onclick="newRun()">自分も育ててみる</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
 }
 // ---------- データの引っ越し（端末やURLが変わっても記録を持ち運ぶ） ----------
-const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed','ea_spent','ea_lab','ea_shop','ea_bg','ea_coll','ea_hyb','ea_cnt','ea_breedn','ea_story','ea_phm','ea_login','ea_req','ea_unl'];
+const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed','ea_spent','ea_lab','ea_shop','ea_bg','ea_coll','ea_hyb','ea_cnt','ea_breedn','ea_story','ea_phm','ea_login','ea_req','ea_unl','ea_rec','ea_rh','ea_seenf'];
 async function makeMoveCode(){const o={};MOVE_KEYS.forEach(k=>{const v=lsGet(k,undefined);if(v!==undefined)o[k]=v;});
   let bytes=new TextEncoder().encode(JSON.stringify(o)),tag='0';if(window.CompressionStream){try{bytes=await zip(bytes,'c');tag='1';}catch(e){}}
   return 'SHINKA'+tag+'-'+b62enc(bytes);}
