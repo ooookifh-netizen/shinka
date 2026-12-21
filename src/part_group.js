@@ -125,28 +125,26 @@ function showTeam(id,msg,synced){
     <div class="st"><span>3</span><div><b>あとは自動で順位が決まる</b><small>ほかの仲間の生物と総当たりで戦う</small></div></div></div>
     <button class="btn main big2" onclick="newRun()">最初の1体を育てる</button></div>`);return;}
   const raid=raidBlock(g,mine).replace('<h2>今週のレイドボス</h2>','');
+  const myR=mine?R.findIndex(e=>e.x.key===me):-1,myE=myR>=0?R[myR]:null;
   render(`<div class="panel" id="teampanel">${S.fromLink?'<button class="btn hometop" onclick="showTitle()">タイトルへ<small>自分の生物を育てる・図鑑を見る・遊び方</small></button>':''}
-  <h2 class="gname">${esc(g.n)}</h2><p class="sline">シーズン${sn}・残り${seasonLeft(sn)}日・参加${R.length}人<small>2週間ごとに順位をリセットし、1位を殿堂入りとして記録</small></p>
+  <div class="ghead"><h2 class="gname">${esc(g.n)}</h2><p class="sline">シーズン${sn}・残り${seasonLeft(sn)}日・参加${R.length}人<small>2週間ごとに順位をリセットし、1位を殿堂入りとして記録</small></p>
+  ${g.o?`<div class="gsync"><span class="note" id="syncst">${synced?'最新の順位を表示中':'最新の記録を読み込み中…'}</span><button class="mini" onclick="showTeam('${id}')">更新</button></div>`:''}</div>
   ${msg?`<div class="newfind">${esc(msg)}</div>`:''}
-  <div class="todo"><b class="todoh">やること</b>
-  <div class="st ${mine?'done':'now'}"><span>${mine?'✔':'1'}</span><div><b>出場する生物を選ぶ</b><small>図鑑の中から1体。あとで変えられる</small></div></div>
-  <button class="btn ${mine?'':'main'}" onclick="pickForTeam()">${mine?'出場する生物を変える':'図鑑から出場する生物を選ぶ'}</button>
-  ${g.o?`<div class="st ${mine?'now':''}"><span>2</span><div><b>グループ番号を仲間に伝える（1回だけ）</b><small>仲間は「仲間と対戦」→「グループ番号で参加」にこの番号を入れるだけ。口頭やLINEで伝えてOK</small></div></div>
-  <div class="gno">グループ番号<b>${esc(g.i)}</b></div>
-  <button class="btn ${mine?'main':''}" onclick="copyGroup(this)">番号と参加用リンクをコピー</button><textarea id="copybox" hidden readonly></textarea>
-  <div class="st"><span>3</span><div><b>あとは自動</b><small>出場やレイドの記録は自動でみんなに届く。この画面を開くたびに最新の順位になる</small></div></div>
-  <button class="btn" onclick="showTeam('${id}')">ランキングを更新</button><p class="note" id="syncst">${synced?'最新の順位を表示中':'最新の記録を読み込み中…'}</p></div>`:`<div class="st ${mine?'now':''}"><span>2</span><div><b>最新のリンクを仲間に送る</b><small>コピーしてLINEなどに貼るだけ。出場やレイドのあとは毎回送り直す</small></div></div>
-  <button class="btn ${mine?'main':''}" onclick="copyGroup(this)">最新のリンクをコピー</button><textarea id="copybox" hidden readonly></textarea>
-  <div class="st"><span>3</span><div><b>仲間から届いたリンクを開く</b><small>みんなの記録が自動でまとまり、順位が新しくなる。ホーム画面のアイコンから遊んでいる人は、下の「届いたリンクを貼り付ける」から開く</small></div></div></div>`}
-  <h2>ランキング</h2>
-  <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span>${g.o&&mine&&e.x.key!==me?`<button class="mini chal" onclick="event.stopPropagation();showChallenge('${e.x.key}')">挑戦</button>`:''}</div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
+  ${mine?`<div class="mycard"><div class="dsv">${myE?creatureSVG(myE.c.base,myE.c.evos,{mut:myE.c.mut,god:myE.c.god,bond:myE.c.bond,awk:myE.c.awk,skin:myE.c.skin,pers:myE.c.pers}):''}</div><div class="who"><small>あなたの出場</small><b>${myE?esc(myE.x.monster):''}</b><span>${myE?`<em>${myR+1}位</em>　${myE.w}勝${myE.l}敗`:''}</span></div><button class="mini" onclick="pickForTeam()">変える</button></div>`
+  :`<div class="todo"><b class="todoh">まずはここから</b><div class="st now"><span>1</span><div><b>出場する生物を選ぶ</b><small>図鑑の中から1体。あとで変えられる</small></div></div><button class="btn main" onclick="pickForTeam()">図鑑から出場する生物を選ぶ</button></div>`}
+  <section class="gsec"><h2>🏆 ランキング</h2>
+  <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span>${g.o&&mine&&e.x.key!==me?`<button class="mini chal" onclick="event.stopPropagation();showChallenge('${e.x.key}')">挑戦</button>`:'<span></span>'}</div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
   <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。${mine&&R.length>1?'他の人の行をタップすると対戦を見られる。':''}${g.o&&mine&&R.length>1?'<b>「挑戦」</b>で自分で戦うと、その相手・その環境の成績を上書きできる（同じ相手に1日5回まで）。':''}</p>
-  <h2>今週のレイドボス</h2>${raid}
-  ${g.o?socialBlock(g,mine,synced):''}
-  ${pasteFold()}
-  ${g.h.length?`<details class="fold"><summary>歴代チャンピオン（${g.h.length}）</summary><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div></details>`:''}
-  <button class="btn" onclick="showTitle()">タイトルへ</button>
-  <button class="btn danger" onclick="deleteGroup('${id}',this)">このグループを削除</button><p class="note">${g.o?'この端末からグループを消し、ランキングから自分の出場を取り消す。':'この端末からグループを消す。'}番号やリンクがあれば、また参加できる。</p></div>`);
+  ${g.h.length?`<details class="fold"><summary>歴代チャンピオン（${g.h.length}）</summary><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div></details>`:''}</section>
+  <section class="gsec"><h2>👾 今週のレイドボス</h2>${raid}</section>
+  ${g.o?`<section class="gsec">${socialBlock(g,mine,synced).replace('<h2>掲示板</h2>','<h2>💬 掲示板</h2>').replace('<h2>生物の交換</h2>','</section><section class="gsec"><h2>🔁 生物の交換</h2>')}</section>`:''}
+  <section class="gsec"><h2>📨 仲間を招待</h2>
+  ${g.o?`<div class="gno">グループ番号<b>${esc(g.i)}</b></div><p class="note">仲間は「仲間と対戦」→「グループ番号で参加」にこの番号を入れるだけ。出場やレイドの記録は自動でみんなに届く。</p>
+  <button class="btn" onclick="copyGroup(this)">番号と参加用リンクをコピー</button><textarea id="copybox" hidden readonly></textarea>`
+  :`<p class="note">出場やレイドのあとは、最新のリンクを仲間に送り直す。仲間から届いたリンクを開くと順位がまとまる。</p><button class="btn ${mine?'main':''}" onclick="copyGroup(this)">最新のリンクをコピー</button><textarea id="copybox" hidden readonly></textarea>`}
+  ${pasteFold()}</section>
+  <section class="gsec gfoot"><button class="btn" onclick="showTitle()">タイトルへ</button>
+  <button class="btn danger" onclick="deleteGroup('${id}',this)">このグループを削除</button><p class="note">${g.o?'この端末からグループを消し、ランキングから自分の出場を取り消す。':'この端末からグループを消す。'}番号やリンクがあれば、また参加できる。</p></section></div>`);
   if(g.o&&!synced)syncOnline(id).then(()=>{if(S.team&&S.team.id===id&&$('#teampanel'))showTeam(id,msg,true);}).catch(e=>{const s=$('#syncst');if(s)s.textContent=onlineErr(e);});
 }
 async function copyGroup(btn){const g=groups()[S.team.id];if(g.o)return copyText(`しんか研究所「${g.n}」で一緒に対戦しよう！\nグループ番号：${g.i}\n（ゲームの「仲間と対戦」→「グループに参加する」で番号を入れるだけ。リンクから開いてもOK）\n${PAGE_URL}#o-${g.i}`,btn);const url=await groupURL(g);copyText(`しんか研究所「${g.n}」のランキング（${members(g).length}人参加中）\n${url}`,btn);}
