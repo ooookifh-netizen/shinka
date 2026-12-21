@@ -283,7 +283,7 @@ function showPre(boss){
     ${pa<pb*0.85?'<div class="gekoku">下克上チャンス！ ピンチになると覚醒するかもしれない</div>':''}`;})()}
   ${boss&&!r.cur.chal?'<p class="note">試験体は表示よりHP+10%・攻撃+8%強化されている</p>':''}
   <h2>戦術指令</h2>${(()=>{const rc=recommend(r);const best=Object.keys(rc).sort((a,b)=>rc[b]-rc[a])[0];
-  return `<p class="note">試算：この環境・この相手に各戦術で16回戦った推定勝率。<b class="rec">★おすすめ「${DIRECTIVES[best].name}」</b></p><div class="dirs">${Object.entries(DIRECTIVES).map(([k,d])=>`<button class="btn dir ${k===best?'best':''}" onclick="startBattle('${k}')"><b>${k===best?'★':''}${d.name}<span class="pct">${rc[k]}%</span></b><small>${d.desc}</small></button>`).join('')}</div>`;})()}</div>`);
+  return `<p class="note">試算：この環境・この相手に各戦術で16回戦った推定勝率。<b class="rec">★おすすめ「${DIRECTIVES[best].name}」</b></p><div class="dirs">${Object.entries(DIRECTIVES).map(([k,d])=>`<button class="btn dir ${k===best?'best':''}" onclick="pickDir('${k}',this)"><b>${k===best?'★':''}${d.name}<span class="pct">${rc[k]}%</span></b><small>${d.desc}</small></button>`).join('')}</div>`;})()}</div>`);
 }
 function oppStats(c){const B=buildStats(c.opp.base,c.opp.evos,c.opp.mut,c.opp.god,c.opp.bond,c.opp.pers,c.opp.awk);if(c.storyBoss){B.hp=Math.round(B.hp*c.storyBoss);B.atk*=1+(c.storyBoss-1)/2;return B;}if(c.raidBoss){B.hp=4000;B.atk*=1.15;return B;}if(c.boss&&!c.chal){B.hp=Math.round(B.hp*1.1);B.atk*=1.08;}return B;}
 function recommend(r){const c=r.cur,A=buildStats(r.base,r.evos,r.mut,r.god,r.bond,r.pers,r.awk),B=oppStats(c),out={};
@@ -373,6 +373,10 @@ function showResult(){
 }
 function afterBattle(){S.run.step++;nextStep();}
 function retryBattle(){showPre(false);}
+function pickDir(k,el){document.querySelectorAll('.dirs .dir').forEach(b=>b.classList.remove('picked'));el.classList.add('picked');S.dirPick=k;
+  let box=$('#dirok');if(!box){box=document.createElement('div');box.id='dirok';box.className='dirok';const d=$('.dirs');d.parentNode.insertBefore(box,d.nextSibling);}
+  box.innerHTML=`<p>作戦「<b>${DIRECTIVES[k].name}</b>」で戦う？</p><div class="row"><button class="btn main" onclick="startBattle(S.dirPick)">この作戦で戦う</button><button class="btn" onclick="this.closest('.dirok').remove();document.querySelectorAll('.dirs .dir').forEach(b=>b.classList.remove('picked'))">選び直す</button></div>`;
+  box.scrollIntoView({behavior:'smooth',block:'center'});}
 function copyDaily(btn){
   const r=S.run,f=r.final,res=r.cur.res;
   const t=`しんか研究所 デイリー ${r.daily.slice(4,6)}/${r.daily.slice(6)}\n${f.win?'合格':'不合格'}（残りHP ${Math.round(res.final[0]*100)}%）\n${creatureName(f.base,f.evos,f.mut,f.god)}：${f.evos.map(id=>TAGS[EVO[id].tag].n).join('→')}\n${PAGE_URL}`;
