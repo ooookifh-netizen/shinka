@@ -225,6 +225,7 @@ em{font-style:normal;font-size:11px;margin-left:2px}em.up{color:var(--ok)}em.dn{
 .fixbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(6,10,19,.94);border-top:1px solid var(--ln);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}.fixbar>div{max-width:480px;margin:0 auto}.fixbar .btn{margin:0}
 .btn.big2{padding:18px;font-size:19px}.btn.big2 small{display:block;font-size:12px;font-weight:400;opacity:.85}
 .btn.danger{border-color:#7f1d1d;color:#fca5a5;background:#1a0b10;margin-top:14px}
+.btn.team{background:linear-gradient(135deg,rgba(244,114,182,.22),rgba(167,139,250,.22));border:1.5px solid #f472b6;box-shadow:0 0 14px rgba(244,114,182,.35);font-size:17px}.btn.team small{display:block;font-size:12px;font-weight:400;color:#fbcfe8}
 </style></head><body><div id="app"></div>
 <script>
 // ===== EVOLVE ARENA : game logic (pure) =====
@@ -761,7 +762,7 @@ function showTitle(){
   ${rankBar()}${lsGet('ea_titles',[]).length?`<p class="titles">称号：${lsGet('ea_titles',[]).slice(-2).map(esc).join('・')}</p>`:''}${lsGet('ea_streak',0)>1?`<p class="streak">最終試験 ${lsGet('ea_streak',0)}連続合格中</p>`:''}
   <button class="btn main" onclick="newRun()">研究を始める</button>
   <button class="btn helptop" onclick="showHelp()">遊び方・進化のコツ<small style="display:block;font-size:12px;font-weight:400">はじめての人・スマホの準備・友達との対戦方法</small></button>
-  <button class="btn" onclick="showTeamMenu()">仲間と対戦</button>
+  <button class="btn team" onclick="showTeamMenu()">仲間と対戦<small>グループ番号で友達とランキング勝負</small></button>
   <button class="btn" onclick="newRun('daily')">デイリー挑戦（${todayStr().slice(4,6)}/${todayStr().slice(6)}）</button>
   <button class="btn" onclick="showZukan('mine')">いきもの図鑑（所持${sp}・発見${n}/${DEX.length}）</button>
   <div class="movebox"><b>データの引っ越し</b><small>記録はこの端末のブラウザにしか保存されていない。機種変更・ブラウザ変更・履歴の削除・URLが変わる前に、必ずここで記録を持ち出してね。</small><button class="btn move" onclick="showMove()">データの引っ越しをする</button></div>
