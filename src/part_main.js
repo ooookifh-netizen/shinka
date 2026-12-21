@@ -82,7 +82,7 @@ function showTitle(){
   <button class="btn" onclick="newRun('daily')">デイリー挑戦（${todayStr().slice(4,6)}/${todayStr().slice(6)}）</button>
   <button class="btn" onclick="showZukan('mine')">いきもの図鑑（所持${sp}・発見${n}/${DEX.length}）</button>
   <div class="movebox"><b>データの引っ越し</b><small>記録はこの端末のブラウザにしか保存されていない。機種変更・ブラウザ変更・履歴の削除・URLが変わる前に、必ずここで記録を持ち出してね。</small><button class="btn move" onclick="showMove()">データの引っ越しをする</button></div>
-  ${themeList()}
+  ${(()=>{const rs=reqState(),q=reqToday(),d=q.filter(x=>rs.got.includes(x.id)).length;return `<div class="themes" onclick="showLab('req')"><small>今日の研究所の依頼（${d}/3 受け取り済み）・タップで確認</small>${q.map(x=>`<div class="${rs.got.includes(x.id)?'ok':''}">${rs.got.includes(x.id)?'✔':'・'} ${x.t}（${x.pt}pt）</div>`).join('')}</div>`;})()}
   <div class="row"><button class="btn" onclick="toggleBGM(this)">BGM：${BGM.on?'オン':'オフ'}</button><button class="btn" onclick="toggleSound();this.textContent='声・効果音：'+(SND.on?'オン':'オフ')">声・効果音：${SND.on?'オン':'オフ'}</button></div>
   <p class="note">v2.0 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
 }
@@ -325,8 +325,7 @@ function showResult(){
   let prog='';
   if(!r.fromSpec){
     const before=rankOf(xp());let gain=10+(win?20:0)+found.length*15+(r.daily?10:0);
-    const tl=lsGet('ea_theme',{});const done=tl.d===todayStr()?tl.done:[];const newly=themesToday().filter(t=>!done.includes(t.id)&&t.f(r.final,res));
-    gain+=newly.length*30;lsSet('ea_theme',{d:todayStr(),done:[...done,...newly.map(t=>t.id)]});
+    const newly=[];
     lsSet('ea_xp',xp()+gain);const after=rankOf(xp());
     if(win){reqAdd('win');elemsOf(r.evos).forEach(e=>reqAdd('win_'+e));if(r.daily)reqAdd('dailywin');}try{if(powerOf(buildStats(r.base,r.evos,r.mut,r.god,r.bond,r.pers,r.awk))>=450)reqAdd('pow450');}catch(e){}
     if(!c.chal)lsSet('ea_streak',win?lsGet('ea_streak',0)+1:0);
