@@ -897,7 +897,7 @@ function showHelp(){
   render(`<div class="panel help hpad"><h2>遊び方</h2>
   ${sec('1. 遊び方の流れ',['基本生物を選び、<b>5回進化</b>させる（1回 約4分）','途中で2回の実戦テスト、最後に<b>最終試験</b>','育てた生物は図鑑に入り、お世話・交配・対戦に使える'])}
   ${sec('2. 物語：日ノ本しんか録',['日ノ本の土地神「<b>主</b>」は、人に忘れられて眠りについた','その力のかけらが「しんか生物」。人と心を通わせ、進化して初めて<b>神に還る</b>','タイトルの「<b>ストーリー</b>」で各地方の「荒ぶる主」を鎮めよう。<b>神格化した子で勝つと、その地方の主</b>になる','8地方を鎮めると、終章「高天原」が開く'],'#fbbf24')}
-  ${sec('3. 属性と相性',['1回目の進化で<b>属性</b>が決まる：炎・水・植物・土（まれに<b>宇宙・光・闇</b>。宇宙は最終試験に3連続合格中だと出やすい）','2回目からは速さ・耐性・飛行などの<b>特性</b>を足していく','相性有利で与えるダメージ1.25倍：炎→植物、植物→水・土、水→炎・土、土→炎','<b>宇宙</b>は能力も高く、どの属性にも1.35倍。<b>光と闇</b>は互いに1.4倍、他の属性にも1.2倍','光は負けなしで、闇は負けた直後に出やすい。たまに<b>2つ目の属性</b>を宿せる','特性の組み合わせで<b>ボーナス</b>（例：翼＋速さ＝疾風）。進化の画面で「特性を指名」すると、欲しい特性を確実に取れる（1回の育成で1回無料、以降30pt）','進化の画面に<b>次の相手</b>（属性・特性・相性）が表示される。相性を見て育てよう'],'#818cf8')}
+  ${sec('3. 属性と相性',['1回目の進化で<b>属性</b>が決まる：炎・水・植物・土（まれに<b>宇宙・光・闇</b>。宇宙は最終試験に3連続合格中だと出やすい）','2回目からは速さ・耐性・飛行などの<b>特性</b>を足していく','相性有利で与えるダメージ1.25倍：炎→植物、植物→水・土、水→炎・土、土→炎','<b>宇宙</b>は能力も高く、どの属性にも1.35倍。<b>光と闇</b>は互いに1.4倍、他の属性にも1.2倍','光は負けなしで、闇は負けた直後に出やすい。たまに<b>2つ目の属性</b>を宿せる','特性の組み合わせで<b>ボーナス</b>（例：翼＋速さ＝疾風）。進化の画面で「特性を指名」すると、欲しい特性を確実に取れる（1回の育成で1回無料、以降30pt）','進化の画面に<b>次の相手</b>（属性・特性・相性）が表示される。相性を見て育てよう','<b>実戦テストは勝たないと次の進化へ進めない</b>。同じ相手に3回まで挑めて、3回負けると研究失敗（育てた子は図鑑に残る）'],'#818cf8')}
   ${sec('4. 強くするコツ',['緑の「<b>有利</b>」と「<b>ふるさと</b>」を選ぶと最大+28%','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
   ${sec('5. 覚醒・神格化・超・神化',['格上の相手にピンチになると<b>覚醒</b>することがある','特殊進化した子で、最終試験をHP60%以上で合格→<b>神格化</b>','神が覚醒して勝つと<b>超・神化</b>'],'#a78bfa')}
   ${sec('6. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','ランキングの「<b>挑戦</b>」で相手と環境を選び、<b>手動（コマンド）かオート</b>で戦える。勝敗がその相手との成績に上書きされる（1日5回まで）','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
@@ -1119,6 +1119,11 @@ function showResult(){
   r.wonLast=win&&!c.boss;r.lastLoss=win?null:wb.theirs[0].k;if(!win)r.lostAny=true;r.log.push({win,boss:c.boss});
   if(r.replay)return showReplayResult(win,wb);
   if(!c.boss){
+    if(!win&&!r.fromSpec&&!r.replay){r.tries=(r.tries||0)+1;
+      if(r.tries>=3){r.final={base:r.base,evos:r.evos.slice(),mut:r.mut,env:c.env,dir:c.dir,win:false,god:r.god,awk:r.awk,pers:r.pers,lim:r.lim};const ok=saveSpecimen();
+        render(`${progress()}<div class="panel res"><div class="big lose">研究失敗</div>${wb.html}<p class="note">3回続けて負けたため、この研究はここで終わり。${ok?'育てた生物は図鑑に残した。':''}次の相手の属性・相性を見て、特性の指名や組み合わせボーナスで備えよう。</p><button class="btn main" onclick="newRun()">新しい研究を始める</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);return;}
+      render(`${progress()}<div class="panel res"><div class="big lose">敗北</div>${wb.html}<p class="env-note" style="--c:#f87171">勝たないと次の進化へ進めない。同じ相手にあと<b>${3-r.tries}回</b>再挑戦できる（3回負けると研究失敗）。</p><button class="btn main" onclick="retryBattle()">作戦を変えて再挑戦</button></div>`);return;}
+    r.tries=0;
     render(`${progress()}<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'勝利':'敗北'}</div>${wb.html}<p class="note">勝利ボーナス：次の進化候補が${win?4:3}つ</p><button class="btn main" onclick="afterBattle()">次の進化へ</button></div>`);
     return;
   }
@@ -1168,6 +1173,7 @@ function showResult(){
   <button class="btn ${actions?'':'main'}" onclick="newRun()">別の進化を試す</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
 }
 function afterBattle(){S.run.step++;nextStep();}
+function retryBattle(){showPre(false);}
 function copyDaily(btn){
   const r=S.run,f=r.final,res=r.cur.res;
   const t=`しんか研究所 デイリー ${r.daily.slice(4,6)}/${r.daily.slice(6)}\n${f.win?'合格':'不合格'}（残りHP ${Math.round(res.final[0]*100)}%）\n${creatureName(f.base,f.evos,f.mut,f.god)}：${f.evos.map(id=>TAGS[EVO[id].tag].n).join('→')}\n${PAGE_URL}`;
