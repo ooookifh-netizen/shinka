@@ -1406,8 +1406,8 @@ function showTeam(id,msg,synced){
   <h2>ランキング</h2>
   <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span></div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
   <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。${mine&&R.length>1?'他の人の行をタップすると対戦を見られる。':''}</p>
+  <h2>今週のレイドボス</h2>${raid}
   ${pasteFold()}
-  <details class="fold"><summary>今週のレイドボス</summary>${raid}</details>
   ${g.h.length?`<details class="fold"><summary>歴代チャンピオン（${g.h.length}）</summary><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div></details>`:''}
   <button class="btn" onclick="showTitle()">タイトルへ</button>
   <button class="btn danger" onclick="deleteGroup('${id}',this)">このグループを削除</button><p class="note">${g.o?'この端末からグループを消し、ランキングから自分の出場を取り消す。':'この端末からグループを消す。'}番号やリンクがあれば、また参加できる。</p></div>`);
