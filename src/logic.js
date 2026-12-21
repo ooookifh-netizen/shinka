@@ -51,9 +51,25 @@ const EVOS=[
 ];
 const EVO=Object.fromEntries(EVOS.map(e=>[e.id,e]));
 // ===== 属性：炎(fire)・水(ice)・植物(regen)・土(crystal)・宇宙(eye)・光(light)・闇(poison)。それ以外は特性 =====
-const ELEMS=['fire','ice','regen','crystal','eye','light','poison'],EL_COMMON=['fire','ice','regen','crystal','eye'],EL_RARE=['light','poison'];
+const ELEMS=['fire','ice','regen','crystal','eye','light','poison'],EL_COMMON=['fire','ice','regen','crystal'],EL_RARE=['light','poison'];
 const EL_NAME={fire:'炎',ice:'水',regen:'植物',crystal:'土',eye:'宇宙',light:'光',poison:'闇'};
 const TRAITS=EVOS.map(e=>e.id).filter(id=>!ELEMS.includes(id));
+const SYN=[
+  {id:'shippu',n:'疾風',req:['wing','speed'],d:'速度+10%・回避+5%',f:s=>{s.spd*=1.1;s.eva+=0.05;}},
+  {id:'teppeki',n:'鉄壁',req:['armor','horn'],d:'防御+12%',f:s=>{s.def*=1.12;}},
+  {id:'karyudo',n:'狩人',req:['claw','speed'],d:'会心率+8%',f:s=>{s.crit+=0.08;}},
+  {id:'raimei',n:'雷鳴',req:['thunder','sonic'],d:'貫通率+10%',f:s=>{s.pierce+=0.1;}},
+  {id:'genei',n:'幻影',req:['camo','wing'],d:'回避+6%',f:s=>{s.eva+=0.06;}},
+  {id:'gokaku',n:'剛角',req:['horn','claw'],d:'攻撃+8%',f:s=>{s.atk*=1.08;}},
+  {id:'bunshin',n:'影分身',req:['split','speed'],d:'攻撃+8%',f:s=>{s.atk*=1.08;}},
+  {id:'enso',n:'炎爪',req:['fire','claw'],d:'攻撃+3',f:s=>{s.atk+=3;}},
+  {id:'suigai',n:'水鎧',req:['ice','armor'],d:'HP+20',f:s=>{s.hp+=20;}},
+  {id:'shinrin',n:'森の守り',req:['regen','camo'],d:'回復+3・回避+3%',f:s=>{s.reg+=3;s.eva+=0.03;}},
+  {id:'ganseki',n:'岩角',req:['crystal','horn'],d:'防御+4・攻撃+2',f:s=>{s.def+=4;s.atk+=2;}},
+  {id:'seiun',n:'星雲',req:['eye','wing'],d:'速度+1・特殊ゲージ+5',f:s=>{s.spd+=1;s.spGain+=5;}},
+  {id:'hakko',n:'白光',req:['light','speed'],d:'回避+5%・攻撃+2',f:s=>{s.eva+=0.05;s.atk+=2;}},
+  {id:'yami',n:'闇討ち',req:['poison','claw'],d:'会心率+8%・毒+0.4',f:s=>{s.crit+=0.08;s.poison+=0.4;}}];
+function synOf(evos){const t=new Set(evos.map(e=>EVO[e]&&EVO[e].tag));return SYN.filter(x=>x.req.every(r=>t.has(r)));}
 function elemsOf(evos){const o=[];evos.forEach(e=>{const t=EVO[e]&&EVO[e].tag;if(ELEMS.includes(t)&&!o.includes(t))o.push(t);});return o;}
 const EL_BEAT={fire:['regen'],regen:['ice','crystal'],ice:['fire','crystal'],crystal:['fire']};
 function elAdv(a,d){if(a===d)return 1;if(EL_RARE.includes(a)&&EL_RARE.includes(d))return 1.4;if(a==='eye')return 1.35;if(EL_RARE.includes(a))return 1.2;return (EL_BEAT[a]||[]).includes(d)?1.25:1;}
@@ -126,6 +142,7 @@ function buildStats(baseId,evos,mut,god,bond,pers,awk){
   s.hp+=10*evos.length;s.atk+=1*evos.length;s.def+=1*evos.length;s.reg+=0.5*evos.length;
   const seen={};evos.forEach((id,i)=>{EVO[id].fx(s,(seen[id]?0.5:1)*(i===mut?1.5:1));seen[id]=1;});
   const sp=findSpecial(evos); if(sp)sp.bonus(s);
+  s.syn=synOf(evos);s.syn.forEach(x=>x.f(s));
   const c=tagCounts(evos);
   if(c.light){s.camoEva=0;s.firstDodge=false;}
   if(s.split)s.atk*=0.7;
@@ -296,7 +313,7 @@ function genOpponent(rng,nEvo,playerEvos,counter,env){
   let guard=0;
   while(evos.length<nEvo&&guard++<50){
     let id; const oe=elemsOf(evos);
-    if(!oe.length)id=rng()<.06?EL_RARE[Math.floor(rng()*2)]:(pref.find(p=>ELEMS.includes(p))||EL_COMMON[Math.floor(rng()*5)]);
+    if(!oe.length)id=rng()<.03?'eye':rng()<.06?EL_RARE[Math.floor(rng()*2)]:(pref.find(p=>ELEMS.includes(p)&&p!=='eye')||EL_COMMON[Math.floor(rng()*4)]);
     else{if(pref.length&&rng()<.7)id=pref.shift(); else id=TRAITS[Math.floor(rng()*TRAITS.length)];if(ELEMS.includes(id)&&!oe.includes(id)&&rng()>0.1)continue;}
     if(id==='split'&&evos.includes('split'))continue;
     if(loadOf([...evos,id])>LOAD_CAP)continue;
@@ -310,13 +327,14 @@ function genCandidates(rng,evos,n,lossKey,o){
   o=o||{};const els=elemsOf(evos);
   if(!els.length){ // 最初の進化：属性を決める（光・闇はレア）
     const p=EL_COMMON.slice();for(let i=p.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[p[i],p[j]]=[p[j],p[i]];}
-    const picks=p.slice(0,n);if(rng()<0.03)picks[picks.length-1]='light';else if(rng()<0.03)picks[picks.length-1]='poison';
-    return picks.map(id=>({id,res:false,el:1,rare:EL_RARE.includes(id)}));}
+    const picks=p.slice(0,Math.min(n,4));if(picks.length<n)picks.push(EL_COMMON[Math.floor(rng()*4)]);if(rng()<(o.streak>=3?0.2:0.04))picks[picks.length-1]='eye';else if(rng()<0.03)picks[picks.length-1]='light';else if(rng()<0.03)picks[picks.length-1]='poison';
+    return [...new Set(picks)].map(id=>({id,res:false,el:1,rare:EL_RARE.includes(id)||id==='eye'}));}
   const pool=TRAITS.filter(id=>!(id==='split'&&evos.includes('split')));
   const picks=[]; const res={};const extra=[];
   if(els.length<2){ // レア：2つ目の属性
     if(!els.includes('light')&&rng()<(o.noLoss?0.25:0.03))extra.push('light');
     else if(!els.includes('poison')&&rng()<(o.lostLast?0.25:0.03))extra.push('poison');
+    else if(!els.includes('eye')&&rng()<(o.streak>=3?0.1:0.02))extra.push('eye');
     else if(rng()<(o.wonLast?0.2:0.05)){const cs=EL_COMMON.filter(e=>!els.includes(e));extra.push(cs[Math.floor(rng()*cs.length)]);}}
   extra.forEach(id=>{picks.push(id);});
   const c=tagCounts(evos);

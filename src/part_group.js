@@ -261,22 +261,25 @@ function showChallenge(ok,sel){
   <button class="btn main" ${left>0?'':'disabled'} onclick="chalGo('${ok}')">${left>0?'挑戦する':'今日の挑戦はおしまい'}</button>
   <button class="btn" onclick="showTeam('${t.id}')">グループに戻る</button></div>`);
 }
+function mbBegin(a,b,A,B,env,manual,myName,oName,x){
+  const seed=(Math.random()*4294967296)>>>0,ctl={manual:!!manual},gen=simGen(A,B,env,seed,a.dir,b.dir,ctl);
+  S.run={teamBack:x.teamBack,seed,rng:mulberry32(seed),base:a.base,evos:a.evos,mut:a.mut,god:a.god,awk:a.awk,bond:a.bond,pers:a.pers,skin:a.skin,step:STEPS.length-1,log:[],replay:true,myName};
+  const c=S.run.cur={env,opp:b,oName,A,B,res:{max:[A.hp,B.hp],units:[A.split?2:1,B.split?2:1],events:[]}};
+  S.mb=Object.assign({gen,ctl,n:0,from:0,dir:a.dir||'',done:false},x);
+  render(`<div class="arena env-${env}"><div class="top"><span class="clock">0.0秒</span><span>${ENVS[env].name}</span><button class="mini" onclick="toggleSound()" id="snd">${SND.on?'音あり':'音なし'}</button><button class="mini" onclick="toggleSpeed()" id="spd">${S.speed}倍速</button><button class="mini" onclick="mbSkip()">スキップ</button></div>
+  <div class="side s1"><div class="hpw"><b>${esc(oName)}</b><div class="hp" id="hp1"></div><div class="spb"><i id="sp1"></i></div></div><div class="fsv" id="f1">${creatureSVG(b.base,b.evos,{cls:'flip',mut:b.mut,god:b.god,bond:b.bond,awk:b.awk,skin:b.skin,pers:b.pers,faces:true})}</div></div>
+  <div class="mid" id="msg"></div>
+  <div class="side s0"><div class="fsv" id="f0">${creatureSVG(a.base,a.evos,{mut:a.mut,god:a.god,bond:a.bond,awk:a.awk,skin:a.skin,pers:a.pers,faces:true})}</div><div class="hpw"><b>${esc(myName)}</b><div class="hp" id="hp0"></div><div class="spb"><i id="sp0"></i></div></div></div>
+  <div class="mcmd" id="mcmd"></div><div class="flash" id="flash"></div></div>`);
+  drawHP([[A.hp],[B.hp]].map((h,i)=>Array(c.res.units[i]).fill(h[0]*(c.res.units[i]>1?0.55:1))));
+  mbStep(null);
+}
 function chalGo(ok){
   sndInit();const t=S.team,me=t.members.find(x=>x.key===myKey()),op=t.members.find(x=>x.key===ok),sel=S.chal;if(!me||!op||chalLeft(t.id,ok)<=0)return;
   chalUse(t.id,ok);
   const a=decodeCreature(me.code),b=decodeCreature(op.code);b.env=sel.env;
   const A=buildStats(a.base,a.evos,a.mut,a.god,a.bond,a.pers,a.awk),B=buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk);
-  const seed=(Math.random()*4294967296)>>>0,ctl={manual:!!sel.manual},gen=simGen(A,B,sel.env,seed,a.dir,b.dir,ctl);
-  S.run={teamBack:t.id,seed,rng:mulberry32(seed),base:a.base,evos:a.evos,mut:a.mut,god:a.god,awk:a.awk,bond:a.bond,pers:a.pers,skin:a.skin,step:STEPS.length-1,log:[],replay:true,myName:me.monster};
-  const c=S.run.cur={env:sel.env,opp:b,oName:op.monster,A,B,res:{max:[A.hp,B.hp],units:[A.split?2:1,B.split?2:1],events:[]}};
-  S.mb={gen,ctl,ok,op,me,n:0,from:0,dir:a.dir||'',done:false,sel};
-  render(`<div class="arena env-${sel.env}"><div class="top"><span class="clock">0.0秒</span><span>${ENVS[sel.env].name}</span><button class="mini" onclick="toggleSound()" id="snd">${SND.on?'音あり':'音なし'}</button><button class="mini" onclick="toggleSpeed()" id="spd">${S.speed}倍速</button><button class="mini" onclick="mbSkip()">スキップ</button></div>
-  <div class="side s1"><div class="hpw"><b>${esc(op.monster)}</b><div class="hp" id="hp1"></div><div class="spb"><i id="sp1"></i></div></div><div class="fsv" id="f1">${creatureSVG(b.base,b.evos,{cls:'flip',mut:b.mut,god:b.god,bond:b.bond,awk:b.awk,skin:b.skin,pers:b.pers,faces:true})}</div></div>
-  <div class="mid" id="msg"></div>
-  <div class="side s0"><div class="fsv" id="f0">${creatureSVG(a.base,a.evos,{mut:a.mut,god:a.god,bond:a.bond,awk:a.awk,skin:a.skin,pers:a.pers,faces:true})}</div><div class="hpw"><b>${esc(me.monster)}</b><div class="hp" id="hp0"></div><div class="spb"><i id="sp0"></i></div></div></div>
-  <div class="mcmd" id="mcmd"></div><div class="flash" id="flash"></div></div>`);
-  drawHP([[A.hp],[B.hp]].map((h,i)=>Array(c.res.units[i]).fill(h[0]*(c.res.units[i]>1?0.55:1))));
-  mbStep(null);
+  mbBegin(a,b,A,B,sel.env,!!sel.manual,me.monster,op.monster,{teamBack:t.id,ok,op,me,sel});
 }
 function mbStep(cmd){
   const M=S.mb;if(!M||M.done)return;const c=S.run.cur;
@@ -284,7 +287,7 @@ function mbStep(cmd){
   if(r.done){M.done=true;M.res=r.value;ev=r.value.events;c.res=r.value;}else{info=r.value;ev=info.ev;c.res.max=info.max;c.res.units=info.units;}
   const seg=ev.slice(M.n);M.n=ev.length;const from=M.from;M.from=seg.length?seg[seg.length-1].t:from;
   const box=$('#mcmd');if(box)box.innerHTML='';
-  play({events:seg,max:c.res.max,units:c.res.units,dur:M.from},{from,wait:r.done?900:120,done:()=>r.done?chalEnd():mbPanel(info)});
+  play({events:seg,max:c.res.max,units:c.res.units,dur:M.from},{from,wait:r.done?900:120,done:()=>r.done?(S.mb.onEnd||chalEnd)():mbPanel(info)});
 }
 function mbPanel(info){
   const M=S.mb,box=$('#mcmd');if(!box)return;const c=S.run.cur,ab=c.A.ab,full=info.sp>=100;M.dir=info.dir||M.dir;
@@ -296,7 +299,7 @@ function mbPanel(info){
 function mbCmd(k){const sl=$('#mdir');const dir=sl?sl.value:null;S.mb.dir=dir||S.mb.dir;mbStep({k,dir});}
 function mbAuto(){const M=S.mb;M.ctl.manual=false;mbStep(null);}
 function mbSkip(){const M=S.mb;if(!M)return;if(PB)PB.skip=true;if(M.done)return;M.ctl.manual=false;
-  const r=M.gen.next(null);M.done=true;M.res=r.value;S.run.cur.res=r.value;const box=$('#mcmd');if(box)box.innerHTML='';setTimeout(chalEnd,60);}
+  const r=M.gen.next(null);M.done=true;M.res=r.value;S.run.cur.res=r.value;const box=$('#mcmd');if(box)box.innerHTML='';setTimeout(S.mb.onEnd||chalEnd,60);}
 function chalEnd(){
   const M=S.mb;if(!M||M.ended)return;M.ended=true;const t=S.team,g=groups()[t.id];const win=M.res.winner===0;
   const e=g&&g.e[myKey()];

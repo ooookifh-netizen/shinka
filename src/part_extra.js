@@ -171,9 +171,15 @@ function showChapter(i){
   <p class="note">${i<8?'神格化した生物で勝つと、その子がこの地方の新しい「主」として祀られる。':'八つの主を束ねる最後の戦い。'}</p>
   <button class="btn main" onclick="storyPick(${i})">${done?'もう一度挑む':'荒ぶる主に挑む'}</button><button class="btn" onclick="showStory()">章の一覧へ</button></div>`);
 }
-function storyPick(i){S.pick={sort:true,title:'荒ぶる主に挑む生物を選ぶ（強い順）',label:'この子で挑む',back:()=>showChapter(i),fn:k=>{S.pick=null;storyFight(i,k);}};showZukan('mine');}
-function storyFight(i,k){
+function storyPick(i){S.pick={sort:true,title:'荒ぶる主に挑む生物を選ぶ（強い順）',label:'この子で挑む',back:()=>showChapter(i),fn:k=>{S.pick=null;storyMode(i,k);}};showZukan('mine');}
+function storyMode(i,k){const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);
+  render(`<div class="panel"><h2>${esc(specName(sp))}で挑む</h2><p class="note">相手：${esc(storyBoss(ch,i).name)}</p>
+  <button class="btn main" onclick="storyFight(${i},${k},true)">手動（コマンド）で戦う<small style="display:block;font-size:12px;font-weight:400">攻撃・防御・必殺技と作戦を自分で選ぶ。途中でオートやスキップもできる</small></button>
+  <button class="btn" onclick="storyFight(${i},${k},false)">オートで戦う</button><button class="btn" onclick="showChapter(${i})">やめる</button></div>`);}
+function storyFight(i,k,manual){
   sndInit();const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);const b=storyBoss(ch,i),seed=(Math.random()*4294967296)>>>0;
+  if(manual){const mult=[0.55,0.78,1.31,0.68,0.81,1.28,0.96,1.13,0.57][i],A=buildStats(sp.base,sp.evos,sp.mut,sp.god,sp.bond,sp.pers,sp.awk),B=buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk);B.hp=Math.round(B.hp*mult);B.atk*=1+(mult-1)/2;
+    mbBegin(Object.assign({},sp,{dir:sp.dir||'first'}),b,A,B,b.env,true,specName(sp),b.name,{onEnd:()=>{const M=S.mb;if(M.ended)return;M.ended=true;storyEnd(i,k,M.res.winner===0);}});return;}
   S.run={seed,rng:mulberry32(seed),base:sp.base,evos:sp.evos.slice(),mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers,skin:sp.skin,lim:sp.lim,step:STEPS.length-1,rerolls:0,log:[],replay:true,myName:specName(sp)};
   S.run.cur={env:b.env,opp:b,boss:true,chal:true,storyBoss:[0.55,0.78,1.31,0.68,0.81,1.28,0.96,1.13,0.57][i],oName:b.name};
   S.onEnd=()=>storyEnd(i,k,S.run.cur.res.winner===0);startBattle(sp.dir||'first',seed);
