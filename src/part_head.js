@@ -58,9 +58,23 @@ function creatureSVG(baseId,evos,opts){
   const pat=dom&&PATTERN[dom]?PATTERN[dom](mix(TAGS[dom].c,'#ffffff',.2),cy):'';
   const ec=opts.god===2?'#a78bfa':opts.god?'#d97706':opts.awk?'#e11d48':sp?TAGS[sp.req[0]].c:'#1e1b4b';
   const er=baseId==='beast'?8.5:10.5;
-  const eyes=`<g class="blink">`+G.eyes.map(e=>`<ellipse cx="${e[0]}" cy="${e[1]}" rx="${er}" ry="${er+1.5}" fill="#f8fafc" stroke="${stroke}" stroke-width="1"/><circle cx="${e[0]+1}" cy="${e[1]+1.5}" r="${er-3}" fill="${ec}" ${sp?glow:''}/><circle cx="${e[0]-2}" cy="${e[1]-2.5}" r="2.8" fill="#fff"/><circle cx="${e[0]+3}" cy="${e[1]+4}" r="1.3" fill="#fff"/>`).join('')+`</g>`;
-  const my=G.eyes[0][1]+(baseId==='beast'?16:15);
-  const face=eyes+`<path d="M94 ${my} q6 ${baseId==='beast'?5:4} 12 0" stroke="${stroke}" stroke-width="2" fill="none" stroke-linecap="round"/>`+G.eyes.map(e=>`<ellipse cx="${e[0]+(e[0]<100?-8:8)}" cy="${e[1]+11}" rx="6" ry="3" fill="#fb7185" opacity=".45"/>`).join('');
+  const P=opts.pers!=null&&PERS[opts.pers]?PERS[opts.pers].id:null;
+  const mood=opts.awk&&opts.god!==2?'angry':opts.god?'serene':P;
+  const eyeN=e=>`<ellipse cx="${e[0]}" cy="${e[1]}" rx="${er}" ry="${er+1.5}" fill="#f8fafc" stroke="${stroke}" stroke-width="1"/><circle cx="${e[0]+1}" cy="${e[1]+1.5}" r="${er-3}" fill="${ec}" ${sp?glow:''}/><circle cx="${e[0]-2}" cy="${e[1]-2.5}" r="${mood==='lonely'?3.6:2.8}" fill="#fff"/><circle cx="${e[0]+3}" cy="${e[1]+4}" r="${mood==='lonely'?2:1.3}" fill="#fff"/>`;
+  const eyeHappy=e=>`<path d="M${e[0]-er+1} ${e[1]+2} q${er-1} ${-er*1.3} ${2*er-2} 0" stroke="${stroke}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const lid=e=>`<path d="M${e[0]-er-1.5} ${e[1]+1} A${er+1.5} ${er+3} 0 0 1 ${e[0]+er+1.5} ${e[1]+1}Z" fill="${body}" stroke="${stroke}" stroke-width="1.2"/>`;
+  const eyes=`<g class="blink">`+G.eyes.map((e,k)=>mood==='whim'&&k===1?eyeHappy(e):eyeN(e)+(mood==='calm'?lid(e):'')).join('')+`</g>`;
+  const BR={angry:[-2,4],lonely:[3,-4],hasty:[-3,-3],steady:[0,0],brave:[-1,3]}[mood];
+  const brows=BR?G.eyes.map(e=>{const s=e[0]<100?1:-1,y=e[1]-er-6;return `<path d="M${e[0]-s*7} ${y+BR[0]} L${e[0]+s*6} ${y+BR[1]}" stroke="${stroke}" stroke-width="2.6" stroke-linecap="round"/>`;}).join(''):'';
+  const my=G.eyes[0][1]+(baseId==='beast'?16:15),bk=baseId==='beast'?5:4;
+  const M={brave:`<path d="M92 ${my-1} q8 10 16 0z" fill="#7f1d1d" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/><path d="M96 ${my+3} q4 3 8 0" fill="#fb7185"/>`,
+   calm:`<path d="M94 ${my} q3 3 6 0 q3 3 6 0" stroke="${stroke}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+   hasty:`<ellipse cx="100" cy="${my+2}" rx="4" ry="5" fill="#7f1d1d" stroke="${stroke}" stroke-width="1.4"/><path d="M${G.eyes[1][0]+er+4} ${G.eyes[1][1]-10} q4 6 0 9 q-4 -3 0 -9z" fill="#7dd3fc" opacity=".9"/>`,
+   lonely:`<path d="M95 ${my+2} q2.5 -2.5 5 0 q2.5 2.5 5 0" stroke="${stroke}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${G.eyes[0][0]-4} ${G.eyes[0][1]+er+1} q3 5 0 7 q-3 -2 0 -7z" fill="#7dd3fc" opacity=".85"/>`,
+   whim:`<path d="M94 ${my} q6 ${bk} 12 0" stroke="${stroke}" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="103" cy="${my+3}" rx="2.6" ry="3" fill="#fb7185"/>`,
+   angry:`<path d="M93 ${my+3} q7 -6 14 0" stroke="${stroke}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+   serene:`<path d="M93 ${my} q7 ${bk+2} 14 0" stroke="${stroke}" stroke-width="2" fill="none" stroke-linecap="round"/>`}[mood]||`<path d="M94 ${my} q6 ${bk} 12 0" stroke="${stroke}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  const face=eyes+brows+M+G.eyes.map(e=>`<ellipse cx="${e[0]+(e[0]<100?-8:8)}" cy="${e[1]+11}" rx="6" ry="3" fill="#fb7185" opacity=".45"/>`).join('');
   const hl=`<ellipse cx="${baseId==='shell'?72:76}" cy="${cy-24}" rx="14" ry="8" fill="#fff" opacity=".28" transform="rotate(-25 76 ${cy-24})"/>`;
   const camo=lv('camo')&&!lv('light');
   const skinGlow=SK&&SK.glow?`filter="drop-shadow(0 0 6px #818cf8)"`:'';

@@ -84,6 +84,7 @@ async function openGroupLink(s){
   if(!inc.i)return showTitle();
   const cur=groups()[inc.i];const g=cur?mergeGroup(cur,inc):inc;saveGroup(g);
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  S.fromLink=true;
   if(!playerName())return askPlayer(()=>showTeam(g.i));
   showTeam(g.i,cur?'リンクの最新の記録を取り込んだ':`「${g.n}」へようこそ！ 図鑑から出場する生物を選ぼう`);
 }
@@ -91,11 +92,11 @@ function showTeam(id,msg){
   let g=groups()[id];if(!g)return showTeamMenu();g=rollSeason(g);saveGroup(g);
   const ms=members(g),me=myKey(),mine=ms.find(x=>x.key===me),R=teamRanking(ms),top=R[0],sn=seasonNow();
   S.team={id,name:g.n,members:ms,season:sn,week:weekNow()};
-  render(`<div class="panel" id="teampanel"><h2>${esc(g.n)}</h2>${msg?`<div class="newfind">${esc(msg)}</div>`:''}
+  render(`<div class="panel" id="teampanel">${S.fromLink?'<button class="btn hometop" onclick="showTitle()">タイトルへ<small>自分の生物を育てる・図鑑を見る・遊び方</small></button>':''}<h2>${esc(g.n)}</h2>${msg?`<div class="newfind">${esc(msg)}</div>`:''}
   <div class="season"><b>シーズン${sn}</b><span>残り${seasonLeft(sn)}日</span><small>2週間ごとに順位をリセットし、1位を殿堂入りとして記録する</small></div>
-  ${top&&R.length>1?`<div class="crown"><div class="csv sm">${creatureSVG(top.c.base,top.c.evos,{mut:top.c.mut,god:top.c.god,bond:top.c.bond,awk:top.c.awk,skin:top.c.skin})}</div><div><small>現在の1位</small><b>${esc(top.x.player)}</b><span>${esc(top.x.monster)}</span></div></div>`:''}
+  ${top&&R.length>1?`<div class="crown"><div class="csv sm">${creatureSVG(top.c.base,top.c.evos,{mut:top.c.mut,god:top.c.god,bond:top.c.bond,awk:top.c.awk,skin:top.c.skin,pers:top.c.pers})}</div><div><small>現在の1位</small><b>${esc(top.x.player)}</b><span>${esc(top.x.monster)}</span></div></div>`:''}
   <p class="note">参加 ${R.length}人 ／ 全員と5つの環境で総当たり。勝ち数で順位が決まる。</p>
-  <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span></div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
+  <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span></div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
   ${mine&&R.length>1?'<p class="note">他の人の行をタップすると、あなたの生物との対戦を見られる。</p>':''}
   <button class="btn ${mine?'':'main'}" onclick="pickForTeam()">${mine?'出場する生物を変える':'図鑑から出場する生物を選ぶ'}</button>
   <div class="share"><b>このリンクを仲間に送ろう</b><small>参加やレイドのあとは、リンクを送り直すとみんなのランキングが新しくなる。届いたリンクを開くと、記録は自動でまとまる。</small>
@@ -106,7 +107,7 @@ function showTeam(id,msg){
   <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
 }
 async function copyGroup(btn){const g=groups()[S.team.id];const url=await groupURL(g);copyText(`しんか研究所「${g.n}」のランキング（${members(g).length}人参加中）\n${url}`,btn);}
-function pickForTeam(){const id=S.team.id;S.pick={title:'仲間との対戦に出場させる生物を選ぶ',label:'この子で出場',back:()=>showTeam(id),fn:i=>{S.pick=null;joinGroup(id,i);}};showZukan('mine');}
+function pickForTeam(){const id=S.team.id;S.pick={sort:true,title:'仲間との対戦に出場させる生物を選ぶ（強い順）',label:'この子で出場',back:()=>showTeam(id),fn:i=>{S.pick=null;joinGroup(id,i);}};showZukan('mine');}
 function joinGroup(id,i){
   const sp=loadSpecs()[i];const g=groups()[id];if(!sp||!g)return showTeamMenu();
   const prev=g.e[myKey()]||{};
