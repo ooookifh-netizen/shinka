@@ -72,13 +72,31 @@ function teamRanking(ms){
 function showTeamMenu(){
   if(!playerName())return askPlayer(showTeamMenu);
   const gs=Object.values(groups());
-  render(`<div class="panel"><h2>仲間と対戦</h2><p class="note">1人がグループを作り、<b>グループ番号</b>をみんなに伝えるだけ。ログインはいらない。参加したみんなの生物が総当たりで戦い、ランキングが出る。2週間ごとのシーズン制。プレーヤー：<b>${esc(playerName())}</b> <button class="mini" onclick="askPlayer(showTeamMenu)">変更</button></p>
-  <div class="todo"><b class="todoh">グループ番号で参加する</b><small class="note" style="display:block">仲間から聞いた7文字の番号を入れるだけ。リンクのコピーはいらない（オンラインのグループのみ）</small>
-  <input id="gno" maxlength="12" inputmode="latin" autocapitalize="off" autocomplete="off" placeholder="例：scu65cs" style="width:100%;font-size:20px;letter-spacing:.1em;margin-top:6px"><button class="btn main" onclick="joinByNumber()">この番号のグループに参加</button><p class="note" id="gnost"></p></div>
-  <h2>新しいグループを作る</h2><input id="tn" maxlength="16" placeholder="グループ名（例：第七実験区）" style="width:100%"><button class="btn main" onclick="createOnlineGroup()">オンラインで作る（おすすめ）<small style="display:block;font-size:12px;font-weight:400">リンクを送るのは最初の1回だけ。大人数向け</small></button><p class="note" id="onst"></p><button class="btn" onclick="createGroup()">リンクだけで作る<small style="display:block;font-size:12px;font-weight:400">通信なし。リンクを送り合って記録をまとめる</small></button>
+  render(`<div class="panel"><h2>仲間と対戦</h2><p class="note">みんなの生物が総当たりで戦い、ランキングが出る。ログイン不要。プレーヤー：<b>${esc(playerName())}</b> <button class="mini" onclick="askPlayer(showTeamMenu)">変更</button></p>
+  <button class="btn main big2" onclick="showJoinPage()">グループに参加する<small>仲間からグループ番号を聞いた人</small></button>
+  <button class="btn big2" onclick="showCreatePage()">グループを作る<small>自分が呼びかけ役になる人</small></button>
   ${gs.length?`<h2>参加しているグループ</h2>${gs.map(g=>`<button class="btn" onclick="showTeam('${g.i}')">${esc(g.n)}（${members(g).length}人${g.o?'・オンライン':''}）</button>`).join('')}`:''}
-  ${pasteFold()}
-  <button class="btn" onclick="showTitle()">戻る</button></div>`);
+  <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+}
+function showJoinPage(){
+  render(`<div class="panel"><h2>グループに参加する</h2>
+  <div class="todo"><b class="todoh">グループ番号を入れる</b><small class="note" style="display:block">仲間から聞いた英数字7文字の番号</small>
+  <input id="gno" maxlength="12" autocapitalize="off" autocomplete="off" placeholder="例：scu65cs" style="width:100%;font-size:22px;letter-spacing:.1em;margin-top:6px"><button class="btn main" onclick="joinByNumber()">参加する</button><p class="note" id="gnost"></p></div>
+  <p class="note">番号がなく、リンクだけ届いた場合は下から。</p>${pasteFold()}
+  <button class="btn" onclick="showTeamMenu()">戻る</button></div>`);
+}
+function showCreatePage(){
+  render(`<div class="panel"><h2>グループを作る</h2>
+  <div class="todo"><b class="todoh">グループ名を決める</b><input id="tn" maxlength="16" placeholder="例：第七実験区" style="width:100%;margin-top:6px">
+  <button class="btn main" onclick="createOnlineGroup()">作る<small style="display:block;font-size:12px;font-weight:400">オンライン・グループ番号で参加できる（おすすめ）</small></button><p class="note" id="onst"></p></div>
+  <details class="fold"><summary>通信なしで作る（リンク方式）</summary><p class="note">みんなの記録をリンクの中に入れて運ぶ方式。出場のたびにリンクを送り合う必要がある。少人数向け。</p><button class="btn" onclick="createGroup()">リンク方式で作る</button></details>
+  <button class="btn" onclick="showTeamMenu()">戻る</button></div>`);
+}
+async function deleteGroup(id,btn){
+  const g=groups()[id];if(!g)return showTeamMenu();
+  if(btn.dataset.ok!=='1'){btn.dataset.ok='1';btn.textContent='本当に削除する？（もう一度押す）';setTimeout(()=>{if(btn.isConnected){btn.dataset.ok='';btn.textContent='このグループを削除';}},4000);return;}
+  if(g.o){try{const t=await fbToken();await fetch(FS_URL+'/groups/'+id+'/e/'+t.uid,{method:'DELETE',headers:{'Authorization':'Bearer '+t.id}});}catch(e){}}
+  const a=groups();delete a[id];lsSet('ea_groups',a);showTeamMenu();
 }
 function createGroup(){const n=($('#tn').value||'').trim().slice(0,16);if(!n){$('#tn').placeholder='グループ名を入れてください';return;}
   const g={i:Math.random().toString(36).slice(2,9),n,e:{},h:[]};saveGroup(g);showTeam(g.i,'できた！ 生物を出場させてから、リンクを仲間に送ろう');}
@@ -115,7 +133,8 @@ function showTeam(id,msg,synced){
   ${pasteFold()}
   <details class="fold"><summary>今週のレイドボス</summary>${raid}</details>
   ${g.h.length?`<details class="fold"><summary>歴代チャンピオン（${g.h.length}）</summary><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div></details>`:''}
-  <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+  <button class="btn" onclick="showTitle()">タイトルへ</button>
+  <button class="btn danger" onclick="deleteGroup('${id}',this)">このグループを削除</button><p class="note">${g.o?'この端末からグループを消し、ランキングから自分の出場を取り消す。':'この端末からグループを消す。'}番号やリンクがあれば、また参加できる。</p></div>`);
   if(g.o&&!synced)syncOnline(id).then(()=>{if(S.team&&S.team.id===id&&$('#teampanel'))showTeam(id,msg,true);}).catch(e=>{const s=$('#syncst');if(s)s.textContent=onlineErr(e);});
 }
 async function copyGroup(btn){const g=groups()[S.team.id];if(g.o)return copyText(`しんか研究所「${g.n}」で一緒に対戦しよう！\nグループ番号：${g.i}\n（ゲームの「仲間と対戦」→「グループ番号で参加」に入れるだけ。リンクから開いてもOK）\n${PAGE_URL}#o-${g.i}`,btn);const url=await groupURL(g);copyText(`しんか研究所「${g.n}」のランキング（${members(g).length}人参加中）\n${url}`,btn);}

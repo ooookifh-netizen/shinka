@@ -121,6 +121,7 @@ function statRows(s,prev){
     `<div class="extra">${s.pierce>0?`貫通${Math.round(s.pierce*100)}% `:''}${s.poison>0?'毒 ':''}${s.blind>0?`目くらまし${Math.round(s.blind*100)}% `:''}${s.split?'分身×2 ':''}${s.iceRes?'氷耐性 ':''}${s.god?'神格 ':''}／特殊「${s.ab.n}」</div>`;
 }
 
-function render(html){try{setBGM(/class="arena/.test(html)?'battle':/panel care/.test(html)?'care':'menu');}catch(e){}const app=$('#app');app.classList.remove('in');void app.offsetWidth;app.innerHTML=html;app.classList.add('in');window.scrollTo(0,0);}
+function fixBar(html){const d=document.createElement('div');d.className='fixbar';d.innerHTML=`<div>${html}</div>`;document.body.appendChild(d);}
+function render(html){document.querySelectorAll('body>.fixbar').forEach(e=>e.remove());try{setBGM(/class="arena/.test(html)?'battle':/panel care/.test(html)?'care':'menu');}catch(e){}const app=$('#app');app.classList.remove('in');void app.offsetWidth;app.innerHTML=html;app.classList.add('in');window.scrollTo(0,0);}
 function progress(){const r=S.run;return `<div class="prog">${STEPS.map((s,i)=>`<i class="${s}${i<r.step?' done':''}${i===r.step?' now':''}"></i>`).join('')}</div>`;}
 

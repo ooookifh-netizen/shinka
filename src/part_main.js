@@ -70,7 +70,7 @@ function showTitle(){
   S.fromLink=false;
   if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
   const dex=loadDex(),n=Object.keys(dex).length,sp=loadSpecs().length;
-  render(`<div class="title"><div class="logo">しんか<br>研究所</div><div class="sub">進化させて、育てて、戦わせよう</div>
+  render(`<div class="title"><div class="logo">しんか<br>研究所</div><div class="sub">進化させて、育てて、戦わせよう</div><p class="story">君は生物の研究者。生物を進化させて<b>超・神化</b>を目指し、仲間との対戦で頂点に立て！</p>
   ${(()=>{const p=partner();const pi=loadSpecs().indexOf(p);return p?`<div class="hero" onclick="showCare(loadSpecs().findIndex(x=>x.k==='${p?p.k:''}'))">${creatureSVG(p.base,p.evos,{mut:p.mut,god:p.god,bond:p.bond,lim:p.lim,awk:p.awk,skin:p.skin,pers:p.pers})}</div><p class="partner">${esc(specName(p))}「${partnerLine(p)}」</p>`:`<div class="hero">${creatureSVG('slime',['thunder','wing'])}</div>`;})()}
   ${evoLine()}
   ${rankBar()}${lsGet('ea_titles',[]).length?`<p class="titles">称号：${lsGet('ea_titles',[]).slice(-2).map(esc).join('・')}</p>`:''}${lsGet('ea_streak',0)>1?`<p class="streak">最終試験 ${lsGet('ea_streak',0)}連続合格中</p>`:''}
@@ -90,31 +90,16 @@ function evoLine(){
   return `<div class="evoline">${st.map(([n,e,o],i)=>`${i?'<i>›</i>':''}<div><div class="sil">${creatureSVG('draco',e,o)}</div><small>${n}</small></div>`).join('')}</div>`;
 }
 function showHelp(){
-  render(`<div class="panel help"><h2>遊び方</h2><div class="movebox"><b>最初に知ってほしいこと：データの引っ越し</b><small>育てた生物や図鑑の記録は<b>この端末のブラウザの中だけ</b>に保存される。機種変更・別のブラウザで遊ぶ・履歴やサイトデータを消す・遊ぶURLが変わる、のどれかをする前に、<b>必ず「データの引っ越し」で記録を持ち出してね</b>。忘れると記録は戻せない。</small><button class="btn move" onclick="showMove()">データの引っ越しを開く</button></div>
-  <h3>スマホで遊ぶ準備（最初に1回）</h3><ol class="tips">
-  <li><b>ホーム画面に追加する。</b>iPhone（Safari）：下の共有ボタン→「ホーム画面に追加」。Android（Chrome）：右上の︙→「ホーム画面に追加」</li>
-  <li><b>以後はホーム画面のアイコンから遊ぶ。</b>iPhoneは、アイコンとSafariとLINEの中のブラウザで記録が別々になる。いつも同じ入口から開こう</li>
-  <li><b>すでにSafariで遊んでいた人は、</b>Safariで「データの引っ越し」→コードをコピー→ホーム画面のアイコンで開いて読み込む</li></ol>
-  <h3>友達と戦う（オンライン方式・おすすめ）</h3><p class="note" style="color:var(--tx)">ログインはいらない。<b>参加用リンクを1回送るだけ</b>で、あとの記録は自動でみんなに届く。大人数でも送り合いは不要。</p><ol class="tips">
-  <li>タイトル→「仲間と対戦」→グループ名を入れて「<b>オンラインで作る</b>」（作るのは1人だけ）</li>
-  <li>「図鑑から出場する生物を選ぶ」で出場し、画面に出る<b>グループ番号（英数字7文字）</b>を友達に1回だけ伝える（「番号と参加用リンクをコピー」でLINEに貼ってもOK）</li>
-  <li>友達は、<b>ふだん遊んでいる画面（ホーム画面のアイコンなど）で</b>「仲間と対戦」→「<b>グループ番号で参加</b>」に番号を入れ、生物を出場させるだけ。いつもの記録のまま参加できるので、データの引っ越しはいらない</li>
-  <li>あとはグループ画面を開くたびに、全員の最新の順位が表示される（「ランキングを更新」でも読み込める）</li>
-  <li><b>LINEのリンクをそのままタップしない。</b>iPhoneではLINEの中で開いてしまい、自分の生物がいない別の記録になる。番号で参加するのがいちばん確実</li></ol>
-  <h3>補足：リンク方式（通信なし）</h3><p class="note">「リンクだけで作る」を選ぶと、通信を使わず、みんなの記録をリンクの中に入れて運ぶ。出場やレイドのあとは「最新のリンクをコピー」で送り直し、届いたリンクを開くと記録がまとまる。少人数向け。</p>
-  <h3>基本の流れ（1回 約4分）</h3><ol><li>基本生物を選ぶ（最終試験の環境が最初に分かる）</li><li>進化を5回選ぶ。途中で2回の実戦テスト、最後に最終試験</li><li>育てた生物は自動で図鑑に入り、お世話・交配・仲間との対戦に使える</li></ol>
-  <h3>進化のコツ</h3><ol class="tips">
-  <li><b>環境に合わせる。</b>候補に緑で「有利」と出る性質は、最終試験の環境で+6%。ふるさとの種族（「ふるさと +10%」表示）を選ぶとさらに+10%。合計で最大+28%になる</li>
-  <li><b>光る候補を狙う。</b>「何かが共鳴している…」は特殊進化まであと1歩の合図。特殊進化すると専用の必殺技が付く</li>
-  <li><b>上の候補ほど伸びが大きい。</b>候補は総合値（戦闘力の上がり幅）の大きい順。ただし環境や相手との相性で、下の候補が勝つこともある</li>
-  <li><b>同じ性質を重ねる。</b>2回目は「Ⅱ」で効果が半分上乗せ。3回選ぶと希少な「純血種」になる</li>
-  <li><b>暴走は最後に。</b>遺伝子負荷が10を超えるとHPが減る代わりに希少種になる。狙うなら5回目の進化で</li>
-  <li><b>負けは次のヒント。</b>途中の戦闘で負けると、敗因に効く性質が次の候補に出やすい。勝つと候補が4つに増える</li>
-  <li><b>相性を覚える。</b>防御の固い相手には雷（貫通）と毒、よける相手には毒と光、分身には光と雷の範囲攻撃、回復する相手には毒が効く</li>
-  <li><b>金枠は迷わず。</b>金色の「変異」候補は効果が1.5倍で、突然変異種にもなる</li></ol>
-  <h3>戦術と逆転</h3><ol class="tips"><li>戦闘前の★おすすめは、その環境・その相手で試算した一番勝てる戦術</li><li>戦闘力が相手より低いと、ピンチで<b>覚醒</b>することがある。覚醒して勝つと「覚醒体」になる</li><li>特殊進化した子で、最終試験を残りHP60%以上で合格すると<b>神格化</b>。神が覚醒して勝つと<b>超・神化</b></li></ol>
-  <h3>育てる・集める</h3><ol class="tips"><li>お世話（なでる・ごはん・遊ぶ・なかまと話す）で愛着度が上がり、最大+15%強くなる</li><li>2体を交配すると、親の性質を受け継いだ子が生まれる（1日1回）</li><li>図鑑の分類を半分埋めると色違い、全部埋めると称号がもらえる</li><li><b>機種変更やURLが変わるときは、必ず先にタイトルの「データの引っ越し」で記録を持ち出す</b></li></ol>
-  <button class="btn main" onclick="showTitle()">戻る</button></div>`);
+  const sec=(t,items,c)=>`<section class="hsec"${c?` style="--c:${c}"`:''}><h3>${t}</h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;
+  render(`<div class="panel help hpad"><h2>遊び方</h2>
+  ${sec('1. 遊び方の流れ',['基本生物を選び、<b>5回進化</b>させる（1回 約4分）','途中で2回の実戦テスト、最後に<b>最終試験</b>','育てた生物は図鑑に入り、お世話・交配・対戦に使える'])}
+  ${sec('2. 強くするコツ',['緑の「<b>有利</b>」と「<b>ふるさと</b>」を選ぶと最大+28%','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
+  ${sec('3. 覚醒・神格化・超・神化',['格上の相手にピンチになると<b>覚醒</b>することがある','特殊進化した子で、最終試験をHP60%以上で合格→<b>神格化</b>','神が覚醒して勝つと<b>超・神化</b>'],'#a78bfa')}
+  ${sec('4. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（7文字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
+  ${sec('5. スマホで遊ぶ準備',['iPhone（Safari）：共有ボタン→「<b>ホーム画面に追加</b>」','Android（Chrome）：右上の︙→「<b>ホーム画面に追加</b>」','以後は<b>いつもホーム画面のアイコン</b>から遊ぶ（入口ごとに記録が別になるため）'])}
+  ${sec('6. データの引っ越し（大切）',['記録は<b>この端末のブラウザだけ</b>に保存される','機種変更・ブラウザ変更・履歴削除の<b>前に</b>、必ず引っ越しコードを作って保管','新しい端末で、そのコードを読み込めば続きから遊べる'],'#fb923c')}
+  <button class="btn move" onclick="showMove()">データの引っ越しを開く</button></div>`);
+  fixBar('<button class="btn main" onclick="showTitle()">戻る</button>');
 }
 
 // ---------- dex ----------
