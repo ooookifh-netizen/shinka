@@ -75,6 +75,7 @@ function showTeamMenu(){
   render(`<div class="panel"><h2>仲間と対戦</h2><p class="note">グループを作ってリンクを送るだけ。ログインはいらない。参加したみんなの生物が総当たりで戦い、ランキングが出る。2週間ごとのシーズン制。プレーヤー：<b>${esc(playerName())}</b> <button class="mini" onclick="askPlayer(showTeamMenu)">変更</button></p>
   <h2>新しいグループを作る</h2><input id="tn" maxlength="16" placeholder="グループ名（例：第七実験区）" style="width:100%"><button class="btn main" onclick="createGroup()">グループを作る</button>
   ${gs.length?`<h2>参加しているグループ</h2>${gs.map(g=>`<button class="btn" onclick="showTeam('${g.i}')">${esc(g.n)}（${members(g).length}人）</button>`).join('')}`:''}
+  ${pasteFold()}
   <button class="btn" onclick="showTitle()">戻る</button></div>`);
 }
 function createGroup(){const n=($('#tn').value||'').trim().slice(0,16);if(!n){$('#tn').placeholder='グループ名を入れてください';return;}
@@ -92,21 +93,28 @@ function showTeam(id,msg){
   let g=groups()[id];if(!g)return showTeamMenu();g=rollSeason(g);saveGroup(g);
   const ms=members(g),me=myKey(),mine=ms.find(x=>x.key===me),R=teamRanking(ms),top=R[0],sn=seasonNow();
   S.team={id,name:g.n,members:ms,season:sn,week:weekNow()};
-  render(`<div class="panel" id="teampanel">${S.fromLink?'<button class="btn hometop" onclick="showTitle()">タイトルへ<small>自分の生物を育てる・図鑑を見る・遊び方</small></button>':''}<h2>${esc(g.n)}</h2>${msg?`<div class="newfind">${esc(msg)}</div>`:''}
-  <div class="season"><b>シーズン${sn}</b><span>残り${seasonLeft(sn)}日</span><small>2週間ごとに順位をリセットし、1位を殿堂入りとして記録する</small></div>
-  ${top&&R.length>1?`<div class="crown"><div class="csv sm">${creatureSVG(top.c.base,top.c.evos,{mut:top.c.mut,god:top.c.god,bond:top.c.bond,awk:top.c.awk,skin:top.c.skin,pers:top.c.pers})}</div><div><small>現在の1位</small><b>${esc(top.x.player)}</b><span>${esc(top.x.monster)}</span></div></div>`:''}
-  <p class="note">参加 ${R.length}人 ／ 全員と5つの環境で総当たり。勝ち数で順位が決まる。</p>
-  <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span></div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
-  ${mine&&R.length>1?'<p class="note">他の人の行をタップすると、あなたの生物との対戦を見られる。</p>':''}
+  const raid=raidBlock(g,mine).replace('<h2>今週のレイドボス</h2>','');
+  render(`<div class="panel" id="teampanel">${S.fromLink?'<button class="btn hometop" onclick="showTitle()">タイトルへ<small>自分の生物を育てる・図鑑を見る・遊び方</small></button>':''}
+  <h2 class="gname">${esc(g.n)}</h2><p class="sline">シーズン${sn}・残り${seasonLeft(sn)}日・参加${R.length}人<small>2週間ごとに順位をリセットし、1位を殿堂入りとして記録</small></p>
+  ${msg?`<div class="newfind">${esc(msg)}</div>`:''}
+  <div class="todo"><b class="todoh">やること</b>
+  <div class="st ${mine?'done':'now'}"><span>${mine?'✔':'1'}</span><div><b>出場する生物を選ぶ</b><small>図鑑の中から1体。あとで変えられる</small></div></div>
   <button class="btn ${mine?'':'main'}" onclick="pickForTeam()">${mine?'出場する生物を変える':'図鑑から出場する生物を選ぶ'}</button>
-  <div class="share"><b>このリンクを仲間に送ろう</b><small>参加やレイドのあとは、リンクを送り直すとみんなのランキングが新しくなる。届いたリンクを開くと、記録は自動でまとまる。</small>
-  <button class="btn main" onclick="copyGroup(this)">最新のリンクをコピー</button><textarea id="copybox" hidden readonly></textarea></div>
-  ${raidBlock(g,mine)}
-  ${g.h.length?`<h2>歴代チャンピオン</h2><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div>`:''}
-  <details class="guide"><summary>はじめての仲間へ</summary><ol class="steps"><li>リンクを開いて、プレーヤー名を決める</li><li>「研究を始める」で1回育成すると、生物が図鑑に入る</li><li>もう一度リンクを開き、「図鑑から出場する生物を選ぶ」</li><li>表示された最新のリンクを、グループに送り返す</li></ol></details>
+  <div class="st ${mine?'now':''}"><span>2</span><div><b>最新のリンクを仲間に送る</b><small>コピーしてLINEなどに貼るだけ。出場やレイドのあとは毎回送り直す</small></div></div>
+  <button class="btn ${mine?'main':''}" onclick="copyGroup(this)">最新のリンクをコピー</button><textarea id="copybox" hidden readonly></textarea>
+  <div class="st"><span>3</span><div><b>仲間から届いたリンクを開く</b><small>みんなの記録が自動でまとまり、順位が新しくなる。ホーム画面のアイコンから遊んでいる人は、下の「届いたリンクを貼り付ける」から開く</small></div></div></div>
+  <h2>ランキング</h2>
+  <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span></div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
+  <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。${mine&&R.length>1?'他の人の行をタップすると対戦を見られる。':''}</p>
+  ${pasteFold()}
+  <details class="fold"><summary>今週のレイドボス</summary>${raid}</details>
+  ${g.h.length?`<details class="fold"><summary>歴代チャンピオン（${g.h.length}）</summary><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div></details>`:''}
   <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
 }
 async function copyGroup(btn){const g=groups()[S.team.id];const url=await groupURL(g);copyText(`しんか研究所「${g.n}」のランキング（${members(g).length}人参加中）\n${url}`,btn);}
+function pasteFold(){return `<details class="fold"><summary>届いたリンクを貼り付ける</summary><p class="note">LINEで届いたリンクを長押し→コピーして、ここに貼り付ける。ホーム画面のアイコンから遊んでいる人は、この方法で開くと記録が混ざらない。</p><textarea id="pl" style="height:70px" placeholder="https://…#g-…"></textarea><button class="btn main" onclick="pasteLink()">このリンクを開く</button><p class="note" id="plr"></p></details>`;}
+function pasteLink(){const t=($('#pl').value||'').trim(),m=t.match(/#([crgm]-[^\s]+)/);if(!m){$('#plr').textContent='リンクが見つからない。#g- を含むリンク全体を貼り付けてね。';return;}
+  if(location.hash==='#'+m[1])route();else location.hash=m[1];}
 function pickForTeam(){const id=S.team.id;S.pick={sort:true,title:'仲間との対戦に出場させる生物を選ぶ（強い順）',label:'この子で出場',back:()=>showTeam(id),fn:i=>{S.pick=null;joinGroup(id,i);}};showZukan('mine');}
 function joinGroup(id,i){
   const sp=loadSpecs()[i];const g=groups()[id];if(!sp||!g)return showTeamMenu();

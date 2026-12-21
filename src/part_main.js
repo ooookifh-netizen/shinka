@@ -70,10 +70,12 @@ function showTitle(){
   S.fromLink=false;
   if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
   const dex=loadDex(),n=Object.keys(dex).length,sp=loadSpecs().length;
-  render(`<div class="title"><button class="btn helptop" onclick="showHelp()">遊び方・進化のコツ（はじめての人はここから）</button><div class="logo">しんか<br>研究所</div><div class="sub">進化させて、育てて、戦わせよう</div>
+  render(`<div class="title"><div class="logo">しんか<br>研究所</div><div class="sub">進化させて、育てて、戦わせよう</div>
   ${(()=>{const p=partner();const pi=loadSpecs().indexOf(p);return p?`<div class="hero" onclick="showCare(loadSpecs().findIndex(x=>x.k==='${p?p.k:''}'))">${creatureSVG(p.base,p.evos,{mut:p.mut,god:p.god,bond:p.bond,lim:p.lim,awk:p.awk,skin:p.skin,pers:p.pers})}</div><p class="partner">${esc(specName(p))}「${partnerLine(p)}」</p>`:`<div class="hero">${creatureSVG('slime',['thunder','wing'])}</div>`;})()}
+  ${evoLine()}
   ${rankBar()}${lsGet('ea_titles',[]).length?`<p class="titles">称号：${lsGet('ea_titles',[]).slice(-2).map(esc).join('・')}</p>`:''}${lsGet('ea_streak',0)>1?`<p class="streak">最終試験 ${lsGet('ea_streak',0)}連続合格中</p>`:''}
   <button class="btn main" onclick="newRun()">研究を始める</button>
+  <button class="btn helptop" onclick="showHelp()">遊び方・進化のコツ<small style="display:block;font-size:12px;font-weight:400">はじめての人・スマホの準備・友達との対戦方法</small></button>
   <button class="btn" onclick="showTeamMenu()">仲間と対戦</button>
   <button class="btn" onclick="newRun('daily')">デイリー挑戦（${todayStr().slice(4,6)}/${todayStr().slice(6)}）</button>
   <button class="btn" onclick="showZukan('mine')">いきもの図鑑（所持${sp}・発見${n}/${DEX.length}）</button>
@@ -82,8 +84,23 @@ function showTitle(){
   <div class="row"><button class="btn" onclick="toggleBGM(this)">BGM：${BGM.on?'オン':'オフ'}</button><button class="btn" onclick="toggleSound();this.textContent='声・効果音：'+(SND.on?'オン':'オフ')">声・効果音：${SND.on?'オン':'オフ'}</button></div>
   <p class="note">v1.8 ／ 記録はこの端末のブラウザに保存されます</p></div>`);
 }
+function evoLine(){
+  const sp=SPECIALS[0],ev=sp.req.map(t=>Object.keys(EVO).find(k=>EVO[k].tag===t)),b=sp.base||'draco';
+  const st=[['ふつう',[],{}],['進化',[ev[0]],{}],['特殊進化',ev,{}],['神格化',ev,{god:1}],['超・神化',ev,{god:2}]];
+  return `<div class="evoline">${st.map(([n,e,o],i)=>`${i?'<i>›</i>':''}<div><div class="sil">${creatureSVG('draco',e,o)}</div><small>${n}</small></div>`).join('')}</div>`;
+}
 function showHelp(){
   render(`<div class="panel help"><h2>遊び方</h2><div class="movebox"><b>最初に知ってほしいこと：データの引っ越し</b><small>育てた生物や図鑑の記録は<b>この端末のブラウザの中だけ</b>に保存される。機種変更・別のブラウザで遊ぶ・履歴やサイトデータを消す・遊ぶURLが変わる、のどれかをする前に、<b>必ず「データの引っ越し」で記録を持ち出してね</b>。忘れると記録は戻せない。</small><button class="btn move" onclick="showMove()">データの引っ越しを開く</button></div>
+  <h3>スマホで遊ぶ準備（最初に1回）</h3><ol class="tips">
+  <li><b>ホーム画面に追加する。</b>iPhone（Safari）：下の共有ボタン（□に↑）→「ホーム画面に追加」。Android（Chrome）：右上の︙→「ホーム画面に追加」</li>
+  <li><b>以後はホーム画面のアイコンから遊ぶ。</b>iPhoneは、アイコンとSafariとLINEの中のブラウザで記録が別々になる。いつも同じ入口から開こう</li>
+  <li><b>すでにSafariで遊んでいた人は、</b>Safariで「データの引っ越し」→コードをコピー→ホーム画面のアイコンで開いて読み込む</li></ol>
+  <h3>友達と戦うときのデータの受け渡し</h3><p class="note" style="color:var(--tx)">サーバーやログインは使わない。<b>みんなの生物の記録は「グループのリンク」の中に入って運ばれる</b>。新しいリンクほど新しい記録が入っている。</p><ol class="tips">
+  <li>タイトル→「仲間と対戦」→グループを作る（作るのは1人だけ）</li>
+  <li>「図鑑から出場する生物を選ぶ」→「最新のリンクをコピー」→LINEで友達に送る</li>
+  <li>友達はリンクを開いて名前を決め、生物を出場させて、<b>自分の画面の「最新のリンクをコピー」で送り返す</b></li>
+  <li>届いたリンクを開くと、全員分の記録がまとまってランキングが新しくなる</li>
+  <li><b>ホーム画面のアイコンで遊んでいる人は、</b>LINEのリンクを長押し→コピー→グループ画面（または「仲間と対戦」）の「届いたリンクを貼り付ける」で開く</li></ol>
   <h3>基本の流れ（1回 約4分）</h3><ol><li>基本生物を選ぶ（最終試験の環境が最初に分かる）</li><li>進化を5回選ぶ。途中で2回の実戦テスト、最後に最終試験</li><li>育てた生物は自動で図鑑に入り、お世話・交配・仲間との対戦に使える</li></ol>
   <h3>進化のコツ</h3><ol class="tips">
   <li><b>環境に合わせる。</b>候補に緑で「有利」と出る性質は、最終試験の環境で+6%。ふるさとの種族（「ふるさと +10%」表示）を選ぶとさらに+10%。合計で最大+28%になる</li>
