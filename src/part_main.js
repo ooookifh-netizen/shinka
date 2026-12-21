@@ -130,13 +130,13 @@ function specDesc(sp){
 function specRow(sp,i,edit){
   const rar=rarityOf(sp.evos,sp.mut,sp.god);
   const acts=S.pick?`<button class="mini pickb" onclick="S.pick.fn(${i})">${S.pick.label}</button>`:`<button class="mini care-b" onclick="showCare(${i})">お世話 ♥${sp.bond}</button><button class="mini" onclick="showCard(${i})">カード</button><button class="mini" onclick="showSpecs(${i})">名前</button><button class="mini" onclick="favSpec(${i})">${sp.fav?'★解除':'★'}</button><button class="mini" onclick="delSpec(${i},this)">手放す</button>`;
-  return `<div class="spec"><div class="dsv">${creatureSVG(sp.base,sp.evos,{mut:sp.mut,god:sp.god,bond:sp.bond,lim:sp.lim,awk:sp.awk,skin:sp.skin,pers:sp.pers})}</div>
+  return `<div class="spec ${sp.gift?'gift':''}">${sp.gift?giftMap(sp):`<div class="dsv">${creatureSVG(sp.base,sp.evos,{mut:sp.mut,god:sp.god,bond:sp.bond,lim:sp.lim,awk:sp.awk,skin:sp.skin,pers:sp.pers})}</div>`}
     <div class="spi">${edit===i?`<input id="nm" maxlength="12" value="${esc(sp.custom)}" placeholder="${esc(creatureName(sp.base,sp.evos,sp.mut,sp.god))}"><button class="mini" onclick="renameSpec(${i})">決定</button>`:`<b>${sp.fav?'★ ':''}${esc(specName(sp))}</b>`}
     <div><span class="rar r${rar}">${rar}</span> <span class="note">${sp.parents?'第'+(sp.gen||2)+'世代':ENVS[sp.env].name+'で'+(sp.win?'合格':'不合格')}／戦闘力${specPow(sp)}</span></div><div class="chips">${chips(sp.evos)}</div><p class="sdesc">${esc(specDesc(sp))}</p>
     <div class="acts">${acts}</div></div></div>`;
 }
 const ZF_G=[['base','種族',()=>Object.entries(BASES).map(([k,b])=>[k,b.name])],['tag','性質',()=>TAG_IDS.map(k=>[k,TAGS[k].n])],['rar','レア度',()=>['N','R','SR','SSR','GOD','ULTRA'].map(k=>[k,k])],['sp','特別',()=>[['god','神格'],['ultra','超神'],['awk','覚醒'],['mut','突然変異'],['lim','限定'],['fav','お気に入り★']]]];
-function zfState(){return S.zf||(S.zf={base:[],tag:[],rar:[],sp:[]});}
+function zfState(){if(!S.zf){const z=lsGet('ea_zf',null);S.zf=z&&z.base?z:{base:[],tag:[],rar:[],sp:[]};if(S.zfOpen==null)S.zfOpen=!!lsGet('ea_zfo',false);}return S.zf;}
 function zfOn(){const z=zfState();return ZF_G.some(([g])=>z[g].length);}
 function zfMatch(sp){const z=zfState();
   if(z.base.length&&!z.base.includes(sp.base))return false;
@@ -144,10 +144,10 @@ function zfMatch(sp){const z=zfState();
   if(z.rar.length&&!z.rar.includes(rarityOf(sp.evos,sp.mut,sp.god)))return false;
   const f={god:sp.god===1||sp.god===true,ultra:sp.god===2,awk:!!sp.awk,mut:sp.mut>=0,lim:!!sp.lim,fav:!!sp.fav};
   if(z.sp.length&&!z.sp.every(k=>f[k]))return false;return true;}
-function zfToggle(g,k){const z=zfState(),x=z[g].indexOf(k);x<0?z[g].push(k):z[g].splice(x,1);S.zfOpen=true;showZukan('mine');}
-function zfClear(){S.zf=null;showZukan('mine');}
+function zfToggle(g,k){const z=zfState(),x=z[g].indexOf(k);x<0?z[g].push(k):z[g].splice(x,1);S.zfOpen=true;lsSet('ea_zf',z);lsSet('ea_zfo',true);showZukan('mine');}
+function zfClear(){S.zf=null;lsSet('ea_zf',null);showZukan('mine');}
 function zfBlock(a,n){const z=zfState(),on=zfOn();
-  return `<details class="zf" ${S.zfOpen?'open':''} ontoggle="S.zfOpen=this.open"><summary>絞り込み${on?`（${n}/${a.length}体を表示中）`:''}</summary>
+  return `<details class="zf" ${S.zfOpen?'open':''} ontoggle="S.zfOpen=this.open;lsSet('ea_zfo',this.open)"><summary>絞り込み${on?`（${n}/${a.length}体を表示中）`:''}</summary>
   ${ZF_G.map(([g,l,opts])=>`<div class="zfg"><small>${l}</small>${opts().map(([k,n])=>`<label class="${z[g].includes(k)?'on':''}"><input type="checkbox" ${z[g].includes(k)?'checked':''} onchange="zfToggle('${g}','${k}')">${esc(n)}</label>`).join('')}</div>`).join('')}
   <p class="note">同じ行でチェックした種族・レア度は「どれか」、性質・特別は「すべて」に合う生物を表示する。</p>${on?'<button class="mini" onclick="zfClear()">チェックをすべて外す</button>':''}</details>`;}
 function showZukan(tab,o){
