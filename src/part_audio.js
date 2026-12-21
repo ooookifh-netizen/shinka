@@ -2,9 +2,13 @@
 // ---------- audio: BGM sequencer + character voices (all synthesized) ----------
 var BGM={on:lsGet('ea_bgm',true),cur:null,want:'menu',timer:null,step:0,next:0};
 var THEMES={
-  menu:{bpm:84,steps:8,chords:[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]],arp:'sine',bass:'sine',vol:.028,hat:false},
-  battle:{bpm:108,steps:8,chords:[[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,65]],arp:'triangle',bass:'sine',vol:.022,hat:false},
-  care:{bpm:96,steps:8,chords:[[65,69,72],[60,64,67],[62,65,69],[58,62,65]],arp:'sine',bass:'sine',vol:.025,hat:false,box:true}
+  // ゆったりしたテンポ＋耳に残る短いメロディ（ペンタトニックの繰り返し）
+  menu:{bpm:72,steps:8,chords:[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]],arp:'sine',bass:'sine',vol:.026,hat:false,
+    mel:[76,null,79,null,81,79,76,null, 74,null,76,null,72,null,null,null, 72,null,74,null,76,79,76,null, 74,null,72,null,69,null,null,null]},
+  battle:{bpm:92,steps:8,chords:[[57,60,64,67],[53,57,60,64],[50,53,57,60],[52,56,59,62]],arp:'triangle',bass:'sine',vol:.022,hat:true,
+    mel:[69,null,72,74,null,72,69,null, 67,null,69,null,64,null,null,null, 69,null,72,74,76,null,74,72, 71,null,69,null,68,null,null,null]},
+  care:{bpm:66,steps:8,chords:[[65,69,72,76],[60,64,67,71],[62,65,69,72],[58,62,65,69]],arp:'sine',bass:'sine',vol:.024,hat:false,box:true,
+    mel:[81,null,null,79,77,null,76,null, 77,null,null,76,74,null,72,null, 74,null,76,null,77,null,79,null, 77,null,76,null,72,null,null,null]}
 };
 function mtof(n){return 440*Math.pow(2,(n-69)/12);}
 function outNode(){const c=SND.ctx;if(!SND.master){const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;const cp=c.createDynamicsCompressor();const g=c.createGain();g.gain.value=0.8;g.connect(lp).connect(cp).connect(c.destination);SND.master=g;}return SND.master;}
@@ -17,9 +21,10 @@ function bgmTick(){
     const s=BGM.step,bar=Math.floor(s/T.steps)%4,i=s%T.steps,ch=T.chords[bar],t=BGM.next;
     const dk=(BGM.duck&&t<BGM.duck)?0.25:1;const T2=Object.assign({},T,{vol:T.vol*dk});
     if(i%(T.steps/2)===0)note(c,t,mtof(ch[0]-24),dur*(T.steps/2)*0.9,T.bass,T2.vol*1.2);
-    if(T.box){if(i%2===0)note(c,t,mtof(ch[(i/2)%ch.length]+12),dur*3,'sine',T2.vol);}
-    else note(c,t,mtof(ch[i%ch.length]+(i>=T.steps/2?12:0)),dur*0.9,T.arp,T2.vol*(i%4===0?1:.7));
-    if(T.hat&&i%2===1)hat(c,t,T.vol*0.6);
+    if(T.box){if(i%2===0)note(c,t,mtof(ch[(i/2)%ch.length]+12),dur*3,'sine',T2.vol*.7);}
+    else if(i%2===0)note(c,t,mtof(ch[(i/2)%ch.length]),dur*1.8,T.arp,T2.vol*(i%4===0?.8:.55));
+    if(T.mel){const m=T.mel[s%T.mel.length];if(m!=null){note(c,t,mtof(m),dur*1.7,'triangle',T2.vol*1.05);note(c,t+0.006,mtof(m+12),dur*1.2,'sine',T2.vol*.18);}}
+    if(T.hat&&i%4===2)hat(c,t,T.vol*0.4);
     if(i===0&&!T.hat)ch.forEach(n=>note(c,t,mtof(n),dur*T.steps*0.95,'sine',T2.vol*0.25));
     BGM.step++;BGM.next+=dur;
   }
@@ -32,15 +37,16 @@ function toggleBGM(btn){BGM.on=!BGM.on;lsSet('ea_bgm',BGM.on);if(BGM.on){audioCt
 addEventListener('pointerdown',()=>{const c=audioCtx();if(c&&c.resume)c.resume().then(()=>{if(BGM.on&&!BGM.cur)setBGM(BGM.want);}).catch(()=>{});},{passive:true});
 
 // character voice: short blips whose pitch, speed and timbre follow personality and species
-var PVOICE=[{p:300,sp:.075,w:'triangle'},{p:260,sp:.11,w:'sine'},{p:420,sp:.05,w:'triangle'},{p:340,sp:.08,w:'sine'},{p:500,sp:.09,w:'sine'},{p:450,sp:.07,w:'triangle',jump:true}];
-var BVOICE={slime:30,beast:-40,shell:-70,puff:90,draco:0};
+var PVOICE=[{p:560,sp:.075},{p:520,sp:.1},{p:680,sp:.055},{p:600,sp:.08},{p:720,sp:.09},{p:650,sp:.07,jump:true}];
+var BVOICE={slime:40,beast:-30,shell:-60,puff:110,draco:0};
 function speak(text,pers,base,delay){
   if(!SND.on)return 0;const c=audioCtx();if(!c)return 0;const V=PVOICE[pers]||PVOICE[3];const p0=V.p+(BVOICE[base]||0);
   let t=c.currentTime+(delay||0);const chars=[...String(text)].filter(ch=>!/[、。！？!?…\s「」（）・ー]/.test(ch)).slice(0,24);
-  chars.forEach((ch,i)=>{const code=ch.charCodeAt(0);let semi=(code%7)-2;if(V.jump)semi+=(code%3)*3;const f=p0*Math.pow(2,semi/12)*(i===chars.length-1&&/[？?]/.test(text)?1.25:1);
-    const o=c.createOscillator(),bp=c.createBiquadFilter(),g=c.createGain();o.type=V.w;o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*1.08,t+V.sp*0.8);
-    bp.type='peaking';bp.frequency.value=f*2.5;bp.Q.value=1;bp.gain.value=8;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.32,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+V.sp*0.9);
-    o.connect(bp).connect(g).connect(outNode());o.start(t);o.stop(t+V.sp);t+=V.sp*1.05;});
+  chars.forEach((ch,i)=>{const code=ch.charCodeAt(0);let semi=[0,2,4,7,9][code%5]-2;if(V.jump)semi+=(code%3)*2;const up=i===chars.length-1&&/[？?！!]/.test(text);const f=(p0+(BVOICE[base]?0:0))*Math.pow(2,semi/12)*(up?1.2:1);
+    const o=c.createOscillator(),o2=c.createOscillator(),bp=c.createBiquadFilter(),g=c.createGain(),g2=c.createGain();o.type='sine';o2.type='sine';
+    o.frequency.setValueAtTime(f*0.88,t);o.frequency.exponentialRampToValueAtTime(f*(up?1.3:1.12),t+V.sp*0.7);o2.frequency.setValueAtTime(f*2,t);o2.frequency.exponentialRampToValueAtTime(f*2.2,t+V.sp*0.7);
+    bp.type='peaking';bp.frequency.value=f*3;bp.Q.value=1.2;bp.gain.value=6;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.22,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+V.sp*0.85);g2.gain.value=0.25;
+    o.connect(bp).connect(g).connect(outNode());o2.connect(g2).connect(g);o.start(t);o2.start(t);o.stop(t+V.sp);o2.stop(t+V.sp);t+=V.sp*1.08;});
   const len=chars.length*V.sp*1.05;BGM.duck=c.currentTime+len+0.3;return len;
 }
 

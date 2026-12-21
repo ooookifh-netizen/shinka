@@ -254,6 +254,8 @@ body[data-bg=aurora],.bgprev[data-bg=aurora]{background:linear-gradient(160deg,#
 .bform{display:flex;gap:6px}.bform input{flex:1;font-size:15px;padding:8px;border-radius:10px;border:1px solid var(--ln);background:#0a1120;color:var(--tx)}
 .trade{display:flex;gap:8px;align-items:center;background:#0a1120;border:1px solid #f9a8d4;border-radius:12px;padding:8px;margin:6px 0}.trade .dsv svg{width:64px}.trade small{display:block;color:var(--mu)}.trade .row{margin-top:4px}
 .cosmos .spin{transform-origin:100px 104px;transform-box:view-box;animation:spin 24s linear infinite}.themes{cursor:pointer}
+.fnode.anc{border-color:#fbbf24!important;background:rgba(251,191,36,.08)}
+.frow.gp{flex-wrap:nowrap;gap:4px}.frow.gp .fnode{flex:1;min-width:0}.frow.gp .fnode b{font-size:10px}
 </style></head><body><div id="app"></div>
 <script>
 // ===== EVOLVE ARENA : game logic (pure) =====
@@ -1238,17 +1240,37 @@ function setSkin(i,id){const a=lsGet('ea_spec',[]);if(!a[i])return;a[i].skin=id|
 
 // ---------- 家系図 ----------
 function nodeHTML(n,cls,label){if(!n)return `<div class="fnode none ${cls||''}"><small>${label||'不明'}</small></div>`;return `<div class="fnode ${cls||''}"><div class="dsv">${creatureSVG(n.base,n.evos,{mut:n.mut,god:n.god,awk:n.awk,skin:n.skin,pers:n.pers})}</div><b>${esc(n.n)}</b>${label?`<small>${label}</small>`:''}</div>`;}
+// 起源：第1世代には土地にもとづく「デフォルトの祖先」を設定。交配するとその下に家系が足されていく
+function ancNode(o){return Object.assign({mut:-1,god:0,awk:0,skin:null,pers:hashStr(o.k)%6,anc:true},o);}
+function defaultParents(n){
+  const R=n.reg?REGIONS.find(r=>r.id===n.reg):regionOf(n),rg=mulberry32(hashStr(String(n.k)+'anc')),pl=()=>R.places[Math.floor(rg()*R.places.length)];
+  if(n.lv===1)return [ancNode({k:n.k+'g1',n:R.n+'の主・'+R.boss,base:R.base,evos:[R.el],god:1,lv:2,role:'土地の主'}),ancNode({k:n.k+'g2',n:pl()+'の土地神の欠片',base:Object.keys(BASES)[Math.floor(rg()*5)],evos:[],lv:2,role:'主の欠片'})];
+  if(n.lv>=2)return [null,null];
+  const el=elemsOf(n.evos||[])[0]||R.el,K=Object.keys(BASES),pb=BASES[n.base]&&BASES[n.base].hy?BASES[n.base].hy:[n.base,K[Math.floor(rg()*5)]];
+  const el2=rg()<.6?el:EL_COMMON[Math.floor(rg()*5)];
+  return [ancNode({k:n.k+'p1',n:pl()+'の野生の'+TAGS[el].pre+BASES[pb[0]].name,base:pb[0],evos:[el],lv:1,env:n.env,reg:R.id,role:'野生の祖先'}),ancNode({k:n.k+'p2',n:pl()+'の野生の'+TAGS[el2].pre+BASES[pb[1]].name,base:pb[1],evos:[el2],lv:1,env:n.env,reg:R.id,role:'野生の祖先'})];
+}
+function originText(sp){const R=regionOf(sp),pl=placeOf(sp),el=elemsOf(sp.evos)[0],en=el?EL_NAME[el]:'まだ名もない';
+  let t=`${R.n}の主「${R.boss}」が眠りについたとき、その力のかけらが${pl}の地に落ちた。かけらは${en}の気配をまとい、野生の生き物たちの血を借りて、ひとつの命になった。`;
+  if(sp.parents)t=`遠い祖先は、${R.n}の主のかけらから生まれた野生の生き物たち。その血は代を重ね、${sp.parents}のあいだに、この子が生まれた。`;
+  if(sp.god===2)t+='そして研究者と歩んだ日々の果てに、八つの主を束ねる大御神へと至った。';else if(sp.god)t+=`やがて研究者と心を通わせ、${R.n}の新しい主として神に還った。`;
+  return t;}
 function showTree(i){
   const a=loadSpecs(),sp=a[i];if(!sp)return showZukan('mine');
   const live=k=>a.find(z=>z.k===k);
-  const par=(sp.ps||[]).map((p,j)=>{const L=live(p.k);return L?{k:L.k,n:specName(L),base:L.base,evos:L.evos,mut:L.mut,god:L.god,awk:L.awk,skin:L.skin,pers:L.pers,ps:L.ps||p.ps||[],gone:false}:Object.assign({},p,{gone:true});});
+  let par=(sp.ps||[]).map((p,j)=>{const L=live(p.k);return L?{k:L.k,n:specName(L),base:L.base,evos:L.evos,mut:L.mut,god:L.god,awk:L.awk,skin:L.skin,pers:L.pers,env:L.env,ps:L.ps||p.ps||[],gone:false}:Object.assign({},p,{gone:true});});
+  const isAnc=!par.length;if(isAnc)par=defaultParents(Object.assign({},sp,{lv:0}));
+  const gp=par.map(p=>p.ps&&p.ps.length?p.ps:defaultParents(Object.assign({},p,{lv:p.anc?p.lv:0})));
   const kids=a.filter(z=>(z.pk||[]).includes(sp.k));
   const src=sp.src||'';const col={a:'#f9a8d4',b:'#93c5fd',n:'#fde047'};
   const inh=sp.evos.map((e,j)=>`<span class="chip" style="--c:${col[src[j]]||TAGS[EVO[e].tag].c}">${EVO[e].name}${src[j]==='a'?'（父方）':src[j]==='b'?'（母方）':src[j]==='n'?'（新しい性質）':''}</span>`).join('');
+  const lab=(p,j)=>p.anc?p.role:(j?'母方':'父方')+(p.gone?'（手放した）':'');
   render(`<div class="panel"><h2>${esc(specName(sp))}の家系図</h2>
-  ${par.length?`${par.some(p=>p.ps&&p.ps.length)?`<div class="frow gp">${par.map(p=>(p.ps&&p.ps.length?p.ps:[null,null]).map(q=>nodeHTML(q,'sm',q?'祖父母':'')).join('')).join('')}</div><div class="fline"></div>`:''}
-  <div class="frow">${par.map((p,j)=>nodeHTML(p,'',(j?'母方':'父方')+(p.gone?'（手放した）':''))).join('')}</div><div class="fline"></div>`:'<p class="note">研究所で生まれた第1世代。交配すると家系がつながっていく。</p>'}
+  <p class="story-t">${esc(originText(sp))}</p>
+  <div class="frow gp">${gp.map(g=>g.map(q=>nodeHTML(q,'sm '+(q&&q.anc?'anc':''),q?(q.anc?q.role:'祖父母'):'')).join('')).join('')}</div><div class="fline"></div>
+  <div class="frow">${par.map((p,j)=>nodeHTML(p,p.anc?'anc':'',lab(p,j))).join('')}</div><div class="fline"></div>
   <div class="frow">${nodeHTML({n:specName(sp),base:sp.base,evos:sp.evos,mut:sp.mut,god:sp.god,awk:sp.awk,skin:sp.skin,pers:sp.pers},'me','第'+(sp.gen||1)+'世代')}</div>
+  ${isAnc?'<p class="note" style="text-align:center">金の枠は、土地にまつわる「起源の祖先」。交配すると、この下に家系が増えていく。</p>':''}
   ${src?`<p class="note">受け継いだ性質（ピンク＝父方、青＝母方、金＝新しい性質）</p><div class="chips" style="justify-content:center">${inh}</div>`:''}
   ${kids.length?`<div class="fline"></div><p class="note" style="text-align:center">子ども ${kids.length}体</p><div class="frow">${kids.map(z=>nodeHTML({n:specName(z),base:z.base,evos:z.evos,mut:z.mut,god:z.god,awk:z.awk,skin:z.skin,pers:z.pers},'sm','第'+(z.gen||2)+'世代')).join('')}</div>`:''}
   <button class="btn main" onclick="showCare(${i})">お世話にもどる</button></div>`);
@@ -1770,7 +1792,7 @@ function doBreed(i,j){
   for(let t=0;t<tries;t++){const c=mk1(),p=powerOf(buildStats(A.base,c.map(v=>v[0]),-1,0,0,null,0));if(p>bp){bp=p;ev2=c;}}
   const gA=tries>1,gB=false;
   const evos=ev2.map(v=>v[0]),src=ev2.map(v=>v[1]).join('');
-  const snap=P=>({k:P.k,n:specName(P),base:P.base,evos:P.evos,mut:P.mut,god:P.god,awk:P.awk,skin:P.skin,pers:P.pers,ps:(P.ps||[]).map(q=>({k:q.k,n:q.n,base:q.base,evos:q.evos,mut:q.mut,god:q.god,awk:q.awk,skin:q.skin,pers:q.pers}))});
+  const snap=P=>({k:P.k,n:specName(P),env:P.env,base:P.base,evos:P.evos,mut:P.mut,god:P.god,awk:P.awk,skin:P.skin,pers:P.pers,ps:(P.ps||[]).map(q=>({k:q.k,n:q.n,base:q.base,evos:q.evos,mut:q.mut,god:q.god,awk:q.awk,skin:q.skin,pers:q.pers}))});
   const mut=Math.random()<od.mut?4:-1;
   const hy=hybridOf(A.base,B.base),isH=hy&&R()<od.hyb;
   const bothH=BASES[A.base].hy&&BASES[B.base].hy&&!BASES[A.base].ph&&!BASES[B.base].ph,isP=bothH&&R()<0.03+0.02*labLv('gene');
@@ -1957,9 +1979,13 @@ function reqBody(){const o=reqState();return `<p class="note">毎日3件の依�
 // ---------- audio: BGM sequencer + character voices (all synthesized) ----------
 var BGM={on:lsGet('ea_bgm',true),cur:null,want:'menu',timer:null,step:0,next:0};
 var THEMES={
-  menu:{bpm:84,steps:8,chords:[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]],arp:'sine',bass:'sine',vol:.028,hat:false},
-  battle:{bpm:108,steps:8,chords:[[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,65]],arp:'triangle',bass:'sine',vol:.022,hat:false},
-  care:{bpm:96,steps:8,chords:[[65,69,72],[60,64,67],[62,65,69],[58,62,65]],arp:'sine',bass:'sine',vol:.025,hat:false,box:true}
+  // ゆったりしたテンポ＋耳に残る短いメロディ（ペンタトニックの繰り返し）
+  menu:{bpm:72,steps:8,chords:[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]],arp:'sine',bass:'sine',vol:.026,hat:false,
+    mel:[76,null,79,null,81,79,76,null, 74,null,76,null,72,null,null,null, 72,null,74,null,76,79,76,null, 74,null,72,null,69,null,null,null]},
+  battle:{bpm:92,steps:8,chords:[[57,60,64,67],[53,57,60,64],[50,53,57,60],[52,56,59,62]],arp:'triangle',bass:'sine',vol:.022,hat:true,
+    mel:[69,null,72,74,null,72,69,null, 67,null,69,null,64,null,null,null, 69,null,72,74,76,null,74,72, 71,null,69,null,68,null,null,null]},
+  care:{bpm:66,steps:8,chords:[[65,69,72,76],[60,64,67,71],[62,65,69,72],[58,62,65,69]],arp:'sine',bass:'sine',vol:.024,hat:false,box:true,
+    mel:[81,null,null,79,77,null,76,null, 77,null,null,76,74,null,72,null, 74,null,76,null,77,null,79,null, 77,null,76,null,72,null,null,null]}
 };
 function mtof(n){return 440*Math.pow(2,(n-69)/12);}
 function outNode(){const c=SND.ctx;if(!SND.master){const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;const cp=c.createDynamicsCompressor();const g=c.createGain();g.gain.value=0.8;g.connect(lp).connect(cp).connect(c.destination);SND.master=g;}return SND.master;}
@@ -1972,9 +1998,10 @@ function bgmTick(){
     const s=BGM.step,bar=Math.floor(s/T.steps)%4,i=s%T.steps,ch=T.chords[bar],t=BGM.next;
     const dk=(BGM.duck&&t<BGM.duck)?0.25:1;const T2=Object.assign({},T,{vol:T.vol*dk});
     if(i%(T.steps/2)===0)note(c,t,mtof(ch[0]-24),dur*(T.steps/2)*0.9,T.bass,T2.vol*1.2);
-    if(T.box){if(i%2===0)note(c,t,mtof(ch[(i/2)%ch.length]+12),dur*3,'sine',T2.vol);}
-    else note(c,t,mtof(ch[i%ch.length]+(i>=T.steps/2?12:0)),dur*0.9,T.arp,T2.vol*(i%4===0?1:.7));
-    if(T.hat&&i%2===1)hat(c,t,T.vol*0.6);
+    if(T.box){if(i%2===0)note(c,t,mtof(ch[(i/2)%ch.length]+12),dur*3,'sine',T2.vol*.7);}
+    else if(i%2===0)note(c,t,mtof(ch[(i/2)%ch.length]),dur*1.8,T.arp,T2.vol*(i%4===0?.8:.55));
+    if(T.mel){const m=T.mel[s%T.mel.length];if(m!=null){note(c,t,mtof(m),dur*1.7,'triangle',T2.vol*1.05);note(c,t+0.006,mtof(m+12),dur*1.2,'sine',T2.vol*.18);}}
+    if(T.hat&&i%4===2)hat(c,t,T.vol*0.4);
     if(i===0&&!T.hat)ch.forEach(n=>note(c,t,mtof(n),dur*T.steps*0.95,'sine',T2.vol*0.25));
     BGM.step++;BGM.next+=dur;
   }
@@ -1987,15 +2014,16 @@ function toggleBGM(btn){BGM.on=!BGM.on;lsSet('ea_bgm',BGM.on);if(BGM.on){audioCt
 addEventListener('pointerdown',()=>{const c=audioCtx();if(c&&c.resume)c.resume().then(()=>{if(BGM.on&&!BGM.cur)setBGM(BGM.want);}).catch(()=>{});},{passive:true});
 
 // character voice: short blips whose pitch, speed and timbre follow personality and species
-var PVOICE=[{p:300,sp:.075,w:'triangle'},{p:260,sp:.11,w:'sine'},{p:420,sp:.05,w:'triangle'},{p:340,sp:.08,w:'sine'},{p:500,sp:.09,w:'sine'},{p:450,sp:.07,w:'triangle',jump:true}];
-var BVOICE={slime:30,beast:-40,shell:-70,puff:90,draco:0};
+var PVOICE=[{p:560,sp:.075},{p:520,sp:.1},{p:680,sp:.055},{p:600,sp:.08},{p:720,sp:.09},{p:650,sp:.07,jump:true}];
+var BVOICE={slime:40,beast:-30,shell:-60,puff:110,draco:0};
 function speak(text,pers,base,delay){
   if(!SND.on)return 0;const c=audioCtx();if(!c)return 0;const V=PVOICE[pers]||PVOICE[3];const p0=V.p+(BVOICE[base]||0);
   let t=c.currentTime+(delay||0);const chars=[...String(text)].filter(ch=>!/[、。！？!?…\s「」（）・ー]/.test(ch)).slice(0,24);
-  chars.forEach((ch,i)=>{const code=ch.charCodeAt(0);let semi=(code%7)-2;if(V.jump)semi+=(code%3)*3;const f=p0*Math.pow(2,semi/12)*(i===chars.length-1&&/[？?]/.test(text)?1.25:1);
-    const o=c.createOscillator(),bp=c.createBiquadFilter(),g=c.createGain();o.type=V.w;o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*1.08,t+V.sp*0.8);
-    bp.type='peaking';bp.frequency.value=f*2.5;bp.Q.value=1;bp.gain.value=8;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.32,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+V.sp*0.9);
-    o.connect(bp).connect(g).connect(outNode());o.start(t);o.stop(t+V.sp);t+=V.sp*1.05;});
+  chars.forEach((ch,i)=>{const code=ch.charCodeAt(0);let semi=[0,2,4,7,9][code%5]-2;if(V.jump)semi+=(code%3)*2;const up=i===chars.length-1&&/[？?！!]/.test(text);const f=(p0+(BVOICE[base]?0:0))*Math.pow(2,semi/12)*(up?1.2:1);
+    const o=c.createOscillator(),o2=c.createOscillator(),bp=c.createBiquadFilter(),g=c.createGain(),g2=c.createGain();o.type='sine';o2.type='sine';
+    o.frequency.setValueAtTime(f*0.88,t);o.frequency.exponentialRampToValueAtTime(f*(up?1.3:1.12),t+V.sp*0.7);o2.frequency.setValueAtTime(f*2,t);o2.frequency.exponentialRampToValueAtTime(f*2.2,t+V.sp*0.7);
+    bp.type='peaking';bp.frequency.value=f*3;bp.Q.value=1.2;bp.gain.value=6;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.22,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+V.sp*0.85);g2.gain.value=0.25;
+    o.connect(bp).connect(g).connect(outNode());o2.connect(g2).connect(g);o.start(t);o2.start(t);o.stop(t+V.sp);o2.stop(t+V.sp);t+=V.sp*1.08;});
   const len=chars.length*V.sp*1.05;BGM.duck=c.currentTime+len+0.3;return len;
 }
 

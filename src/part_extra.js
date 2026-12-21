@@ -33,7 +33,7 @@ function doBreed(i,j){
   for(let t=0;t<tries;t++){const c=mk1(),p=powerOf(buildStats(A.base,c.map(v=>v[0]),-1,0,0,null,0));if(p>bp){bp=p;ev2=c;}}
   const gA=tries>1,gB=false;
   const evos=ev2.map(v=>v[0]),src=ev2.map(v=>v[1]).join('');
-  const snap=P=>({k:P.k,n:specName(P),base:P.base,evos:P.evos,mut:P.mut,god:P.god,awk:P.awk,skin:P.skin,pers:P.pers,ps:(P.ps||[]).map(q=>({k:q.k,n:q.n,base:q.base,evos:q.evos,mut:q.mut,god:q.god,awk:q.awk,skin:q.skin,pers:q.pers}))});
+  const snap=P=>({k:P.k,n:specName(P),env:P.env,base:P.base,evos:P.evos,mut:P.mut,god:P.god,awk:P.awk,skin:P.skin,pers:P.pers,ps:(P.ps||[]).map(q=>({k:q.k,n:q.n,base:q.base,evos:q.evos,mut:q.mut,god:q.god,awk:q.awk,skin:q.skin,pers:q.pers}))});
   const mut=Math.random()<od.mut?4:-1;
   const hy=hybridOf(A.base,B.base),isH=hy&&R()<od.hyb;
   const bothH=BASES[A.base].hy&&BASES[B.base].hy&&!BASES[A.base].ph&&!BASES[B.base].ph,isP=bothH&&R()<0.03+0.02*labLv('gene');

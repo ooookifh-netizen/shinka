@@ -459,17 +459,37 @@ function setSkin(i,id){const a=lsGet('ea_spec',[]);if(!a[i])return;a[i].skin=id|
 
 // ---------- 家系図 ----------
 function nodeHTML(n,cls,label){if(!n)return `<div class="fnode none ${cls||''}"><small>${label||'不明'}</small></div>`;return `<div class="fnode ${cls||''}"><div class="dsv">${creatureSVG(n.base,n.evos,{mut:n.mut,god:n.god,awk:n.awk,skin:n.skin,pers:n.pers})}</div><b>${esc(n.n)}</b>${label?`<small>${label}</small>`:''}</div>`;}
+// 起源：第1世代には土地にもとづく「デフォルトの祖先」を設定。交配するとその下に家系が足されていく
+function ancNode(o){return Object.assign({mut:-1,god:0,awk:0,skin:null,pers:hashStr(o.k)%6,anc:true},o);}
+function defaultParents(n){
+  const R=n.reg?REGIONS.find(r=>r.id===n.reg):regionOf(n),rg=mulberry32(hashStr(String(n.k)+'anc')),pl=()=>R.places[Math.floor(rg()*R.places.length)];
+  if(n.lv===1)return [ancNode({k:n.k+'g1',n:R.n+'の主・'+R.boss,base:R.base,evos:[R.el],god:1,lv:2,role:'土地の主'}),ancNode({k:n.k+'g2',n:pl()+'の土地神の欠片',base:Object.keys(BASES)[Math.floor(rg()*5)],evos:[],lv:2,role:'主の欠片'})];
+  if(n.lv>=2)return [null,null];
+  const el=elemsOf(n.evos||[])[0]||R.el,K=Object.keys(BASES),pb=BASES[n.base]&&BASES[n.base].hy?BASES[n.base].hy:[n.base,K[Math.floor(rg()*5)]];
+  const el2=rg()<.6?el:EL_COMMON[Math.floor(rg()*5)];
+  return [ancNode({k:n.k+'p1',n:pl()+'の野生の'+TAGS[el].pre+BASES[pb[0]].name,base:pb[0],evos:[el],lv:1,env:n.env,reg:R.id,role:'野生の祖先'}),ancNode({k:n.k+'p2',n:pl()+'の野生の'+TAGS[el2].pre+BASES[pb[1]].name,base:pb[1],evos:[el2],lv:1,env:n.env,reg:R.id,role:'野生の祖先'})];
+}
+function originText(sp){const R=regionOf(sp),pl=placeOf(sp),el=elemsOf(sp.evos)[0],en=el?EL_NAME[el]:'まだ名もない';
+  let t=`${R.n}の主「${R.boss}」が眠りについたとき、その力のかけらが${pl}の地に落ちた。かけらは${en}の気配をまとい、野生の生き物たちの血を借りて、ひとつの命になった。`;
+  if(sp.parents)t=`遠い祖先は、${R.n}の主のかけらから生まれた野生の生き物たち。その血は代を重ね、${sp.parents}のあいだに、この子が生まれた。`;
+  if(sp.god===2)t+='そして研究者と歩んだ日々の果てに、八つの主を束ねる大御神へと至った。';else if(sp.god)t+=`やがて研究者と心を通わせ、${R.n}の新しい主として神に還った。`;
+  return t;}
 function showTree(i){
   const a=loadSpecs(),sp=a[i];if(!sp)return showZukan('mine');
   const live=k=>a.find(z=>z.k===k);
-  const par=(sp.ps||[]).map((p,j)=>{const L=live(p.k);return L?{k:L.k,n:specName(L),base:L.base,evos:L.evos,mut:L.mut,god:L.god,awk:L.awk,skin:L.skin,pers:L.pers,ps:L.ps||p.ps||[],gone:false}:Object.assign({},p,{gone:true});});
+  let par=(sp.ps||[]).map((p,j)=>{const L=live(p.k);return L?{k:L.k,n:specName(L),base:L.base,evos:L.evos,mut:L.mut,god:L.god,awk:L.awk,skin:L.skin,pers:L.pers,env:L.env,ps:L.ps||p.ps||[],gone:false}:Object.assign({},p,{gone:true});});
+  const isAnc=!par.length;if(isAnc)par=defaultParents(Object.assign({},sp,{lv:0}));
+  const gp=par.map(p=>p.ps&&p.ps.length?p.ps:defaultParents(Object.assign({},p,{lv:p.anc?p.lv:0})));
   const kids=a.filter(z=>(z.pk||[]).includes(sp.k));
   const src=sp.src||'';const col={a:'#f9a8d4',b:'#93c5fd',n:'#fde047'};
   const inh=sp.evos.map((e,j)=>`<span class="chip" style="--c:${col[src[j]]||TAGS[EVO[e].tag].c}">${EVO[e].name}${src[j]==='a'?'（父方）':src[j]==='b'?'（母方）':src[j]==='n'?'（新しい性質）':''}</span>`).join('');
+  const lab=(p,j)=>p.anc?p.role:(j?'母方':'父方')+(p.gone?'（手放した）':'');
   render(`<div class="panel"><h2>${esc(specName(sp))}の家系図</h2>
-  ${par.length?`${par.some(p=>p.ps&&p.ps.length)?`<div class="frow gp">${par.map(p=>(p.ps&&p.ps.length?p.ps:[null,null]).map(q=>nodeHTML(q,'sm',q?'祖父母':'')).join('')).join('')}</div><div class="fline"></div>`:''}
-  <div class="frow">${par.map((p,j)=>nodeHTML(p,'',(j?'母方':'父方')+(p.gone?'（手放した）':''))).join('')}</div><div class="fline"></div>`:'<p class="note">研究所で生まれた第1世代。交配すると家系がつながっていく。</p>'}
+  <p class="story-t">${esc(originText(sp))}</p>
+  <div class="frow gp">${gp.map(g=>g.map(q=>nodeHTML(q,'sm '+(q&&q.anc?'anc':''),q?(q.anc?q.role:'祖父母'):'')).join('')).join('')}</div><div class="fline"></div>
+  <div class="frow">${par.map((p,j)=>nodeHTML(p,p.anc?'anc':'',lab(p,j))).join('')}</div><div class="fline"></div>
   <div class="frow">${nodeHTML({n:specName(sp),base:sp.base,evos:sp.evos,mut:sp.mut,god:sp.god,awk:sp.awk,skin:sp.skin,pers:sp.pers},'me','第'+(sp.gen||1)+'世代')}</div>
+  ${isAnc?'<p class="note" style="text-align:center">金の枠は、土地にまつわる「起源の祖先」。交配すると、この下に家系が増えていく。</p>':''}
   ${src?`<p class="note">受け継いだ性質（ピンク＝父方、青＝母方、金＝新しい性質）</p><div class="chips" style="justify-content:center">${inh}</div>`:''}
   ${kids.length?`<div class="fline"></div><p class="note" style="text-align:center">子ども ${kids.length}体</p><div class="frow">${kids.map(z=>nodeHTML({n:specName(z),base:z.base,evos:z.evos,mut:z.mut,god:z.god,awk:z.awk,skin:z.skin,pers:z.pers},'sm','第'+(z.gen||2)+'世代')).join('')}</div>`:''}
   <button class="btn main" onclick="showCare(${i})">お世話にもどる</button></div>`);
