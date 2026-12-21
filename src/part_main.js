@@ -197,7 +197,7 @@ function pickBase(k){S.run.base=k;S.run.pers=Math.floor(S.run.rng()*PERS.length)
 function nextStep(){
   const r=S.run;if(r.step>=STEPS.length)return;
   const st=STEPS[r.step];
-  if(st==='evo'){r.cands=genCandidates(r.rng,r.evos,(r.wonLast||(r.step===0&&r.firstBonus))?4:3,r.lastLoss);
+  if(st==='evo'){r.cands=genCandidates(r.rng,r.evos,(r.wonLast||(r.step===0&&r.firstBonus))?4:3,r.lastLoss,{wonLast:r.wonLast,lostLast:!!r.lastLoss,noLoss:!r.lostAny});
     if(r.mut<0&&r.rng()<0.06){r.cands[Math.floor(r.rng()*r.cands.length)].mut=true;}
     sortCands(r);
     S.sel=-1;showEvo();}
@@ -214,16 +214,16 @@ function showEvo(){
   <div class="cinfo"><h3>${creatureName(r.base,r.evos,r.mut,r.god)}</h3><div class="chips">${chips(r.evos)||'<span class="note">未進化</span>'}</div>
   <div class="load"><span>遺伝子負荷</span><div class="lbar"><i style="width:${Math.min(100,L/LOAD_CAP*100)}%"></i>${selId?`<i class="add ${nL>LOAD_CAP?'over':''}" style="left:${Math.min(100,L/LOAD_CAP*100)}%;width:${Math.max(0,Math.min(100,nL/LOAD_CAP*100)-L/LOAD_CAP*100)}%"></i>`:''}</div><b class="${nL>LOAD_CAP?'warn':''}">${nL}/${LOAD_CAP}</b></div></div></div>
   <div class="stats">${statRows(nxt||cur,nxt?cur:null)}</div>
-  <h2>第${r.evos.length+1}進化　候補を選ぶ<small class="note" style="margin-left:6px">総合値（戦闘力の上がり幅）が大きい順</small></h2>
+  <h2>第${r.evos.length+1}進化　${elemsOf(r.evos).length?'特性を選ぶ':'属性を決める'}<small class="note" style="margin-left:6px">総合値（戦闘力の上がり幅）が大きい順</small></h2>${elemsOf(r.evos).length?'':'<p class="note">属性は炎・水・植物・土・宇宙（まれに光・闇）。相性で有利だと与えるダメージ1.25倍。ここで決めた属性はこの後変わらない。</p>'}
   <div class="cands">${r.cands.map((c,i)=>{const e=EVO[c.id];const t=TAGS[e.tag];const rep=r.evos.includes(c.id);const over=loadOf([...r.evos,c.id])>LOAD_CAP;
-    return `<div class="cand ${S.sel===i?'sel':''} ${c.res?'res':''} ${c.mut?'mutc':''}" style="--c:${c.mut?'#fde047':t.c}" onclick="selCand(${i})"><div class="ct"><b>${c.mut?'変異・':''}${e.name}${rep?'Ⅱ':''}</b><span class="chip" style="--c:${t.c}">${t.n}</span><span class="gain ${c.gain>=0?'':'neg'}">総合${c.gain>=0?'+':''}${c.gain}</span><span class="ld">負荷${e.load+(rep?1:0)}</span></div>
-    <div class="pm"><span class="p">＋ ${e.plus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span><span class="m">− ${e.minus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span></div>${c.res?'<div class="resn">何かが共鳴している…</div>':''}${(ENV_FAV[r.boss]||[]).includes(e.tag)?`<div class="envb">最終試験の${ENVS[r.boss].name}で有利（+6%）</div>`:''}${c.mut?'<div class="resn">突然変異の兆し</div>':''}${over?'<div class="ovr">暴走進化：HPが減少する</div>':''}</div>`;}).join('')}</div>
+    return `<div class="cand ${S.sel===i?'sel':''} ${c.res?'res':''} ${c.mut?'mutc':''}" style="--c:${c.mut?'#fde047':t.c}" onclick="selCand(${i})"><div class="ct"><b>${c.mut?'変異・':''}${e.name}${rep?'Ⅱ':''}</b><span class="chip" style="--c:${t.c}">${c.el?'属性:':''}${t.n}</span><span class="gain ${c.gain>=0?'':'neg'}">総合${c.gain>=0?'+':''}${c.gain}</span><span class="ld">負荷${e.load+(rep?1:0)}</span></div>
+    <div class="pm"><span class="p">＋ ${e.plus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span><span class="m">− ${e.minus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span></div>${c.el&&elemsOf(r.evos).length?`<div class="resn">レア！ 2つ目の属性「${EL_NAME[c.id]}」を宿せる</div>`:c.el&&EL_RARE.includes(c.id)?`<div class="resn">レア属性「${EL_NAME[c.id]}」の兆し</div>`:''}${c.res?'<div class="resn">何かが共鳴している…</div>':''}${(ENV_FAV[r.boss]||[]).includes(e.tag)?`<div class="envb">最終試験の${ENVS[r.boss].name}で有利（+6%）</div>`:''}${c.mut?'<div class="resn">突然変異の兆し</div>':''}${over?'<div class="ovr">暴走進化：HPが減少する</div>':''}</div>`;}).join('')}</div>
   <div class="row"><button class="btn" ${r.rerolls?'':'disabled'} onclick="reroll()">候補を引き直す（残り${r.rerolls}）</button><button class="btn main" ${selId?'':'disabled'} onclick="confirmEvo()">この進化にする</button></div>
   </div>`);
 }
 function sortCands(r){const base=powerOf(buildStats(r.base,r.evos,r.mut));r.cands.forEach(c=>{const nm=c.mut?r.evos.length:r.mut;c.gain=powerOf(buildStats(r.base,[...r.evos,c.id],nm))-base;});r.cands.sort((a,b)=>b.gain-a.gain);}
 function selCand(i){S.sel=i;showEvo();}
-function reroll(){const r=S.run;if(!r.rerolls)return;r.rerolls--;r.cands=genCandidates(r.rng,r.evos,r.cands.length,null);sortCands(r);S.sel=-1;showEvo();}
+function reroll(){const r=S.run;if(!r.rerolls)return;r.rerolls--;r.cands=genCandidates(r.rng,r.evos,r.cands.length,null,{wonLast:r.wonLast,lostLast:!!r.lastLoss,noLoss:!r.lostAny});sortCands(r);S.sel=-1;showEvo();}
 function confirmEvo(){
   const r=S.run;const cand=r.cands[S.sel];const id=cand.id;const before=r.evos.slice();const mB=r.mut;const spB=findSpecial(before);
   if(cand.mut)r.mut=r.evos.length;
@@ -276,9 +276,9 @@ function startBattle(dir,fixedSeed){
   c.res=res;c.A=A;c.B=B;c.dir=dir;c.seed=seed;
   if(!r.replay)addTags(r.evos);
   render(`<div class="arena env-${c.env}"><div class="top"><span class="clock">0.0秒</span><span>${ENVS[c.env].name}</span><button class="mini" onclick="toggleSound()" id="snd">${SND.on?'音あり':'音なし'}</button><button class="mini" onclick="toggleSpeed()" id="spd">${S.speed}倍速</button><button class="mini" onclick="skipBattle()">スキップ</button></div>
-  <div class="side s1"><div class="hpw"><b>${esc(c.oName)}</b><div class="hp" id="hp1"></div><div class="spb"><i id="sp1"></i></div></div><div class="fsv" id="f1">${creatureSVG(c.opp.base,c.opp.evos,{cls:'flip',mut:c.opp.mut,god:c.opp.god,bond:c.opp.bond,lim:c.opp.lim,awk:c.opp.awk,skin:c.opp.skin,pers:c.opp.pers})}</div></div>
+  <div class="side s1"><div class="hpw"><b>${esc(c.oName)}</b><div class="hp" id="hp1"></div><div class="spb"><i id="sp1"></i></div></div><div class="fsv" id="f1">${creatureSVG(c.opp.base,c.opp.evos,{cls:'flip',mut:c.opp.mut,god:c.opp.god,bond:c.opp.bond,lim:c.opp.lim,awk:c.opp.awk,skin:c.opp.skin,pers:c.opp.pers,faces:true})}</div></div>
   <div class="mid" id="msg"></div>
-  <div class="side s0"><div class="fsv" id="f0">${creatureSVG(r.base,r.evos,{mut:r.mut,god:r.god,bond:r.bond,lim:r.lim,awk:r.awk,skin:r.skin,pers:r.pers})}</div><div class="hpw"><b>${esc(r.myName||creatureName(r.base,r.evos,r.mut,r.god))}</b><div class="hp" id="hp0"></div><div class="spb"><i id="sp0"></i></div></div></div>
+  <div class="side s0"><div class="fsv" id="f0">${creatureSVG(r.base,r.evos,{mut:r.mut,god:r.god,bond:r.bond,lim:r.lim,awk:r.awk,skin:r.skin,pers:r.pers,faces:true})}</div><div class="hpw"><b>${esc(r.myName||creatureName(r.base,r.evos,r.mut,r.god))}</b><div class="hp" id="hp0"></div><div class="spb"><i id="sp0"></i></div></div></div>
   <div class="flash" id="flash"></div></div>`);
   drawHP(res.events[0]?res.events[0].hp:[[A.hp],[B.hp]]);
   play(res);
@@ -295,7 +295,7 @@ function whyBlock(res,c,win){
 function showResult(){
   const r=S.run,c=r.cur,res=c.res,win=res.winner===0;
   const wb=whyBlock(res,c,win);
-  r.wonLast=win&&!c.boss;r.lastLoss=win?null:wb.theirs[0].k;r.log.push({win,boss:c.boss});
+  r.wonLast=win&&!c.boss;r.lastLoss=win?null:wb.theirs[0].k;if(!win)r.lostAny=true;r.log.push({win,boss:c.boss});
   if(r.replay)return showReplayResult(win,wb);
   if(!c.boss){
     render(`${progress()}<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'勝利':'敗北'}</div>${wb.html}<p class="note">勝利ボーナス：次の進化候補が${win?4:3}つ</p><button class="btn main" onclick="afterBattle()">次の進化へ</button></div>`);
@@ -415,7 +415,7 @@ function showCare(i,msg){
   const sp=loadSpecs()[i];if(!sp)return showSpecs();if(!msg){msg=sp.last&&(Date.now()-sp.last)>2*864e5?'…さみしかった。でも来てくれた！':pline('hello',persOf(sp));setTimeout(()=>speak(msg,persOf(sp),sp.base),250);}const d=todayStr();const c=sp.care&&sp.care.d===d?sp.care:{pet:0,food:0,play:0,battle:0};
   const lv=sp.bond,cur=sp.aff||0,lo=lv?BOND_T[lv-1]:0,hi=BOND_T[lv]||lo;
   render(`<div class="panel care"><h2>${esc(specName(sp))}のお世話</h2>
-  <div class="carebox" onclick="careDo(${i},'pet')"><div class="csv big" id="cb">${creatureSVG(sp.base,sp.evos,{mut:sp.mut,god:sp.god,bond:lv,awk:sp.awk,skin:sp.skin,pers:sp.pers,lim:sp.lim})}</div><div class="talk" id="talk">${esc(msg||moodOf(sp))}</div></div>
+  <div class="carebox" onclick="careDo(${i},'pet')"><div class="csv big" id="cb">${creatureSVG(sp.base,sp.evos,{mut:sp.mut,god:sp.god,bond:lv,awk:sp.awk,skin:sp.skin,pers:sp.pers,lim:sp.lim,faces:true,mood:sp.last&&(Date.now()-sp.last)>864e5?'sad':(new Date().getHours()<5?'sleepy':null)})}</div><div class="talk" id="talk">${esc(msg||moodOf(sp))}</div></div>
   <div class="bond"><span>愛着度 <b>Lv${lv}</b></span><span class="hearts">${'♥'.repeat(lv)}${'♡'.repeat(10-lv)}</span>${hi>lo?`<div class="bar"><i style="width:${(cur-lo)/(hi-lo)*100}%"></i></div><small>次のLvまで ${hi-cur}</small>`:'<small>最大</small>'}
   <small>能力+${(lv*1.5).toFixed(1).replace('.0','')}%（最大Lv10で+15%）${lv<3?'／Lv3でリボン':lv<6?'／Lv6でハートのバッジ':lv<10?'／Lv10で花かんむり':''}</small></div>
   <div class="cares">${['pet','food','play',...(loadSpecs().length>1?['talk']:[])].map(k=>`<button class="btn ${(c[k]||0)<CARE[k].max?'':'done'}" ${(c[k]||0)<CARE[k].max?'':'disabled'} onclick="${k==='talk'?`chat(${i})`:`careDo(${i},'${k}')`}">${CARE[k].n}<small>${(c[k]||0)<CARE[k].max?`残り${CARE[k].max-(c[k]||0)}回`:'今日はおしまい'}</small></button>`).join('')}</div>
@@ -432,7 +432,7 @@ function careDo(i,kind){
   const sp=loadSpecs()[i];if(!sp)return;const r=addAff(sp.k,kind);
   if(!r){const t=$('#talk');const s2=kind==='pet'?'えへへ、今日はもう満足！':'今日はもうおしまい、また明日ね';if(t)t.textContent=s2;speak(s2,persOf(sp),sp.base);return;}
   let msg=pline(kind,persOf(sp));if(r.up)msg=`愛着度がLv${r.lv}になった！ 能力+${(r.lv*1.5).toFixed(1).replace('.0','')}%`;
-  showCare(i,msg);speak(msg,persOf(sp),sp.base);const b=$('#cb');if(b){anim(b,kind==='play'?'hop':'squish');for(let k=0;k<(r.up?6:3);k++)setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.textContent='♥';h.style.left=(30+Math.random()*40)+'%';b.appendChild(h);setTimeout(()=>h.remove(),1100);},k*120);}
+  showCare(i,msg);speak(msg,persOf(sp),sp.base);const b=$('#cb');if(b){b.classList.add('happy');setTimeout(()=>b.classList.remove('happy'),1800);anim(b,kind==='play'?'hop':'squish');for(let k=0;k<(r.up?6:3);k++)setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.textContent='♥';h.style.left=(30+Math.random()*40)+'%';b.appendChild(h);setTimeout(()=>h.remove(),1100);},k*120);}
   try{navigator.vibrate&&navigator.vibrate(r.up?[30,40,60]:12);}catch(_){}
 }
 

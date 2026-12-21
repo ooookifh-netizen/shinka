@@ -7,6 +7,7 @@ let PB=null;
 function skipBattle(){if(PB)PB.skip=true;}
 function floatTxt(side,txt,cls){const f=$('#f'+side);if(!f)return;const d=document.createElement('div');d.className='ft '+cls;d.textContent=txt;d.style.left=(30+Math.random()*40)+'%';f.appendChild(d);setTimeout(()=>d.remove(),900);}
 function anim(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+const FT={};function faceFx(side,cls,ms){const f=$('#f'+side);if(!f)return;f.classList.remove('hurt','happy');f.classList.add(cls);clearTimeout(FT[side]);FT[side]=setTimeout(()=>f.classList.remove(cls),ms);}
 function play(res,o){o=o||{};
   const ev=res.events;let i=0,clock=o.from||0,last=performance.now();PB={skip:false};
   const mx=[res.max[0],res.max[1]],lowest=[1,1],pinch=[false,false];
@@ -25,7 +26,7 @@ function play(res,o){o=o||{};
     [0,1].forEach(k=>{const rt=e.hp[k].reduce((a,b)=>a+b,0)/mx[k];if(rt<lowest[k])lowest[k]=rt;if(!PB.skip&&rt>0&&rt<0.2&&!pinch[k]){pinch[k]=true;const ms=$('#msg');if(ms){ms.innerHTML=`<span class="pinch">${k?'相手':'味方'}がピンチ！</span>`;anim(ms,'pop');}chime([392,330],140,.03);}});
     if(PB.skip)return;
     const a=e.side,d=1-a,msg=$('#msg');
-    if(e.type==='hit'||e.type==='sphit'){anim($('#f'+a),'lunge'+a);anim($('#f'+d),'shake');if(e.crit){floatTxt(d,'会心！'+e.amt,'crit');anim($('.arena'),'bigshake');chime([784,1047],70,.035);}else{floatTxt(d,(e.pierce?'貫通 ':'')+e.amt,e.pierce?'pierce':(e.type==='sphit'?'spd':'dmg'));if(e.type==='sphit')beep(523,.12,'sine',.03);}}
+    if(e.type==='hit'||e.type==='sphit'){anim($('#f'+a),'lunge'+a);anim($('#f'+d),'shake');faceFx(d,'hurt',e.crit?900:450);if(e.adv)floatTxt(d,'相性◎','crit');if(e.crit){floatTxt(d,'会心！'+e.amt,'crit');anim($('.arena'),'bigshake');chime([784,1047],70,.035);}else{floatTxt(d,(e.pierce?'貫通 ':'')+e.amt,e.pierce?'pierce':(e.type==='sphit'?'spd':'dmg'));if(e.type==='sphit')beep(523,.12,'sine',.03);}}
     else if(e.type==='miss'){floatTxt(d,e.label,'miss');}
     else if(e.type==='sp'){chime([523,659,784],80,.03);const col=(a?c.B:c.A).special?TAGS[(a?c.B:c.A).special.req[0]].c:'#a5b4fc';const fl=$('#flash');fl.style.setProperty('--c',col);anim(fl,'go');msg.innerHTML=`<span style="color:${col}">${a?'相手':'味方'}の特殊能力「${e.label}」！</span>`;anim(msg,'pop');}
     else if(e.type==='heal'||e.type==='regen'){if(e.amt>0)floatTxt(a,'+'+e.amt,'heal');if(e.label){msg.textContent=e.label+'！';anim(msg,'pop');}}
@@ -33,7 +34,7 @@ function play(res,o){o=o||{};
     else if(e.type==='env'){floatTxt(a,(e.label||'熱')+' '+e.amt,'env');}
     else if(e.type==='status'){floatTxt(a,e.label,'psn');}
     else if(e.type==='awaken'){PB.hold=performance.now()+2900;awakenFX(a,e.god);}
-    else if(e.type==='end'){const comeback=lowest[e.winner]<=0.15;msg.innerHTML=(comeback?'<span class="comeback">大逆転！</span><br>':'')+(S.run&&S.run.raid?'<span class="win">時間切れ</span>':e.winner===0?'<span class="win">勝利</span>':'<span class="lose">敗北</span>');anim(msg,'pop');if(e.winner===0||S.run.raid){chime([523,659,784,1047],120,.04);}else chime([392,330,262],160,.03);}
+    else if(e.type==='end'){faceFx(e.winner,'happy',99999);faceFx(1-e.winner,'hurt',99999);const comeback=lowest[e.winner]<=0.15;msg.innerHTML=(comeback?'<span class="comeback">大逆転！</span><br>':'')+(S.run&&S.run.raid?'<span class="win">時間切れ</span>':e.winner===0?'<span class="win">勝利</span>':'<span class="lose">敗北</span>');anim(msg,'pop');if(e.winner===0||S.run.raid){chime([523,659,784,1047],120,.04);}else chime([392,330,262],160,.03);}
   }
   requestAnimationFrame(step);
 }

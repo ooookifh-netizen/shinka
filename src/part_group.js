@@ -269,9 +269,9 @@ function chalGo(ok){
   const c=S.run.cur={env:sel.env,opp:b,oName:op.monster,A,B,res:{max:[A.hp,B.hp],units:[A.split?2:1,B.split?2:1],events:[]}};
   S.mb={gen,ctl,ok,op,me,n:0,from:0,dir:a.dir||'',done:false,sel};
   render(`<div class="arena env-${sel.env}"><div class="top"><span class="clock">0.0秒</span><span>${ENVS[sel.env].name}</span><button class="mini" onclick="toggleSound()" id="snd">${SND.on?'音あり':'音なし'}</button><button class="mini" onclick="toggleSpeed()" id="spd">${S.speed}倍速</button><button class="mini" onclick="mbSkip()">スキップ</button></div>
-  <div class="side s1"><div class="hpw"><b>${esc(op.monster)}</b><div class="hp" id="hp1"></div><div class="spb"><i id="sp1"></i></div></div><div class="fsv" id="f1">${creatureSVG(b.base,b.evos,{cls:'flip',mut:b.mut,god:b.god,bond:b.bond,awk:b.awk,skin:b.skin,pers:b.pers})}</div></div>
+  <div class="side s1"><div class="hpw"><b>${esc(op.monster)}</b><div class="hp" id="hp1"></div><div class="spb"><i id="sp1"></i></div></div><div class="fsv" id="f1">${creatureSVG(b.base,b.evos,{cls:'flip',mut:b.mut,god:b.god,bond:b.bond,awk:b.awk,skin:b.skin,pers:b.pers,faces:true})}</div></div>
   <div class="mid" id="msg"></div>
-  <div class="side s0"><div class="fsv" id="f0">${creatureSVG(a.base,a.evos,{mut:a.mut,god:a.god,bond:a.bond,awk:a.awk,skin:a.skin,pers:a.pers})}</div><div class="hpw"><b>${esc(me.monster)}</b><div class="hp" id="hp0"></div><div class="spb"><i id="sp0"></i></div></div></div>
+  <div class="side s0"><div class="fsv" id="f0">${creatureSVG(a.base,a.evos,{mut:a.mut,god:a.god,bond:a.bond,awk:a.awk,skin:a.skin,pers:a.pers,faces:true})}</div><div class="hpw"><b>${esc(me.monster)}</b><div class="hp" id="hp0"></div><div class="spb"><i id="sp0"></i></div></div></div>
   <div class="mcmd" id="mcmd"></div><div class="flash" id="flash"></div></div>`);
   drawHP([[A.hp],[B.hp]].map((h,i)=>Array(c.res.units[i]).fill(h[0]*(c.res.units[i]>1?0.55:1))));
   mbStep(null);

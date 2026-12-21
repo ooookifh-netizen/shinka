@@ -2,13 +2,13 @@
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
 
 const TAGS={
-  armor:{n:'甲',c:'#a8bccf',pre:'鋼殻'}, regen:{n:'再生',c:'#4ade80',pre:'再生'},
+  armor:{n:'耐',c:'#a8bccf',pre:'鋼殻'}, regen:{n:'植',c:'#4ade80',pre:'翠'},
   thunder:{n:'雷',c:'#38e1ff',pre:'雷角'}, speed:{n:'速',c:'#fb923c',pre:'疾風'},
   wing:{n:'翼',c:'#7dd3fc',pre:'有翼'}, camo:{n:'擬態',c:'#a3e635',pre:'幻'},
-  poison:{n:'毒',c:'#c084fc',pre:'毒棘'}, light:{n:'光',c:'#fde047',pre:'発光'},
-  split:{n:'分裂',c:'#f472b6',pre:'双子'}, ice:{n:'氷',c:'#e0f2fe',pre:'氷毛'},
+  poison:{n:'闇',c:'#8b5cf6',pre:'闇'}, light:{n:'光',c:'#fde047',pre:'光'},
+  split:{n:'分裂',c:'#f472b6',pre:'双子'}, ice:{n:'水',c:'#38bdf8',pre:'水'},
   fire:{n:'炎',c:'#f97316',pre:'炎'}, claw:{n:'爪',c:'#e2e8f0',pre:'爪牙'}, horn:{n:'角',c:'#fbbf24',pre:'大角'},
-  crystal:{n:'晶',c:'#67e8f9',pre:'結晶'}, sonic:{n:'音',c:'#a78bfa',pre:'音波'}, eye:{n:'眼',c:'#f43f5e',pre:'魔眼'}
+  crystal:{n:'土',c:'#d6a35c',pre:'岩'}, sonic:{n:'音',c:'#a78bfa',pre:'音波'}, eye:{n:'宙',c:'#818cf8',pre:'星'}
 };
 
 const BASES={
@@ -33,23 +33,31 @@ function innOf(id){const H=BASES[id]&&BASES[id].hy;if(H)return {[H[0]]:0.6,[H[1]
 // fx(s,k): k=1 first pick, 0.5 for repeats
 const EVOS=[
   {id:'armor',name:'鋼鉄の甲羅',tag:'armor',load:3,plus:'防御+9・HP+8',minus:'速度−1',fx:(s,k)=>{s.def+=9*k;s.hp+=8*k;s.spd-=1*k;}},
-  {id:'regen',name:'再生細胞',tag:'regen',load:2,plus:'回復+6',minus:'攻撃−2',fx:(s,k)=>{s.reg+=6*k;s.atk-=2*k;}},
+  {id:'regen',name:'植物の力',tag:'regen',load:2,plus:'回復+6',minus:'攻撃−2',fx:(s,k)=>{s.reg+=6*k;s.atk-=2*k;}},
   {id:'thunder',name:'雷の器官',tag:'thunder',load:3,plus:'攻撃+3・30%で防御貫通',minus:'回復−2',fx:(s,k)=>{s.atk+=3*k;s.pierce+=0.3*k;s.reg-=2*k;}},
   {id:'speed',name:'高速移動',tag:'speed',load:2,plus:'速度+3',minus:'HP−15',fx:(s,k)=>{s.spd+=3*k;s.hp-=15*k;}},
   {id:'wing',name:'翼',tag:'wing',load:3,plus:'回避+18%',minus:'防御−3',fx:(s,k)=>{s.eva+=0.18*k;s.def-=3*k;}},
   {id:'camo',name:'擬態',tag:'camo',load:2,plus:'回避+10%・初撃を必ず回避',minus:'HP−5',fx:(s,k)=>{s.camoEva+=0.10*k;s.firstDodge=true;s.hp-=5*k;}},
-  {id:'poison',name:'毒',tag:'poison',load:2,plus:'命中で毒（毎秒ダメージ）',minus:'防御−2',fx:(s,k)=>{s.poison+=1*k;s.def-=2*k;}},
-  {id:'light',name:'発光器官',tag:'light',load:2,plus:'相手の命中−10%・特殊が溜まりやすい',minus:'自分の擬態が無効',fx:(s,k)=>{s.blind+=0.10*k;s.spGain+=4*k;}},
+  {id:'poison',name:'闇の力',tag:'poison',load:2,plus:'命中で闇の毒（毎秒ダメージ）',minus:'防御−2',fx:(s,k)=>{s.poison+=1*k;s.def-=2*k;}},
+  {id:'light',name:'光の力',tag:'light',load:2,plus:'相手の命中−10%・特殊が溜まりやすい',minus:'自分の擬態が無効',fx:(s,k)=>{s.blind+=0.10*k;s.spGain+=4*k;}},
   {id:'split',name:'分裂',tag:'split',load:4,plus:'2体に分かれ攻撃回数×2',minus:'1体ごとの攻撃−30%・範囲攻撃に弱い',fx:(s,k)=>{s.split=true;}},
-  {id:'fire',name:'炎の息',tag:'fire',load:3,plus:'攻撃+4',minus:'防御−1',fx:(s,k)=>{s.atk+=4*k;s.def-=1*k;}},
+  {id:'fire',name:'炎の力',tag:'fire',load:3,plus:'攻撃+4',minus:'防御−1',fx:(s,k)=>{s.atk+=4*k;s.def-=1*k;}},
   {id:'claw',name:'鋭い爪',tag:'claw',load:2,plus:'会心率+10%・速度+1',minus:'HP−5',fx:(s,k)=>{s.crit+=0.10*k;s.spd+=1*k;s.hp-=5*k;}},
   {id:'horn',name:'大角',tag:'horn',load:3,plus:'攻撃+3・防御+2',minus:'速度−2',fx:(s,k)=>{s.atk+=3*k;s.def+=2*k;s.spd-=2*k;}},
-  {id:'crystal',name:'結晶の体',tag:'crystal',load:3,plus:'防御+5・受けたダメージの15%を反射',minus:'速度−2',fx:(s,k)=>{s.def+=5*k;s.reflect+=0.15*k;s.spd-=2*k;}},
+  {id:'crystal',name:'大地の力',tag:'crystal',load:3,plus:'防御+5・HP+15・攻撃+2・受けたダメージの15%を反射',minus:'速度−1',fx:(s,k)=>{s.def+=5*k;s.hp+=15*k;s.atk+=2*k;s.reflect+=0.15*k;s.spd-=1*k;}},
   {id:'sonic',name:'音波器官',tag:'sonic',load:2,plus:'通常攻撃が範囲攻撃に・相手の命中−5%',minus:'攻撃−1',fx:(s,k)=>{s.sonic=true;s.blind+=0.05*k;s.atk-=1*k;}},
-  {id:'eye',name:'魔眼',tag:'eye',load:2,plus:'命中+12%・特殊が溜まりやすい',minus:'HP−5',fx:(s,k)=>{s.acc+=0.12*k;s.spGain+=3*k;s.hp-=5*k;}},
-  {id:'ice',name:'氷耐性',tag:'ice',load:1,plus:'HP+4・氷河の減速なし',minus:'火山の熱ダメージ+50%',fx:(s,k)=>{s.hp+=4*k;s.iceRes=true;}}
+  {id:'eye',name:'宇宙の力',tag:'eye',load:2,plus:'命中+12%・特殊が溜まりやすい',minus:'HP−5',fx:(s,k)=>{s.acc+=0.12*k;s.spGain+=3*k;s.hp-=5*k;}},
+  {id:'ice',name:'水の力',tag:'ice',load:2,plus:'HP+12・回復+2・氷河で減速しない',minus:'火山の熱ダメージ+50%',fx:(s,k)=>{s.hp+=12*k;s.reg+=2*k;s.iceRes=true;}}
 ];
 const EVO=Object.fromEntries(EVOS.map(e=>[e.id,e]));
+// ===== 属性：炎(fire)・水(ice)・植物(regen)・土(crystal)・宇宙(eye)・光(light)・闇(poison)。それ以外は特性 =====
+const ELEMS=['fire','ice','regen','crystal','eye','light','poison'],EL_COMMON=['fire','ice','regen','crystal','eye'],EL_RARE=['light','poison'];
+const EL_NAME={fire:'炎',ice:'水',regen:'植物',crystal:'土',eye:'宇宙',light:'光',poison:'闇'};
+const TRAITS=EVOS.map(e=>e.id).filter(id=>!ELEMS.includes(id));
+function elemsOf(evos){const o=[];evos.forEach(e=>{const t=EVO[e]&&EVO[e].tag;if(ELEMS.includes(t)&&!o.includes(t))o.push(t);});return o;}
+const EL_BEAT={fire:['regen'],regen:['ice','crystal'],ice:['fire','crystal'],crystal:['fire']};
+function elAdv(a,d){if(a===d)return 1;if(EL_RARE.includes(a)&&EL_RARE.includes(d))return 1.3;if(EL_RARE.includes(a))return 1.1;if(a==='eye')return 1.2;return (EL_BEAT[a]||[]).includes(d)?1.25:1;}
+function elemMult(A,D){if(!A||!D||!A.length||!D.length)return 1;let m=1;A.forEach(a=>D.forEach(d=>{m=Math.max(m,elAdv(a,d));}));return m;}
 
 const SPECIALS=[
   {id:'tenrai',name:'天雷の御使い',req:['wing','thunder','light'],rank:3,ab:{k:'pierce',mult:2.2,full:true,area:true,n:'天雷'},bonus:s=>{s.atk+=1;s.eva+=.03;}},
@@ -122,7 +130,7 @@ function buildStats(baseId,evos,mut,god,bond,pers,awk){
   if(c.light){s.camoEva=0;s.firstDodge=false;}
   if(s.split)s.atk*=0.7;
   const over=Math.max(0,loadOf(evos)-LOAD_CAP); s.hp*=Math.max(0.3,1-0.08*over); s.over=over;
-  const inn=s.inn=innOf(baseId);
+  const inn=s.inn=innOf(baseId);s.els=elemsOf(evos);
   s.eva+=0.12*(inn.puff||0);s.reflect+=0.10*(inn.shell||0);s.spGain+=10*(inn.draco||0);
   if(god){const g=god===2?1.15:1.08;s.hp*=g;s.atk*=g;s.def*=g;}
   if(awk){s.hp*=1.1;s.atk*=1.1;s.spd*=1.05;}
@@ -138,8 +146,10 @@ function buildStats(baseId,evos,mut,god,bond,pers,awk){
 function powerOf(s){return Math.round(s.hp*0.5+s.atk*6+s.def*4+s.spd*5+s.reg*4+(s.eva+s.camoEva)*150+s.pierce*60+s.poison*25+s.blind*120+(s.split?45:0)+s.crit*100+s.reflect*120+(s.sonic?20:0)+s.acc*100+(s.special?40:0)+(s.god===2?60:s.god?30:0)+(s.awk?25:0));}
 function creatureName(baseId,evos,mut,god){
   const sp=findSpecial(evos); if(sp)return (god===2?'超神・':god?'神・':'')+sp.name;
-  const d=dominantTag(evos); const b=BASES[baseId].name;
-  if(!d)return b; const c=tagCounts(evos); const m=mut>=0?'変異':'';
+  const els=elemsOf(evos),b=BASES[baseId].name,c=tagCounts(evos),m=mut>=0?'変異':'';
+  const d=els.length?null:dominantTag(evos);
+  if(els.length){const pre=els.map(e=>TAGS[e].pre).join('');return m+(els.some(e=>c[e]>=3)?'純血':'')+pre+b;}
+  if(!d)return b;
   if(c[d]>=3)return m+'純血'+TAGS[d].pre+b;
   return m+TAGS[d].pre+b;
 }
@@ -195,11 +205,12 @@ function* simGen(A,B,env,seed,dirA,dirB,ctl){
     if(d.guardT>0){d.st.blocked+=dmg*d.guardRed;dmg*=(1-d.guardRed);}
     if(d.s.inn.shell&&dmg>d.max*0.15){const k=0.5*d.s.inn.shell;d.st.blocked+=dmg*k;dmg*=1-k;}
     if(d.defend){d.st.blocked+=dmg*0.5;dmg*=0.5;}
+    const em=elemMult(a.s.els,d.s.els);dmg*=em;
     const tot=dealTo(d,dmg,opts.area,a);
     a.st.dealt+=tot; if(pierced)a.st.pierce+=tot; if(opts.sp)a.st.spDmg+=tot;
     if(a.s.poison>0){d.psn=Math.min(4,d.psn+a.s.poison*0.4);}
     d.sp=Math.min(100,d.sp+6);
-    push({type:opts.sp?'sphit':'hit',side:a.side,amt:Math.round(tot),pierce:pierced,crit,area:!!opts.area,label:opts.label||''});
+    push({type:opts.sp?'sphit':'hit',side:a.side,amt:Math.round(tot),pierce:pierced,crit,area:!!opts.area,label:opts.label||'',adv:em>1});
     if(d.s.reflect>0&&!opts.reflect&&alive(a)){const rf=tot*d.s.reflect;dealTo(a,rf,false);d.st.dealt+=rf;}
     if(d.dir==='counter'&&!opts.counter&&alive(d)&&alive(a)&&rng()<0.25)strike(d,a,0.6,{counter:true,sure:true,label:'反撃'});
   }
@@ -284,7 +295,9 @@ function genOpponent(rng,nEvo,playerEvos,counter,env){
   if(env==='glacier'&&rng()<.4)pref.push('ice'); if(env==='storm'&&rng()<.4)pref.push('thunder'); if(env==='abyss'&&rng()<.4)pref.push('regen'); if(env==='forest'&&rng()<.4)pref.push('camo'); if(env==='volcano'&&rng()<.4)pref.push('regen');
   let guard=0;
   while(evos.length<nEvo&&guard++<50){
-    let id; if(pref.length&&rng()<.7)id=pref.shift(); else id=EVOS[Math.floor(rng()*EVOS.length)].id;
+    let id; const oe=elemsOf(evos);
+    if(!oe.length)id=rng()<.06?EL_RARE[Math.floor(rng()*2)]:(pref.find(p=>ELEMS.includes(p))||EL_COMMON[Math.floor(rng()*5)]);
+    else{if(pref.length&&rng()<.7)id=pref.shift(); else id=TRAITS[Math.floor(rng()*TRAITS.length)];if(ELEMS.includes(id)&&!oe.includes(id)&&rng()>0.1)continue;}
     if(id==='split'&&evos.includes('split'))continue;
     if(loadOf([...evos,id])>LOAD_CAP)continue;
     evos.push(id);
@@ -293,19 +306,29 @@ function genOpponent(rng,nEvo,playerEvos,counter,env){
   return {base,evos,dir:dirs[Math.floor(rng()*dirs.length)]};
 }
 
-function genCandidates(rng,evos,n,lossKey){
-  const pool=EVOS.filter(e=>!(e.id==='split'&&evos.includes('split'))).map(e=>e.id);
-  const picks=[]; const res={};
+function genCandidates(rng,evos,n,lossKey,o){
+  o=o||{};const els=elemsOf(evos);
+  if(!els.length){ // 最初の進化：属性を決める（光・闇はレア）
+    const p=EL_COMMON.slice();for(let i=p.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[p[i],p[j]]=[p[j],p[i]];}
+    const picks=p.slice(0,n);if(rng()<0.03)picks[picks.length-1]='light';else if(rng()<0.03)picks[picks.length-1]='poison';
+    return picks.map(id=>({id,res:false,el:1,rare:EL_RARE.includes(id)}));}
+  const pool=TRAITS.filter(id=>!(id==='split'&&evos.includes('split')));
+  const picks=[]; const res={};const extra=[];
+  if(els.length<2){ // レア：2つ目の属性
+    if(!els.includes('light')&&rng()<(o.noLoss?0.25:0.03))extra.push('light');
+    else if(!els.includes('poison')&&rng()<(o.lostLast?0.25:0.03))extra.push('poison');
+    else if(rng()<(o.wonLast?0.2:0.05)){const cs=EL_COMMON.filter(e=>!els.includes(e));extra.push(cs[Math.floor(rng()*cs.length)]);}}
+  extra.forEach(id=>{picks.push(id);});
   const c=tagCounts(evos);
   // combo progress candidate
   const prog=[];
   SPECIALS.forEach(sp=>{const have=sp.req.filter(t=>c[t]).length;const miss=sp.req.filter(t=>!c[t]);if(have>0&&miss.length===1)prog.push(miss[0]);});
-  if(prog.length){const id=prog[Math.floor(rng()*prog.length)];if(pool.includes(id)){picks.push(id);res[id]=1;}}
+  if(prog.length){const id=prog[Math.floor(rng()*prog.length)];if(pool.includes(id)&&!picks.includes(id)){picks.push(id);res[id]=1;}}
   if(lossKey&&SUG_TAG[lossKey]&&pool.includes(SUG_TAG[lossKey])&&!picks.includes(SUG_TAG[lossKey]))picks.push(SUG_TAG[lossKey]);
   let g=0; while(picks.length<n&&g++<100){const id=pool[Math.floor(rng()*pool.length)];if(!picks.includes(id))picks.push(id);}
   // shuffle
   for(let i=picks.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[picks[i],picks[j]]=[picks[j],picks[i]];}
-  return picks.map(id=>({id,res:!!res[id]||!!findSpecial([...evos,id])&&!findSpecial(evos)}));
+  return picks.slice(0,Math.max(n,picks.length)).map(id=>({id,res:!!res[id]||!!findSpecial([...evos,id])&&!findSpecial(evos),el:ELEMS.includes(id)?1:0,rare:ELEMS.includes(id)}));
 }
 
 // ===== dex catalog =====

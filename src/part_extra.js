@@ -23,7 +23,11 @@ function doBreed(i,j){
   const mk1=()=>{let ev2=[...pick(A.evos,2).map(e=>[e,'a']),...pick(B.evos,2).map(e=>[e,'b'])];
     const seen=new Set();ev2=ev2.filter(([e])=>e!=='split'||(!seen.has(e)&&seen.add(e)));
     const pool=TAG_IDS.filter(t=>!(t==='split'&&ev2.some(([e])=>e==='split')));
-    while(ev2.length<5)ev2.push([pool[Math.floor(Math.random()*pool.length)],'n']);return ev2;};
+    while(ev2.length<5)ev2.push([TRAITS.filter(t=>!(t==='split'&&ev2.some(([e])=>e==='split')))[Math.floor(Math.random()*(TRAITS.length-1))]||'speed','n']);
+    // 属性は基本1つ。2属性の親どうしなら10%で3つ、別属性の親なら10%で2つまで残る
+    const ea=elemsOf(A.evos),eb=elemsOf(B.evos),cap=(ea.length>=2&&eb.length>=2&&R()<0.1)?3:(ea.join()!==eb.join()&&R()<0.1)?2:1;
+    const keep=[];ev2=ev2.map(([e,w])=>{if(!ELEMS.includes(e))return [e,w];if(keep.includes(e)||keep.length<cap){if(!keep.includes(e))keep.push(e);return [e,w];}return [TRAITS[Math.floor(R()*TRAITS.length)],'n'];});
+    return ev2;};
   // 優性遺伝: strong parents roll several children and keep the strongest
   const tries=R()<od.dom?2+Math.round(od.q*4+labLv('gene')):1;let ev2=null,bp=-1;
   for(let t=0;t<tries;t++){const c=mk1(),p=powerOf(buildStats(A.base,c.map(v=>v[0]),-1,0,0,null,0));if(p>bp){bp=p;ev2=c;}}
@@ -42,7 +46,7 @@ function doBreed(i,j){
   addDiary(A.k,specName(child)+'が生まれた');addDiary(B.k,specName(child)+'が生まれた');
   const dex=loadDex();const found=[];dexIds(base,evos,mut,null,false,false).forEach(id=>{if(!dex[id]){found.push(id);dex[id]={c:0,w:0,base,evos,mut};}dex[id].c++;});saveDex(dex);setTimeout(checkAch,4200);
   const ov=document.createElement('div');ov.className='ovl special';ov.style.setProperty('--c','#f9a8d4');
-  ov.innerHTML=`<div class="ring"></div><div class="osv old egg"><svg viewBox="0 0 200 200"><ellipse cx="100" cy="110" rx="52" ry="66" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="4"/><path d="M60 100 q20 12 40 0 t40 0" stroke="#f9a8d4" stroke-width="4" fill="none"/></svg></div><div class="osv new">${creatureSVG(base,evos,{mut,god:gd})}</div>
+  ov.innerHTML=`<div class="ring"></div><div class="osv old egg"><svg viewBox="0 0 200 200"><ellipse cx="100" cy="110" rx="52" ry="66" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="4"/><path d="M60 100 q20 12 40 0 t40 0" stroke="#f9a8d4" stroke-width="4" fill="none"/></svg></div><div class="osv new">${creatureSVG(base,evos,{mut,god:gd,mood:'happy'})}</div>
   <div class="otxt"><small>${isH?'ハーフ誕生！':'誕生'}</small><b>${esc(creatureName(base,evos,mut,gd))}</b><span>${gA||gB?'優性遺伝！ ':''}${blv?'血統なつき度Lv'+blv+' ':''}${gd?'神の血を継いだ！ ':''}${mut>=0?'突然変異！ ':''}性格：${PERS[child.pers].n}${found.length?`／図鑑に新登録 ${found.length}種`:''}</span></div><div class="tap">タップで続ける</div>`;
   document.body.appendChild(ov);try{navigator.vibrate&&navigator.vibrate([20,40,20,40,80]);}catch(_){}
   setTimeout(()=>ov.onclick=()=>{ov.remove();showCare(0,'はじめまして！');},1000);
