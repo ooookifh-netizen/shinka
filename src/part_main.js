@@ -92,7 +92,7 @@ function evoLine(){
 function showHelp(){
   render(`<div class="panel help"><h2>遊び方</h2><div class="movebox"><b>最初に知ってほしいこと：データの引っ越し</b><small>育てた生物や図鑑の記録は<b>この端末のブラウザの中だけ</b>に保存される。機種変更・別のブラウザで遊ぶ・履歴やサイトデータを消す・遊ぶURLが変わる、のどれかをする前に、<b>必ず「データの引っ越し」で記録を持ち出してね</b>。忘れると記録は戻せない。</small><button class="btn move" onclick="showMove()">データの引っ越しを開く</button></div>
   <h3>スマホで遊ぶ準備（最初に1回）</h3><ol class="tips">
-  <li><b>ホーム画面に追加する。</b>iPhone（Safari）：下の共有ボタン（□に↑）→「ホーム画面に追加」。Android（Chrome）：右上の︙→「ホーム画面に追加」</li>
+  <li><b>ホーム画面に追加する。</b>iPhone（Safari）：下の共有ボタン→「ホーム画面に追加」。Android（Chrome）：右上の︙→「ホーム画面に追加」</li>
   <li><b>以後はホーム画面のアイコンから遊ぶ。</b>iPhoneは、アイコンとSafariとLINEの中のブラウザで記録が別々になる。いつも同じ入口から開こう</li>
   <li><b>すでにSafariで遊んでいた人は、</b>Safariで「データの引っ越し」→コードをコピー→ホーム画面のアイコンで開いて読み込む</li></ol>
   <h3>友達と戦う（オンライン方式・おすすめ）</h3><p class="note" style="color:var(--tx)">ログインはいらない。<b>参加用リンクを1回送るだけ</b>で、あとの記録は自動でみんなに届く。大人数でも送り合いは不要。</p><ol class="tips">
