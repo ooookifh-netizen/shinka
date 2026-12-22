@@ -4,7 +4,7 @@
 const TEAM_EDITS=2;
 function teamLands(w){const r=mulberry32((w||1)*7919+13),a=ENV5.slice();for(let i=4;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,3);}
 function teamSeg(x){return String(x||'').split(';').find(s=>/^T~/.test(s)&&s.split('~').length===5)||'';}
-function withTeam(chal,seg){const rs=String(chal||'').split(';').filter(s=>s&&!/^[TD]~/.test(s));let o;do{o=[seg,...rs].filter(Boolean).join(';');}while(o.length>8000&&rs.shift());return o;}
+function withTeam(chal,seg){const rs=String(chal||'').split(';').filter(s=>s&&!/^[TDR]~/.test(s));let o;do{o=[seg,...rs].filter(Boolean).join(';');}while(o.length>8000&&rs.shift());return o;}
 function teamOf(x){const p=teamSeg(x).split('~');if(p.length!==5)return null;const c=p.slice(1,4),d=c.map(decodeCreature);return d.every(Boolean)?{c,d}:null;}
 function teamStats(d){return withHome(buildStats(d.base,d.evos,d.mut,d.god,d.bond,d.pers,d.awk),d);}
 function teamDuel(a,b,lands){return lands.map((env,i)=>simulate(teamStats(a.d[i]),teamStats(b.d[i]),env,hashStr(a.c[i]+'|'+b.c[i]+'|'+env),a.d[i].dir,b.d[i].dir).winner===0);}
@@ -15,7 +15,7 @@ function teamEdits(id){const o=lsGet('ea_teamd',{});return TEAM_EDITS-(o.d===tod
 function landRow(env,inner){return `<div class="land" style="--c:${ENVS[env].c}">${inner}</div>`;}
 function teamBlock(g,ms,mine){
   if(!g.o)return '';const me=myKey(),lands=teamLands(weekNow()),L=teamTable(ms),my=L.find(e=>e.x.key===me);
-  return `<section class="gsec"><h2>⚔️ 3体チーム戦</h2><p class="note">3つの土地に1体ずつ置いて全員と戦い、<b>2つの土地で勝てば勝ち</b>。相手の配置は見えない。土地は毎週変わる。</p>
+  return `<section class="gsec"><h2>3体チーム戦</h2><p class="note">3つの土地に1体ずつ置いて全員と戦い、<b>2つの土地で勝てば勝ち</b>。相手の配置は見えない。土地は毎週変わる。</p>
   <p class="sline">今週の土地：${lands.map(e=>`<b style="color:${ENVS[e].c}">${ENVS[e].name}</b>`).join('・')}</p>
   ${L.map((e,i)=>{const r=my&&my.vs[e.x.key];return `<div class="trk ${e===my?'me':''}"><span class="no n${i+1}">${i+1}</span><div><b>${esc(e.x.player)}</b><small>${e===my?'あなたのチーム':'配置はひみつ'}</small></div><span class="vsr">${r?r.map(v=>v?'<span class="o">○</span>':'<span class="x">×</span>').join(''):''}</span><span class="wl">${e.w}勝${e.l}敗<small>土地${e.p}勝</small></span></div>`;}).join('')||'<p class="note">まだ誰もチームを組んでいない。</p>'}
   ${my&&L.length>1?'<p class="note">○×は、上の土地の順に見たあなたの勝敗。</p>':''}
@@ -33,7 +33,7 @@ function lineupPick(i){S.pick={sort:true,title:ENVS[teamLands(weekNow())[i]].nam
 function lineupAuto(){const u=S.lu,a=loadSpecs().map(s=>({s,st:teamStats(s)})),used=[];teamLands(weekNow()).forEach((env,i)=>{const b=a.filter(x=>!used.includes(x.s.k)).sort((p,q)=>{const v=x=>powerOf(x.st)*(1+envBonus(x.st,env)+(x.st.home===env?.1:0));return v(q)-v(p);})[0];used.push(b.s.k);u.k[i]=b.s.k;});showLineup();}
 function lineupSave(){const u=S.lu,g=groups()[u.id],e=g&&g.e[myKey()],a=loadSpecs(),sp=u.k.map(k=>a.find(s=>s.k===k));if(!e||sp.some(s=>!s)||teamEdits(u.id)<=0)return showTeam(u.id);
   const seg='T~'+sp.map((s,i)=>encodeCreature({win:s.win,base:s.base,evos:s.evos,dir:u.d[i],env:s.env,mut:s.mut,god:s.god,awk:s.awk,bond:s.bond,pers:s.pers})).join('~')+'~'+weekNow();
-  e.x=withTeam(e.x,[seg,daySeg(e.x)].filter(Boolean).join(';'));e.u=Date.now();saveGroup(g);let o=lsGet('ea_teamd',{});if(o.d!==todayStr())o={d:todayStr(),g:{}};o.g[u.id]=(o.g[u.id]||0)+1;lsSet('ea_teamd',o);showTeam(u.id,'チームの配置を決めた！');}
+  e.x=setSeg(e.x,seg);e.u=Date.now();saveGroup(g);let o=lsGet('ea_teamd',{});if(o.d!==todayStr())o={d:todayStr(),g:{}};o.g[u.id]=(o.g[u.id]||0)+1;lsSet('ea_teamd',o);showTeam(u.id,'チームの配置を決めた！');}
 
 // ===================== 超・神化の試練 =====================
 // 条件：神格種・愛着度Lv5以上。攻め・技・守りの番人と3連戦（HPは持ち越し、勝つたびに35%回復）。1日3回まで

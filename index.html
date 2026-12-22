@@ -3,57 +3,57 @@
 <title>しんか研究所</title>
 <meta name="claude:search" content="スマートフォン向けのかわいい育成戦略ゲーム「しんか研究所」。生物を選んで5回進化させ、自動戦闘で勝ち抜く。育てた生物はいきもの図鑑に集まり、お世話や交配、仲間との対戦やランキングに使える。モンスター育成、オートバトラー、図鑑集めのゲーム。">
 <style>
-:root{--bg:#060a13;--pn:#0d1424;--ln:#1e2a44;--tx:#e6edf7;--mu:#8a9bb8;--ac:#38e1ff;--ok:#4ade80;--ng:#f87171}
+:root{--paper:#e6ede8;--card:#fff;--ln:#bccac1;--tx:#17392f;--mu:#4c6359;--ac:#1f5a47;--ok:#1c6b42;--ng:#b03a2e;--sun:#f4c531;--plate:#cfe0d6}
 
-html{background:#060a13}
+html{background:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#14234a 0,#060a13 60%) fixed;color:var(--tx);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;font-size:16px;line-height:1.55;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(56,225,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(56,225,255,.04) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+body{margin:0;background:#fff;color:var(--tx);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;font-size:16px;line-height:1.55;min-height:100vh}
+
 #app{max-width:480px;margin:0 auto;padding:14px 14px 40px;position:relative}
 #app.in{animation:fin .28s ease-out}@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-h2{font-size:17px;margin:16px 0 8px;color:#cfe3ff;letter-spacing:.05em}h3{margin:0 0 4px;font-size:18px}
-.panel{background:rgba(13,20,36,.85);border:1px solid var(--ln);border-radius:16px;padding:14px;box-shadow:0 0 30px rgba(56,225,255,.05)}
-.btn{display:block;width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #2a3b60;background:#111b31;color:var(--tx);font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
-.btn.main{background:linear-gradient(135deg,#0ea5e9,#6366f1);border:none;box-shadow:0 0 18px rgba(56,189,248,.45)}
+h2{font-size:17px;margin:16px 0 8px;color:var(--tx);letter-spacing:.05em}h3{margin:0 0 4px;font-size:18px}
+.panel{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px}
+.btn{display:block;width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid var(--ln);background:#fff;color:var(--tx);font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.btn.main{background:#fff;border:none}
 .btn:disabled{opacity:.35}.btn:active{transform:scale(.98)}
 .row{display:flex;gap:8px}.row .btn{flex:1;font-size:14px}
 .note{color:var(--mu);font-size:13px;margin:6px 0}
 .title{text-align:center;padding-top:30px}
-.logo{font-size:46px;font-weight:900;letter-spacing:.08em;line-height:1.05;background:linear-gradient(180deg,#e0faff,#38e1ff 60%,#6366f1);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(56,225,255,.6))}
+.logo{font-size:46px;font-weight:900;letter-spacing:.08em;line-height:1.05;background:#fff;-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mu);font-size:13px;margin:8px 0}
 .hero svg{width:220px;height:220px;animation:float 3s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
 .help ol{padding-left:20px}.help li{margin:6px 0}
 .env-note{border-left:3px solid var(--c);padding:6px 10px;background:rgba(255,255,255,.03);border-radius:6px;font-size:14px;margin:4px 0 10px}
-.env-note b{color:var(--c)}
-.bcard{display:flex;gap:10px;padding:10px;margin:10px 0;border:1px solid var(--ln);border-radius:14px;background:#0a1120;cursor:pointer}
+.env-note b{color:color-mix(in srgb,var(--c) 50%,#17392f)}
+.bcard{display:flex;gap:10px;padding:10px;margin:10px 0;border:1px solid var(--ln);border-radius:14px;background:#fff;cursor:pointer}
 .bcard:active{border-color:var(--ac)}.bsv{width:96px;flex:none}.bsv svg{width:96px}.bcard>div:last-child{flex:1;min-width:0}
 .bcard h3 small{font-size:12px;color:var(--mu);margin-left:8px;font-weight:400}
-.innate{font-size:12px;color:#fde68a;margin:4px 0 0}
+.innate{font-size:12px;color:#7a5600;margin:4px 0 0}
 .srow{display:grid;grid-template-columns:38px 1fr 56px;align-items:center;gap:6px;font-size:13px}
 .srow span{color:var(--mu)}.srow b{text-align:right;font-variant-numeric:tabular-nums}
-.bar{height:7px;background:#16203a;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#a78bfa);transition:width .3s}
+.bar{height:7px;background:#fff;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#fff;transition:width .3s}
 em{font-style:normal;font-size:11px;margin-left:2px}em.up{color:var(--ok)}em.dn{color:var(--ng)}
-.extra{font-size:12px;color:#a5b4fc;margin-top:4px}
-.prog{display:flex;gap:5px;margin:2px 0 10px}.prog i{flex:1;height:6px;border-radius:3px;background:#1a2540}
-.prog i.battle,.prog i.boss{background:#3b1d2a}.prog i.done{background:#38bdf8}.prog i.battle.done,.prog i.boss.done{background:#f472b6}
-.prog i.now{box-shadow:0 0 8px #38e1ff;background:#e0faff}
+.extra{font-size:12px;color:#175a73;margin-top:4px}
+.prog{display:flex;gap:5px;margin:2px 0 10px}.prog i{flex:1;height:6px;border-radius:3px;background:#fff}
+.prog i.battle,.prog i.boss{background:#fff}.prog i.done{background:#38bdf8}.prog i.battle.done,.prog i.boss.done{background:#f472b6}
+.prog i.now{background:#e0faff}
 .evo-head{display:flex;gap:10px;align-items:center}.csv{width:150px;flex:none}.csv svg{width:100%}
 .csv .preview{animation:pv 1.2s ease-in-out infinite}@keyframes pv{50%{filter:drop-shadow(0 0 10px #38e1ff)}}
 .cinfo{flex:1;min-width:0}.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
-.chip{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
-.load{font-size:12px;color:var(--mu);margin-top:6px}.load b{color:var(--tx)}.load b.warn{color:#fb7185}
-.lbar{position:relative;height:8px;background:#16203a;border-radius:4px;overflow:hidden;margin:3px 0}.lbar i{position:absolute;top:0;left:0;height:100%;background:#64748b}
+.chip{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--c);color:color-mix(in srgb,var(--c) 50%,#17392f);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.load{font-size:12px;color:var(--mu);margin-top:6px}.load b{color:var(--tx)}.load b.warn{color:#b03a2e}
+.lbar{position:relative;height:8px;background:#fff;border-radius:4px;overflow:hidden;margin:3px 0}.lbar i{position:absolute;top:0;left:0;height:100%;background:#64748b}
 .lbar i.add{background:#38e1ff}.lbar i.add.over{background:#fb7185}
-.stats{margin:8px 0;padding:8px;background:#0a1120;border-radius:10px}
+.stats{margin:8px 0;padding:8px;background:#fff;border-radius:10px}
 .cands{display:grid;gap:8px}
-.cand{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;background:#0a1120;cursor:pointer;position:relative;overflow:hidden}
-.cand.sel{border-color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 50%,transparent)}
-.cand.res:after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 18px color-mix(in srgb,var(--c) 45%,transparent);animation:res 1.6s ease-in-out infinite;pointer-events:none}
+.cand{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;position:relative;overflow:hidden}
+.cand.sel{border-color:var(--c)}
+.cand.res:after{content:"";position:absolute;inset:0;border-radius:12px;animation:res 1.6s ease-in-out infinite;pointer-events:none}
 @keyframes res{50%{opacity:.3}}
 .ct{display:flex;gap:6px;align-items:center}.ct b{font-size:16px}.ld{margin-left:auto;font-size:12px;color:var(--mu)}
-.pm{display:flex;flex-direction:column;font-size:13px;margin-top:4px}.pm .p{color:var(--ok)}.pm .m{color:#fca5a5}
-.resn{font-size:12px;color:var(--c);margin-top:4px;letter-spacing:.1em}.ovr{font-size:12px;color:#fb7185;margin-top:2px}
+.pm{display:flex;flex-direction:column;font-size:13px;margin-top:4px}.pm .p{color:var(--ok)}.pm .m{color:#b03a2e}
+.resn{font-size:12px;color:color-mix(in srgb,var(--c) 50%,#17392f);margin-top:4px;letter-spacing:.1em}.ovr{font-size:12px;color:#b03a2e;margin-top:2px}
 .ovl{position:fixed;inset:0;background:rgba(3,6,12,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fin .2s}
 .ovl .ring{position:absolute;width:260px;height:260px;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 40px var(--c),inset 0 0 40px var(--c);animation:ring 1.4s ease-out forwards;opacity:0}
 @keyframes ring{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
@@ -66,12 +66,12 @@ em{font-style:normal;font-size:11px;margin-left:2px}em.up{color:var(--ok)}em.dn{
 .ovl.special .otxt b{font-size:36px;color:var(--c)}.ovl.special{background:radial-gradient(circle,color-mix(in srgb,var(--c) 25%,#03060c),#03060c 70%)}
 .tap{position:absolute;bottom:40px;color:var(--mu);font-size:13px;opacity:0;animation:fin .3s 1s forwards}
 .vs{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;text-align:center;font-size:14px}.vs .csv.sm{width:120px;margin:0 auto}
-.vst{font-weight:900;color:#f472b6;font-size:20px}.vs .chips{justify-content:center}
+.vst{font-weight:900;color:#b03a2e;font-size:20px}.vs .chips{justify-content:center}
 .dirs{display:grid;gap:6px}.btn.dir{text-align:left;margin:0}.btn.dir small{display:block;font-weight:400;color:var(--mu);font-size:12px}
 .arena{position:relative;min-height:calc(100vh - 60px);border-radius:16px;overflow:hidden;padding:10px;display:flex;flex-direction:column;border:1px solid var(--ln)}
 .env-volcano{background:linear-gradient(180deg,#1a0a08,#3a120a 70%,#5c1a08)}.env-glacier{background:linear-gradient(180deg,#071425,#0c2a44 70%,#1b4b6b)}.env-forest{background:linear-gradient(180deg,#06140d,#0b2a18 70%,#123d22)}
 .top{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mu)}.clock{font-variant-numeric:tabular-nums;color:var(--tx);margin-right:auto}
-.mini{background:#111b31;color:var(--tx);border:1px solid #2a3b60;border-radius:8px;padding:6px 10px;font-size:13px;font-family:inherit}
+.mini{background:#fff;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:13px;font-family:inherit}
 .side{display:flex;align-items:center;gap:6px}.s1{flex-direction:row}.s0{flex-direction:row}
 .fsv{width:46%;position:relative}.fsv svg{width:100%}.fsv svg.flip{transform:scaleX(-1)}
 .hpw{flex:1}.hpw b{font-size:14px}.hp{display:flex;gap:3px}.hpu{flex:1;height:14px;background:#1f1420;border-radius:7px;overflow:hidden;position:relative}
@@ -87,68 +87,68 @@ em{font-style:normal;font-size:11px;margin-left:2px}em.up{color:var(--ok)}em.dn{
 @keyframes ft{0%{transform:translateY(0) scale(.7);opacity:0}20%{opacity:1;transform:translateY(-6px) scale(1.15)}100%{transform:translateY(-46px);opacity:0}}
 .ft.dmg{color:#fff}.ft.pierce{color:#38e1ff}.ft.spd{color:#fde047;font-size:26px}.ft.miss{color:#cbd5e1;font-size:15px}.ft.heal{color:#4ade80}.ft.psn{color:#c084fc}.ft.env{color:#fb923c}
 .flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,var(--c),transparent 70%);opacity:0}.flash.go{animation:fl .5s}@keyframes fl{20%{opacity:.55}100%{opacity:0}}
-.big{font-size:34px;font-weight:900;text-align:center;margin:6px 0 10px}.big.win{color:#7dd3fc;text-shadow:0 0 18px #38bdf8}.big.lose{color:#fda4af}
-.why{background:#0a1120;border-radius:10px;padding:10px 12px}.why ul{margin:4px 0;padding-left:20px}.why li{margin:3px 0}
-.sug{margin:10px 0;padding:10px 12px;border:1px solid #f59e0b;border-radius:10px;background:rgba(245,158,11,.08);font-weight:700}.sug small{display:block;color:#fbbf24;font-weight:400}
-.card{border-radius:16px;padding:12px;margin-bottom:12px;background:linear-gradient(160deg,#0f1b33,#0a1120);border:1px solid #2a3b60;text-align:center}
-.card .csv{width:200px;margin:0 auto}.card.rR{border-color:#38bdf8;box-shadow:0 0 18px rgba(56,189,248,.35)}.card.rSR{border-color:#c084fc;box-shadow:0 0 22px rgba(192,132,252,.45)}.card.rSSR{border-color:#fde047;box-shadow:0 0 28px rgba(253,224,71,.5)}
-.cardh{display:flex;justify-content:space-between}.rar{font-weight:900;font-size:13px;padding:1px 10px;border-radius:6px;background:#1e293b}
-.rar.rR{color:#38bdf8}.rar.rSR{color:#c084fc}.rar.rSSR{color:#fde047}.new{color:#4ade80;font-weight:700;font-size:13px}
+.big{font-size:34px;font-weight:900;text-align:center;margin:6px 0 10px}.big.win{color:#175a73}.big.lose{color:#b03a2e}
+.why{background:#fff;border-radius:10px;padding:10px 12px}.why ul{margin:4px 0;padding-left:20px}.why li{margin:3px 0}
+.sug{margin:10px 0;padding:10px 12px;border:1px solid #7a5600;border-radius:10px;background:rgba(245,158,11,.08);font-weight:700}.sug small{display:block;color:#7a5600;font-weight:400}
+.card{border-radius:16px;padding:12px;margin-bottom:12px;background:#fff;border:1px solid var(--ln);text-align:center}
+.card .csv{width:200px;margin:0 auto}.card.rR{border-color:#175a73}.card.rSR{border-color:#64478f}.card.rSSR{border-color:#7a5600}
+.cardh{display:flex;justify-content:space-between}.rar{font-weight:900;font-size:13px;padding:1px 10px;border-radius:6px;background:#fff}
+.rar.rR{color:#175a73}.rar.rSR{color:#64478f}.rar.rSSR{color:#7a5600}.new{color:#1c6b42;font-weight:700;font-size:13px}
 .hist{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:6px 0 10px}.card .srow{text-align:left}
-.dex{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.dexi{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:8px;text-align:center;font-size:13px}
-.dexi b{display:block}.dexi small{color:var(--mu)}.dsv svg{width:100px}.dexi.unk .dsv{font-size:50px;color:#334155;height:100px;line-height:100px}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:8px}.tabs button{background:#0a1120;border:1px solid var(--ln);color:var(--mu);border-radius:10px;padding:8px 2px;font:700 13px inherit;font-family:inherit}
-.tabs button.on{color:var(--tx);border-color:var(--ac);box-shadow:0 0 10px rgba(56,225,255,.3)}.tabs small{display:block;font-weight:400;font-size:11px}
-.sil svg{filter:brightness(0) drop-shadow(0 0 4px rgba(56,225,255,.5));opacity:.8}.dexi .h2{display:block;color:#fde68a;margin-top:3px}
-.specs{display:grid;gap:8px;margin:8px 0}.spec{display:flex;gap:8px;background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:8px}.spec.pick{cursor:pointer}.spec .dsv svg{width:84px}.spi{flex:1;min-width:0}
-.acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.mini{min-height:36px}input{font:16px inherit;font-family:inherit;padding:6px 8px;border-radius:8px;border:1px solid #2a3b60;background:#060a13;color:var(--tx);width:60%;margin-right:4px}
-.cardimg img{width:100%;border-radius:12px;display:block}.cand.mutc{border-color:#fde047;background:linear-gradient(135deg,rgba(253,224,71,.12),#0a1120)}
-.newfind{text-align:center;color:#4ade80;font-weight:700;margin-bottom:8px}textarea{width:100%;height:90px;background:#060a13;color:var(--tx);border:1px solid #2a3b60;border-radius:8px;font:13px inherit;font-family:inherit}
+.dex{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.dexi{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:8px;text-align:center;font-size:13px}
+.dexi b{display:block}.dexi small{color:var(--mu)}.dsv svg{width:100px}.dexi.unk .dsv{font-size:50px;color:var(--tx);height:100px;line-height:100px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:8px}.tabs button{background:#fff;border:1px solid var(--ln);color:var(--mu);border-radius:10px;padding:8px 2px;font:700 13px inherit;font-family:inherit}
+.tabs button.on{color:var(--tx);border-color:var(--ac)}.tabs small{display:block;font-weight:400;font-size:11px}
+.sil svg{filter:brightness(0) drop-shadow(0 0 4px rgba(56,225,255,.5));opacity:.8}.dexi .h2{display:block;color:#7a5600;margin-top:3px}
+.specs{display:grid;gap:8px;margin:8px 0}.spec{display:flex;gap:8px;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:8px}.spec.pick{cursor:pointer}.spec .dsv svg{width:84px}.spi{flex:1;min-width:0}
+.acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.mini{min-height:36px}input{font:16px inherit;font-family:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--ln);background:#fff;color:var(--tx);width:60%;margin-right:4px}
+.cardimg img{width:100%;border-radius:12px;display:block}.cand.mutc{border-color:#7a5600;background:#fff}
+.newfind{text-align:center;color:#1c6b42;font-weight:700;margin-bottom:8px}textarea{width:100%;height:90px;background:#fff;color:var(--tx);border:1px solid var(--ln);border-radius:8px;font:13px inherit;font-family:inherit}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .idle{animation:breathe 3.2s ease-in-out infinite;transform-origin:100px 175px}@keyframes breathe{50%{transform:translateY(1.5px) scale(1.035,.96)}}
 .blink{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
 .pulse{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
 .mote{animation:mote 3.5s ease-in-out infinite}@keyframes mote{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(-60px);opacity:0}}
-.partner{color:#a5f3fc;font-size:14px;margin:-6px 0 6px}.rank{max-width:300px;margin:6px auto;text-align:left;font-size:13px}.rank b{color:#cfe3ff}.rank small{color:var(--mu)}
-.streak{color:#f9a8d4;font-weight:700;font-size:14px;margin:4px 0}.themes{text-align:left;background:rgba(13,20,36,.8);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin:10px 0;font-size:14px}.themes small{color:#fde68a}.themes .ok{color:#4ade80}
-.gain{text-align:center;font-weight:700;color:#7dd3fc;margin:6px 0}.gain small,.rankup small{display:block;font-weight:400;font-size:13px;color:#fde68a}
-.rankup{text-align:center;font-weight:900;font-size:20px;color:#fde047;text-shadow:0 0 14px #f59e0b;margin:8px 0;animation:pop .5s}
-.near{margin:10px 0;padding:10px 12px;border:1px dashed #38e1ff;border-radius:10px;background:rgba(56,225,255,.06);font-size:14px}.near small{display:block;color:#38e1ff;font-weight:700}
-.envpick{display:flex;gap:6px;margin:-4px 0 8px}.envpick .mini{flex:1}.envpick .on{border-color:var(--c);color:var(--c)}
-.rar.rGOD{color:#fff3a0;background:linear-gradient(90deg,#78350f,#a16207)}.card.rGOD{border-color:#fff3a0;box-shadow:0 0 34px rgba(253,224,71,.7);background:linear-gradient(160deg,#3b2a05,#0a1120)}
+.partner{color:#175a73;font-size:14px;margin:-6px 0 6px}.rank{max-width:300px;margin:6px auto;text-align:left;font-size:13px}.rank b{color:var(--tx)}.rank small{color:var(--mu)}
+.streak{color:#b03a2e;font-weight:700;font-size:14px;margin:4px 0}.themes{text-align:left;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin:10px 0;font-size:14px}.themes small{color:#7a5600}.themes .ok{color:#1c6b42}
+.gain{text-align:center;font-weight:700;color:#175a73;margin:6px 0}.gain small,.rankup small{display:block;font-weight:400;font-size:13px;color:#7a5600}
+.rankup{text-align:center;font-weight:900;font-size:20px;color:#7a5600;margin:8px 0;animation:pop .5s}
+.near{margin:10px 0;padding:10px 12px;border:1px dashed #175a73;border-radius:10px;background:rgba(56,225,255,.06);font-size:14px}.near small{display:block;color:#175a73;font-weight:700}
+.envpick{display:flex;gap:6px;margin:-4px 0 8px}.envpick .mini{flex:1}.envpick .on{border-color:var(--c);color:color-mix(in srgb,var(--c) 50%,#17392f)}
+.rar.rGOD{color:#7a5600;background:#fff}.card.rGOD{border-color:#7a5600;background:#fff}
 .ovl.god .otxt b{font-size:52px;color:#fde047;letter-spacing:.2em}
-.crown{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(253,224,71,.15),transparent);border:1px solid #fde047;border-radius:14px;padding:8px;margin-bottom:8px}.crown .csv.sm{width:90px}.crown small{color:#fde047;display:block}.crown b{font-size:20px;display:block}.crown span{color:var(--mu);font-size:14px}
-.rank-t{display:grid;gap:6px}.rk{display:grid;grid-template-columns:34px 56px minmax(0,1fr) auto;align-items:center;gap:8px;background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:6px 10px;cursor:pointer}.rk.me{border-color:var(--ac);box-shadow:0 0 10px rgba(56,225,255,.3)}
-.rk .dsv svg{width:56px}.rk .no{font-weight:900;font-size:20px;text-align:center;color:var(--mu)}.rk .n1{color:#fde047}.rk .n2{color:#e2e8f0}.rk .n3{color:#fdba74}.who b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who small{color:var(--mu)}.wl{font-weight:900;text-align:right}.wl small{display:block;font-weight:400;color:var(--mu);font-size:12px}
-.warn{color:#fb7185}
+.crown{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #7a5600;border-radius:14px;padding:8px;margin-bottom:8px}.crown .csv.sm{width:90px}.crown small{color:#7a5600;display:block}.crown b{font-size:20px;display:block}.crown span{color:var(--mu);font-size:14px}
+.rank-t{display:grid;gap:6px}.rk{display:grid;grid-template-columns:34px 56px minmax(0,1fr) auto;align-items:center;gap:8px;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:6px 10px;cursor:pointer}.rk.me{border-color:var(--ac)}
+.rk .dsv svg{width:56px}.rk .no{font-weight:900;font-size:20px;text-align:center;color:var(--mu)}.rk .n1{color:#7a5600}.rk .n2{color:var(--tx)}.rk .n3{color:#7a5600}.who b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who small{color:var(--mu)}.wl{font-weight:900;text-align:right}.wl small{display:block;font-weight:400;color:var(--mu);font-size:12px}
+.warn{color:#b03a2e}
 .dirs{grid-template-columns:repeat(2,minmax(0,1fr))}.btn.dir{padding:10px}
-.ttabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}.ttabs button{flex:none;background:#0a1120;border:1px solid var(--ln);color:var(--mu);border-radius:99px;padding:8px 12px;font:700 13px inherit;font-family:inherit;min-height:40px}.ttabs button.on{color:var(--tx);border-color:var(--ac)}
-.season{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(129,140,248,.1);border:1px solid #6366f1;margin-bottom:8px}.season b{font-size:18px}.season span{color:#fde68a;font-weight:700}.season small{flex-basis:100%;color:var(--mu)}
-.champs{display:grid;gap:4px}.champs div{display:flex;gap:8px;align-items:baseline;background:#0a1120;border-radius:8px;padding:6px 10px}.champs span{color:#fde047;font-weight:900}.champs small{color:var(--mu)}
-.power{font-size:14px;color:var(--mu);margin-bottom:4px}.power b{font-size:22px;color:#fde68a;margin-left:4px}.power em{font-size:14px}
-.prestats{background:#0a1120;border-radius:12px;padding:10px;margin:10px 0}.prestats h3{font-size:15px}
+.ttabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}.ttabs button{flex:none;background:#fff;border:1px solid var(--ln);color:var(--mu);border-radius:99px;padding:8px 12px;font:700 13px inherit;font-family:inherit;min-height:40px}.ttabs button.on{color:var(--tx);border-color:var(--ac)}
+.season{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(129,140,248,.1);border:1px solid #64478f;margin-bottom:8px}.season b{font-size:18px}.season span{color:#7a5600;font-weight:700}.season small{flex-basis:100%;color:var(--mu)}
+.champs{display:grid;gap:4px}.champs div{display:flex;gap:8px;align-items:baseline;background:#fff;border-radius:8px;padding:6px 10px}.champs span{color:#7a5600;font-weight:900}.champs small{color:var(--mu)}
+.power{font-size:14px;color:var(--mu);margin-bottom:4px}.power b{font-size:22px;color:#7a5600;margin-left:4px}.power em{font-size:14px}
+.prestats{background:#fff;border-radius:12px;padding:10px;margin:10px 0}.prestats h3{font-size:15px}
 .prestats.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.two .srow{grid-template-columns:30px minmax(0,1fr) 40px;font-size:12px;gap:4px}.two .power b{font-size:18px}.two .extra{font-size:11px}.two em{display:none}
-.btn.dir b{display:flex;justify-content:space-between;gap:4px}.pct{color:var(--mu);font-weight:700}.btn.dir.best{border-color:#fde047;box-shadow:0 0 12px rgba(253,224,71,.35)}.btn.dir.best .pct{color:#fde047}.rec{color:#fde047}
+.btn.dir b{display:flex;justify-content:space-between;gap:4px}.pct{color:var(--mu);font-weight:700}.btn.dir.best{border-color:#7a5600}.btn.dir.best .pct{color:#7a5600}.rec{color:#7a5600}
 .carebox{position:relative;text-align:center;cursor:pointer}.csv.big{width:240px;margin:0 auto;position:relative}.talk{display:inline-block;background:#f8fafc;color:#1e1b4b;border-radius:16px;padding:6px 14px;font-weight:700;margin-top:-6px;position:relative}.talk:before{content:"";position:absolute;top:-8px;left:50%;border:8px solid transparent;border-bottom-color:#f8fafc;border-top:0;transform:translateX(-50%)}
-.bond{margin:12px 0;font-size:14px}.bond small{display:block;color:var(--mu)}.hearts{color:#f472b6;margin-left:8px;letter-spacing:1px}
+.bond{margin:12px 0;font-size:14px}.bond small{display:block;color:var(--mu)}.hearts{color:#b03a2e;margin-left:8px;letter-spacing:1px}
 .cares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cares .btn{margin:0;font-size:14px;padding:12px 4px}.cares small{display:block;font-weight:400;font-size:11px;color:var(--mu)}
-.care-b{color:#f9a8d4;border-color:#9d174d}.squish{animation:squish .4s}@keyframes squish{40%{transform:scale(1.08,.9)}70%{transform:scale(.96,1.05)}}.hop{animation:hop .6s}@keyframes hop{30%{transform:translateY(-30px)}60%{transform:translateY(0)}80%{transform:translateY(-10px)}}
+.care-b{color:#b03a2e;border-color:var(--ln)}.squish{animation:squish .4s}@keyframes squish{40%{transform:scale(1.08,.9)}70%{transform:scale(.96,1.05)}}.hop{animation:hop .6s}@keyframes hop{30%{transform:translateY(-30px)}60%{transform:translateY(0)}80%{transform:translateY(-10px)}}
 .heart{position:absolute;top:40%;color:#f472b6;font-size:26px;pointer-events:none;animation:ft 1.1s ease-out forwards}.hero{cursor:pointer}
 .ft.crit{color:#fde047;font-size:30px}.bigshake{animation:bshake .35s}@keyframes bshake{20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-6px,2px)}80%{transform:translate(4px,0)}}
 .pinch{color:#fb7185}.comeback{font-size:30px;color:#fde047;text-shadow:0 0 18px #f59e0b}
-.pers{font-size:14px;margin:8px 0}.pers b{color:#f9a8d4}.diary{display:grid;gap:4px;font-size:14px}.diary div{background:#0a1120;border-radius:8px;padding:6px 10px}.diary span{color:var(--mu);margin-right:8px;font-variant-numeric:tabular-nums}
-.spec.picked{border-color:#f472b6;box-shadow:0 0 12px rgba(244,114,182,.4)}.egg svg{width:240px}
-.raid{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,rgba(248,113,113,.12),transparent);border:1px solid #f87171;border-radius:14px;padding:8px}.raid .csv.sm{width:96px}.rinfo{flex:1;min-width:0}.rinfo small{display:block;color:var(--mu);font-size:12px}
-.bar.boss{height:10px;margin:4px 0}.bar.boss i{background:linear-gradient(90deg,#f87171,#fde047)}.raid.beat{border-color:#fde047}
-.titles{color:#fde047;font-size:13px;margin:2px 0}
+.pers{font-size:14px;margin:8px 0}.pers b{color:#b03a2e}.diary{display:grid;gap:4px;font-size:14px}.diary div{background:#fff;border-radius:8px;padding:6px 10px}.diary span{color:var(--mu);margin-right:8px;font-variant-numeric:tabular-nums}
+.spec.picked{border-color:#b03a2e}.egg svg{width:240px}
+.raid{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #b03a2e;border-radius:14px;padding:8px}.raid .csv.sm{width:96px}.rinfo{flex:1;min-width:0}.rinfo small{display:block;color:var(--mu);font-size:12px}
+.bar.boss{height:10px;margin:4px 0}.bar.boss i{background:#fff}.raid.beat{border-color:#7a5600}
+.titles{color:#7a5600;font-size:13px;margin:2px 0}
 .cares{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{display:flex;justify-content:space-around}.duo .csv.sm{width:130px}
 .convo{display:grid;gap:8px;margin:10px 0;min-height:150px}.bub{max-width:85%;padding:8px 12px;border-radius:16px;background:#f8fafc;color:#1e1b4b;font-weight:700;font-size:14px;animation:pop .3s}.bub.l{justify-self:start;border-bottom-left-radius:4px}.bub.r{justify-self:end;background:#fce7f3;border-bottom-right-radius:4px}
-.logo{font-size:52px;letter-spacing:.12em}.dexi{cursor:pointer}.dexi.open{border-color:var(--ac);box-shadow:0 0 10px rgba(56,225,255,.35)}.dexi.unk{cursor:default}.pickb{background:linear-gradient(135deg,#0ea5e9,#6366f1);border:none;font-weight:700}
-.guide{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:14px}.guide summary{cursor:pointer;font-weight:700;color:#a5f3fc;min-height:32px}.steps{padding-left:20px;margin:4px 0}.steps li{margin:4px 0}
+.logo{font-size:52px;letter-spacing:.12em}.dexi{cursor:pointer}.dexi.open{border-color:var(--ac)}.dexi.unk{cursor:default}.pickb{background:#fff;border:none;font-weight:700}
+.guide{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:14px}.guide summary{cursor:pointer;font-weight:700;color:#175a73;min-height:32px}.steps{padding-left:20px;margin:4px 0}.steps li{margin:4px 0}
 #copybox{margin-top:6px}
 .share{background:rgba(56,225,255,.08);border:1px solid var(--ac);border-radius:12px;padding:10px 12px;margin:10px 0}.share b{display:block}.share small{display:block;color:var(--mu);font-size:13px}
-.homeb{font-size:11px;margin-left:6px;padding:1px 6px;border-radius:99px;background:#14532d;color:#86efac}.envb{font-size:12px;color:#86efac;margin-top:3px}.envup{font-size:12px;color:#86efac;font-weight:700;margin:2px 0}
-.gekoku{margin:8px 0;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,rgba(225,29,72,.25),rgba(249,115,22,.15));border:1px solid #fb7185;font-weight:900;color:#fecdd3;animation:pulse 1.6s infinite}
+.homeb{font-size:11px;margin-left:6px;padding:1px 6px;border-radius:99px;background:#fff;color:#1c6b42}.envb{font-size:12px;color:#1c6b42;margin-top:3px}.envup{font-size:12px;color:#1c6b42;font-weight:700;margin:2px 0}
+.gekoku{margin:8px 0;padding:8px 12px;border-radius:10px;background:#fff;border:1px solid #b03a2e;font-weight:900;color:#b03a2e;animation:pulse 1.6s infinite}
 .flame path{transform-box:fill-box;transform-origin:bottom;animation:flick .5s ease-in-out infinite alternate}@keyframes flick{to{transform:scaleY(1.15) scaleX(.92)}}.spin{animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .awoken{filter:drop-shadow(0 0 14px #fb7185) drop-shadow(0 0 30px #f97316)}
 .awk-ov{position:absolute;inset:0;z-index:20;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -178,15 +178,15 @@ em{font-style:normal;font-size:11px;margin-left:2px}em.up{color:var(--ok)}em.dn{
 @keyframes pop2{0%{opacity:0;transform:translateY(30px) scale(2)}100%{opacity:1;transform:none}}
 .reveal .rname{position:relative;font-size:22px;font-weight:900;opacity:0;animation:fin .5s 3.3s forwards}.reveal .rsub{position:relative;color:#cbd5e1;font-size:14px;opacity:0;animation:fin .5s 3.5s forwards}
 .reveal .tap{animation:fin .3s 3.8s forwards}
-.rar.rULTRA{background:linear-gradient(90deg,#f472b6,#fde047,#4ade80,#38bdf8);color:#1e1b4b}.card.rULTRA{border-color:#fff;box-shadow:0 0 30px #f472b6,0 0 50px #38bdf8}
-.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:80;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #fde047;box-shadow:0 0 24px rgba(253,224,71,.5);border-radius:14px;padding:10px 16px;text-align:center;animation:toast 2.5s forwards;max-width:90vw}.toast b{display:block;color:#fde047}.toast span{font-size:13px}
+.rar.rULTRA{background:#fff;color:#1e1b4b}.card.rULTRA{border-color:var(--ln)}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:80;background:#fff;border:1px solid #7a5600;border-radius:14px;padding:10px 16px;text-align:center;animation:toast 2.5s forwards;max-width:90vw}.toast b{display:block;color:#7a5600}.toast span{font-size:13px}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
-.achs{display:grid;gap:6px;margin-top:6px}.achs div{background:#060a13;border-radius:8px;padding:6px 10px}.achs .ok b{color:#4ade80}.achs small{display:block;color:var(--mu);font-size:12px}
+.achs{display:grid;gap:6px;margin-top:6px}.achs div{background:#fff;border-radius:8px;padding:6px 10px}.achs .ok b{color:#1c6b42}.achs small{display:block;color:var(--mu);font-size:12px}
 .skins{display:flex;flex-wrap:wrap;gap:6px}.skins .mini i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}.skins .on{border-color:var(--ac);color:var(--ac)}
-.frow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0}.fnode{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:6px;text-align:center;width:120px}.fnode .dsv svg{width:90px}.fnode b{display:block;font-size:13px}.fnode small{color:var(--mu);font-size:11px}
-.fnode.sm{width:80px}.fnode.sm .dsv svg{width:60px}.fnode.sm b{font-size:11px}.fnode.me{width:170px;border-color:#f472b6;box-shadow:0 0 14px rgba(244,114,182,.4)}.fnode.me .dsv svg{width:140px}.fnode.none{opacity:.35;display:flex;align-items:center;justify-content:center;min-height:60px}
+.frow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0}.fnode{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:6px;text-align:center;width:120px}.fnode .dsv svg{width:90px}.fnode b{display:block;font-size:13px}.fnode small{color:var(--mu);font-size:11px}
+.fnode.sm{width:80px}.fnode.sm .dsv svg{width:60px}.fnode.sm b{font-size:11px}.fnode.me{width:170px;border-color:#b03a2e}.fnode.me .dsv svg{width:140px}.fnode.none{opacity:.35;display:flex;align-items:center;justify-content:center;min-height:60px}
 .frow.gp{opacity:.85}.fline{width:2px;height:16px;background:#f472b6;margin:0 auto}
-.gain{margin-left:auto;font-size:12px;font-weight:900;color:#4ade80;background:rgba(74,222,128,.1);border-radius:99px;padding:1px 8px}.gain.neg{color:#fb7185;background:rgba(251,113,133,.1)}.gain+.ld{margin-left:6px}
+.gain{margin-left:auto;font-size:12px;font-weight:900;color:#1c6b42;background:rgba(74,222,128,.1);border-radius:99px;padding:1px 8px}.gain.neg{color:#b03a2e;background:rgba(251,113,133,.1)}.gain+.ld{margin-left:6px}
 .flick{transform-box:fill-box;transform-origin:bottom;animation:flick .45s ease-in-out infinite alternate}
 .evo-ov{position:fixed;inset:0;z-index:50;background:radial-gradient(circle,color-mix(in srgb,var(--c) 18%,#03060c),#000 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 .evo-ov .ecircle{position:absolute;top:calc(50% - 230px);width:300px;height:300px;opacity:0;animation:ecirc .5s forwards,spin 8s linear infinite;filter:drop-shadow(0 0 8px var(--c))}
@@ -205,61 +205,61 @@ em{font-style:normal;font-size:11px;margin-left:2px}em.up{color:var(--ok)}em.dn{
 .evo-ov.sp .etxt b{font-size:40px}.evo-ov .etxt span{display:block;color:var(--c);font-weight:700;opacity:0;animation:fin .4s 1.9s forwards}
 .evo-ov .tap{position:absolute;bottom:40px;color:var(--mu);font-size:13px;opacity:0;animation:fin .3s 2s forwards}
 
-.help h3{font-size:15px;margin:14px 0 4px;color:#a5f3fc}.tips li{margin:6px 0;font-size:14px}.tips b{color:#fde68a}
-.btn.helptop{background:#13244a;border-color:#38e1ff;color:#a5f3fc;margin:0 0 6px}
-.movebox{border:2px solid #fb923c;background:linear-gradient(135deg,rgba(251,146,60,.16),rgba(250,204,21,.08));border-radius:14px;padding:10px 12px;margin:12px 0;text-align:left}.movebox>b{color:#fdba74;font-size:16px}.movebox small{display:block;color:var(--tx);font-size:13px;margin:4px 0;line-height:1.5}.movebox small b{color:#fde68a}
-.btn.move{background:linear-gradient(135deg,#f97316,#eab308);border:none;color:#1c1003;box-shadow:0 0 16px rgba(249,115,22,.45);margin:6px 0 0}
-.btn.hometop{background:linear-gradient(135deg,#facc15,#f97316);border:none;color:#1c1003;box-shadow:0 0 18px rgba(250,204,21,.5);font-size:18px;margin:0 0 10px}.btn.hometop small{display:block;font-size:12px;font-weight:700;opacity:.8}
-.sdesc{font-size:12px;color:#c7d2e6;line-height:1.5;margin:4px 0}
-.zf{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:8px 10px;margin:8px 0}.zf summary{cursor:pointer;font-weight:700;color:#a5f3fc}
-.zfg{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0}.zfg small{width:100%;color:var(--mu)}.zfg label{display:inline-flex;align-items:center;gap:3px;font-size:13px;padding:4px 8px;border:1px solid #2a3b60;border-radius:999px;cursor:pointer}.zfg label.on{border-color:#38e1ff;background:rgba(56,225,255,.14)}.zfg input{margin:0}
-.evoline{display:flex;align-items:center;justify-content:center;gap:2px;margin:2px 0 10px}.evoline>div{width:62px;text-align:center}.evoline svg{width:62px;display:block}.evoline .sil svg{filter:brightness(0) invert(.3) drop-shadow(0 0 5px rgba(56,225,255,.75));opacity:1}.evoline small{font-size:10px;color:var(--mu);white-space:nowrap}.evoline i{color:#38e1ff;font-style:normal;font-weight:900;opacity:.7}
-.gname{font-size:22px;margin:4px 0 0}.sline{margin:0 0 10px;color:#fde68a;font-weight:700;font-size:14px}.sline small{display:block;color:var(--mu);font-weight:400;font-size:12px}
-.todo{background:#0a1120;border:1px solid var(--ac);border-radius:14px;padding:10px 12px}.todoh{color:#a5f3fc}.todo .btn{margin:4px 0 10px}
-.st{display:flex;gap:10px;align-items:flex-start;margin-top:8px;opacity:.75}.st>span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#1e2a44;font-size:14px}.st b{display:block;font-size:15px}.st small{display:block;color:var(--mu);font-size:12px;line-height:1.45}
+.help h3{font-size:15px;margin:14px 0 4px;color:#175a73}.tips li{margin:6px 0;font-size:14px}.tips b{color:#7a5600}
+.btn.helptop{background:#fff;border-color:#175a73;color:#175a73;margin:0 0 6px}
+.movebox{border:2px solid #7a5600;background:#fff;border-radius:14px;padding:10px 12px;margin:12px 0;text-align:left}.movebox>b{color:#7a5600;font-size:16px}.movebox small{display:block;color:var(--tx);font-size:13px;margin:4px 0;line-height:1.5}.movebox small b{color:#7a5600}
+.btn.move{background:#fff;border:none;color:#1c1003;margin:6px 0 0}
+.btn.hometop{background:#fff;border:none;color:#1c1003;font-size:18px;margin:0 0 10px}.btn.hometop small{display:block;font-size:12px;font-weight:700;opacity:.8}
+.sdesc{font-size:12px;color:#175a73;line-height:1.5;margin:4px 0}
+.zf{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:8px 10px;margin:8px 0}.zf summary{cursor:pointer;font-weight:700;color:#175a73}
+.zfg{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0}.zfg small{width:100%;color:var(--mu)}.zfg label{display:inline-flex;align-items:center;gap:3px;font-size:13px;padding:4px 8px;border:1px solid var(--ln);border-radius:999px;cursor:pointer}.zfg label.on{border-color:#175a73;background:rgba(56,225,255,.14)}.zfg input{margin:0}
+.evoline{display:flex;align-items:center;justify-content:center;gap:2px;margin:2px 0 10px}.evoline>div{width:62px;text-align:center}.evoline svg{width:62px;display:block}.evoline .sil svg{filter:brightness(0) invert(.3) drop-shadow(0 0 5px rgba(56,225,255,.75));opacity:1}.evoline small{font-size:10px;color:var(--mu);white-space:nowrap}.evoline i{color:#175a73;font-style:normal;font-weight:900;opacity:.7}
+.gname{font-size:22px;margin:4px 0 0}.sline{margin:0 0 10px;color:#7a5600;font-weight:700;font-size:14px}.sline small{display:block;color:var(--mu);font-weight:400;font-size:12px}
+.todo{background:#fff;border:1px solid var(--ac);border-radius:14px;padding:10px 12px}.todoh{color:#175a73}.todo .btn{margin:4px 0 10px}
+.st{display:flex;gap:10px;align-items:flex-start;margin-top:8px;opacity:.75}.st>span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#fff;font-size:14px}.st b{display:block;font-size:15px}.st small{display:block;color:var(--mu);font-size:12px;line-height:1.45}
 .st.now{opacity:1}.st.now>span{background:#38e1ff;color:#06202a}.st.done>span{background:#4ade80;color:#05210f}
-.fold{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:8px 0;background:#0a1120}.fold summary{cursor:pointer;font-weight:700;color:#cfe3ff}
-.gno{display:flex;align-items:baseline;justify-content:center;gap:10px;background:#060a13;border:1px dashed #38e1ff;border-radius:12px;padding:8px;margin:6px 0;color:var(--mu);font-size:13px}.gno b{font-size:26px;letter-spacing:.15em;color:#fde047;font-family:ui-monospace,monospace}
-.story{font-size:14px;line-height:1.6;color:#e2e8f0;margin:6px auto 0;max-width:330px}.story b{color:#c4b5fd}
-.hpad{padding-bottom:90px}.hsec{border-left:4px solid var(--c,#38e1ff);background:#0a1120;border-radius:10px;padding:10px 12px;margin:10px 0}.hsec h3{color:var(--c,#a5f3fc);margin:0 0 4px;font-size:16px}.hsec ul{margin:0;padding-left:18px}.hsec li{margin:4px 0;font-size:14px}.hsec b{color:#fde68a}
-.fixbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(6,10,19,.94);border-top:1px solid var(--ln);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}.fixbar>div{max-width:480px;margin:0 auto}.fixbar .btn{margin:0}
+.fold{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}.fold summary{cursor:pointer;font-weight:700;color:var(--tx)}
+.gno{display:flex;align-items:baseline;justify-content:center;gap:10px;background:#fff;border:1px dashed #175a73;border-radius:12px;padding:8px;margin:6px 0;color:var(--mu);font-size:13px}.gno b{font-size:26px;letter-spacing:.15em;color:#7a5600;font-family:ui-monospace,monospace}
+.story{font-size:14px;line-height:1.6;color:var(--tx);margin:6px auto 0;max-width:330px}.story b{color:#64478f}
+.hpad{padding-bottom:90px}.hsec{border-left:4px solid var(--c,#175a73);background:#fff;border-radius:10px;padding:10px 12px;margin:10px 0}.hsec h3{color:color-mix(in srgb,var(--c,#a5f3fc) 50%,#17392f);margin:0 0 4px;font-size:16px}.hsec ul{margin:0;padding-left:18px}.hsec li{margin:4px 0;font-size:14px}.hsec b{color:#7a5600}
+.fixbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--ln);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}.fixbar>div{max-width:480px;margin:0 auto}.fixbar .btn{margin:0}
 .btn.big2{padding:18px;font-size:19px}.btn.big2 small{display:block;font-size:12px;font-weight:400;opacity:.85}
-.btn.danger{border-color:#7f1d1d;color:#fca5a5;background:#1a0b10;margin-top:14px}
-.btn.team{background:linear-gradient(135deg,rgba(244,114,182,.22),rgba(167,139,250,.22));border:1.5px solid #f472b6;box-shadow:0 0 14px rgba(244,114,182,.35);font-size:17px}.btn.team small{display:block;font-size:12px;font-weight:400;color:#fbcfe8}
+.btn.danger{border-color:var(--ln);color:#b03a2e;background:#fff;margin-top:14px}
+.btn.team{background:#fff;border:1.5px solid #b03a2e;font-size:17px}.btn.team small{display:block;font-size:12px;font-weight:400;color:#b03a2e}
 .mcmd{position:relative;z-index:5;margin-top:6px}.mcmd:empty{display:none}.mrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.mrow .btn{margin:0;padding:12px 4px;font-size:16px}.mrow .btn small{display:block;font-size:10px;font-weight:400;opacity:.85}
 .btn.spb2.ready{background:linear-gradient(135deg,#f59e0b,#ef4444);border:none;color:#fff;box-shadow:0 0 16px rgba(245,158,11,.7);animation:btnpulse 1s infinite}
 @keyframes btnpulse{50%{transform:scale(1.04)}}
-.mrow2{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:6px}.mrow2 select{font-size:15px;padding:6px;border-radius:8px;background:#0a1120;color:var(--tx);border:1px solid var(--ln)}.mdesc{font-size:12px;color:var(--mu);margin:4px 0 0}
+.mrow2{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:6px}.mrow2 select{font-size:15px;padding:6px;border-radius:8px;background:#fff;color:var(--tx);border:1px solid var(--ln)}.mdesc{font-size:12px;color:var(--mu);margin:4px 0 0}
 .envpick{display:grid;grid-template-columns:1fr 1fr;gap:6px}.envpick .btn{margin:0;font-size:14px}.envpick .btn small{display:block;font-size:11px;font-weight:400;opacity:.85}
 .mini.chal{margin-left:6px;background:#f472b6;color:#1c0510;border:none;font-weight:800}
-.btn.labbtn{border-color:#a78bfa;background:rgba(167,139,250,.12)}.btn.labbtn small{display:block;font-size:12px;font-weight:400;color:#ddd6fe}
-.ptbox{text-align:center;background:#0a1120;border:1px solid #a78bfa;border-radius:12px;padding:8px;margin:6px 0 10px;color:var(--mu);font-size:13px}.ptbox b{display:block;font-size:28px;color:#fde047}.ptbox small{display:block}
-.tabs{display:flex;gap:4px;margin-bottom:8px}.tabs button{flex:1;padding:8px 2px;border-radius:10px;border:1px solid var(--ln);background:#0a1120;color:var(--tx);font-size:13px;font-weight:700}.tabs button.on{background:#a78bfa;color:#1a1030;border-color:#a78bfa}
-.labc{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:10px;margin:6px 0}.labc>div{flex:1}.labc small{display:block;color:var(--mu);font-size:12px}.labc .lv{color:#a5f3fc;font-size:12px}.labc.done{opacity:.6}.labc .bar{margin-top:4px}
+.btn.labbtn{border-color:#64478f;background:rgba(167,139,250,.12)}.btn.labbtn small{display:block;font-size:12px;font-weight:400;color:var(--tx)}
+.ptbox{text-align:center;background:#fff;border:1px solid #64478f;border-radius:12px;padding:8px;margin:6px 0 10px;color:var(--mu);font-size:13px}.ptbox b{display:block;font-size:28px;color:#7a5600}.ptbox small{display:block}
+.tabs{display:flex;gap:4px;margin-bottom:8px}.tabs button{flex:1;padding:8px 2px;border-radius:10px;border:1px solid var(--ln);background:#fff;color:var(--tx);font-size:13px;font-weight:700}.tabs button.on{background:#a78bfa;color:#1a1030;border-color:#64478f}
+.labc{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px;margin:6px 0}.labc>div{flex:1}.labc small{display:block;color:var(--mu);font-size:12px}.labc .lv{color:#175a73;font-size:12px}.labc.done{opacity:.6}.labc .bar{margin-top:4px}
 .mini.buy{background:#fde047;color:#1c1003;border:none;font-weight:800}
-.shopg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.shopi{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:6px;text-align:center;font-size:13px}.shopi small{display:block;color:var(--mu)}.shopi .dsv svg{width:70px}
+.shopg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.shopi{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:6px;text-align:center;font-size:13px}.shopi small{display:block;color:var(--mu)}.shopi .dsv svg{width:70px}
 .bgprev{height:60px;border-radius:8px;margin-bottom:4px;background:radial-gradient(ellipse at 50% -10%,#14234a 0,#060a13 60%)}
-.odds{background:#0a1120;border:1px solid #f9a8d4;border-radius:12px;padding:8px 10px;margin:8px 0;font-size:13px}.odds b{color:#f9a8d4;display:block}.odds span{display:block}
+.odds{background:#fff;border:1px solid #b03a2e;border-radius:12px;padding:8px 10px;margin:8px 0;font-size:13px}.odds b{color:#b03a2e;display:block}.odds span{display:block}
 body[data-bg=deep],.bgprev[data-bg=deep]{background:radial-gradient(ellipse at 50% 0,#0e4a6e 0,#031225 70%) fixed}
 body[data-bg=stars],.bgprev[data-bg=stars]{background:radial-gradient(1px 1px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 40% 70%,#e0e7ff 50%,transparent 51%),radial-gradient(1px 1px at 85% 60%,#fff 50%,transparent 51%),linear-gradient(#0b0620,#1e1b4b) fixed;background-size:180px 180px,240px 240px,200px 200px,260px 260px,100% 100%}
 body[data-bg=sunset],.bgprev[data-bg=sunset]{background:linear-gradient(#3b0764 0,#9d174d 55%,#f97316 120%) fixed}
 body[data-bg=forest],.bgprev[data-bg=forest]{background:radial-gradient(ellipse at 50% 0,#14532d 0,#04140b 70%) fixed}
 body[data-bg=aurora],.bgprev[data-bg=aurora]{background:linear-gradient(160deg,#052e2b 0,#0f766e 30%,#4c1d95 60%,#060a13 100%) fixed}
 .fc-hurt,.fc-happy{display:none}.hurt .fc-n,.happy .fc-n{display:none}.hurt .fc-hurt{display:inline}.happy .fc-happy{display:inline}.hurt.happy .fc-hurt{display:none}
-.btn.storyb{background:linear-gradient(135deg,rgba(253,224,71,.18),rgba(249,115,22,.18));border:1.5px solid #fbbf24;font-size:17px}.btn.storyb small{display:block;font-size:12px;font-weight:400;color:#fde68a}
-.story-t{font-size:14px;line-height:1.8;color:#e2e8f0;background:#0a1120;border-left:3px solid #fbbf24;border-radius:8px;padding:10px 12px}
-.chaps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.chap{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:10px 8px;color:var(--tx);text-align:left}.chap span{font-size:11px;color:#fbbf24}.chap b{display:block;font-size:16px}.chap small{display:block;font-size:11px;color:var(--mu)}.chap.done{border-color:#fbbf24;background:rgba(251,191,36,.1)}.chap:disabled{opacity:.45}
-.board{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:6px 8px;max-height:260px;overflow:auto}.bm{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:5px 2px;border-bottom:1px solid #16213a;font-size:14px}.bm b{color:#a5f3fc;font-size:13px}.bm.me b{color:#fde047}.bm small{margin-left:auto;color:var(--mu);font-size:11px}.bm .stp{font-size:22px}
-.stamps{display:flex;gap:4px;margin:6px 0;flex-wrap:wrap}.stamps button{font-size:22px;background:#0a1120;border:1px solid var(--ln);border-radius:10px;padding:4px 8px}
-.bform{display:flex;gap:6px}.bform input{flex:1;font-size:15px;padding:8px;border-radius:10px;border:1px solid var(--ln);background:#0a1120;color:var(--tx)}
-.trade{display:flex;gap:8px;align-items:center;background:#0a1120;border:1px solid #f9a8d4;border-radius:12px;padding:8px;margin:6px 0}.trade .dsv svg{width:64px}.trade small{display:block;color:var(--mu)}.trade .row{margin-top:4px}
+.btn.storyb{background:#fff;border:1.5px solid #7a5600;font-size:17px}.btn.storyb small{display:block;font-size:12px;font-weight:400;color:#7a5600}
+.story-t{font-size:14px;line-height:1.8;color:var(--tx);background:#fff;border-left:3px solid #7a5600;border-radius:8px;padding:10px 12px}
+.chaps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.chap{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 8px;color:var(--tx);text-align:left}.chap span{font-size:11px;color:#7a5600}.chap b{display:block;font-size:16px}.chap small{display:block;font-size:11px;color:var(--mu)}.chap.done{border-color:#7a5600;background:rgba(251,191,36,.1)}.chap:disabled{opacity:.45}
+.board{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:6px 8px;max-height:260px;overflow:auto}.bm{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:5px 2px;border-bottom:1px solid var(--ln);font-size:14px}.bm b{color:#175a73;font-size:13px}.bm.me b{color:#7a5600}.bm small{margin-left:auto;color:var(--mu);font-size:11px}.bm .stp{font-size:22px}
+.stamps{display:flex;gap:4px;margin:6px 0;flex-wrap:wrap}.stamps button{font-size:22px;background:#fff;border:1px solid var(--ln);border-radius:10px;padding:4px 8px}
+.bform{display:flex;gap:6px}.bform input{flex:1;font-size:15px;padding:8px;border-radius:10px;border:1px solid var(--ln);background:#fff;color:var(--tx)}
+.trade{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #b03a2e;border-radius:12px;padding:8px;margin:6px 0}.trade .dsv svg{width:64px}.trade small{display:block;color:var(--mu)}.trade .row{margin-top:4px}
 .cosmos .spin{transform-origin:100px 104px;transform-box:view-box;animation:spin 24s linear infinite}.themes{cursor:pointer}
-.fnode.anc{border-color:#fbbf24!important;background:rgba(251,191,36,.08)}
+.fnode.anc{border-color:#7a5600!important;background:rgba(251,191,36,.08)}
 .frow.gp{flex-wrap:nowrap;gap:4px}.frow.gp .fnode{flex:1;min-width:0}.frow.gp .fnode b{font-size:10px}
-.nextopp{background:#0a1120;border:1px solid #f472b6;border-radius:12px;padding:8px 10px;margin:8px 0}.nextopp>b{color:#f9a8d4;font-size:13px}.no-row{display:flex;gap:8px;align-items:center}.no-row .dsv svg{width:64px}.no-row small{display:block;color:var(--mu);font-size:12px}.no-row small.good,.nomb small.good{color:#4ade80;font-weight:700}.no-row small.bad{color:#f87171;font-weight:700}
-.synl{display:block;color:#4ade80;font-size:12px;margin-top:2px}.noms{display:grid;grid-template-columns:1fr 1fr;gap:6px}.nomb{background:#0a1120;border:1.5px solid var(--c);border-radius:12px;padding:8px;color:var(--tx);text-align:left}.nomb b{display:block}.nomb small{display:block;font-size:11px;color:var(--mu)}
-.btn.dir.picked{outline:3px solid #fde047;outline-offset:1px}.dirok{position:sticky;bottom:8px;z-index:20;background:#0a1120;border:2px solid #fde047;border-radius:14px;padding:8px 10px;margin:8px 0;box-shadow:0 6px 20px rgba(0,0,0,.6)}.dirok p{margin:0 0 4px;text-align:center}.dirok .btn{margin:0}
-.parth{color:#fbbf24;margin:14px 0 4px;font-size:16px}
+.nextopp{background:#fff;border:1px solid #b03a2e;border-radius:12px;padding:8px 10px;margin:8px 0}.nextopp>b{color:#b03a2e;font-size:13px}.no-row{display:flex;gap:8px;align-items:center}.no-row .dsv svg{width:64px}.no-row small{display:block;color:var(--mu);font-size:12px}.no-row small.good,.nomb small.good{color:#1c6b42;font-weight:700}.no-row small.bad{color:#b03a2e;font-weight:700}
+.synl{display:block;color:#1c6b42;font-size:12px;margin-top:2px}.noms{display:grid;grid-template-columns:1fr 1fr;gap:6px}.nomb{background:#fff;border:1.5px solid var(--c);border-radius:12px;padding:8px;color:var(--tx);text-align:left}.nomb b{display:block}.nomb small{display:block;font-size:11px;color:var(--mu)}
+.btn.dir.picked{outline:3px solid #fde047;outline-offset:1px}.dirok{position:sticky;bottom:8px;z-index:20;background:#fff;border:2px solid #7a5600;border-radius:14px;padding:8px 10px;margin:8px 0}.dirok p{margin:0 0 4px;text-align:center}.dirok .btn{margin:0}
+.parth{color:#7a5600;margin:14px 0 4px;font-size:16px}
 .fogd{transform-box:fill-box;transform-origin:center;animation:fogdrift 5s ease-in-out infinite}
 @keyframes fogdrift{0%,100%{transform:translate(0,0) scale(1);opacity:.8}50%{transform:translate(7px,-6px) scale(1.15);opacity:1}}
 .flap{transform-box:fill-box;transform-origin:center bottom;animation:flap 1.6s ease-in-out infinite}
@@ -270,79 +270,153 @@ body[data-bg=aurora],.bgprev[data-bg=aurora]{background:linear-gradient(160deg,#
 .gmap .gtag{position:absolute;left:8px;bottom:6px;z-index:2;font-size:12px;font-weight:800;color:#fde68a;background:rgba(6,10,19,.7);padding:2px 8px;border-radius:999px}
 .spec.gift{flex-wrap:wrap}.terr{animation:pulse 2.4s ease-in-out infinite}
 
-.landbox{background:#0a1120;border:1px solid #4ade80;border-radius:12px;padding:8px 10px;margin:6px 0}.landbox b{color:#86efac}.landbox small{display:block;font-size:12px;line-height:1.6;color:var(--tx)}
+.landbox{background:#fff;border:1px solid #1c6b42;border-radius:12px;padding:8px 10px;margin:6px 0}.landbox b{color:#1c6b42}.landbox small{display:block;font-size:12px;line-height:1.6;color:var(--tx)}
 .rk{grid-template-columns:30px 52px minmax(0,1fr) auto auto}
 .rk .dsv svg{width:52px}.rk .wl{text-align:right}
 .ghead{border-bottom:1px solid var(--ln);padding-bottom:8px;margin-bottom:10px}
 .gsync{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}.gsync .note{margin:0}.gsync .mini{white-space:nowrap;flex:none}
-.mycard{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(56,225,255,.12),rgba(167,139,250,.12));border:1px solid var(--ac);border-radius:14px;padding:8px 12px;margin:8px 0 4px}
-.mycard .dsv svg{width:64px}.mycard .who small{display:block;color:var(--mu);font-size:11px}.mycard .who b{display:block;font-size:15px}.mycard .who em{font-style:normal;color:#fde047;font-weight:900;font-size:18px}
-.gsec{background:rgba(10,17,32,.55);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-top:14px}
+.mycard{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:10px;background:#fff;border:1px solid var(--ac);border-radius:14px;padding:8px 12px;margin:8px 0 4px}
+.mycard .dsv svg{width:64px}.mycard .who small{display:block;color:var(--mu);font-size:11px}.mycard .who b{display:block;font-size:15px}.mycard .who em{font-style:normal;color:#7a5600;font-weight:900;font-size:18px}
+.gsec{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-top:14px}
 .gsec h2{margin:2px 0 8px;font-size:17px}.gsec>.btn:last-child{margin-bottom:0}
 .gfoot{background:none;border:none;padding:0}
-.elbox{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin:6px 0 10px;font-size:13px}
+.elbox{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin:6px 0 10px;font-size:13px}
 .elbox small{display:block;color:var(--mu);margin-top:4px;line-height:1.5}
-.elg{display:grid;grid-template-columns:auto auto 1fr;gap:2px 8px;margin:6px 0;font-weight:700}.elg i{color:#4ade80;font-style:normal}
+.elg{display:grid;grid-template-columns:auto auto 1fr;gap:2px 8px;margin:6px 0;font-weight:700}.elg i{color:#1c6b42;font-style:normal}
 .evo-ov{animation:eshake .45s .72s}
 @keyframes eshake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,4px)}}
 .evo-ov .enewb{position:absolute;top:calc(50% - 215px);right:calc(50% - 150px);background:#f43f5e;color:#fff;font-weight:900;font-size:15px;padding:4px 12px;border-radius:999px;transform:rotate(8deg);box-shadow:0 0 16px #f43f5e;opacity:0;animation:pop2 .45s 1.75s forwards;z-index:2}
 .evo-ov.rc::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg,#f43f5e,#fbbf24,#4ade80,#38bdf8,#a78bfa,#f43f5e);opacity:0;animation:rcspin 4s linear infinite,rcfade 1s 1.3s forwards;mix-blend-mode:screen}
 @keyframes rcspin{to{transform:rotate(360deg)}}@keyframes rcfade{to{opacity:.22}}
-.wrp{font-size:12px;color:var(--mu);margin-top:4px}.wrp b{font-size:14px;color:#e2e8f0}.wrp.up b{color:#4ade80}.wrp.dn b{color:#f87171}
-.rch{color:#f0abfc!important;font-weight:700}
+.wrp{font-size:12px;color:var(--mu);margin-top:4px}.wrp b{font-size:14px;color:var(--tx)}.wrp.up b{color:#1c6b42}.wrp.dn b{color:#b03a2e}
+.rch{color:#64478f!important;font-weight:700}
 .treeb{display:block;margin:0 0 8px auto}
 .tree-ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.75);overflow:auto;padding:16px 10px}
 .tree-ov .panel{max-width:520px;margin:0 auto}
 .tree{display:flex;flex-direction:column;align-items:center}
-.tnode{display:flex;align-items:center;gap:8px;background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:4px 12px;min-width:200px}
+.tnode{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:4px 12px;min-width:200px}
 .tnode .dsv svg{width:48px}.tnode small{display:block;color:var(--mu);font-size:11px}.tnode b{font-size:14px}.tnode.cand{border-color:var(--ac)}
-.tline{color:var(--mu);font-size:12px;margin:4px 0}.tline.now{color:#fde047;font-weight:700;margin-top:10px}
+.tline{color:var(--mu);font-size:12px;margin:4px 0}.tline.now{color:#7a5600;font-weight:700;margin-top:10px}
 .tbrs{display:grid;gap:8px;width:100%}.tbr{display:flex;flex-direction:column;align-items:center;border-left:3px solid var(--ac);padding-left:8px}
-.tnote{color:#f0abfc;font-size:12px;margin-top:3px;text-align:center}
+.tnote{color:#64478f;font-size:12px;margin-top:3px;text-align:center}
 .recg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
-.reci{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
-.reci.ok{border-color:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 40%,transparent)}
+.reci{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
+.reci.ok{border-color:var(--c)}
 .reci .dsv svg{width:90px}.reci .sil svg{filter:brightness(0) drop-shadow(0 0 4px #64748b)}.reci small{color:var(--mu);font-size:11px;line-height:1.5}
-.gaiden{background:linear-gradient(135deg,rgba(251,191,36,.1),rgba(244,114,182,.1));border:1px solid #fbbf24;border-radius:12px;padding:10px 12px;margin:10px 0}
-.gaiden>b{color:#fde68a}.gaiden small{display:block;color:var(--mu);font-size:12px;margin:4px 0 6px}.gdok{margin-left:8px;color:#4ade80;font-size:12px;font-weight:700}
+.gaiden{background:#fff;border:1px solid #7a5600;border-radius:12px;padding:10px 12px;margin:10px 0}
+.gaiden>b{color:#7a5600}.gaiden small{display:block;color:var(--mu);font-size:12px;margin:4px 0 6px}.gdok{margin-left:8px;color:#1c6b42;font-size:12px;font-weight:700}
 .bub small{display:block;font-size:10px;color:#64748b;font-weight:700;margin-bottom:1px}
 .stb{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:900;vertical-align:middle;white-space:nowrap;line-height:1.6}
 .stb.ult{background:linear-gradient(90deg,#f472b6,#fde047,#4ade80,#38bdf8,#a78bfa);color:#1e1b4b}
 .stb.awk{background:#e11d48;color:#fff}
 .tree-ov{z-index:56}.evo-ov{z-index:56}
 .evobar{display:flex;align-items:center;gap:10px}.evobar .dsv svg{width:52px;display:block}.evobar .btn{flex:1}.fixbar .btn small{display:block;font-size:11px;font-weight:400;opacity:.9}
-.fore{background:#0a1120;border:1px solid #38e1ff;border-radius:12px;padding:8px 10px;margin:8px 0;font-size:13px;line-height:1.55}
-.nextopp .fore{border:none;border-top:1px dashed #334155;border-radius:0;padding:8px 0 0;margin:8px 0 0}
-.fore .foh{color:#7dd3fc;font-size:13px}.fore>div{display:grid;grid-template-columns:38px minmax(0,1fr);gap:6px;margin-top:3px}.fore>div>span{color:var(--mu);font-size:12px;padding-top:1px}.fore p{margin:0}
-.fore .good{color:#4ade80}.fore .bad{color:#f87171}
-.hintn{color:#fde047}
-.intent{background:rgba(6,10,19,.88);border:1px solid #38e1ff;border-radius:12px;padding:6px 10px;margin-bottom:6px;font-size:14px;text-align:center}
-.intent small{display:block;color:#7dd3fc;font-size:11px}.intent i{font-style:normal;color:var(--mu);margin:0 6px}.intent.dng{border-color:#f87171;box-shadow:0 0 14px rgba(248,113,113,.45)}.intent .isp{color:#fca5a5}.intent .may{color:#fde047}
-.btn.verbar{background:linear-gradient(135deg,#22c55e,#0ea5e9);border:none;color:#04121a;font-size:16px;margin:0 0 10px}.btn.verbar small{display:block;font-size:12px;font-weight:700;opacity:.85}
-.movebox.ok{border-color:#4ade80;background:linear-gradient(135deg,rgba(74,222,128,.14),rgba(56,225,255,.08))}.movebox.ok>b{color:#86efac}
-.bkno{font-size:22px;font-weight:900;letter-spacing:.06em;color:#fde047;text-align:center;margin:6px 0;user-select:all;-webkit-user-select:all}
+.fore{background:#fff;border:1px solid #175a73;border-radius:12px;padding:8px 10px;margin:8px 0;font-size:13px;line-height:1.55}
+.nextopp .fore{border:none;border-top:1px dashed var(--ln);border-radius:0;padding:8px 0 0;margin:8px 0 0}
+.fore .foh{color:#175a73;font-size:13px}.fore>div{display:grid;grid-template-columns:38px minmax(0,1fr);gap:6px;margin-top:3px}.fore>div>span{color:var(--mu);font-size:12px;padding-top:1px}.fore p{margin:0}
+.fore .good{color:#1c6b42}.fore .bad{color:#b03a2e}
+.hintn{color:#7a5600}
+.intent{background:#fff;border:1px solid #175a73;border-radius:12px;padding:6px 10px;margin-bottom:6px;font-size:14px;text-align:center}
+.intent small{display:block;color:#175a73;font-size:11px}.intent i{font-style:normal;color:var(--mu);margin:0 6px}.intent.dng{border-color:#b03a2e}.intent .isp{color:#b03a2e}.intent .may{color:#7a5600}
+.btn.verbar{background:#fff;border:none;color:#04121a;font-size:16px;margin:0 0 10px}.btn.verbar small{display:block;font-size:12px;font-weight:700;opacity:.85}
+.movebox.ok{border-color:#1c6b42;background:#fff}.movebox.ok>b{color:#1c6b42}
+.bkno{font-size:22px;font-weight:900;letter-spacing:.06em;color:#7a5600;text-align:center;margin:6px 0;user-select:all;-webkit-user-select:all}
 .movebox .row{margin-top:6px}
 .pauseb{display:block;margin:14px auto 0;color:var(--mu)}
 .cand.noload{opacity:.45;filter:grayscale(.7)}.nomb:disabled{opacity:.35}
 .dg{font-style:normal;font-size:11px;font-weight:700;padding:0 7px;border-radius:99px;line-height:1.7;white-space:nowrap;margin-left:auto}
-.g-atk .dg{background:#7f1d1d;color:#fecaca}.g-tec .dg{background:#4c1d95;color:#ddd6fe}.g-def .dg{background:#14532d;color:#bbf7d0}
-.lands{display:grid;gap:8px;margin:8px 0}.land{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center;background:#0a1120;border:1px solid var(--c);border-radius:12px;padding:8px 10px}
-.land .dsv svg{width:62px;display:block}.land .emp{width:62px;height:62px;border:2px dashed #334155;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#475569}
-.land b.ln{color:var(--c)}.land small{display:block;color:var(--mu);font-size:12px;line-height:1.45}.land select{font-size:14px;padding:6px;border-radius:8px;background:#0a1120;color:var(--tx);border:1px solid var(--ln);max-width:100%}.land .row{margin-top:4px;gap:6px}
-.trk{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:8px;align-items:center;background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:8px 10px;margin-top:6px}.trk.me{border-color:var(--ac)}.trk .no{font-weight:900;font-size:18px;text-align:center}.trk .no.n1{color:#fde047}
-.trk .vsr{letter-spacing:.1em;font-weight:900}.trk .o{color:#4ade80}.trk .x{color:#f87171}.trk small{display:block;color:var(--mu);font-size:11px}.trk .wl{text-align:right;font-weight:900}
-.gate{display:flex;gap:6px;justify-content:center;margin:8px 0}.gate span{padding:4px 10px;border-radius:99px;border:1px solid var(--ln);font-size:13px}.gate .ok{border-color:#4ade80;color:#4ade80}.gate .now{border-color:#fde047;color:#fde047}
+.g-atk .dg{background:#fff;color:#b03a2e}.g-tec .dg{background:#fff;color:var(--tx)}.g-def .dg{background:#fff;color:#1c6b42}
+.lands{display:grid;gap:8px;margin:8px 0}.land{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center;background:#fff;border:1px solid var(--c);border-radius:12px;padding:8px 10px}
+.land .dsv svg{width:62px;display:block}.land .emp{width:62px;height:62px;border:2px dashed var(--ln);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--tx)}
+.land b.ln{color:color-mix(in srgb,var(--c) 50%,#17392f)}.land small{display:block;color:var(--mu);font-size:12px;line-height:1.45}.land select{font-size:14px;padding:6px;border-radius:8px;background:#fff;color:var(--tx);border:1px solid var(--ln);max-width:100%}.land .row{margin-top:4px;gap:6px}
+.trk{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:8px;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:8px 10px;margin-top:6px}.trk.me{border-color:var(--ac)}.trk .no{font-weight:900;font-size:18px;text-align:center}.trk .no.n1{color:#7a5600}
+.trk .vsr{letter-spacing:.1em;font-weight:900}.trk .o{color:#1c6b42}.trk .x{color:#b03a2e}.trk small{display:block;color:var(--mu);font-size:11px}.trk .wl{text-align:right;font-weight:900}
+.gate{display:flex;gap:6px;justify-content:center;margin:8px 0}.gate span{padding:4px 10px;border-radius:99px;border:1px solid var(--ln);font-size:13px}.gate .ok{border-color:#1c6b42;color:#1c6b42}.gate .now{border-color:#7a5600;color:#7a5600}
 @media(max-width:350px){.evoline{zoom:.86}}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(6,10,19,.96);border-top:1px solid var(--ln);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
-.tabbar>div{max-width:480px;margin:0 auto;display:flex}.tabbar button{flex:1;min-width:0;min-height:50px;background:none;border:0;color:#94a3b8;font-size:11px;font-weight:700;position:relative;padding:4px 0;border-radius:10px;white-space:nowrap}.tabbar i{display:block;font-style:normal;font-size:20px;line-height:1.25;filter:grayscale(.7);opacity:.75}.tabbar .on{color:#a5f3fc;background:rgba(56,225,255,.12)}.tabbar .on i{filter:none;opacity:1}
-.tabbar em{position:absolute;top:2px;left:55%;min-width:17px;padding:0 4px;border-radius:9px;background:#f43f5e;color:#fff;font-style:normal;font-size:11px;line-height:17px}body.hastab #app{padding-bottom:84px}
-.btn.todayb{background:linear-gradient(135deg,rgba(253,224,71,.2),rgba(56,225,255,.14));border:1.5px solid #fde047;font-size:17px}.btn.todayb small{display:block;font-size:12px;font-weight:400;color:#fef9c3}
-.seth{text-align:left}.seth summary small{margin-left:8px;color:#94a3b8;font-weight:400}
-.btn.rt{text-align:left}.btn.rt b{font-size:16px}.btn.rt small{display:block;font-size:12px;font-weight:400;line-height:1.6}.btn.rt small b{font-size:12px;color:#fde047}.rn{border-color:#4ade80}.re{border-color:#f87171}.rr{border-color:#60a5fa}
-.carry{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;margin:6px 0;font-size:13px;font-weight:700;color:#fdba74}.carry small{grid-column:1/-1;font-weight:400;color:#94a3b8;font-size:12px}.carry .bar i{background:#fb923c}
-.optbox{background:#0a1120;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:10px 0}.optbox small{display:block;font-size:12px;color:#cbd5e1;line-height:1.6}.optbox ul{margin:6px 0 0;padding-left:18px;font-size:12px;color:#fca5a5}.dnums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.dnums button{min-height:40px;border-radius:9px;border:1px solid var(--ln);background:#13203a;color:#e2e8f0;font-weight:700}.dnums .ok{border-color:#4ade80}.dnums .on{background:#38e1ff;color:#06202b}.dnums button:disabled{opacity:.35}
-.inhr{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--ln);padding:8px 0}.inhr .dsv svg{width:58px;display:block}.inhr small{display:block;font-size:12px;color:#94a3b8}.inht{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.todayres{text-align:center;background:linear-gradient(135deg,rgba(253,224,71,.16),rgba(56,225,255,.12));border:1px solid #fde047;border-radius:12px;padding:10px;margin:10px 0}.todayres b{display:block;font-size:30px;color:#fde047}.todayres small{display:block;font-size:12px}.rules{padding-left:18px;font-size:13px;line-height:1.7}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--ln);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+.tabbar>div{max-width:480px;margin:0 auto;display:flex}.tabbar button{flex:1;min-width:0;min-height:50px;background:none;border:0;color:var(--tx);font-size:11px;font-weight:700;position:relative;padding:4px 0;border-radius:10px;white-space:nowrap}.tabbar i{display:block;font-style:normal;font-size:20px;line-height:1.25;filter:grayscale(.7);opacity:.75}.tabbar .on{color:#175a73;background:rgba(56,225,255,.12)}.tabbar .on i{filter:none;opacity:1}
+.tabbar em{position:absolute;top:2px;left:55%;min-width:17px;padding:0 4px;border-radius:9px;background:#f43f5e;color:var(--tx);font-style:normal;font-size:11px;line-height:17px}body.hastab #app{padding-bottom:84px}
+.btn.todayb{background:#fff;border:1.5px solid #7a5600;font-size:17px}.btn.todayb small{display:block;font-size:12px;font-weight:400;color:#7a5600}
+.seth{text-align:left}.seth summary small{margin-left:8px;color:var(--tx);font-weight:400}
+.btn.rt{text-align:left}.btn.rt b{font-size:16px}.btn.rt small{display:block;font-size:12px;font-weight:400;line-height:1.6}.btn.rt small b{font-size:12px;color:#7a5600}.rn{border-color:#1c6b42}.re{border-color:#b03a2e}.rr{border-color:#175a73}
+.carry{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;margin:6px 0;font-size:13px;font-weight:700;color:#7a5600}.carry small{grid-column:1/-1;font-weight:400;color:var(--tx);font-size:12px}.carry .bar i{background:#fb923c}
+.optbox{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:10px 0}.optbox small{display:block;font-size:12px;color:#175a73;line-height:1.6}.optbox ul{margin:6px 0 0;padding-left:18px;font-size:12px;color:#b03a2e}.dnums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.dnums button{min-height:40px;border-radius:9px;border:1px solid var(--ln);background:#fff;color:var(--tx);font-weight:700}.dnums .ok{border-color:#1c6b42}.dnums .on{background:#38e1ff;color:#06202b}.dnums button:disabled{opacity:.35}
+.inhr{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--ln);padding:8px 0}.inhr .dsv svg{width:58px;display:block}.inhr small{display:block;font-size:12px;color:var(--tx)}.inht{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.todayres{text-align:center;background:#fff;border:1px solid #7a5600;border-radius:12px;padding:10px;margin:10px 0}.todayres b{display:block;font-size:30px;color:#7a5600}.todayres small{display:block;font-size:12px}.rules{padding-left:18px;font-size:13px;line-height:1.7}
+
+.elg u{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* ===== v3.2 学習図鑑の見た目：白い紙・濃い緑の文字・色は意味のある所だけ ===== */
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--tx);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+p,li,small,dd,.note,.lead{text-wrap:pretty}h2,h3,.title p,.big,.btn,.toast{text-wrap:balance}
+#app{padding:16px 16px 40px}.panel{background:none;border:0;border-radius:0;padding:0}
+body[data-bg]:not([data-bg=""]) .panel,body[data-bg]:not([data-bg=""]) .title{background:var(--paper);padding:16px;border-radius:6px}
+h2{font-size:21px;font-weight:700;letter-spacing:0;color:var(--tx);line-height:1.4;margin:4px 0 10px}h3{font-size:17px;margin:20px 0 6px}h2 .note{font-weight:400}
+.lead{font-size:15px;margin:0 0 12px}.note{font-size:13px;line-height:1.7}
+.btn{background:#fff;color:#17392f;border:2px solid #17392f;border-radius:8px;padding:13px 14px;font-weight:700;line-height:1.45}.btn small{display:block;font-size:12px;font-weight:400;color:var(--mu)}
+.btn.main,.pickb{background:#1f5a47;color:#fff;border-color:#1f5a47}.btn.main small{color:#dcebe3;opacity:1}.btn:active{transform:translateY(2px)}
+.btn:disabled{opacity:1;background:#d5ded8;border-color:#d5ded8;color:#62776d}.btn:disabled small{color:#62776d}
+.mini{background:#fff;color:#17392f;border:1.5px solid #6f877c;border-radius:6px}.mini:disabled{opacity:.5}.mini.on,.envpick .on{background:#1f5a47;color:#fff;border-color:#1f5a47}
+.mini.buy,.mini.chal{background:var(--sun);color:#2b2100;border:0;font-weight:700}.mini.care-b{color:#a02f55;border-color:#d58aa3}
+.lk{background:none;border:0;padding:10px 6px;min-height:44px;font:inherit;font-size:14px;color:var(--ac);text-decoration:underline;text-underline-offset:4px}.lk.new{font-weight:700;color:#8a5a00}
+.btn.move,.btn.hometop,.verbar{background:var(--sun)!important;color:#2b2100!important;border-color:var(--sun)!important}.btn.move small,.verbar small{color:#4a3a00!important}
+.btn.danger{background:#fff;color:#b03a2e;border-color:#d99a92}
+.title{padding-top:6px;text-align:center}.logo{font-size:34px;font-weight:700;letter-spacing:.04em;line-height:1.3;background:none;color:var(--tx);filter:none}
+.title .story{font-size:14px;color:var(--tx);max-width:none;margin:0 0 12px}.title .story b{color:inherit}
+.plate{background:var(--plate);border-radius:6px;overflow:hidden;margin:0 0 12px}.plate .hero svg{width:200px;height:200px;display:block;margin:0 auto}.plate .csv{width:210px;margin:0 auto}
+.plab{background:#fff;border:2px solid var(--plate);border-radius:0 0 6px 6px;padding:8px 12px;text-align:left}.plab b{display:block;font-size:16px}.plab small{display:block;font-size:13px;color:var(--mu)}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo2 .btn{margin:0;padding:12px 8px}.btn.todayb{background:var(--sun);border:2px solid var(--sun);color:#2b2100;font-size:16px}.btn.todayb small{color:#4a3a00}.btn.team{background:#fff;border:2px solid #17392f;font-size:16px}.btn.team small{color:var(--mu)}
+.lks{display:flex;justify-content:space-between;gap:4px;margin:4px 0}
+.evoline .sil svg{filter:brightness(0) invert(.32);opacity:.75}.evoline i{color:var(--mu)}.evoline small{font-size:11px}
+.sil svg{filter:brightness(0);opacity:.28}
+.rank{max-width:none;margin:12px 0}.rank b{color:var(--tx)}.titles,.streak{color:var(--mu)}
+.bar{background:#d5ded8;border-radius:2px;height:8px}.bar i{background:#2f7d62}.bar.boss i{background:#c94f3d}.lbar{background:#d5ded8}.lbar i{background:#2f7d62}.lbar i.add{background:var(--sun)}.lbar i.add.over{background:#c94f3d}
+.bcard,.cand,.stats,.spec,.dexi,.rk,.trk,.labc,.shopi,.board,.zf,.fold,.guide,.optbox,.landbox,.elbox,.nextopp,.fore,.prestats,.why,.themes,.gsec,.hsec,.odds,.ptbox,.todo,.share,.chap,.reci,.nomb,.land,.mycard,.raid,.movebox,.card,.trade,.fnode,.tnode,.near,.sug,.crown,.season,.gno,.story-t,.achs div,.diary div,.champs div{background:#fff;border:1px solid var(--ln);border-radius:6px}
+.bsv,.spec>.dsv,.dexi .dsv,.shopi .dsv,.rk .dsv,.mycard .dsv,.no-row .dsv,.reci .dsv,.labc .dsv,.trade .dsv,.inhr .dsv,.evobar .dsv,.vs .csv,.evo-head .csv,.raid .csv,.card .csv,.carebox .csv,.fnode .dsv,.tnode .dsv,.drc .dsv,.dr6 .dsv,.land .dsv,.panel>.csv{background:var(--plate);border-radius:4px;flex:none;align-self:center}
+.spec>.dsv,.bsv{align-self:flex-start}.bcard{gap:12px;padding:12px}.bcard h3{font-size:18px;margin:0}
+.innate{color:var(--tx);font-size:13px}.extra{color:var(--mu)}.power b{color:var(--tx)}.srow span{color:var(--tx)}
+.chip{border:0;background:color-mix(in srgb,var(--c) 34%,#dfe8e2);color:#17392f;border-radius:4px;font-weight:700}
+.env-note{background:#fff;border:0;border-left:5px solid var(--c);border-radius:0 6px 6px 0;padding:8px 12px}.env-note b,.sline b{color:inherit!important}
+.homeb{background:#d7ecdf;color:#1c6b42;border-radius:4px;white-space:nowrap}.envb,.envup{color:#1c6b42}
+.prog{gap:4px;margin:0 0 14px}.prog i{height:8px;border-radius:2px;background:#c3d0c8}.prog i.battle,.prog i.boss{background:#e5c0b9}.prog i.done{background:#2f7d62}.prog i.battle.done,.prog i.boss.done{background:#c94f3d}.prog i.now{background:#17392f}
+.cand{padding:12px}.cand.sel{border-color:#1f5a47;outline:2px solid #1f5a47}.cand.res:after{display:none}.cand.mutc{background:#fff8dc;border-color:#d9b43a}.cand.noload{opacity:.55}.pm .p{color:#1c6b42}.pm .m{color:#b03a2e}.pm{font-size:14px}.resn{letter-spacing:0;color:#7a5600}
+.gain{background:#dff0e6;color:#1c6b42;border-radius:4px}.gain.neg{background:#f7dfdb;color:#b03a2e}.res .gain,.prog+.gain{background:none}
+.tabs,.ttabs{gap:0;border-bottom:2px solid #17392f;overflow-x:auto;padding:0;margin-bottom:12px;display:flex;scrollbar-width:none}.tabs button,.ttabs button{flex:1 0 auto;background:none;border:0;border-radius:6px 6px 0 0;color:var(--mu);padding:10px 10px;font-size:14px;min-height:44px;white-space:nowrap}.tabs button.on,.ttabs button.on{background:#17392f;color:#fff}
+.tabbar,.fixbar{background:#fff;border-top:1px solid var(--ln)}.tabbar button{color:var(--mu);font-size:11px;font-family:inherit;border-radius:0}.tabbar i{filter:none;opacity:1;height:26px;font-size:0}.tabbar i svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tabbar .on{background:none;color:#17392f}.tabbar .on:before{content:"";position:absolute;top:-5px;left:22%;right:22%;height:4px;background:#17392f}.tabbar em{background:#c94f3d}
+.btn.dir{border-width:1.5px;border-color:var(--ln);border-left-width:6px;padding:9px 10px}.btn.dir b{font-size:16px}.btn.dir small{font-size:12px;line-height:1.5}.btn.dir.g-atk{border-left-color:#c94f3d}.btn.dir.g-tec{border-left-color:#2c7da0}.btn.dir.g-def{border-left-color:#2f7d62}.btn.dir.picked{outline:3px solid #17392f;outline-offset:0}.btn.dir.best .pct{color:#7a5600}.btn.dir .dg{border-radius:3px;border:0;padding:0 6px}
+.fore .foh,.nextopp>b{color:var(--tx);font-size:15px}.nextopp{border-color:var(--ln);padding:12px}.nextopp .fore{border:0;border-top:1px solid var(--ln);border-radius:0;padding:10px 0 0;margin:10px 0 0}
+.good{color:#1c6b42!important}.bad{color:#b03a2e!important}
+.btn.rt{border-width:1.5px;border-left-width:8px;padding:12px 14px}.btn.rt small b{color:inherit}.rn{border-color:#2f7d62}.re{border-color:#c94f3d}.rr{border-color:#2c7da0}.btn.rt:disabled{background:#edf1ee;border-color:#c3cfc7}
+.carry{color:var(--tx)}.carry .bar i{background:#c94f3d}
+.toolb{display:flex;gap:10px;align-items:baseline;font-size:13px;border-left:5px solid var(--sun);background:#fff;padding:6px 12px;margin:8px 0;border-radius:0 6px 6px 0}.toolb b{flex:none}.toolb span{color:var(--mu)}
+.tools{display:grid;gap:10px}.toolc{background:#fff;border:1.5px solid var(--ln);border-radius:8px;padding:14px;text-align:left;font:inherit;color:var(--tx)}.toolc b{display:block;font-size:18px;margin-bottom:4px}.toolc span{display:block;font-size:14px}.toolc .tp{color:#1c6b42;font-weight:700}.toolc .tm{color:#b03a2e}.toolc.on{outline:3px solid #1f5a47;border-color:#1f5a47}
+.big{color:var(--tx);font-size:32px;font-weight:700}.big.win{color:#1c6b42}.big.lose{color:#b03a2e}.rankup{color:#7a5600;font-size:18px;background:#fff3c4;border-radius:6px;padding:10px;animation:none}.rankup small,.gain small{color:var(--mu)}
+.newfind{background:#d7ecdf;color:#17523a;border-radius:6px;padding:10px 12px;text-align:left}.todayres{background:#fff3c4;border:0;border-radius:6px}.todayres b{color:var(--tx)}
+.card{border:3px solid var(--ln)}.card.rR{border-color:#2c7da0}.card.rSR{border-color:#7b5ba8}.card.rSSR,.card.rGOD{border-color:#d2a21a}.card.rULTRA{border-color:#c94f3d}
+.rar{background:#e3e9e5;color:#17392f;border-radius:4px}.rar.rR{background:#cfe6f0;color:#17392f}.rar.rSR{background:#e4d9f2;color:#17392f}.rar.rSSR,.rar.rGOD{background:var(--sun);color:#2b2100}.rar.rULTRA{color:#17392f}
+.gsec{margin-top:18px;padding:14px}.gsec h2{font-size:19px;margin:0 0 6px}.gfoot{border:0;background:none;padding:0}.gname{font-size:24px}.sline{color:var(--tx)}.rk.me,.trk.me{background:#eef6f1;border-color:#1f5a47;border-width:2px}.rk .n1,.trk .n1{color:#17392f}.rk .no,.trk .no{color:var(--mu)}.rk .no.n1,.trk .no.n1{background:var(--sun);border-radius:4px;color:#2b2100}
+.mycard .who em{color:var(--tx)}.gno b{color:var(--tx);font-family:inherit}
+.rti{display:inline-block;font-style:normal;font-size:11px;font-weight:700;border-radius:3px;padding:1px 5px;margin-right:3px;color:#fff;background:#2f7d62;white-space:nowrap}.rti.e{background:#c94f3d}.rti.r{background:#2c7da0}.rti.w{background:var(--sun);color:#2b2100}.rti.l{background:#d5ded8;color:#17392f}
+.hsec{padding:14px}.hsec h3{color:var(--tx)}.hsec b{color:inherit}.hsec li{margin:6px 0}
+.st>span{background:#d5ded8;color:var(--tx)}.st.now>span{background:#17392f;color:#fff}
+input,textarea,.bform input,.mrow2 select,select{background:#fff;color:#17392f;border:1.5px solid #6f877c;border-radius:6px}select{font:inherit;font-size:15px;padding:6px 8px;min-height:40px;max-width:100%}
+.dnums button{background:#fff;color:var(--tx);border:1.5px solid #6f877c;border-radius:6px;font:inherit;font-weight:700}.dnums .ok{border-color:#2f7d62;background:#d7ecdf}.dnums .on{background:#17392f;color:#fff;border-color:#17392f}.dnums button:disabled{opacity:1;color:#8b9c93;border-color:#d5ded8}.optbox small{color:var(--mu)}.optbox ul{color:#b03a2e}
+.landbox ul{margin:4px 0 0;padding-left:18px;font-size:13px}.landbox b{color:var(--tx)}
+.talk,.bub{background:#fff;color:#17392f}.talk:before{border-bottom-color:#fff}.bub.r{background:#fff3c4}
+.toast{background:#17392f;border:0;box-shadow:0 4px 14px rgba(23,57,47,.3);border-radius:8px;color:#fff;width:max-content}.toast b{color:#fff}
+.arena,.ovl,.reveal,.evo-ov,.awk-ov{--tx:#f3f7f4;--mu:#c2d0c8;color:var(--tx)}.arena{border:0;border-radius:6px}.arena .btn small{color:#4c6359}.arena .btn.main small{color:#dcebe3}.arena .mdesc,.arena .mrow2{color:#f3f7f4}
+.tree-ov{background:rgba(23,57,47,.6)}.tree-ov .panel{background:var(--paper);padding:16px;border-radius:6px}
+.coach{position:fixed;inset:0;z-index:70}.coach .hole{position:fixed;border-radius:8px;box-shadow:0 0 0 9999px rgba(12,32,26,.68);outline:3px solid var(--sun)}.coach .cbox{position:fixed;left:16px;right:16px;max-width:448px;margin:0 auto;background:#fff;border-radius:8px;padding:14px 16px}.coach p{margin:0 0 8px;font-size:16px}.crow{display:flex;gap:10px;align-items:center;justify-content:space-between}.crow .btn{width:auto;min-width:120px;margin:0}
+.facts{margin:0 0 14px;background:#fff;border-radius:6px;padding:4px 14px}.facts div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}.facts div:last-child{border:0}.facts dt{color:var(--mu)}.facts dd{margin:0;font-weight:700;text-align:right}
+.dr6{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 0}.dr6 svg{width:100%;display:block}.drl{display:grid;gap:8px}.drc{display:flex;gap:10px;text-align:left;background:#fff;border:1.5px solid var(--ln);border-radius:6px;padding:8px;font:inherit;color:var(--tx)}.drc .dsv svg{width:72px;display:block}.drc small{display:block;font-size:12px;color:var(--mu)}.drc.used{background:#eef6f1;border-color:#1f5a47}.land.on{outline:3px solid #17392f}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border:0;overflow:visible}.tabs button{border:1.5px solid #6f877c;border-radius:6px;background:#fff;color:var(--tx);padding:8px 4px}.tabs button.on{border-color:#17392f}
+.inht .mini{border-color:#6f877c!important}.gsec .note b,.sline b{color:inherit!important}.gekoku{animation:none;background:#f7dfdb;border:0;color:#8f2b20;border-radius:6px}
+.why h3,.prestats h3,.optbox h3{margin:0 0 6px}.evo>h2 .note,h2 small.note{display:block;margin:2px 0 0!important;font-size:13px}.shopi b{display:block;margin:4px 0}.bcard h3 small,.bcard h3 .homeb{white-space:nowrap;margin-left:6px;display:inline-block}
+.sdesc{color:var(--mu);font-size:13px}.guide summary,.zf summary,.fold summary{color:var(--tx)}.panel>.csv{width:100%;text-align:center}.panel>.csv svg{max-width:190px;margin:0 auto;display:block}.spec.pick .note{display:block}.specs .picked,.spec.picked{outline:3px solid #1f5a47;border-color:#1f5a47}
+.acts{gap:6px}.acts .mini{padding:6px 9px}.prog{margin-top:0}.near small{color:#7a5600}.odds b,.pers b{color:var(--tx)}.csv.big{border-radius:6px}.ptbox b{color:var(--tx)}.achblock,.guide{padding:10px 14px}
+.evoline>div{flex:1 1 0;width:auto;min-width:0}.evoline svg{width:100%;max-width:62px;margin:0 auto}.seth summary small{display:block;margin:0 0 0 18px}
+.rar.rULTRA{background:#f3d0c9}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style></head><body><div id="app"></div>
 <script>
 // ===== EVOLVE ARENA : game logic (pure) =====
@@ -920,12 +994,12 @@ function statRows(s,prev){
   const bar=(l,v,p,mx,u)=>{const d=v-p;return `<div class="srow"><span>${l}</span><div class="bar"><i style="width:${Math.min(100,v/mx*100)}%"></i></div><b>${v}${u||''}${d?`<em class="${d>0?'up':'dn'}">${d>0?'+':''}${d}</em>`:''}</b></div>`;};
   return `<div class="power">戦闘力 <b>${pw}</b>${pd?`<em class="${pd>0?'up':'dn'}">${pd>0?'+':''}${pd}</em>`:''}</div>`+
     STAT_LABEL.map(([k,l,mx])=>bar(l,Math.round(s[k]),prev?Math.round(prev[k]):Math.round(s[k]),mx)).join('')+bar('回避',ev,evp,50,'%')+
-    `<div class="extra">${s.pierce>0?`貫通${Math.round(s.pierce*100)}% `:''}${s.poison>0?'毒 ':''}${s.blind>0?`目くらまし${Math.round(s.blind*100)}% `:''}${s.split?'分身×2 ':''}${s.iceRes?'氷耐性 ':''}${s.god?'神格 ':''}／特殊「${s.ab.n}」</div>`;
+    `<div class="extra">${s.pierce>0?`貫通${Math.round(s.pierce*100)}% `:''}${s.poison>0?'毒 ':''}${s.blind>0?`目くらまし${Math.round(s.blind*100)}% `:''}${s.split?'分身×2 ':''}${s.iceRes?'氷耐性 ':''}${s.god?'神格 ':''}必殺「${s.ab.n}」</div>`;
 }
 
 function setBar(html){document.querySelectorAll('body>.fixbar').forEach(e=>e.remove());fixBar(html);}
 function fixBar(html){const d=document.createElement('div');d.className='fixbar';d.innerHTML=`<div>${html}</div>`;document.body.appendChild(d);}
-function render(html){document.querySelectorAll('body>.tabbar').forEach(e=>e.remove());document.body.classList.remove('hastab');document.querySelectorAll('body>.fixbar').forEach(e=>e.remove());try{setBGM(/class="arena/.test(html)?'battle':/panel care/.test(html)?'care':'menu');}catch(e){}const app=$('#app');app.classList.remove('in');void app.offsetWidth;app.innerHTML=html;app.classList.add('in');window.scrollTo(0,0);}
+function render(html){clearTimeout(S.gt);document.querySelectorAll('body>.coach').forEach(e=>e.remove());document.querySelectorAll('body>.tabbar').forEach(e=>e.remove());document.body.classList.remove('hastab');document.querySelectorAll('body>.fixbar').forEach(e=>e.remove());try{setBGM(/class="arena/.test(html)?'battle':/panel care/.test(html)?'care':'menu');}catch(e){}const app=$('#app');app.classList.remove('in');void app.offsetWidth;app.innerHTML=html;app.classList.add('in');window.scrollTo(0,0);const o=$('.ttabs .on');if(o&&o.offsetLeft>200)o.parentNode.scrollLeft=o.offsetLeft-120;}
 function progress(){const r=S.run;return `<div class="prog">${STEPS.map((s,i)=>`<i class="${s}${i<r.step?' done':''}${i===r.step?' now':''}"></i>`).join('')}</div>`;}
 
 // ---------- constants / storage ----------
@@ -1003,13 +1077,12 @@ function showTitle(){
   S.fromLink=false;checkLogin();
   if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
   const dex=loadDex(),n=Object.keys(dex).length,sp=loadSpecs().length;
-  render(`<div class="title"><div class="logo">しんか<br>研究所</div><div class="sub">進化させて、育てて、戦わせよう</div><p class="story">君は生物の研究者。生物を進化させて<b>超・神化</b>を目指し、仲間との対戦で頂点に立て！</p>
-  ${(()=>{const p=partner();const pi=loadSpecs().indexOf(p);return p?`<div class="hero" onclick="showCare(loadSpecs().findIndex(x=>x.k==='${p?p.k:''}'))">${creatureSVG(p.base,p.evos,{mut:p.mut,god:p.god,bond:p.bond,lim:p.lim,awk:p.awk,skin:p.skin,pers:p.pers})}</div><p class="partner">${esc(specName(p))}「${partnerLine(p)}」</p>`:`<div class="hero">${creatureSVG('slime',['thunder','wing'])}</div>`;})()}
-  ${evoLine()}
+  render(`<div class="title"><div class="logo">しんか研究所</div><p class="story">生物を進化させて<b>超・神化</b>を目指し、仲間との対戦で頂点に立て！</p>
+  ${(()=>{const p=partner();return p?`<div class="plate"><div class="hero" onclick="showCare(loadSpecs().findIndex(x=>x.k==='${p.k}'))">${creatureSVG(p.base,p.evos,{mut:p.mut,god:p.god,bond:p.bond,lim:p.lim,awk:p.awk,skin:p.skin,pers:p.pers})}</div><div class="plab"><b>${esc(specName(p))}</b><small>「${partnerLine(p)}」</small></div></div>`:`<div class="plate"><div class="hero">${creatureSVG('slime',['thunder','wing'])}</div><div class="plab"><b>まだ名前のない生物</b><small>最初の1体を育てると、ここに飾られる</small></div></div>`;})()}
   ${(()=>{const o=savedRun(),td=o&&o.today===todayStr();return o?`<button class="btn main" onclick="resumeRun()">${td?'今日の研究の':'研究の'}つづきから<small style="display:block;font-size:12px;font-weight:400">${esc(savedLabel(o))}</small></button><button class="btn" onclick="newRun()">新しく研究を始める</button>`:'<button class="btn main" onclick="newRun()">研究を始める</button>';})()}
-  <button class="btn todayb" onclick="showToday()">☀️ 今日の研究<small>${(()=>{const o=todayState();return o&&o.done?`今日の結果 ${o.s}点・順位を見る`:`全員が同じ条件で1日1回（${ENVS[todayEnv(todayStr())].name}）`;})()}</small></button>
-  <button class="btn team" onclick="showTeamMenu()">仲間と対戦<small>グループ番号で友達とランキング勝負</small></button>
-  <button class="btn helptop" onclick="showHelp()">遊び方・進化のコツ</button>
+  <div class="duo2"><button class="btn todayb" onclick="showToday()">今日の研究<small>${(()=>{const o=todayState();return o&&o.done?`${o.s}点　順位を見る`:'全員が同じ条件で1日1回';})()}</small></button><button class="btn team" onclick="showTeamMenu()">仲間と対戦<small>グループ番号で参加</small></button></div>
+  <div class="lks"><button class="lk" onclick="showHelp()">遊び方</button>${weekBtn()}</div>
+  ${evoLine()}
   ${rankBar()}${lsGet('ea_titles',[]).length?`<p class="titles">称号：${lsGet('ea_titles',[]).slice(-2).map(esc).join('・')}</p>`:''}${lsGet('ea_streak',0)>1?`<p class="streak">最終試験 ${lsGet('ea_streak',0)}連続合格中</p>`:''}
   <details class="fold seth" ${S.setOpen||(bkState()||{}).err?'open':''} ontoggle="S.setOpen=this.open"><summary>設定・データの引っ越し<small>自動バックアップ：${(bkState()||{}).err?'確認が必要':(bkState()||{}).on?'オン':'オフ'}</small></summary>${bkBox(false)}
   <div class="row"><button class="btn" onclick="toggleBGM(this)">BGM：${BGM.on?'オン':'オフ'}</button><button class="btn" onclick="toggleSound();this.textContent='声・効果音：'+(SND.on?'オン':'オフ')">声・効果音：${SND.on?'オン':'オフ'}</button></div></details>
@@ -1023,17 +1096,17 @@ function evoLine(){
 }
 function showHelp(){
   const sec=(t,items,c)=>`<section class="hsec"${c?` style="--c:${c}"`:''}><h3>${t}</h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;
-  render(`<div class="panel help hpad"><h2>遊び方</h2>
-  ${sec('1. 遊び方の流れ',['基本生物を選び、<b>5回進化</b>させる（1回 約4分）','途中で2回の実戦テスト、最後に<b>最終試験</b>','実戦テストの前に<b>ふつう・強敵・休息</b>から道を選ぶ。減ったHPは持ち越し、勝つと60%回復する','合格するたびに次の<b>難度</b>（1〜10）が開き、制限が増える','<b>継承</b>：始めるときに、前の子や仲間の子から特性を1つ受け継げる','途中で閉じても、タイトルの「<b>研究のつづきから</b>」で再開できる','育てた生物は図鑑に入り、お世話・交配・対戦に使える'])}
-  ${sec('2. 物語：しんか録',['日ノ本の土地神「<b>主</b>」は、人に忘れられて眠りについた','その力のかけらが「しんか生物」。人と心を通わせ、進化して初めて<b>神に還る</b>','タイトルの「<b>ストーリー</b>」で各地方の「荒ぶる主」を鎮めよう。<b>神格化した子で勝つと、その地方の主</b>になる','8地方を鎮めると終章「高天原」、その先に第二部「世界編」と第三部「宇宙編」が続く。章をクリアすると限定の進化や限定キャラがもらえる'],'#fbbf24')}
+  render(`<div class="panel help hpad"><h2>遊び方</h2><button class="btn" onclick="guideAgain()">案内つきで1回遊ぶ<small>画面を指しながら、選び方を順番に説明する</small></button>
+  ${sec('1. 遊び方の流れ',['基本生物を選び、<b>5回進化</b>させる（1回 約4分）','途中で2回の実戦テスト、最後に<b>最終試験</b>','実戦テストの前に<b>ふつう・強敵・休息</b>から道を選ぶ。減ったHPは持ち越し、勝つと60%回復する','合格するたびに次の<b>難度</b>（1〜10）が開き、制限が増える','1回目の進化のあと、3つの<b>研究道具</b>から1つを選ぶ（2回目の研究から）。効果はその研究の間だけ','<b>継承</b>：始めるときに、前の子や仲間の子から特性を1つ受け継げる','途中で閉じても、ホームの「<b>研究のつづきから</b>」で再開できる','育てた生物は図鑑に入り、お世話・交配・対戦に使える'])}
+  ${sec('2. 物語：しんか録',['日ノ本の土地神「<b>主</b>」は、人に忘れられて眠りについた','その力のかけらが「しんか生物」。人と心を通わせ、進化して初めて<b>神に還る</b>','ホームの「<b>ストーリー</b>」で各地方の「荒ぶる主」を鎮めよう。<b>神格化した子で勝つと、その地方の主</b>になる','8地方を鎮めると終章「高天原」、その先に第二部「世界編」と第三部「宇宙編」が続く。章をクリアすると限定の進化や限定キャラがもらえる'],'#fbbf24')}
   ${sec('3. 属性と相性',['1回目の進化で<b>属性</b>が決まる：炎・水・植物・土（まれに<b>宇宙・光・闇</b>。宇宙は最終試験に3連続合格中だと出やすい）','2回目からは速さ・耐性・飛行などの<b>特性</b>を足していく','相性有利で与えるダメージ1.25倍：炎→植物、植物→水・土、水→炎・土、土→炎','<b>宇宙</b>は能力も高く、どの属性にも1.35倍。<b>光と闇</b>は互いに1.4倍、他の属性にも1.2倍','光は負けなしで、闇は負けた直後に出やすい。たまに<b>2つ目の属性</b>を宿せる','特性の組み合わせで<b>ボーナス</b>（例：翼＋速さ＝疾風）。進化の画面で「特性を指名」すると、欲しい特性を確実に取れる（1回の育成で1回無料、以降30pt）','進化の画面に<b>次の相手</b>（属性・特性・相性）が表示される。相性を見て育てよう','<b>実戦テストは勝たないと次の進化へ進めない</b>。同じ相手に3回まで挑めて、3回負けると研究失敗（育てた子は図鑑に残る）'],'#818cf8')}
   ${sec('4. 強くするコツ',['作戦は<b>攻め→技→守り→攻め</b>の順に強い（与えるダメージ×1.2、不利だと×0.85）','<b>遺伝子負荷</b>は上限13まで。強い進化ほど重いので、何に使うかを選ぼう','回避の高い相手には<b>音波器官</b>（必中）、防御の高い相手には<b>雷の器官・大角</b>（貫通）が効く','<b>相手の予告</b>（作戦・必殺・速さ・威力）を見て、進化と作戦を選ぼう。最初の3回だけは、勝率と★おすすめのヒントも出る','最終試験の環境で<b>有利</b>な性質と、<b>ふるさと</b>の種族を選ぶと、その環境で最大+28%','最初に決まる<b>環境＝研究の土地</b>。実戦テストも最終試験もそこで戦い、候補も土地に寄る。合格すると<b>土地の加護</b>（その環境ではどの戦いでも能力+10%）','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
   ${sec('5. 覚醒・神格化・超・神化',['格上の相手にピンチになると<b>覚醒</b>することがある','特殊進化した子で、最終試験をHP60%以上で合格→<b>神格化</b>','神格化した子の愛着度をLv5まで上げると、お世話の画面から「<b>超・神化の試練</b>」に挑める。攻め・技・守りの番人に3連勝すれば<b>必ず超・神化</b>'],'#a78bfa')}
-  ${sec('6. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','「<b>今日の研究</b>」は、全員が同じ条件で1日1回だけ挑む点数勝負','生物が3体以上いれば<b>3体チーム戦</b>にも出られる。週替わりの3つの土地に1体ずつ置き、2つで勝てば勝ち','ランキングの「<b>挑戦</b>」で相手と環境を選び、<b>手動（コマンド）かオート</b>で戦える。手動では<b>相手の次の行動</b>が予告される。勝敗がその相手との成績に上書きされる（1日5回まで）','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
+  ${sec('6. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','「<b>今日の研究</b>」は、全員が同じ条件で1日1回だけ挑む点数勝負','「<b>ドラフト戦</b>」は、週替わりの6体から3体を選ぶ。育てた生物の強さは関係しない','生物が3体以上いれば<b>3体チーム戦</b>にも出られる。週替わりの3つの土地に1体ずつ置き、2つで勝てば勝ち','ランキングの「<b>挑戦</b>」で相手と環境を選び、<b>手動（コマンド）かオート</b>で戦える。手動では<b>相手の次の行動</b>が予告される。勝敗がその相手との成績に上書きされる（1日5回まで）','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
   ${sec('7. 交配とハーフ',['図鑑の「<b>交配</b>」で2体を選ぶと子が生まれる（1日1回、研究所で増やせる）','<b>強い親どうし</b>ほど、強い子・突然変異・生まれつき愛着度が高い子が出やすい','<b>別の種族どうし</b>なら35%で<b>ハーフ</b>誕生（全10種）。両親の能力を少しずつ受け継ぐ','神格化した親どうしだと、まれに最初から神の子が生まれる','<b>ハーフどうし</b>の交配で、ごくまれに<b>幻の種族</b>（麒麟・鳳凰・蛟）が生まれる'],'#f9a8d4')}
-  ${sec('8. 研究所（ポイントの使い道）',['タイトルの「<b>研究所</b>」で研究ポイントを使う。<b>使っても研究ランクは下がらない</b>','<b>設備</b>：交配回数・選び直し・愛着度・挑戦回数などがずっと強化される','<b>コレクション</b>：目標を達成して「受け取る」と、ポイントと称号がもらえる','<b>着せ替え・背景</b>：色違いや画面の背景を買える'],'#a78bfa')}
-  ${sec('9. スマホで遊ぶ準備',['iPhone（Safari）：共有ボタン→「<b>ホーム画面に追加</b>」','Android（Chrome）：右上の︙→「<b>ホーム画面に追加</b>」','以後は<b>いつもホーム画面のアイコン</b>から遊ぶ（入口ごとに記録が別になるため）','新しい版が出ると、タイトルの上に<b>緑のボタン</b>が出る。押すと更新される（記録はそのまま）','戦闘の速さは、戦闘中の「<b>3倍速</b>」のボタンで1〜4倍に変えられる'])}
-  ${sec('10. データの引っ越し（大切）',['記録は、ふだんは<b>この端末のブラウザだけ</b>に保存される','タイトルの「<b>自動バックアップ</b>」をオンにすると、オンラインにも自動で保存される','そのとき出る12文字の<b>引っ越し番号</b>を控えておけば、機種変更しても番号だけで続きから遊べる（ほかの人には見せない）','番号を使わない場合は、機種変更・ブラウザ変更・履歴削除の<b>前に</b>、長い引っ越しコードを作って保管'],'#fb923c')}
+  ${sec('8. 研究所（ポイントの使い道）',['ホームの「<b>研究所</b>」で研究ポイントを使う。<b>使っても研究ランクは下がらない</b>','<b>設備</b>：交配回数・選び直し・愛着度・挑戦回数などがずっと強化される','<b>コレクション</b>：目標を達成して「受け取る」と、ポイントと称号がもらえる','<b>着せ替え・背景</b>：色違いや画面の背景を買える'],'#a78bfa')}
+  ${sec('9. スマホで遊ぶ準備',['iPhone（Safari）：共有ボタン→「<b>ホーム画面に追加</b>」','Android（Chrome）：右上の︙→「<b>ホーム画面に追加</b>」','以後は<b>いつもホーム画面のアイコン</b>から遊ぶ（入口ごとに記録が別になるため）','新しい版が出ると、ホームの上に<b>緑のボタン</b>が出る。押すと更新される（記録はそのまま）','戦闘の速さは、戦闘中の「<b>3倍速</b>」のボタンで1〜4倍に変えられる'])}
+  ${sec('10. データの引っ越し（大切）',['記録は、ふだんは<b>この端末のブラウザだけ</b>に保存される','ホームの「<b>自動バックアップ</b>」をオンにすると、オンラインにも自動で保存される','そのとき出る12文字の<b>引っ越し番号</b>を控えておけば、機種変更しても番号だけで続きから遊べる（ほかの人には見せない）','番号を使わない場合は、機種変更・ブラウザ変更・履歴削除の<b>前に</b>、長い引っ越しコードを作って保管'],'#fb923c')}
   <button class="btn move" onclick="showMove()">データの引っ越しを開く</button></div>`);
   fixBar('<button class="btn main" onclick="showTitle()">戻る</button>');
 }
@@ -1125,9 +1198,9 @@ function resumeRun(){const o=savedRun();if(!o){clearRun();return showTitle();}
     if(st!=='evo')return showPre(st==='boss');
     return nextStep();
   }catch(e){clearRun();S.run=null;showTitle();toast('続きを開けなかった','新しい研究を始めてね');}}
-function pauseRun(){S.run=null;showTitle();toast('ここまで保存した','タイトルの「つづきから」で再開できる');}
+function pauseRun(){S.run=null;showTitle();toast('ここまで保存した','ホームの「つづきから」で再開できる');}
 function askNewRun(o){render(`<div class="panel"><h2>途中の研究がある</h2><div class="csv" style="max-width:170px;margin:0 auto">${creatureSVG(o.base,o.evos,{mut:o.mut})}</div><p style="text-align:center"><b>${esc(savedLabel(o))}</b></p>
-  <button class="btn main" onclick="resumeRun()">つづきから再開する</button><button class="btn" onclick="clearRun();newRun(...S.nr)">途中の研究をやめて、新しく始める</button>${o.today===todayStr()?'<p class="note warn">これは今日の研究。やめると、今日はもう挑めない。</p>':''}<button class="btn" onclick="showTitle()">タイトルへ</button></div>`);}
+  <button class="btn main" onclick="resumeRun()">つづきから再開する</button><button class="btn" onclick="clearRun();newRun(...S.nr)">途中の研究をやめて、新しく始める</button>${o.today===todayStr()?'<p class="note warn">これは今日の研究。やめると、今日はもう挑めない。</p>':''}<button class="btn" onclick="showTitle()">ホームへ</button></div>`);}
 function newRun(mode,extra){
   const sv=savedRun();if(sv){S.nr=[mode,extra];return askNewRun(sv);}clearRun();
   const daily=mode==='daily';if(daily&&todayState())return showToday();
@@ -1144,15 +1217,15 @@ function showSelect(){
   render(`<div class="panel"><h2>基本生物を選ぶ</h2>${head}<p class="env-note" style="--c:${ENVS[r.boss].c}">最終試験の環境：<b>${ENVS[r.boss].name}</b>　${ENVS[r.boss].desc}</p>
   ${diffBox(r)}${inhBox(r)}
   ${r.envPick?`<div class="envpick">${Object.entries(ENVS).filter(([k,e])=>!e.limited||k===limitedEnv()).map(([k,e])=>`<button class="mini ${k===r.boss?'on':''}" style="--c:${e.c}" onclick="S.run.boss='${k}';showSelect()">${e.name}</button>`).join('')}</div>`:''}
-  <div class="landbox"><b>この研究の土地：${ENVS[r.boss].name}</b><small>・実戦テストも最終試験も、すべてこの環境で戦う<br>・進化の候補がこの土地に寄る（属性：${(ENV_EL[r.boss]||[]).map(e=>EL_NAME[e]).join('・')}／得意な性質：${(ENV_FAV[r.boss]||[]).map(t=>TAGS[t].n).join('・')}）<br>・合う性質やふるさとの種族は、この環境で最大+28%<br>・最終試験に合格すると<b>土地の加護</b>：どの戦いでも、この環境では能力+10%${landEvos(r.boss).length?`<br>・鎮めた主の加護：限定の進化「${landEvos(r.boss).map(id=>EVO[id].name).join('・')}」が候補に出やすい`:''}</small></div>
+  <div class="landbox"><b>この研究の土地：${ENVS[r.boss].name}</b><ul><li>戦いは、最後まですべてこの環境で行う</li><li>候補に出やすい属性：${(ENV_EL[r.boss]||[]).map(e=>EL_NAME[e]).join('、')}</li><li>得意な性質：${(ENV_FAV[r.boss]||[]).map(t=>TAGS[t].n).join('、')}</li><li>合う性質や「ふるさと」の種族は、最大で能力+28%</li><li>最終試験に合格した生物は、この先ずっとこの環境で能力+10%</li>${landEvos(r.boss).length?`<li>限定の進化「${landEvos(r.boss).map(id=>EVO[id].name).join('、')}」が候補に出やすい</li>`:''}</ul></div>
   ${Object.entries(BASES).map(([k,b])=>{const s=buildStats(k,[]);return `<div class="bcard" onclick="pickBase('${k}')"><div class="bsv">${creatureSVG(k,[])}</div><div><h3>${b.name}<small>${b.role}</small>${ENV_HOME[r.boss]===k?'<span class="homeb">ふるさと +10%</span>':''}</h3>${statRows(s)}<p class="innate">${b.innate}</p></div></div>`;}).join('')}
-  <button class="btn" onclick="showTitle()">やめる</button></div>`);
+  <button class="btn" onclick="showTitle()">やめる</button></div>`);if(!r.today)guide('select');
 }
 function pickBase(k){if(S.run.today){if(todayState())return showToday();lsSet('ea_today',{d:S.run.today});}if(dOf(S.run)>=8)S.run.rerolls=Math.max(0,S.run.rerolls-1);S.run.base=k;S.run.pers=Math.floor(S.run.rng()*PERS.length);nextStep();}
 function nextStep(){
   const r=S.run;if(r.step>=STEPS.length)return;
   const st=STEPS[r.step];
-  if(st==='evo'){drawCands(r,true);saveRun('evo');showEvo();}
+  if(st==='evo'){if(needTool(r))return showTool();drawCands(r,true);saveRun('evo');showEvo();}
   else if(st==='battle'&&!rtOf(r,r.step))showRoute();
   else showPre(st==='boss');
 }
@@ -1166,17 +1239,17 @@ function showEvo(){
   render(`${progress()}<div class="panel evo hpad">
   <div class="evo-head"><div class="csv">${creatureSVG(r.base,nE,{cls:selId?'preview':'',mut:nMut})}</div>
   <div class="cinfo"><h3>${creatureName(r.base,r.evos,r.mut,r.god)}</h3><div class="chips">${chips(r.evos)||'<span class="note">未進化</span>'}</div>${synOf(r.evos).length?`<small class="synl">ボーナス：${synOf(r.evos).map(x=>x.n).join('・')}</small>`:''}
-  <div class="load"><span>遺伝子負荷</span><div class="lbar"><i style="width:${Math.min(100,L/LOAD_CAP*100)}%"></i>${selId?`<i class="add ${nL>LOAD_CAP?'over':''}" style="left:${Math.min(100,L/LOAD_CAP*100)}%;width:${Math.max(0,Math.min(100,nL/LOAD_CAP*100)-L/LOAD_CAP*100)}%"></i>`:''}</div><b>${nL}/${LOAD_CAP}</b></div><small class="note" style="display:block">今回は負荷${roomOf(r)}まで選べる（上限は超えられない）</small></div></div>
+  <div class="load"><span>遺伝子負荷</span><div class="lbar"><i style="width:${Math.min(100,L/LOAD_CAP*100)}%"></i>${selId?`<i class="add ${nL>LOAD_CAP?'over':''}" style="left:${Math.min(100,L/LOAD_CAP*100)}%;width:${Math.max(0,Math.min(100,nL/LOAD_CAP*100)-L/LOAD_CAP*100)}%"></i>`:''}</div><b>${nL}/${LOAD_CAP+(r.tool==='cap'?2:0)}</b></div><small class="note" style="display:block">今回は負荷${roomOf(r)}まで選べる（上限は超えられない）</small></div></div>
   <div class="stats">${statRows(nxt||cur,nxt?cur:null)}</div>
   <h2>第${r.evos.length+1}進化　${elemsOf(r.evos).length?'特性を選ぶ':'属性を決める'}<small class="note" style="margin-left:6px">総合値（戦闘力の上がり幅）が大きい順</small></h2>${elemsOf(r.evos).length?'':`<div class="elbox"><b>属性の相性</b>（有利な相手に与えるダメージが増える）
-<div class="elg"><span>🔥炎</span><i>→</i><span>🌿植物</span>
-<span>🌿植物</span><i>→</i><span>💧水・🪨土</span>
-<span>💧水</span><i>→</i><span>🔥炎・🪨土</span>
-<span>🪨土</span><i>→</i><span>🔥炎</span></div>
+<div class="elg"><span><u style="background:#e4572e"></u>炎</span><i>→</i><span><u style="background:#3f9b5f"></u>植物</span>
+<span><u style="background:#3f9b5f"></u>植物</span><i>→</i><span><u style="background:#2c8fc0"></u>水・<u style="background:#a9793f"></u>土</span>
+<span><u style="background:#2c8fc0"></u>水</span><i>→</i><span><u style="background:#e4572e"></u>炎・<u style="background:#a9793f"></u>土</span>
+<span><u style="background:#a9793f"></u>土</span><i>→</i><span><u style="background:#e4572e"></u>炎</span></div>
 <small>ふつうの有利は<b>1.25倍</b>。まれに出る<b>🌌宇宙</b>はどの属性にも1.35倍、<b>☀光と🌑闇</b>は互いに1.4倍・ほかの属性にも1.2倍。</small>
 <small>ここで決めた属性はこのあと変わらない。最終試験の環境（土地）に合う属性を選ぶと有利。</small></div>`}
-  ${hpBar(r)}${hint?hintNote():''}
-  <button class="mini treeb" onclick="showEvoTree()">🌳 進化ツリーを見る</button>
+  ${hpBar(r)}${toolBar(r)}${hint?hintNote():''}
+  <button class="mini treeb" onclick="showEvoTree()">進化ツリーを見る</button>
   <div class="cands">${r.cands.map((c,i)=>{const e=EVO[c.id];const t=TAGS[e.tag];const rep=r.evos.includes(c.id);
     return `<div class="cand ${S.sel===i?'sel':''} ${c.res?'res':''} ${c.mut?'mutc':''} ${c.no?'noload':''}" style="--c:${c.mut?'#fde047':t.c}" onclick="selCand(${i})"><div class="ct"><b>${c.mut?'変異・':''}${e.name}${rep?'Ⅱ':''}</b><span class="chip" style="--c:${t.c}">${c.el?'属性:':''}${t.n}</span><span class="gain ${c.gain>=0?'':'neg'}">総合${c.gain>=0?'+':''}${c.gain}</span><span class="ld">負荷${e.load+(rep?1:0)}</span></div>
     <div class="pm"><span class="p">＋ ${e.plus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span><span class="m">− ${e.minus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span></div>${c.el&&elemsOf(r.evos).length?`<div class="resn">レア！ 2つ目の属性「${EL_NAME[c.id]}」を宿せる</div>`:c.el&&EL_RARE.includes(c.id)?`<div class="resn">レア属性「${EL_NAME[c.id]}」の兆し</div>`:''}${(()=>{const was=synOf(r.evos).map(x=>x.id),nw=synOf([...r.evos,c.id]).filter(x=>!was.includes(x.id));return nw.map(x=>`<div class="envb">組み合わせボーナス「${x.n}」成立：${x.d}</div>`).join('');})()}${c.res?'<div class="resn">何かが共鳴している…</div>':''}${(ENV_FAV[r.boss]||[]).includes(e.tag)?`<div class="envb">最終試験の${ENVS[r.boss].name}で有利（+6%）</div>`:''}${c.mut?'<div class="resn">突然変異の兆し</div>':''}${c.inh?`<div class="envb">${esc(r.inh.n)}から受け継ぐ特性</div>`:''}${hint?(()=>{const w0=candWR(r,null),w1=candWR(r,c.id);return w0==null?'':`<div class="wrp ${w1>w0?'up':w1<w0?'dn':''}">ヒント：次の相手への勝率 ${w0}% → <b>${w1}%</b></div>`;})():''}${(()=>{const h=recStep(r.base,r.evos,c.id);return h?`<div class="envb rch">${h}</div>`:'';})()}${c.no?'<div class="ovr">負荷が足りないので選べない</div>':''}</div>`;}).join('')}</div>
@@ -1184,9 +1257,9 @@ function showEvo(){
     const adv=elemMult(me,oe),dis=elemMult(oe,me);
     return `<div class="nextopp"><b>次の相手（${STEPS[U.i]==='boss'?'最終試験':'実戦テスト'}・${ENVS[U.env].name}）</b><div class="no-row"><div class="dsv">${creatureSVG(o.base,o.evos,{cls:'flip',god:o.god})}</div><div><span>${esc(o.name||creatureName(o.base,o.evos,o.mut,o.god))}</span><small>属性：${oe.map(e=>EL_NAME[e]).join('・')||'なし'}／戦闘力${powerOf(ob)}</small><div class="chips">${chips(o.evos)}</div><small class="${adv>1?'good':dis>1?'bad':''}">${adv>1?'相性有利！（与えるダメージ×'+adv+'）':dis>1?'相性不利（受けるダメージ×'+dis+'）':'相性は五分'}</small></div></div>${foreBox(withHp(cur,r),withHp(withHome(nxt||cur,r),r),upStats(U),U.env,o.dir)}</div>`;})()}
   <div class="row"><button class="btn" ${r.rerolls?'':'disabled'} onclick="reroll()">候補を引き直す（残り${r.rerolls}）</button><button class="btn" onclick="showNominate()">特性を指名する<small style="display:block;font-size:11px">${(r.noms==null?1:r.noms)>0?'無料 残り'+(r.noms==null?1:r.noms)+'回':r.today?'今日の研究では1回だけ':'30pt（研究ポイント '+pts()+'）'}</small></button></div>
-  <button class="mini pauseb" onclick="pauseRun()">中断してタイトルへ（ここまで保存される）</button>
+  <button class="mini pauseb" onclick="pauseRun()">中断してホームへ（ここまで保存される）</button>
   </div>`);
-  fixBar(selId?`<div class="evobar"><div class="dsv">${creatureSVG(r.base,nE,{mut:nMut})}</div><button class="btn main" onclick="confirmEvo()">この進化にする<small>${esc(EVO[selId].name)}・総合${cand.gain>=0?'+':''}${cand.gain}</small></button></div>`:'<button class="btn main" disabled>候補をタップして選ぶ</button>');
+  fixBar(selId?`<div class="evobar"><div class="dsv">${creatureSVG(r.base,nE,{mut:nMut})}</div><button class="btn main" onclick="confirmEvo()">この進化にする<small>${esc(EVO[selId].name)}・総合${cand.gain>=0?'+':''}${cand.gain}</small></button></div>`:'<button class="btn main" disabled>候補をタップして選ぶ</button>');if(!selId)guide(elemsOf(r.evos).length?'tr':'el');
 }
 function candWR(r,id){const U=upcoming(r);if(!U||U.i!==r.step+1)return null;if(!r.wrc||r.wrc.i!==U.i||r.wrc.n!==r.evos.length)r.wrc={i:U.i,n:r.evos.length,v:{}};const key=id||'_';if(r.wrc.v[key]!=null)return r.wrc.v[key];
   const o=U.opp,B=withHome(buildStats(o.base,o.evos,o.mut,o.god,o.bond,o.pers,o.awk),o),A=withHp(buildStats(r.base,id?[...r.evos,id]:r.evos,r.mut),r);let w=0;for(let k=0;k<40;k++)if(simulate(A,B,U.env,k*97+11,'first','first').winner===0)w++;return r.wrc.v[key]=Math.round(w/40*100);}
@@ -1199,10 +1272,10 @@ function showEvoTree(){const r=S.run;if(!r)return;const rest=STEPS.slice(r.step)
     return `<div class="tbr"><div class="tline">→ ${esc(EVO[c.id].name)}</div>${node(ev,'この候補を選ぶと','cand')}${o.length?`<small class="tnote">${o.map(esc).join('／')}</small>`:''}</div>`;}).join('');
   const L=lsGet('ea_rec',[]),near=RECIPES.filter(rc=>rc.b===r.base&&r.evos.length<3&&r.evos.every((e,i)=>rc.ev[i]===e));
   const ov=document.createElement('div');ov.className='tree-ov';ov.onclick=e=>{if(e.target===ov)ov.remove();};
-  ov.innerHTML=`<div class="panel"><h2>🌳 進化ツリー</h2><div class="tree">${h}<div class="tline now">▼ ここから分かれる（残りの進化 ${rest}回）</div><div class="tbrs">${br}</div></div>
+  ov.innerHTML=`<div class="panel"><h2>進化ツリー</h2><div class="tree">${h}<div class="tline now">▼ ここから分かれる（残りの進化 ${rest}回）</div><div class="tbrs">${br}</div></div>
   ${near.length?`<p class="note">この種族・この順番で進むと、秘伝レシピ ${near.map(rc=>L.includes(rc.id)?'「'+rc.name+'」':'？？？').join('・')} にたどり着ける可能性がある。</p>`:''}
   <button class="btn" onclick="this.closest('.tree-ov').remove()">閉じる</button></div>`;document.body.appendChild(ov);}
-function roomOf(r){return r.oldLoad?99:loadRoom(r.evos,STEPS.slice(r.step+1).filter(x=>x==='evo').length);}
+function roomOf(r){return r.oldLoad?99:(r.tool==='cap'?2:0)+loadRoom(r.evos,STEPS.slice(r.step+1).filter(x=>x==='evo').length);}
 function sortCands(r){const base=powerOf(buildStats(r.base,r.evos,r.mut));r.cands.forEach(c=>{const nm=c.mut?r.evos.length:r.mut;c.gain=powerOf(buildStats(r.base,[...r.evos,c.id],nm))-base;});const rm=roomOf(r);r.cands.forEach(c=>{c.no=!loadFits(r.evos,c.id,rm);});r.cands.sort((a,b)=>(a.no?1:0)-(b.no?1:0)||b.gain-a.gain);}
 function selCand(i){if(S.run.cands[i].no)return toast('負荷が足りない','残りの進化のぶんも負荷を残しておく必要がある');const y=window.scrollY;S.sel=i;showEvo();$('#app').classList.remove('in');window.scrollTo(0,y);}
 function reroll(){const r=S.run;if(!r.rerolls)return;r.rerolls--;r.rrn=(r.rrn||0)+1;drawCands(r,false);saveRun('evo');showEvo();}
@@ -1266,8 +1339,8 @@ function showPre(boss){
   ${foreBox(withHp(withHome(buildStats(r.base,r.evos,r.mut,r.god,r.bond,r.pers,r.awk),r),r),null,oppStats(r.cur),env,opp.dir)}
   <h2>作戦を選ぶ</h2>${(()=>{const rc=hint?recommend(r):null,best=rc?Object.keys(rc).sort((a,b)=>rc[b]-rc[a])[0]:null;
   return `${hint?hintNote():'<p class="note">相手の予告と自分の強みを見て、作戦を1つ選ぼう。<b>攻め→技→守り→攻め</b>の順に強い（与えるダメージ×1.2、不利だと×0.85）。</p>'}<div class="dirs">${DIR_ORDER.map(k=>[k,DIRECTIVES[k]]).map(([k,d])=>`<button class="btn dir g-${DIR_G[k]} ${k===best?'best':''}" onclick="pickDir('${k}',this)"><b>${k===best?'★':''}${d.name}<i class="dg">${DIR_GN[DIR_G[k]]}</i>${rc?`<span class="pct">${rc[k]}%</span>`:''}</b><small>${d.desc}</small></button>`).join('')}</div>`;})()}
-  ${r.fromSpec?'':'<button class="mini pauseb" onclick="pauseRun()">中断してタイトルへ（ここまで保存される）</button>'}</div>`);
-  fixBar('<button class="btn main" disabled>作戦を選ぶ</button>');
+  ${r.fromSpec?'':'<button class="mini pauseb" onclick="pauseRun()">中断してホームへ（ここまで保存される）</button>'}</div>`);
+  fixBar('<button class="btn main" disabled>作戦を選ぶ</button>');if(!r.fromSpec)guide('pre');
 }
 // ---------- 予告（勝率や★の代わりに見せる「材料」）。最初の3回の研究だけはヒントとして勝率も出す ----------
 const HINT_RUNS=3,DIR_ORDER=['first','berserk','last','hold','evade','endure','guard','counter'];
@@ -1322,8 +1395,8 @@ function showResult(){
   if(r.replay)return showReplayResult(win,wb);
   if(!c.boss){
     if(!win&&!r.fromSpec&&!r.replay){r.tries=(r.tries||0)+1;
-      if(r.tries>=triesOf(r)){clearRun();r.final={base:r.base,evos:r.evos.slice(),mut:r.mut,env:c.env,dir:c.dir,win:false,god:r.god,awk:r.awk,pers:r.pers,lim:r.lim};const ok=saveSpecimen(),td=todayEnd(r,false,res);
-        render(`${progress()}<div class="panel res"><div class="big lose">研究失敗</div>${td}${wb.html}<p class="note">${triesOf(r)}回続けて負けたため、この研究はここで終わり。${ok?'育てた生物は図鑑に残した。':''}次の相手の属性・相性を見て、特性の指名や組み合わせボーナスで備えよう。</p><button class="btn main" onclick="newRun()">新しい研究を始める</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);return;}
+      if(r.tries>=triesOf(r)){clearRun();r.final={base:r.base,evos:r.evos.slice(),mut:r.mut,env:c.env,dir:c.dir,win:false,god:r.god,awk:r.awk,pers:r.pers,lim:r.lim};const ok=saveSpecimen(),td=todayEnd(r,false,res);wkRun(r,false);
+        render(`${progress()}<div class="panel res"><div class="big lose">研究失敗</div>${td}${wb.html}<p class="note">${triesOf(r)}回続けて負けたため、この研究はここで終わり。${ok?'育てた生物は図鑑に残した。':''}次の相手の属性・相性を見て、特性の指名や組み合わせボーナスで備えよう。</p><button class="btn main" onclick="newRun()">新しい研究を始める</button><button class="btn" onclick="showTitle()">ホームへ</button></div>`);return;}
       saveRun('pre');
       render(`${progress()}<div class="panel res"><div class="big lose">敗北</div>${wb.html}<p class="env-note" style="--c:#f87171">勝たないと次の進化へ進めない。同じ相手にあと<b>${triesOf(r)-r.tries}回</b>再挑戦できる（${triesOf(r)}回負けると研究失敗）。</p><button class="btn main" onclick="retryBattle()">作戦を変えて再挑戦</button></div>`);return;}
     r.tries=0;const rw=r.fromSpec||r.replay?'':routeWin(r,res);saveRun('next',null,r.step+1);
@@ -1356,7 +1429,7 @@ function showResult(){
     if(win){reqAdd('win');elemsOf(r.evos).forEach(e=>reqAdd('win_'+e));if(r.today)reqAdd('dailywin');}try{if(powerOf(withHome(buildStats(r.base,r.evos,r.mut,r.god,r.bond,r.pers,r.awk),r))>=450)reqAdd('pow450');}catch(e){}
     if(!c.chal)lsSet('ea_streak',win?lsGet('ea_streak',0)+1:0);
     const nm=nearMiss(r.evos);
-    const dw=win?diffWin(r):'';prog=`${todayEnd(r,win,res)}${dw}<div class="gain">研究ポイント +${gain}${newly.length?`<small>テーマ達成：${newly.map(t=>t.t).join('、')}</small>`:''}</div>
+    const dw=win?diffWin(r):'';const te=todayEnd(r,win,res);wkRun(r,win);prog=`${te}${dw}<div class="gain">研究ポイント +${gain}${newly.length?`<small>テーマ達成：${newly.map(t=>t.t).join('、')}</small>`:''}</div>
     ${after.lv>before.lv?`<div class="rankup">研究ランクUP！ Lv${after.lv} ${after.name}${PERKS[after.lv]?`<small>解放：${PERKS[after.lv]}</small>`:''}</div>`:''}
     ${nm.length?`<div class="near"><small>惜しい！</small>${nm.map(esc).join('<br>')}</div>`:''}`;
   }
@@ -1373,7 +1446,7 @@ function showResult(){
   <div class="hist">${r.evos.map((id,i)=>`<span class="chip" style="--c:${TAGS[EVO[id].tag].c}">${i+1}. ${i===r.mut?'変異・':''}${EVO[id].name}</span>`).join('')}</div>${statRows(s)}
   <p class="note">${r.fromSpec?'':`戦績 ${wins}勝${r.log.length-wins}敗 ／ `}遺伝子負荷 ${loadOf(r.evos)}/${LOAD_CAP}${s.over?'（暴走）':''}</p></div>
   ${prog}${wb.html}${actions}<textarea id="copybox" hidden readonly></textarea>
-  <button class="btn ${actions?'':'main'}" onclick="newRun()">別の進化を試す</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+  <button class="btn ${actions?'':'main'}" onclick="newRun()">別の進化を試す</button><button class="btn" onclick="showTitle()">ホームへ</button></div>`);
 }
 function afterBattle(){S.run.step++;nextStep();}
 function retryBattle(){showPre(false);}
@@ -1456,7 +1529,7 @@ function showCare(i,msg){
   <button class="btn" onclick="showTree(${i})">家系図を見る</button>
   ${skinsUnlocked().length?`<h2>色違い</h2><div class="skins"><button class="mini ${sp.skin?'':'on'}" onclick="setSkin(${i},null)">元の色</button>${skinsUnlocked().map(z=>`<button class="mini ${sp.skin===z.id?'on':''}" onclick="setSkin(${i},'${z.id}')"><i style="background:${z.body==='rainbow'?'linear-gradient(90deg,#f9a8d4,#fde047,#86efac,#93c5fd)':z.body}"></i>${z.n}</button>`).join('')}</div>`:'<p class="note">図鑑の分類を半分埋めると、色違いが使えるようになる。</p>'}
   ${sp.diary&&sp.diary.length?`<h2>成長日記</h2><div class="diary">${sp.diary.slice().reverse().slice(0,10).map(x=>`<div><span>${x.d.slice(4,6)}/${x.d.slice(6)}</span>${esc(x.t)}</div>`).join('')}</div>`:''}
-  <button class="btn" onclick="showSpecs()">図鑑へ戻る</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+  <button class="btn" onclick="showSpecs()">図鑑へ戻る</button><button class="btn" onclick="showTitle()">ホームへ</button></div>`);
 }
 function careDo(i,kind){
   const sp=loadSpecs()[i];if(!sp)return;const r=addAff(sp.k,kind);
@@ -1525,6 +1598,7 @@ function showTree(i){
 // ---------- card ----------
 function specCode(sp){return encodeCreature({win:sp.win,base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,skin:sp.skin,pers:sp.pers,bond:sp.bond,pers:sp.pers,name:specName(sp),player:playerName()});}
 function challengeURL(sp){return PAGE_URL+'#c-'+specCode(sp);}
+const CARD_FONT='"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif';
 function showCard(i){
   const sp=loadSpecs()[i];
   render(`<div class="panel"><h2>生物カード</h2><div class="cardimg" id="ci"><p class="note">カードを作っています…</p></div>
@@ -1537,22 +1611,19 @@ function showCard(i){
 function copyChallenge(i,btn){if(!playerName())return askPlayer(()=>showCard(i));const sp=loadSpecs()[i];copyText(`${playerName()}の「${specName(sp)}」に勝てる？\nしんか研究所 挑戦状\n${challengeURL(sp)}`,btn);}
 function svgImg(svg,size){return new Promise((ok,ng)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ng;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ',`<svg width="${size}" height="${size}" `));});}
 async function cardPNG(sp){
-  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
-  const rar=rarityOf(sp.evos,sp.mut,sp.god),rc={N:'#64748b',R:'#38bdf8',SR:'#c084fc',SSR:'#fde047',GOD:'#fff3a0'}[rar];
-  const F='"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif';
-  let gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#14234a');gr.addColorStop(1,'#060a13');g.fillStyle=gr;g.fillRect(0,0,W,H);
-  g.strokeStyle='rgba(56,225,255,.06)';g.lineWidth=2;for(let x=0;x<W;x+=48){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}for(let y=0;y<H;y+=48){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
-  g.shadowColor=rc;g.shadowBlur=40;g.strokeStyle=rc;g.lineWidth=10;if(g.roundRect){g.beginPath();g.roundRect(40,40,W-80,H-80,48);g.stroke();}else g.strokeRect(40,40,W-80,H-80);g.shadowBlur=0;
-  g.fillStyle=rc;g.font=`900 52px ${F}`;g.fillText(rar,90,130);
-  g.fillStyle='#8a9bb8';g.font=`700 32px ${F}`;g.textAlign='right';g.fillText('しんか研究所',W-90,125);g.textAlign='left';
-  const im=await svgImg(creatureSVG(sp.base,sp.evos,{mut:sp.mut,god:sp.god,bond:sp.bond,lim:sp.lim,awk:sp.awk,skin:sp.skin,pers:sp.pers}),620);g.drawImage(im,(W-620)/2,140,620,620);
-  g.textAlign='center';g.fillStyle='#fff';g.font=`900 72px ${F}`;g.fillText(specName(sp),W/2,820);
-  g.font=`500 30px ${F}`;g.fillStyle='#a5b4fc';g.fillText(sp.evos.map((id,i)=>(i===sp.mut?'変異・':'')+EVO[id].name).join(' → '),W/2,875,W-160);
-  const s=withHome(buildStats(sp.base,sp.evos,sp.mut,sp.god,sp.bond,sp.pers,sp.awk),sp);g.textAlign='left';
-  STAT_LABEL.forEach(([k,l,mx],i)=>{const y=930+i*58;g.fillStyle='#8a9bb8';g.font=`700 32px ${F}`;g.fillText(l,130,y+24);
-    g.fillStyle='#16203a';g.fillRect(260,y,560,22);const w=Math.min(1,s[k]/mx)*560;const bg=g.createLinearGradient(260,0,820,0);bg.addColorStop(0,'#38bdf8');bg.addColorStop(1,'#a78bfa');g.fillStyle=bg;g.fillRect(260,y,w,22);
-    g.fillStyle='#fff';g.textAlign='right';g.fillText(Math.round(s[k]),950,y+24);g.textAlign='left';});
-  g.textAlign='center';g.fillStyle='#f472b6';g.font=`900 56px ${F}`;g.fillText('この生物に勝てる？',W/2,1250);
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),F=CARD_FONT;
+  const rar=rarityOf(sp.evos,sp.mut,sp.god),rc={N:'#8b9c93',R:'#2c7da0',SR:'#7b5ba8',SSR:'#d2a21a',GOD:'#d2a21a',ULTRA:'#c94f3d'}[rar]||'#8b9c93';
+  g.fillStyle='#e6ede8';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.fillRect(50,50,W-100,H-100);g.fillStyle='#cfe0d6';g.fillRect(50,50,W-100,680);
+  g.fillStyle=rc;g.fillRect(50,50,190,84);g.fillStyle='#fff';g.font=`700 46px ${F}`;g.textAlign='center';g.fillText(rar,145,109,170);
+  g.fillStyle='#17392f';g.font=`700 32px ${F}`;g.textAlign='right';g.fillText('しんか研究所',W-85,108);
+  const im=await svgImg(creatureSVG(sp.base,sp.evos,{mut:sp.mut,god:sp.god,bond:sp.bond,lim:sp.lim,awk:sp.awk,skin:sp.skin,pers:sp.pers}),590);g.drawImage(im,(W-590)/2,120,590,590);
+  g.textAlign='left';g.fillStyle='#17392f';g.font=`700 64px ${F}`;g.fillText(specName(sp),100,825,W-200);
+  g.font=`500 30px ${F}`;g.fillStyle='#4c6359';g.fillText(sp.evos.map((id,i)=>(i===sp.mut?'変異・':'')+EVO[id].name).join(' → '),100,880,W-200);
+  const s=withHome(buildStats(sp.base,sp.evos,sp.mut,sp.god,sp.bond,sp.pers,sp.awk),sp);
+  STAT_LABEL.forEach(([k,l,mx],i)=>{const y=930+i*56;g.fillStyle='#17392f';g.textAlign='left';g.font=`700 32px ${F}`;g.fillText(l,100,y+24);
+    g.fillStyle='#d5ded8';g.fillRect(230,y,620,22);g.fillStyle='#2f7d62';g.fillRect(230,y,Math.min(1,s[k]/mx)*620,22);
+    g.fillStyle='#17392f';g.textAlign='right';g.fillText(Math.round(s[k]),W-100,y+24);});
+  g.fillStyle='#1f5a47';g.fillRect(50,1215,W-100,85);g.fillStyle='#fff';g.textAlign='center';g.font=`700 42px ${F}`;g.fillText('この生物に勝てる？',W/2,1272);
   return cv.toDataURL('image/png');
 }
 
@@ -1574,7 +1645,7 @@ function showChallenge(c){
   <p class="sub" style="text-align:center;font-size:20px;color:#f472b6;font-weight:900">この生物に勝てる？</p>
   <button class="btn main" onclick="newRun(null,{challenge:S.chal})">新しく育てて挑戦する（約4分）</button>
   ${specs.length?`<h2>図鑑の生物で挑戦する</h2><div class="specs">${specs.map((sp,i)=>`<div class="spec pick" onclick="chalWithSpec(${i})"><div class="dsv">${creatureSVG(sp.base,sp.evos,{mut:sp.mut,god:sp.god,bond:sp.bond,lim:sp.lim,awk:sp.awk,skin:sp.skin,pers:sp.pers})}</div><div class="spi"><b>${esc(specName(sp))}</b><div class="chips">${chips(sp.evos)}</div></div></div>`).join('')}</div>`:''}
-  <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+  <button class="btn" onclick="showTitle()">ホームへ</button></div>`);
 }
 function chalWithSpec(i){
   const sp=loadSpecs()[i];const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;
@@ -1593,14 +1664,14 @@ function startReplay(a,b,seed,opt){
   S.run={teamBack:opt.teamBack,seed,rng:mulberry32(seed),base:a.base,evos:a.evos,mut:a.mut,god:a.god,awk:a.awk,bond:a.bond,pers:a.pers,step:STEPS.length-1,log:[],replay:true,myName:a.name||creatureName(a.base,a.evos,a.mut,a.god)};
   S.run.cur={env:b.env,opp:b,boss:true,chal:true,oName:b.name||creatureName(b.base,b.evos,b.mut,b.god)};
   render(`<div class="panel"><h2>対戦結果が届きました</h2><div class="vs"><div><div class="csv sm">${creatureSVG(a.base,a.evos,{mut:a.mut,god:a.god,bond:a.bond,lim:a.lim,awk:a.awk,skin:a.skin,pers:a.pers})}</div><b>${esc(S.run.myName)}</b><small class="note">${opt.an?esc(opt.an):'挑戦者'}</small></div><div class="vst">VS</div><div><div class="csv sm">${creatureSVG(b.base,b.evos,{mut:b.mut,god:b.god,bond:b.bond,lim:b.lim,awk:b.awk,skin:b.skin,pers:b.pers})}</div><b>${esc(S.run.cur.oName)}</b><small class="note">${opt.bn?esc(opt.bn):'挑戦を受けた生物'}</small></div></div>
-  <button class="btn main" onclick="startBattle('${a.dir}',${seed})">リプレイを見る</button>${opt.teamBack?`<button class="btn" onclick="showTeam('${opt.teamBack}')">グループに戻る</button>`:''}<button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+  <button class="btn main" onclick="startBattle('${a.dir}',${seed})">リプレイを見る</button>${opt.teamBack?`<button class="btn" onclick="showTeam('${opt.teamBack}')">グループに戻る</button>`:''}<button class="btn" onclick="showTitle()">ホームへ</button></div>`);
 }
 function showReplayResult(win,wb){
   render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${esc(win?S.run.myName:S.run.cur.oName)}の勝ち</div><p class="note">勝因・敗因は左側（${esc(S.run.myName)}）から見たもの</p>${wb.html}${S.run.teamBack?`<button class="btn main" onclick="showTeam('${S.run.teamBack}')">グループに戻る</button>`:''}
-  <button class="btn main" onclick="newRun()">自分も育ててみる</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+  <button class="btn main" onclick="newRun()">自分も育ててみる</button><button class="btn" onclick="showTitle()">ホームへ</button></div>`);
 }
 // ---------- データの引っ越し（端末やURLが変わっても記録を持ち運ぶ） ----------
-const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed','ea_spent','ea_lab','ea_shop','ea_bg','ea_coll','ea_hyb','ea_cnt','ea_breedn','ea_story','ea_phm','ea_login','ea_req','ea_unl','ea_rec','ea_rh','ea_seenf','ea_cur','ea_diff','ea_today'];
+const MOVE_KEYS=['ea_spec','ea_dex2','ea_groups','ea_player','ea_xp','ea_titles','ea_ach','ea_tags','ea_runs','ea_streak','ea_theme','ea_breed','ea_me','ea_sound','ea_bgm','ea_speed','ea_spent','ea_lab','ea_shop','ea_bg','ea_coll','ea_hyb','ea_cnt','ea_breedn','ea_story','ea_phm','ea_login','ea_req','ea_unl','ea_rec','ea_rh','ea_seenf','ea_cur','ea_diff','ea_today','ea_week','ea_guide'];
 async function makeMoveCode(){const o={};MOVE_KEYS.forEach(k=>{const v=lsGet(k,undefined);if(v!==undefined)o[k]=v;});
   let bytes=new TextEncoder().encode(JSON.stringify(o)),tag='0';if(window.CompressionStream){try{bytes=await zip(bytes,'c');tag='1';}catch(e){}}
   return 'SHINKA'+tag+'-'+b62enc(bytes);}
@@ -1617,7 +1688,7 @@ function showMove(pre){
   <p class="note">コピーしたコードは、メモアプリや自分あてのLINEなどに貼って保管してね。</p>
   <h3>2. 引っ越し先でコードを読み込む</h3><textarea id="mv" style="height:120px" placeholder="SHINKA1-…">${esc(pre||'')}</textarea>
   <button class="btn" onclick="doMove()">読み込んで合わせる</button><p class="note" id="mvr"></p></details>
-  <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+  <button class="btn" onclick="showTitle()">ホームへ</button></div>`);
 }
 async function copyMove(btn){copyText(await makeMoveCode(),btn);}
 async function doMove(){
@@ -1637,7 +1708,7 @@ function importMove(o){
   if(o.ea_cur&&!savedRun())lsSet('ea_cur',o.ea_cur);
   if(o.ea_player&&!playerName())lsSet('ea_player',o.ea_player);
   if(o.ea_me&&(!lsGet('ea_me','')||!hadGroups))lsSet('ea_me',o.ea_me);
-  ['ea_theme','ea_breed','ea_sound','ea_bgm','ea_speed','ea_bg','ea_breedn','ea_login','ea_req'].forEach(k=>{if(o[k]!=null&&lsGet(k,undefined)===undefined)lsSet(k,o[k]);});applyBg();
+  ['ea_theme','ea_breed','ea_sound','ea_bgm','ea_speed','ea_bg','ea_breedn','ea_login','ea_req','ea_week','ea_guide'].forEach(k=>{if(o[k]!=null&&lsGet(k,undefined)===undefined)lsSet(k,o[k]);});applyBg();
   return {s:addS,d:addD};
 }
 
@@ -1760,7 +1831,7 @@ async function deleteGroup(id,btn){
 function createGroup(){const n=($('#tn').value||'').trim().slice(0,16);if(!n){$('#tn').placeholder='グループ名を入れてね';return;}
   const g={i:Math.random().toString(36).slice(2,9),n,e:{},h:[]};saveGroup(g);showTeam(g.i,'できた！ 生物を出場させてから、リンクを仲間に送ろう');}
 async function openGroupLink(s){
-  let inc;try{inc=await unpackGroup(s);}catch(e){render(`<div class="panel"><h2>リンクを読み取れませんでした</h2><p class="note">リンクが途中で切れているかもしれない。もう一度コピーしてもらってね。</p><button class="btn main" onclick="showTitle()">タイトルへ</button></div>`);return;}
+  let inc;try{inc=await unpackGroup(s);}catch(e){render(`<div class="panel"><h2>リンクを読み取れませんでした</h2><p class="note">リンクが途中で切れているかもしれない。もう一度コピーしてもらってね。</p><button class="btn main" onclick="showTitle()">ホームへ</button></div>`);return;}
   if(!inc.i)return showTitle();
   const cur=groups()[inc.i];const g=cur?mergeGroup(cur,inc):inc;saveGroup(g);
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
@@ -1781,27 +1852,28 @@ function showTeam(id,msg,synced){
     <div class="st"><span>3</span><div><b>あとは自動で順位が決まる</b><small>ほかの仲間の生物と総当たりで戦う</small></div></div></div>
     <button class="btn main big2" onclick="newRun()">最初の1体を育てる</button></div>`);return;}
   const raid=raidBlock(g,mine).replace('<h2>今週のレイドボス</h2>','');
-  const myR=mine?R.findIndex(e=>e.x.key===me):-1,myE=myR>=0?R[myR]:null;
-  render(`<div class="panel" id="teampanel">${S.fromLink?'<button class="btn hometop" onclick="showTitle()">タイトルへ<small>自分の生物を育てる・図鑑を見る・遊び方</small></button>':''}
+  const myR=mine?R.findIndex(e=>e.x.key===me):-1,myE=myR>=0?R[myR]:null;if(synced||!g.o)wkRank(g,myR,R.length);
+  render(`<div class="panel" id="teampanel">${S.fromLink?'<button class="btn hometop" onclick="showTitle()">ホームへ<small>自分の生物を育てる・図鑑を見る・遊び方</small></button>':''}
   <div class="ghead"><h2 class="gname">${esc(g.n)}</h2><p class="sline">シーズン${sn}・残り${seasonLeft(sn)}日・参加${R.length}人<small>2週間ごとに順位をリセットし、1位を殿堂入りとして記録</small></p>
   ${g.o?`<div class="gsync"><span class="note" id="syncst">${synced?'最新の順位を表示中':'最新の記録を読み込み中…'}</span><button class="mini" onclick="showTeam('${id}')">更新</button></div>`:''}</div>
   ${msg?`<div class="newfind">${esc(msg)}</div>`:''}
   ${mine?`<div class="mycard"><div class="dsv">${myE?creatureSVG(myE.c.base,myE.c.evos,{mut:myE.c.mut,god:myE.c.god,bond:myE.c.bond,awk:myE.c.awk,skin:myE.c.skin,pers:myE.c.pers}):''}</div><div class="who"><small>あなたの出場</small><b>${myE?esc(myE.x.monster)+stBadge(myE.c):''}</b><span>${myE?`<em>${myR+1}位</em>　${myE.w}勝${myE.l}敗`:''}</span></div><button class="mini" onclick="pickForTeam()">変える</button></div>`
   :`<div class="todo"><b class="todoh">まずはここから</b><div class="st now"><span>1</span><div><b>出場する生物を選ぶ</b><small>図鑑の中から1体。あとで変えられる</small></div></div><button class="btn main" onclick="pickForTeam()">図鑑から出場する生物を選ぶ</button></div>`}
   ${todayBlock(g,ms,mine)}
+  ${draftBlock(g,ms,mine)}
   ${teamBlock(g,ms,mine)}
-  <section class="gsec"><h2>🏆 個人ランキング</h2>
+  <section class="gsec"><h2>個人ランキング</h2>
   <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}${stBadge(e.c)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span>${g.o&&mine&&e.x.key!==me?`<button class="mini chal" onclick="event.stopPropagation();showChallenge('${e.x.key}')">挑戦</button>`:'<span></span>'}</div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
   <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。${mine&&R.length>1?'他の人の行をタップすると対戦を見られる。':''}${g.o&&mine&&R.length>1?'<b>「挑戦」</b>で自分で戦うと、その相手・その環境の成績を上書きできる（同じ相手に1日5回まで）。':''}</p>
   ${g.h.length?`<details class="fold"><summary>歴代チャンピオン（${g.h.length}）</summary><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div></details>`:''}</section>
-  <section class="gsec"><h2>👾 今週のレイドボス</h2>${raid}</section>
-  ${g.o?`<section class="gsec">${socialBlock(g,mine,synced).replace('<h2>掲示板</h2>','<h2>💬 掲示板</h2>').replace('<h2>生物の交換</h2>','</section><section class="gsec"><h2>🔁 生物の交換</h2>')}</section>`:''}
-  <section class="gsec"><h2>📨 仲間を招待</h2>
+  <section class="gsec"><h2>今週のレイドボス</h2>${raid}</section>
+  ${g.o?`<section class="gsec">${socialBlock(g,mine,synced).replace('<h2>掲示板</h2>','<h2>掲示板</h2>').replace('<h2>生物の交換</h2>','</section><section class="gsec"><h2>生物の交換</h2>')}</section>`:''}
+  <section class="gsec"><h2>仲間を招待</h2>
   ${g.o?`<div class="gno">グループ番号<b>${esc(g.i)}</b></div><p class="note">仲間は「仲間と対戦」→「グループ番号で参加」にこの番号を入れるだけ。出場やレイドの記録は自動でみんなに届く。</p>
   <button class="btn" onclick="copyGroup(this)">番号と参加用リンクをコピー</button><textarea id="copybox" hidden readonly></textarea>`
   :`<p class="note">出場やレイドのあとは、最新のリンクを仲間に送り直す。仲間から届いたリンクを開くと順位がまとまる。</p><button class="btn ${mine?'main':''}" onclick="copyGroup(this)">最新のリンクをコピー</button><textarea id="copybox" hidden readonly></textarea>`}
   ${pasteFold()}</section>
-  <section class="gsec gfoot"><button class="btn" onclick="showTitle()">タイトルへ</button>
+  <section class="gsec gfoot"><button class="btn" onclick="showTitle()">ホームへ</button>
   <button class="btn danger" onclick="deleteGroup('${id}',this)">このグループを削除</button><p class="note">${g.o?'この端末からグループを消し、ランキングから自分の出場を取り消す。':'この端末からグループを消す。'}番号やリンクがあれば、また参加できる。</p></section></div>`);tabBar('team');
   if(g.o&&!synced)syncOnline(id).then(()=>{if(S.team&&S.team.id===id&&$('#teampanel'))showTeam(id,msg,true);}).catch(e=>{const s=$('#syncst');if(s)s.textContent=onlineErr(e);});
 }
@@ -1880,7 +1952,7 @@ async function openOnline(s,byNum){
   const id=String(s||'').replace(/[^a-z0-9]/g,'').slice(0,10);
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
   if(!byNum)S.fromLink=true;
-  const fail=m=>render(`<div class="panel"><button class="btn hometop" onclick="showTitle()">タイトルへ</button><h2>グループを開けませんでした</h2><p class="note">${esc(m)}</p></div>`);
+  const fail=m=>render(`<div class="panel"><button class="btn hometop" onclick="showTitle()">ホームへ</button><h2>グループを開けませんでした</h2><p class="note">${esc(m)}</p></div>`);
   let d;try{d=await fsReq('/groups/'+id);}catch(e){return fail(onlineErr(e));}
   if(!d)return fail(byNum?'その番号のグループが見つからない。番号を確かめてね（リンクだけで作ったグループは番号では参加できない）。':'グループが見つからない。リンクが途中で切れていないか確かめてね。');
   const cur=groups()[id];if(!cur)saveGroup({i:id,n:String(fromFs(d).n||'なかま').slice(0,16),e:{},h:[],o:1});else if(!cur.o){cur.o=1;saveGroup(cur);}
@@ -1974,7 +2046,7 @@ function chalEnd(){
   const e=g&&g.e[myKey()];
   if(e){const rs=chalParse(e.x).filter(r=>!(r.k===M.ok&&r.env===M.sel.env)&&r.s===e.s);
     rs.push({k:M.ok,env:M.sel.env,w:win,h:chalHash(M.me.code,M.op.code),s:e.s,ts:Math.floor(Date.now()/1000)});
-    e.x=withTeam(rs.map(r=>[r.k,r.env,r.w?1:0,r.h,r.s,r.ts.toString(36)].join('~')).join(';'),[teamSeg(e.x),daySeg(e.x)].filter(Boolean).join(';'));e.u=Date.now();saveGroup(g);}
+    e.x=withTeam(rs.map(r=>[r.k,r.env,r.w?1:0,r.h,r.s,r.ts.toString(36)].join('~')).join(';'),segsOf(e.x).join(';'));e.u=Date.now();saveGroup(g);}
   if(win&&M.sel.manual){cntAdd('mwin');reqAdd('mwin');}
   if(win)postMsg(t.id,`${M.me.monster}が${M.op.player}の${M.op.monster}に勝利！（${ENVS[M.sel.env].name}）`,'').catch(()=>{});
   const left=chalLeft(t.id,M.ok);
@@ -2305,7 +2377,7 @@ function showStory(){
 }
 function showChapter(i){
   const ch=chapters()[i],st=storyState(),done=st.c.includes(ch.id),b=storyBoss(ch,i),rw=rewardText(ch);
-  render(`<div class="panel"><h2>${chLabel(ch,i)}　${ch.n}</h2>
+  render(`<div class="panel"><h2>${chLabel(ch,i)===ch.n?'':chLabel(ch,i)+'　'}${ch.n}</h2>
   <div class="csv sm">${creatureSVG(b.base,b.evos,{god:b.god,cls:'flip',mood:'angry'})}</div><p class="note" style="text-align:center"><b>${esc(b.name)}</b>（属性：${elemsOf(b.evos).map(e=>EL_NAME[e]).join('・')||'なし'}）</p>
   <p class="story-t">${esc(ch.intro).replace(/\n/g,'<br>')}</p>${done?`<details class="fold"><summary>鎮めたあとの物語</summary><p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p></details>`:''}
   ${rw?`<p class="env-note" style="--c:#fbbf24">${done?'獲得済み':'初めて勝つと'}：${rw}</p>`:''}
@@ -2341,7 +2413,7 @@ function storyEnd(i,k,win){
     lsSet('ea_story',st);}
   render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'鎮めた！':'押し返された…'}</div>
   ${win?`<p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p>${extra?`<p class="env-note" style="--c:#fbbf24">${esc(extra)}</p>`:''}`:'<p class="note">育てた生物を強くして、もう一度挑もう。相性の良い属性で挑むと有利。</p>'}
-  <button class="btn main" onclick="showStory()">章の一覧へ</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+  <button class="btn main" onclick="showStory()">章の一覧へ</button><button class="btn" onclick="showTitle()">ホームへ</button></div>`);
 }
 
 // ===================== 幻の種族（ハーフどうしの交配で、ごくまれに） =====================
@@ -2485,7 +2557,7 @@ function chat(i){
 
 // ===================== 版の番号と、新しい版のお知らせ =====================
 // build.py がこの番号を読んで version.json を作る。公開ページはそれを見て、古い版を開いている人に知らせる
-const VER='3.1';
+const VER='3.2';
 function verNum(v){const p=String(v||'').split('.');return (+p[0]||0)*1000+(+p[1]||0);}
 async function checkVer(){
   if(!/(\.github\.io|^localhost)$/.test(location.hostname)||(S.verT&&Date.now()-S.verT<6e4))return;S.verT=Date.now();
@@ -2547,7 +2619,7 @@ async function bkLoad(btn){ // 番号で読み込む
 const TEAM_EDITS=2;
 function teamLands(w){const r=mulberry32((w||1)*7919+13),a=ENV5.slice();for(let i=4;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,3);}
 function teamSeg(x){return String(x||'').split(';').find(s=>/^T~/.test(s)&&s.split('~').length===5)||'';}
-function withTeam(chal,seg){const rs=String(chal||'').split(';').filter(s=>s&&!/^[TD]~/.test(s));let o;do{o=[seg,...rs].filter(Boolean).join(';');}while(o.length>8000&&rs.shift());return o;}
+function withTeam(chal,seg){const rs=String(chal||'').split(';').filter(s=>s&&!/^[TDR]~/.test(s));let o;do{o=[seg,...rs].filter(Boolean).join(';');}while(o.length>8000&&rs.shift());return o;}
 function teamOf(x){const p=teamSeg(x).split('~');if(p.length!==5)return null;const c=p.slice(1,4),d=c.map(decodeCreature);return d.every(Boolean)?{c,d}:null;}
 function teamStats(d){return withHome(buildStats(d.base,d.evos,d.mut,d.god,d.bond,d.pers,d.awk),d);}
 function teamDuel(a,b,lands){return lands.map((env,i)=>simulate(teamStats(a.d[i]),teamStats(b.d[i]),env,hashStr(a.c[i]+'|'+b.c[i]+'|'+env),a.d[i].dir,b.d[i].dir).winner===0);}
@@ -2558,7 +2630,7 @@ function teamEdits(id){const o=lsGet('ea_teamd',{});return TEAM_EDITS-(o.d===tod
 function landRow(env,inner){return `<div class="land" style="--c:${ENVS[env].c}">${inner}</div>`;}
 function teamBlock(g,ms,mine){
   if(!g.o)return '';const me=myKey(),lands=teamLands(weekNow()),L=teamTable(ms),my=L.find(e=>e.x.key===me);
-  return `<section class="gsec"><h2>⚔️ 3体チーム戦</h2><p class="note">3つの土地に1体ずつ置いて全員と戦い、<b>2つの土地で勝てば勝ち</b>。相手の配置は見えない。土地は毎週変わる。</p>
+  return `<section class="gsec"><h2>3体チーム戦</h2><p class="note">3つの土地に1体ずつ置いて全員と戦い、<b>2つの土地で勝てば勝ち</b>。相手の配置は見えない。土地は毎週変わる。</p>
   <p class="sline">今週の土地：${lands.map(e=>`<b style="color:${ENVS[e].c}">${ENVS[e].name}</b>`).join('・')}</p>
   ${L.map((e,i)=>{const r=my&&my.vs[e.x.key];return `<div class="trk ${e===my?'me':''}"><span class="no n${i+1}">${i+1}</span><div><b>${esc(e.x.player)}</b><small>${e===my?'あなたのチーム':'配置はひみつ'}</small></div><span class="vsr">${r?r.map(v=>v?'<span class="o">○</span>':'<span class="x">×</span>').join(''):''}</span><span class="wl">${e.w}勝${e.l}敗<small>土地${e.p}勝</small></span></div>`;}).join('')||'<p class="note">まだ誰もチームを組んでいない。</p>'}
   ${my&&L.length>1?'<p class="note">○×は、上の土地の順に見たあなたの勝敗。</p>':''}
@@ -2576,7 +2648,7 @@ function lineupPick(i){S.pick={sort:true,title:ENVS[teamLands(weekNow())[i]].nam
 function lineupAuto(){const u=S.lu,a=loadSpecs().map(s=>({s,st:teamStats(s)})),used=[];teamLands(weekNow()).forEach((env,i)=>{const b=a.filter(x=>!used.includes(x.s.k)).sort((p,q)=>{const v=x=>powerOf(x.st)*(1+envBonus(x.st,env)+(x.st.home===env?.1:0));return v(q)-v(p);})[0];used.push(b.s.k);u.k[i]=b.s.k;});showLineup();}
 function lineupSave(){const u=S.lu,g=groups()[u.id],e=g&&g.e[myKey()],a=loadSpecs(),sp=u.k.map(k=>a.find(s=>s.k===k));if(!e||sp.some(s=>!s)||teamEdits(u.id)<=0)return showTeam(u.id);
   const seg='T~'+sp.map((s,i)=>encodeCreature({win:s.win,base:s.base,evos:s.evos,dir:u.d[i],env:s.env,mut:s.mut,god:s.god,awk:s.awk,bond:s.bond,pers:s.pers})).join('~')+'~'+weekNow();
-  e.x=withTeam(e.x,[seg,daySeg(e.x)].filter(Boolean).join(';'));e.u=Date.now();saveGroup(g);let o=lsGet('ea_teamd',{});if(o.d!==todayStr())o={d:todayStr(),g:{}};o.g[u.id]=(o.g[u.id]||0)+1;lsSet('ea_teamd',o);showTeam(u.id,'チームの配置を決めた！');}
+  e.x=setSeg(e.x,seg);e.u=Date.now();saveGroup(g);let o=lsGet('ea_teamd',{});if(o.d!==todayStr())o={d:todayStr(),g:{}};o.g[u.id]=(o.g[u.id]||0)+1;lsSet('ea_teamd',o);showTeam(u.id,'チームの配置を決めた！');}
 
 // ===================== 超・神化の試練 =====================
 // 条件：神格種・愛着度Lv5以上。攻め・技・守りの番人と3連戦（HPは持ち越し、勝つたびに35%回復）。1日3回まで
@@ -2614,7 +2686,7 @@ const ROUTE={heal:0.6,eh:1.2,ea:1.1,pt:15};
 const RT_N={n:'ふつう',e:'強敵',r:'休息'},RT_I={n:'🟩',e:'🟥',r:'🟦'};
 function rtOf(r,i){return (r.rt||{})[i];}
 function hpOf(r){return r.hpr==null?1:r.hpr;}
-function withHp(s,r){if(r&&r.hpr!=null)s.hpr=r.hpr;return s;}
+function withHp(s,r){toolFx(s,toolOf(r));if(r&&r.hpr!=null)s.hpr=r.hpr;return s;}
 function healOf(r){return dOf(r)>=4?0.4:ROUTE.heal;}
 function triesOf(r){return dOf(r)>=5?2:3;}
 function canRest(r){return dOf(r)<7&&!r.rested&&hpOf(r)<1;}
@@ -2625,11 +2697,11 @@ function showRoute(){const r=S.run,U=upcoming(r),o=U.opp,A=withHp(withHome(build
   const rest=canRest(r),why=dOf(r)>=7?'難度7からは休息できない':r.rested?'休息は1回の研究で1度だけ':'HPが減っていないので休む必要がない';
   render(`${progress()}<div class="panel route"><h2>行き先を選ぶ</h2>${hpBar(r)}
   <div class="nextopp"><b>この先にいる相手（${ENVS[U.env].name}）</b><div class="no-row"><div class="dsv">${creatureSVG(o.base,o.evos,{cls:'flip',god:o.god})}</div><div><span>${esc(creatureName(o.base,o.evos,o.mut,o.god))}</span><div class="chips">${chips(o.evos)}</div></div></div>${foreBox(A,null,upStats(U),U.env,o.dir)}</div>
-  <button class="btn rt rn" onclick="pickRoute('n')"><b>${RT_I.n} ふつうの道</b><small>この相手と戦う。勝つと次の候補が${dOf(r)>=9?3:4}つ</small></button>
-  <button class="btn rt re" onclick="pickRoute('e')"><b>${RT_I.e} 強敵の道</b><small>相手のHP+20%・攻撃+10%。勝つと<b>HP全回復</b>、${r.mut<0?'<b>次の候補がすべて突然変異</b>（効果も弱点も1.5倍）':'次の候補が1つ増える'}＋研究ポイント${ROUTE.pt}</small></button>
-  <button class="btn rt rr" ${rest?'':'disabled'} onclick="pickRoute('r')"><b>${RT_I.r} 休息の道</b><small>${rest?`戦わずにHPを全回復。かわりに次の候補は2つに減る`:why}</small></button>
+  <button class="btn rt rn" onclick="pickRoute('n')"><b>ふつうの道</b><small>この相手と戦う。勝つと次の候補が${dOf(r)>=9?3:4}つ</small></button>
+  <button class="btn rt re" onclick="pickRoute('e')"><b>強敵の道</b><small>相手のHP+20%・攻撃+10%。勝つと<b>HP全回復</b>、${r.mut<0?'<b>次の候補がすべて突然変異</b>（効果も弱点も1.5倍）':'次の候補が1つ増える'}＋研究ポイント${ROUTE.pt}</small></button>
+  <button class="btn rt rr" ${rest?'':'disabled'} onclick="pickRoute('r')"><b>休息の道</b><small>${rest?`戦わずにHPを全回復。かわりに次の候補は2つに減る`:why}</small></button>
   <p class="note">ふつうの道で勝つと、HPは最大値の${Math.round(healOf(r)*100)}%だけ回復する。</p>
-  <button class="mini pauseb" onclick="pauseRun()">中断してタイトルへ（ここまで保存される）</button></div>`);}
+  <button class="mini pauseb" onclick="pauseRun()">中断してホームへ（ここまで保存される）</button></div>`);guide('route');}
 function pickRoute(k){const r=S.run;if(k==='r'&&!canRest(r))return;r.rt=Object.assign({},r.rt,{[r.step]:k});
   if(k==='r'){r.rested=true;r.restd=true;r.hpr=1;r.wonLast=false;r.lastLoss=null;r.step++;toast('ゆっくり休んだ','HPが全回復した');return nextStep();}
   showPre(false);}
@@ -2689,26 +2761,152 @@ function todayEnd(r,win,res){if(!r.today)return '';const q=todayScore(r,win,res)
 function daySeg(x){return String(x||'').split(';').find(s=>/^D~/.test(s)&&s.split('~').length===5)||'';}
 function dayOf(x){const p=daySeg(x).split('~');if(p.length!==5||p[1]!==todayStr())return null;const c=decodeCreature(p[3]);return c?{s:Math.max(0,Math.min(1700,+p[2]||0)),c,rt:p[4].replace(/[^ner]/g,''),w:/w/.test(p[4])}:null;}
 function dayPut(g){const o=todayState(),e=g.e[myKey()];if(!o||!o.done||!e||e.s!==seasonNow())return false;const seg=['D',o.d,o.s,o.c,(o.w?'w':'')+o.rt].join('~');if(daySeg(e.x)===seg)return false;
-  e.x=withTeam(e.x,[teamSeg(e.x),seg].filter(Boolean).join(';'));e.u=Math.max(Date.now(),(e.u||0)+1000);return true;}
+  e.x=setSeg(e.x,seg);e.u=Math.max(Date.now(),(e.u||0)+1000);return true;}
+function todayTags(w,rt){return [...rt].map(k=>`<i class="rti ${k}">${RT_N[k]}</i>`).join('')+`<i class="rti ${w?'w':'l'}">${w?'合格':'不合格'}</i>`;}
 function todayIcons(w,rt){return [...rt].map(k=>RT_I[k]).join('')+(w?'🏅':'💥');}
 function todayTable(ms){const me=myKey(),dn=(todayState()||{}).done,L=ms.map(x=>({x,t:dayOf(x.x)})).filter(e=>e.t).sort((a,b)=>b.t.s-a.t.s);let no=0;
-  return L.map((e,i)=>{if(!i||L[i-1].t.s!==e.t.s)no=i+1;return `<div class="trk ${e.x.key===me?'me':''}"><span class="no n${no}">${no}</span><div><b>${esc(e.x.player)}</b><small>${dn?`${BASES[e.t.c.base].name}：${e.t.c.evos.map(id=>TAGS[EVO[id].tag].n).join('→')}`:'選び方は、自分が挑んだあとに見える'}</small></div><span class="vsr">${todayIcons(e.t.w,e.t.rt)}</span><span class="wl">${e.t.s}点<small>${e.t.w?'合格':'不合格'}</small></span></div>`;}).join('');}
+  return L.map((e,i)=>{if(!i||L[i-1].t.s!==e.t.s)no=i+1;return `<div class="trk ${e.x.key===me?'me':''}"><span class="no n${no}">${no}</span><div><b>${esc(e.x.player)}</b><small>${todayTags(e.t.w,e.t.rt)}</small><small>${dn?`${BASES[e.t.c.base].name}：${e.t.c.evos.map(id=>TAGS[EVO[id].tag].n).join('→')}`:'選び方は、自分が挑んだあとに見える'}</small></div><span class="wl">${e.t.s}点</span></div>`;}).join('');}
 function todayBtn(main){const o=todayState(),sv=todayRun();return o&&o.done?`<button class="btn" onclick="copyToday(this)">結果をコピーして送る（選び方は伏せたまま）</button>`:sv?`<button class="btn main" onclick="resumeRun()">今日の研究のつづきから</button>`:o?'<p class="note">今日の研究は途中でやめた。また明日挑もう。</p>':`<button class="btn ${main?'main':''}" onclick="newRun('daily')">今日の研究に挑む（1日1回）</button>`;}
 function todayBlock(g,ms,mine){if(!g.o)return '';const t=todayTable(ms);
-  return `<section class="gsec"><h2>☀️ 今日の研究</h2><p class="note">全員が同じ土地・同じ候補・同じ相手に1日1回だけ挑む。今日の土地：<b style="color:${ENVS[todayEnv(todayStr())].c}">${ENVS[todayEnv(todayStr())].name}</b></p>${t||'<p class="note">今日はまだ誰も挑んでいない。</p>'}${mine?'':'<p class="note">出場する生物を選ぶと、自分の結果もここに並ぶ。</p>'}${todayBtn(false)}</section>`;}
+  return `<section class="gsec"><h2>今日の研究</h2><p class="note">全員が同じ土地・同じ候補・同じ相手に1日1回だけ挑む。今日の土地：<b style="color:${ENVS[todayEnv(todayStr())].c}">${ENVS[todayEnv(todayStr())].name}</b></p>${t||'<p class="note">今日はまだ誰も挑んでいない。</p>'}${mine?'':'<p class="note">出場する生物を選ぶと、自分の結果もここに並ぶ。</p>'}${todayBtn(false)}</section>`;}
 function showToday(synced){const o=todayState(),d=todayStr(),env=todayEnv(d),gs=Object.values(groups()).filter(g=>g.o);
-  render(`<div class="panel" id="todaypanel"><h2>☀️ 今日の研究 ${d.slice(4,6)}/${d.slice(6)}</h2><p class="env-note" style="--c:${ENVS[env].c}">今日の土地：<b>${ENVS[env].name}</b>　${ENVS[env].desc}</p>
-  ${o&&o.done?`<div class="todayres"><small>あなたの結果 ${todayIcons(o.w,o.rt)}</small><b>${o.s}点</b><small>${o.w?`合格・残りHP${o.hp}%`:'不合格'}</small></div>`:''}${todayBtn(true)}
+  render(`<div class="panel" id="todaypanel"><h2>今日の研究 ${d.slice(4,6)}/${d.slice(6)}</h2><p class="env-note" style="--c:${ENVS[env].c}">今日の土地：<b>${ENVS[env].name}</b>　${ENVS[env].desc}</p>
+  ${o&&o.done?`<div class="todayres"><small>あなたの結果 ${todayTags(o.w,o.rt)}</small><b>${o.s}点</b><small>${o.w?`合格・残りHP${o.hp}%`:'不合格'}</small></div>`:''}${todayBtn(true)}
   <ul class="rules"><li>全員が<b>同じ土地・同じ相手</b>。候補も、同じ選び方をすれば同じものが並ぶ</li><li>種族を選んだ時点で、その日の1回を使う（途中で閉じても続きからできる）</li><li>設備・継承・難度・解放した進化は使えない。引き直しは2回、特性の指名は1回</li><li>点数：合格1000＋残りHP（最大500）＋強敵に勝つと100ずつ−負けるたび50。不合格でも進んだぶんの点が入る</li></ul>
   ${gs.map(g=>`<h3>${esc(g.n)}の順位</h3>${todayTable(members(g))||'<p class="note">まだ誰も挑んでいない。</p>'}`).join('')||'<p class="note">オンラインのグループに参加すると、仲間との順位が自動で並ぶ。</p>'}
-  <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);tabBar('home');
+  <button class="btn" onclick="showTitle()">ホームへ</button></div>`);tabBar('home');
   if(!synced&&gs.length)Promise.all(gs.map(g=>{if(dayPut(g))saveGroup(g);return syncOnline(g.i).catch(()=>{});})).then(()=>{if($('#todaypanel'))showToday(true);});}
 function copyToday(btn){const o=todayState();if(!o)return;copyText(`しんか研究所 今日の研究 ${o.d.slice(4,6)}/${o.d.slice(6)}\n${o.w?'合格':'不合格'} ${o.s}点　${todayIcons(o.w,o.rt)}\n（🟩ふつう 🟥強敵 🟦休息）\n${PAGE_URL}`,btn);}
 
 // ===================== 下部のタブ =====================
-const TABS=[['home','🏠','ホーム','showTitle()'],['story','📖','ストーリー','showStory()'],['team','⚔️','対戦','showTeamMenu()'],['zukan','📚','図鑑',"showZukan('mine')"],['lab','🔬','研究所','showLab()']];
+const TABS=[['home','<path d="M4 11.5 12 4l8 7.5M6 10v10h12V10M10 20v-6h4v6"/>','ホーム','showTitle()'],['story','<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.600 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>','ストーリー','showStory()'],['team','<path d="M4 4l11 11M4 4v4M4 4h4M20 4 9 15M20 4v4M20 4h-4M13 17l4-4M11 17l-4-4M16 16l4 4M8 16l-4 4"/>','対戦','showTeamMenu()'],['zukan','<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 14M4 21c2-5 5-8 9-10"/>','図鑑',"showZukan('mine')"],['lab','<path d="M9 3h6M10 3v6L4.500 19a1.500 1.500 0 0 0 1.300 2h12.400a1.500 1.500 0 0 0 1.300-2L14 9V3M7.500 15h9"/>','研究所','showLab()']];
 function tabBar(cur){document.querySelectorAll('body>.tabbar').forEach(e=>e.remove());const n=collReady().length+reqReady().length,d=document.createElement('nav');d.className='tabbar';
-  d.innerHTML=`<div>${TABS.map(([k,ic,t,f])=>`<button class="${k===cur?'on':''}" onclick="S.pick=null;${f}"><i>${ic}</i>${t}${k==='lab'&&n?`<em>${n}</em>`:''}</button>`).join('')}</div>`;document.body.appendChild(d);document.body.classList.add('hastab');}
+  d.innerHTML=`<div>${TABS.map(([k,ic,t,f])=>`<button class="${k===cur?'on':''}" onclick="S.pick=null;${f}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></i>${t}${k==='lab'&&n?`<em>${n}</em>`:''}</button>`).join('')}</div>`;document.body.appendChild(d);document.body.classList.add('hastab');}
+
+// ===================== 研究道具（1回目の進化のあと、3つから1つ選ぶ。効果はその研究の間だけ） =====================
+const TOOLS=[
+ {id:'cap',n:'拡張カプセル',p:'遺伝子負荷を15まで使える',m:'13を超えると、1つにつき最大HP−8%'},
+ {id:'venom',n:'毒の濃縮液',p:'攻撃が当たると毒を与える（毒があれば2倍）',m:'回復が半分になる',fx:s=>{s.poison=Math.max(1,s.poison*2);s.reg*=.5;}},
+ {id:'shoes',n:'軽石の靴',p:'速度+2',m:'防御−3',fx:s=>{s.spd+=2;s.def-=3;}},
+ {id:'shell',n:'厚い甲羅の粉',p:'防御+6',m:'攻撃−4%',fx:s=>{s.def+=6;s.atk*=.96;}},
+ {id:'whet',n:'研ぎ石',p:'会心率+25%',m:'最大HP−5%',fx:s=>{s.crit+=.25;s.hp*=.95;}},
+ {id:'mirror',n:'鏡のうろこ',p:'受けたダメージの18%をはね返す',m:'攻撃−6%',fx:s=>{s.reflect+=.18;s.atk*=.94;}},
+ {id:'incense',n:'必殺のお香',p:'必殺が早くたまる',m:'防御−1',fx:s=>{s.spGain+=12;s.def-=1;}},
+ {id:'mist',n:'霧ふき',p:'回避+16%',m:'攻撃−5%',fx:s=>{s.eva+=.16;s.atk*=.95;}},
+ {id:'needle',n:'とがった針',p:'防御を40%つらぬく',m:'最大HP−3%',fx:s=>{s.pierce+=.4;s.hp*=.97;}},
+ {id:'dew',n:'命のしずく',p:'回復+6',m:'攻撃−5%',fx:s=>{s.reg+=6;s.atk*=.95;}},
+ {id:'focus',n:'一点集中の本',p:'攻撃+30%',m:'回避できず、回復もしない',fx:s=>{s.atk*=1.3;s.eva=0;s.camoEva=0;s.reg=0;}},
+ {id:'belly',n:'大きな胃ぶくろ',p:'最大HP+25%',m:'速度−1',fx:s=>{s.hp*=1.25;s.spd-=1;}},
+ {id:'note',n:'観察ノート',p:'候補の引き直し+3回、特性の指名+1回',m:'能力は変わらない'}];
+function toolOf(r){return r&&!r.fromSpec&&r.tool?TOOLS.find(t=>t.id===r.tool)||null:null;}
+function toolFx(s,t){if(t&&t.fx&&!s.tl){t.fx(s);s.tl=t.id;s.hp=Math.round(s.hp);s.def=Math.max(0,s.def);s.spd=Math.max(1,s.spd);}return s;}
+function needTool(r){return r.step===1&&!r.tool&&(r.today||runsDone()>0);}
+function toolBar(r){const t=toolOf(r);return t?`<div class="toolb"><b>${t.n}</b><span>${t.p}／${t.m}</span></div>`:'';}
+function showTool(){const r=S.run;if(!r.toolC){const g=r.today?mulberry32(hashStr(r.today+'|tool')):r.rng,a=TOOLS.map(t=>t.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(g()*(i+1));[a[i],a[j]]=[a[j],a[i]];}r.toolC=a.slice(0,3);}
+  saveRun('tool');S.toolS=null;
+  render(`${progress()}<div class="panel hpad"><h2>研究道具を選ぶ</h2><p class="lead">1つだけ持っていける。効果はこの研究の間だけ続く。</p>
+  <div class="tools">${r.toolC.map(id=>{const t=TOOLS.find(x=>x.id===id);return `<button class="toolc" data-id="${id}" onclick="toolSel('${id}')"><b>${t.n}</b><span class="tp">${t.p}</span><span class="tm">${t.m}</span></button>`;}).join('')}</div>
+  <p class="note">次の実戦テストの相手は<b>${esc(creatureName(upcoming(r).opp.base,upcoming(r).opp.evos,-1,0))}</b>。土地は<b>${ENVS[r.boss].name}</b>。</p>
+  <button class="mini pauseb" onclick="pauseRun()">中断してホームへ</button></div>`);
+  fixBar('<button class="btn main" disabled>道具を選んでください</button>');}
+function toolSel(id){S.toolS=id;document.querySelectorAll('.toolc').forEach(b=>b.classList.toggle('on',b.dataset.id===id));setBar(`<button class="btn main" onclick="toolTake()">${TOOLS.find(t=>t.id===id).n}を持っていく</button>`);}
+function toolTake(){const r=S.run;if(!S.toolS)return;r.tool=S.toolS;if(r.tool==='note'){r.rerolls+=3;r.noms=(r.noms==null?1:r.noms)+1;}nextStep();}
+
+// ===================== 同じ条件のドラフト戦（週替わりの6体から3体を選ぶ。育てた生物は使わない） =====================
+// 配置は出場の記録の x 欄に「R~週~番号,作戦~番号,作戦~番号,作戦」で入れる
+let DRC=null;
+function draftLands(w){return teamLands(w+500);}
+function draftSet(w){if(DRC&&DRC.w===w)return DRC.l;const g=mulberry32(w*104729+71),bs=Object.keys(BASES).filter(k=>!BASES[k].hy),L=[],lands=draftLands(w);let q=0;
+  while(L.length<14&&q++<400){const e=[EL_COMMON[Math.floor(g()*EL_COMMON.length)]];let z=0;while(e.length<5&&z++<80){const t=TRAITS[Math.floor(g()*TRAITS.length)];if((t==='split'&&e.includes(t))||loadOf([...e,t])>LOAD_CAP)continue;e.push(t);}
+    if(e.length===5)L.push({base:bs[L.length%bs.length],evos:e,mut:-1,god:0,bond:0,pers:-1,awk:false,win:0});}
+  const st=L.map(c=>buildStats(c.base,c.evos,-1,0,0,null,0)),D=['first','hold','guard'];
+  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)lands.forEach((env,k)=>{const r=simulate(st[i],st[j],env,i*97+j*13+k,D[(i+k)%3],D[(j+k*2)%3]);L[r.winner===0?i:j].win++;});
+  const mid=(L.length-1)*3/2,o=L.slice().sort((a,b)=>Math.abs(a.win-mid)-Math.abs(b.win-mid)),out=[];
+  o.forEach(c=>{if(out.length<6&&out.filter(x=>x.base===c.base).length<2)out.push(c);});
+  DRC={w,l:out};return out;}
+function draftSeg(x){return String(x||'').split(';').find(s=>/^R~/.test(s)&&s.split('~').length===5)||'';}
+function draftOf(x){const p=draftSeg(x).split('~'),w=weekNow();if(p.length!==5||+p[1]!==w)return null;const l=p.slice(2).map(s=>{const [i,d]=s.split(',');return {i:+i,d};});
+  return l.every(o=>draftSet(w)[o.i]&&DIRECTIVES[o.d])&&new Set(l.map(o=>o.i)).size===3?l:null;}
+function draftDuel(a,b,sa,sb){const w=weekNow(),S6=draftSet(w);return draftLands(w).map((env,k)=>simulate(teamStats(S6[a[k].i]),teamStats(S6[b[k].i]),env,hashStr(sa+'|'+sb+'|'+env),a[k].d,b[k].d).winner===0);}
+function draftTable(ms){const L=ms.map(x=>({x,t:draftOf(x.x),w:0,l:0,p:0,vs:{}})).filter(e=>e.t);
+  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const r=draftDuel(L[i].t,L[j].t,L[i].x.key,L[j].x.key),n=r.filter(Boolean).length,win=n>=2;L[i].p+=n;L[j].p+=3-n;L[win?i:j].w++;L[win?j:i].l++;L[i].vs[L[j].x.key]=r;L[j].vs[L[i].x.key]=r.map(v=>!v);}
+  return L.sort((p,q)=>q.w-p.w||q.p-p.p);}
+function draftLeft(id){const o=lsGet('ea_draftd',{});return TEAM_EDITS-(o.d===todayStr()&&o.g?o.g[id]||0:0);}
+function draftBlock(g,ms,mine){if(!g.o)return '';const me=myKey(),L=draftTable(ms),my=L.find(e=>e.x.key===me),w=weekNow();
+  return `<section class="gsec"><h2>ドラフト戦</h2><p class="note">全員が同じ6体から3体を選ぶ。育てた生物の強さは関係ないので、始めたばかりでも対等に戦える。</p>
+  <div class="dr6">${draftSet(w).map(c=>`<div class="dsv">${creatureSVG(c.base,c.evos,{})}</div>`).join('')}</div>
+  ${L.map((e,i)=>{const r=my&&my.vs[e.x.key];return `<div class="trk ${e===my?'me':''}"><span class="no n${i+1}">${i+1}</span><div><b>${esc(e.x.player)}</b><small>${e===my?'あなた':'選んだ3体はひみつ'}</small></div><span class="vsr">${r?r.map(v=>v?'<span class="o">○</span>':'<span class="x">×</span>').join(''):''}</span><span class="wl">${e.w}勝${e.l}敗<small>土地${e.p}勝</small></span></div>`;}).join('')||'<p class="note">今週はまだ誰も選んでいない。</p>'}
+  ${mine?`<button class="btn ${my?'':'main'}" onclick="openDraft('${g.i}')">${my?`選び直す（今日あと${Math.max(0,draftLeft(g.i))}回）`:'3体を選ぶ'}</button>`:'<p class="note">上で出場する生物を選ぶと、ドラフト戦にも参加できる。</p>'}</section>`;}
+function openDraft(id){const g=groups()[id],t=g&&g.e[myKey()]&&draftOf(g.e[myKey()].x);S.df={id,p:t?t.map(o=>o.i):[null,null,null],d:t?t.map(o=>o.d):['first','hold','guard'],k:0};if(!t)S.df.k=0;showDraft();}
+function showDraft(){const u=S.df,w=weekNow(),l6=draftSet(w),lands=draftLands(w),left=draftLeft(u.id),full=u.p.every(v=>v!=null),y=window.scrollY,re=!!$('#draftp');
+  render(`<div class="panel hpad" id="draftp"><h2>今週のドラフト戦</h2><p class="lead">土地を選んでから、下の6体から置く生物を選ぶ。</p>
+  <div class="lands">${lands.map((env,i)=>{const c=u.p[i]!=null?l6[u.p[i]]:null;return `<div class="land ${u.k===i?'on':''}" style="--c:${ENVS[env].c}" onclick="S.df.k=${i};showDraft()"><div>${c?`<div class="dsv">${creatureSVG(c.base,c.evos,{})}</div>`:'<div class="emp">＋</div>'}</div><div><b class="ln">${ENVS[env].name}</b><small>${ENVS[env].desc}</small>${c?`<b>${esc(creatureName(c.base,c.evos,-1,0))}</b>`:''}<select onclick="event.stopPropagation()" onchange="S.df.d[${i}]=this.value">${DIR_ORDER.map(k=>`<option value="${k}" ${k===u.d[i]?'selected':''}>${DIRECTIVES[k].name}（${DIR_GN[DIR_G[k]]}）</option>`).join('')}</select></div></div>`;}).join('')}</div>
+  <h3>今週の6体</h3><div class="drl">${l6.map((c,i)=>{const s=teamStats(c),at=u.p.indexOf(i),b=Math.round(envBonus(s,lands[u.k])*100);return `<button class="drc ${at>=0?'used':''}" onclick="draftPut(${i})"><div class="dsv">${creatureSVG(c.base,c.evos,{})}</div><div><b>${esc(creatureName(c.base,c.evos,-1,0))}</b><small>HP${Math.round(s.hp)}　攻撃${Math.round(s.atk)}　防御${Math.round(s.def)}　速度${Math.round(s.spd)}</small><div class="chips">${chips(c.evos)}</div><small>${at>=0?`<b>${ENVS[lands[at]].name}に配置中</b>`:b?`${ENVS[lands[u.k]].name}で能力+${b}%`:''}</small></div></button>`;}).join('')}</div>
+  <button class="btn" onclick="showTeam('${u.id}')">やめる</button><p class="note">決定できるのは1日${TEAM_EDITS}回まで（今日あと${Math.max(0,left)}回）。</p></div>`);
+  if(re){$('#app').classList.remove('in');window.scrollTo(0,y);}
+  fixBar(`<button class="btn main" ${full&&left>0?'':'disabled'} onclick="draftSave()">${left<=0?'今日はもう変えられない':full?'この3体で決定':`あと${u.p.filter(v=>v==null).length}体選んでください`}</button>`);}
+function draftPut(i){const u=S.df,j=u.p.indexOf(i);if(j===u.k)u.p[j]=null;else{if(j>=0)u.p[j]=u.p[u.k];u.p[u.k]=i;const n=u.p.indexOf(null);if(n>=0)u.k=n;}showDraft();}
+function draftSave(){const u=S.df,g=groups()[u.id],e=g&&g.e[myKey()];if(!e||u.p.some(v=>v==null)||draftLeft(u.id)<=0)return showTeam(u.id);
+  e.x=setSeg(e.x,'R~'+weekNow()+'~'+u.p.map((v,i)=>v+','+u.d[i]).join('~'));e.u=Math.max(Date.now(),(e.u||0)+1000);saveGroup(g);let o=lsGet('ea_draftd',{});if(o.d!==todayStr())o={d:todayStr(),g:{}};o.g[u.id]=(o.g[u.id]||0)+1;lsSet('ea_draftd',o);showTeam(u.id,'ドラフト戦の3体を決めた！');}
+// x 欄の部品（T=チーム、D=今日の研究、R=ドラフト）。1つだけ入れ替え、ほかは残す
+function segsOf(x){return [teamSeg(x),daySeg(x),draftSeg(x)].filter(Boolean);}
+function setSeg(x,seg){return withTeam(x,[...segsOf(x).filter(s=>s[0]!==seg[0]),seg].join(';'));}
+
+// ===================== 週のまとめ =====================
+function wk(){let o=lsGet('ea_week',null);const w=weekNow();if(!o||o.w!==w){const pv=o&&o.r?Object.assign({},o,{prev:undefined}):null;o={w,r:0,ok:0,hd:0,td:0,top:null,g:{},prev:pv};lsSet('ea_week',o);}return o;}
+function wkRun(r,win){const o=wk();o.r++;if(win){o.ok++;o.hd=Math.max(o.hd,dOf(r));const c={base:r.base,evos:r.evos.slice(),mut:r.mut,god:r.god||0,awk:!!r.awk,pers:r.pers,lim:r.lim||null},p=powerOf(buildStats(r.base,r.evos,r.mut,r.god,0,r.pers,r.awk));if(!o.top||p>o.top.p)o.top={p,c,n:creatureName(r.base,r.evos,r.mut,r.god)};}
+  const t=todayState();if(t&&t.done)o.td=Math.max(o.td,t.s);lsSet('ea_week',o);}
+function wkRank(g,rank,n){if(rank<0)return;const o=wk(),e=o.g[g.i]||{a:rank+1};e.n=g.n;e.b=rank+1;e.k=n;o.g[g.i]=e;lsSet('ea_week',o);}
+function wkDates(w){const f=t=>{const d=new Date(t+9*36e5);return (d.getUTCMonth()+1)+'/'+d.getUTCDate();},a=RAID_EPOCH+(w-1)*7*864e5;return f(a)+'〜'+f(a+6*864e5);}
+function wkFacts(o){return [['研究した回数',o.r+'回'],['最終試験に合格',o.ok+'回'],['合格した難度',o.hd?'最高 '+o.hd:'なし'],['今日の研究',o.td?'最高 '+o.td+'点':'なし']];}
+function wkMove(e){return e.a>e.b?`${e.a}位から${e.b}位に上がった`:e.a<e.b?`${e.a}位から${e.b}位に下がった`:`${e.b}位のまま`;}
+function showWeek(pv){const c=wk(),o=pv&&c.prev?c.prev:c,gs=Object.values(o.g||{});if(pv){c.seen=1;lsSet('ea_week',c);}
+  render(`<div class="panel"><h2>${pv?'先週':'今週'}のまとめ<small class="note">　${wkDates(o.w)}</small></h2>
+  ${o.top?`<div class="plate"><div class="csv">${creatureSVG(o.top.c.base,o.top.c.evos,{mut:o.top.c.mut,god:o.top.c.god,awk:o.top.c.awk,pers:o.top.c.pers,lim:o.top.c.lim})}</div><div class="plab"><b>${esc(o.top.n)}</b><small>いちばん強く育った生物　戦闘力${o.top.p}</small></div></div>`:'<p class="lead">最終試験に合格すると、ここにいちばん強い生物が載る。</p>'}
+  <dl class="facts">${wkFacts(o).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${gs.map(e=>`<div><dt>${esc(e.n)}</dt><dd>${wkMove(e)}</dd></div>`).join('')}</dl>
+  ${o.r?`<div id="wkimg"></div><button class="btn main" onclick="wkImage(${pv?1:0},this)">画像にして送る</button>`:''}
+  ${pv?'<button class="btn" onclick="showWeek()">今週のまとめを見る</button>':c.prev?'<button class="btn" onclick="showWeek(1)">先週のまとめを見る</button>':''}</div>`);tabBar('home');}
+async function wkPNG(o){const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),F=CARD_FONT;
+  g.fillStyle='#e6ede8';g.fillRect(0,0,W,H);g.fillStyle='#1f5a47';g.fillRect(0,0,W,150);g.fillStyle='#fff';g.font=`700 52px ${F}`;g.fillText('週のまとめ',60,95);g.textAlign='right';g.font=`500 34px ${F}`;g.fillText(wkDates(o.w),W-60,92);
+  g.textAlign='center';let y=230;if(o.top){const c=o.top.c;g.fillStyle='#cfe0d6';g.fillRect(240,200,600,520);const im=await svgImg(creatureSVG(c.base,c.evos,{mut:c.mut,god:c.god,awk:c.awk,pers:c.pers,lim:c.lim}),500);g.drawImage(im,290,205,500,500);g.fillStyle='#fff';g.fillRect(240,700,600,110);g.fillStyle='#17392f';g.font=`700 46px ${F}`;g.fillText(o.top.n,W/2,752,560);g.font=`500 28px ${F}`;g.fillText('戦闘力 '+o.top.p,W/2,794);y=890;}
+  const rows=[...wkFacts(o),...Object.values(o.g||{}).slice(0,2).map(e=>[e.n,wkMove(e)])];rows.forEach(([a,b],i)=>{const yy=y+i*66;g.textAlign='left';g.fillStyle='#4c6359';g.font=`500 34px ${F}`;g.fillText(a,100,yy,380);g.textAlign='right';g.fillStyle='#17392f';g.font=`700 38px ${F}`;g.fillText(b,W-100,yy,500);g.fillStyle='#bccac1';g.fillRect(100,yy+20,W-200,2);});
+  g.textAlign='right';g.fillStyle='#4c6359';g.font=`700 30px ${F}`;g.fillText('しんか研究所',W-60,H-40);return cv.toDataURL('image/png');}
+async function wkImage(pv,btn){const c=wk(),o=pv&&c.prev?c.prev:c;btn.disabled=true;try{const u=await wkPNG(o),box=$('#wkimg');if(box)box.innerHTML=`<div class="cardimg"><img src="${u}" alt="週のまとめ"></div><p class="note">画像を長押しすると保存できる。</p>`;
+    try{const f=new File([await (await fetch(u)).blob()],'shinka-week.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});}catch(e){}
+  }catch(e){toast('画像を作れなかった','もう一度押してください');}btn.disabled=false;}
+function weekBtn(){const o=wk();return o.prev&&!o.seen?'<button class="lk new" onclick="showWeek(1)">先週のまとめができた</button>':'<button class="lk" onclick="showWeek()">今週のまとめ</button>';}
+
+// ===================== 最初の1回だけの案内（画面の場所を指して説明する） =====================
+const GUIDE={
+ select:[['.landbox','今回の戦いは、すべてこの土地で行う。土地に合う生物は少し強くなる。'],['.bcard','まず種族を1つ選ぼう。好みで選んで大丈夫。「ふるさと」の印があれば、その種族が少し有利。']],
+ el:[['.cands','最初の進化で属性が決まる。気になる候補を1つタップしよう。'],['.nextopp','ここには次の相手が出る。相性が有利になる属性を選ぶと戦いやすい。']],
+ tr:[['.cands','2回目からは特性を足していく。緑の文字が良いところ、赤の文字が弱点。'],['.load','強い特性ほど遺伝子負荷が重い。合計13までなので、使い道を考えよう。']],
+ route:[['.rn','行き先を選ぶ。最初は「ふつうの道」がおすすめ。'],['.re','「強敵の道」は手ごわいが、勝つと次の候補がすべて突然変異になる。']],
+ pre:[['.fore','相手の予告。どんな作戦で来るかが先にわかる。'],['.dirs',()=>{const d=S.run.cur.opp.dir,g=DIR_G[d]||'atk',w=Object.keys(DIR_WIN).find(k=>DIR_WIN[k]===g);return `作戦は「攻め→技→守り→攻め」の順に強い。相手は${DIR_GN[g]}なので、${DIR_GN[w]}の作戦を選ぶと有利。`;}]]};
+function guideOn(){const o=lsGet('ea_guide',{});return !o.off&&(o.f||runsDone()===0);}
+function guide(k){if(!GUIDE[k]||!guideOn())return;const o=lsGet('ea_guide',{});if((o.d||[]).includes(k))return;S.gt=setTimeout(()=>{if(!document.querySelector('.coach')&&document.querySelector(GUIDE[k][0][0]))guideStep(k,0);},380);}
+function guideStep(k,i){document.querySelectorAll('.coach').forEach(e=>e.remove());const L=GUIDE[k];
+  if(i>=L.length){const o=lsGet('ea_guide',{});o.d=[...(o.d||[]),k];if(k==='pre'){o.off=1;o.f=0;}lsSet('ea_guide',o);return;}
+  const [q,t]=L[i],el=document.querySelector(q);if(!el)return guideStep(k,i+1);
+  el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect(),H=innerHeight,top=Math.max(6,r.top-6),bot=Math.min(H-6,r.bottom+6),d=document.createElement('div');d.className='coach';d.setAttribute('role','dialog');
+  const low=H-bot>190,hi=top>190;
+  d.innerHTML=`<div class="hole" style="top:${top}px;left:${Math.max(4,r.left-6)}px;width:${Math.min(innerWidth-8,r.width+12)}px;height:${bot-top}px"></div><div class="cbox" style="${low?`top:${bot+12}px`:hi?`bottom:${H-top+12}px`:'bottom:16px'}"><p>${typeof t==='function'?t():t}</p><div class="crow"><button class="lk" onclick="guideOff()">案内を終わる</button><button class="btn main" onclick="guideStep('${k}',${i+1})">${i+1<L.length?'次へ':'わかった'}</button></div></div>`;
+  document.body.appendChild(d);d.querySelector('.btn').focus({preventScroll:true});}
+function guideOff(){document.querySelectorAll('.coach').forEach(e=>e.remove());lsSet('ea_guide',{off:1});}
+function guideAgain(){lsSet('ea_guide',{f:1,d:[]});newRun();}
+
+// ===================== 文節で折り返す（BudouX のモデルを使用。Copyright Google LLC, Apache License 2.0） =====================
+const BX={"UW3":{"。":2941,"の":1884,"を":2592,"に":1865,"、":2466,"が":1988,"は":1988,"と":1558,"る":1467,"し":279,"も":1634,"っ":-422,"で":1627,"な":1345,"た":1187,"て":1254,"く":1284,"う":1103,"い":975,"へ":1356,"ら":785,"や":1176,"？":1793,"り":575,"ー":-125,"こ":-105,"?":1822,"か":1041,"ぐ":1320,"，":1918,"］":1155,"つ":731,"だ":614,"ば":1054,"！":1822,"お":-603,"ん":522,"む":1070,"]":1458,"．":1171,"ッ":-500,"ぞ":1158,"ど":808,"…":1472,"ス":-359,"ン":-194,"イ":-271,"・":488,"空":698,"方":423,"ご":-348,"）":1431,"「":-582,"ろ":648,"♪":1378,"ず":930,"」":834,"プ":-293,"☆":1269,"あ":601,"電":-482,"フ":-385,"京":-318,"部":259,"大":-266,"ラ":-69,"せ":337,"０":-336,"す":656,"々":952,"手":-27,"笑":1500,"ぬ":884,"ア":-256,"間":441,"的":305,"観":-173,"１":-434,"度":585,"き":215,"日":286,"れ":233,"品":51,"分":470,"じ":406,"ぁ":718,"以":-246,"[":-265,"年":262,"ゃ":595,"都":-80,"ぶ":720,"後":632,"え":471,"カ":-83,"中":345,"新":-171,"『":-223,"今":373,"ロ":-194,"よ":219,"〜":368,"変":309,"然":614,"み":22,"ニ":-105,"★":1037,"】":364,"シ":-155,"ち":220,"ド":-133,"最":-158,"［":-215,"子":-121,"光":-50,"び":21,"不":-110,"発":-117,"段":232,"学":-84,"味":270,"　":201,"ｏ":-92,"タ":-14,"時":62,"体":357,"デ":-101,"意":-63,"料":-59,"説":61,"夜":517,"用":-76,"皆":417,"素":-71,"人":67,"斤":376,"ジ":-10,"２":-52,"：":124,"”":326,"自":-33,"月":82,"行":-57,"機":-23,"５":-38,"昔":606,"外":44,"前":85,"３":-28,"レ":-21,"超":384,"選":-29,"作":-23,"ャ":-21,"水":40,"寺":19,"代":-19,"色":173,"テ":-11,"』":142,"週":30,"上":5,"出":-9},"UW4":{"。":-2917,"の":-1855,"に":-1825,"が":-1562,"て":-1609,"、":-2877,"を":-1847,"は":-1671,"る":-2292,"で":-1290,"っ":-2056,"と":-1404,"か":-1370,"ま":-867,"う":-1059,"し":-942,"り":-1766,"ら":-2110,"な":-904,"お":463,"い":-704,"だ":-1230,"す":-744,"ん":-1869,"た":-776,"れ":-1672,"き":-782,"ー":-1271,"そ":229,"く":-1418,"ち":-1024,"ご":35,"も":-1220,"あ":62,"や":-647,"」":-2633,"け":-1627,"よ":-630,"め":-1248,"人":194,"ぞ":-1133,"さ":-879,"見":323,"？":-2216,"み":-683,"つ":-751,"思":290,"「":1099,"私":778,"ッ":-608,"ン":-579,"！":-2086,"一":256,"ぐ":-762,"今":458,"大":141,"時":149,"わ":-770,"じ":-1112,"?":-1881,"[":1485,"せ":-880,"，":-2038,"合":-812,"ろ":-1307,"え":-913,"言":78,"・":-736,"京":114,"食":103,"ば":-1224,"何":360,"』":-2295,"．":-1414,"行":121,"…":-1466,"べ":-1304,"広":139,"む":-904,"ね":-1137,"１":522,"へ":-704,"日":72,"場":101,"空":350,"ル":-262,"特":510,"必":220,"使":568,"（":1265,"]":-799,"当":140,"ぶ":-845,"び":-777,"メ":76,"リ":-257,"ゆ":-455,"ど":-496,"自":278,"エ":119,"ず":-931,"サ":83,"［":910,"煙":1119,"方":-188,"最":291,"携":134,"綺":1196,"ぁ":-827,"ゃ":-1070,"新":137,"］":-405,"効":65,"帯":-265,"２":315,"こ":-271,"気":66,"間":-306,"笑":-1481,"）":-1563,"ょ":-783,"ス":-63,"ュ":-240,"タ":-77,"デ":195,"ぎ":-986,"フ":-161,"続":-329,"ざ":-445,"『":201,"ぜ":-843,"☆":-796,"♪":-1021,"有":228,"げ":-508,"３":256,"〜":-823,"イ":-54,"来":22,"用":-250,"能":-194,"友":107,"制":328,"誰":460,"込":-419,"肌":115,"ク":-68,"表":124,"小":295,"ほ":-154,"０":-115,"的":-263,"音":72,"多":290,"取":-280,"機":-54,"無":191,"づ":-504,"話":188,"カ":78,"　":-668,"不":271,"ラ":-27,"案":139,"バ":112,"二":450,"換":-259,"良":26,"入":121,"回":-395,"公":120,"ぬ":-189,"書":105,"ｏ":-166,"ロ":-58,"(":313,"年":-163,"僕":256,"ト":-60,"【":310,"定":-53,"品":-114,"集":14,"ぼ":-345,"”":-929,"楽":148,"動":-29,"街":202,"前":-52,"代":-111,"切":-149,"少":82,"★":-466,"Ｓ":-77,"通":-89,"操":12,"手":23,"コ":29,"残":59,"東":369,"ふ":-98,"夏":145,"ニ":-50,"海":72,"返":-106,"＾":-167,"参":188,"ぃ":-113,"真":-109,"四":170,"水":45,"祭":192,"券":-132,"数":59,"姿":20,"美":66,"高":30,"実":28,"全":28,"ビ":-33,"レ":-15,"立":-74,"ぱ":-48,"式":-51,"期":-15,"臭":243,"三":27,"ド":-14,"ャ":-6,"物":-17,"聞":6,"足":8,"例":6},"UW5":{"。":-677,"、":-363,"な":-274,"は":-333,"っ":530,"に":-277,"で":-296,"き":402,"そ":-599,"る":180,"を":-232,"と":-250,"す":-330,"し":-137,"い":163,"の":-238,"え":224,"べ":861,"こ":90,"れ":193,"じ":314,"あ":-261,"が":-162,"ラ":157,"・":-273,"動":667,"め":233,"ん":471,"ま":-3,"り":100,"帯":92,"要":76,"ル":-247,"」":-307,"さ":-146,"供":134,"ン":-87,"ト":-122,"つ":398,"力":119,"か":67,"日":220,"ぶ":76,"だ":-120,"ち":273,"ろ":-70,"上":-287,"へ":-301,"ね":64,"思":-107,"も":-79,"器":-97,"く":185,"］":-126,"ぼ":475,"！":-174,"ら":-2,"回":306,"ス":-104,"わ":261,"け":-76,"年":336,"よ":-123,"．":-232,"ず":276,"グ":-57,"う":182,"利":361,"都":25,"気":7,"大":-89,"[":-37,"て":68,"ュ":-92,"び":235,"定":71,"ざ":108,"広":-139,"電":-52,"的":-72,"た":66,"ク":-47,"丈":240,"寺":-93,"言":-116,"葉":97,"ャ":61,"１":-80,"当":87,"ど":-28,"体":-381,"ぎ":122,"む":152,"本":85,"…":-51,"作":86,"品":12,"景":56,"一":-38,"残":-38,"イ":25,"先":-209,"面":49,"軽":57,"期":50,"革":-120,"ロ":15,"有":-9,"使":-74,"せ":-12,"２":-44,"行":-14,"示":24,"名":5},"UW2":{"。":-563,"の":-327,"を":-897,"、":-529,"に":-379,"が":-330,"し":119,"か":8,"お":-536,"も":-363,"で":-373,"て":-310,"っ":64,"と":-330,"な":-179,"れ":28,"ま":148,"ぞ":-430,"ん":91,"い":-38,"す":181,"め":90,"そ":-241,"以":1119,"ち":-87,"さ":320,"人":136,"少":335,"う":-195,"全":563,"は":-346,"手":526,"あ":-82,"見":-154,"毎":969,"一":516,"だ":81,"り":-105,"け":124,"き":-2,"話":150,"解":341,"結":1001,"ラ":-165,"法":373,"た":-99,"良":189,"食":132,"ほ":262,"ぱ":161,"イ":-66,"随":961,"ひ":-946,"る":-132,"ど":-96,"ゆ":312,"同":397,"」":92,"く":-184,"前":221,"私":-46,"つ":-234,"取":-178,"枠":592,"知":-151,"境":-199,"言":-52,"場":105,"わ":92,"多":254,"や":-173,"作":-75,"？":-211,"大":135,"ぜ":443,"「":-98,"能":128,"ば":-123,"デ":-145,"目":-157,"待":-239,"書":125,"題":102,"］":-163,"ぐ":-132,"ー":90,"２":-144,"要":49,"関":711,"グ":-87,"Ｐ":-374,"本":229,"ご":-67,"１":87,"サ":-99,"，":-112,"落":-291,"＾":270,"０":91,"ろ":-71,"新":-48,"生":111,"げ":108,"乗":-147,"先":216,"べ":8,"世":-103,"立":-218,"ぶ":24,"ら":-12,"［":-11,"我":-294,"せ":16,"味":87,"今":26,"和":99,"ジ":-28,"素":-122,"案":110,"残":135,"電":80,"]":-40,"百":-95,"振":-68,"５":-67,"シ":-39,"?":-33,"『":-61,"券":-66,"ケ":-49,"高":20,"家":19,"車":45,"意":16,"空":-18,"水":55,"バ":42,"楽":16,"三":61,"実":43,"増":-30,"み":-8,"早":40,"直":39,"理":3,"用":-2},"UW6":{"。":-105,"が":153,"の":62,"な":96,"を":43,"で":76,"う":43,"し":198,"、":-19,"に":99,"は":101,"さ":367,"て":-5,"る":201,"つ":306,"や":287,"り":299,"ら":72,"ご":-22,"せ":-135,"み":266,"」":-117,"ー":-87,"あ":-86,"っ":165,"い":104,"も":37,"ど":138,"か":137,"ぱ":449,"ュ":92,"れ":132,"お":-134,"と":28,"コ":81,"グ":133,"場":-156,"人":-119,"わ":148,"く":98,"ん":141,"た":-12,"ス":37,"ビ":193,"付":57,"ク":-166,"ぐ":64,"供":-317,"ン":-74,"画":240,"ろ":125,"ま":123,"的":76,"ね":-32,"・":-88,"ば":157,"む":199,"０":305,"け":-20,"出":216,"通":-32,"空":350,"そ":84,"日":90,"寺":177,"ッ":-20,"気":196,"電":128,"レ":74,"最":-99,"選":106,"じ":167,"地":140,"ず":-126,"焼":188,"ア":-19,"ょ":-88,"よ":30,"言":-100,"タ":23,"学":-86,"す":14,"家":-79,"性":9,"こ":12,"シ":-30,"見":-17,"イ":-20,"，":45,"ピ":165,"だ":-15,"合":54,"ル":18,"必":-16,"返":58,"思":-5,"込":19,"：":89,"め":14,"水":38,"Ｓ":-2,"方":-5},"UW1":{"い":-72,"に":-175,"で":-207,"。":-29,"お":-43,"な":-80,"つ":82,"ま":11,"が":-111,"り":-87,"っ":114,"あ":-8,"と":31,"う":26,"そ":53,"は":-54,"か":-87,"て":68,"だ":-81,"見":60,"大":134,"ど":97,"ろ":168,"ん":59,"こ":168,"水":14,"十":-80,"上":-45,"書":-360,"知":38,"、":-27,"ち":150,"の":4,"作":79,"［":-179,"く":38,"私":115,"プ":-227,"し":-11,"「":-119,"小":251,"た":-11,"も":15,"楽":-133,"ッ":152,"ら":19,"．":-192,"始":99,"今":32,"新":82,"行":-33,"料":89,"ね":-42,"『":-163,"イ":-91,"や":-77,"タ":6,"京":-116,"積":-181,"れ":40,"ス":-56,"メ":153,"明":177,"認":-141,"え":-39,"基":-151,"間":95,"ざ":250,"自":91,"バ":74,"人":-19,"何":71,"ケ":-46,"少":-44,"豊":63,"０":22,"す":14,"ば":-22,"撮":-30,"き":11,"生":-16,"使":-13,"」":-16,"出":-16,"時":-8,"機":6,"話":-3,"電":-2,"壊":-3},"BW2":{"とこ":-704,"とい":163,"ない":-1298,"せく":2477,"です":-1136,"であ":-1465,"てい":-637,"ので":-410,"へよ":1599,"とお":-1194,"くつ":-109,"には":-388,"たと":299,"てお":-1100,"たい":-958,"いよ":-918,"など":-898,"でき":-1020,"にも":-618,"のみ":-937,"りは":385,"でも":-718,"いた":-602,"、と":-646,"くな":-714,"はま":-94,"てあ":-1225,"はじ":-995,"てく":-430,"たま":-544,"てき":-913,"帯電":-284,"でし":-743,"うど":-875,"らな":-159,"徴エ":1100,"本イ":1077,"のは":-246,"のが":-403,"うや":-326,"らゆ":-439,"いと":-322,"るよ":-194,"いい":-374,"やす":-598,"てみ":-744,"び上":954,"いも":375,"のも":-454,"るで":-25,"にり":670,"とも":-256,"いま":-361,"もし":-287,"の前":-653,"こそ":-279,"い合":-326,"とき":-368,"なか":-132,"くだ":-467,"たち":-262,"どこ":-484,"ると":-157,"もう":-282,"のか":-130,"かな":-241,"ども":-513,"くし":-221,"う映":332,"すご":-606,"ても":-245,"いな":-262,"はな":16,"いで":-335,"い日":164,"のだ":-190,"でな":-555,"順サ":306,"もつ":-80,"て行":-1097,"ろそ":-424,"のい":48,"なぁ":-307,"るな":-285,"した":-142,"かし":-179,"な場":128,"たも":137,"いし":-384,"てた":-218,"では":-224,"ただ":-370,"はず":-394,"なあ":-841,"とか":-257,"とな":26,"なく":-138,"はい":-171,"たし":-301,"そこ":-558,"へと":-150,"がっ":-205,"がし":31,"たよ":-172,"今日":-367,"もあ":-144,"たこ":-60,"てこ":-65,"つい":-134,"にし":-112,"らい":-134,"もよ":75,"りし":63,"しい":-113,"もた":123,"係な":447,"るし":-165,"たな":-129,"んご":-112,"て欲":-412,"、な":-225,"。と":70,"てや":-131,"日本":-116,"なお":-263,"いわ":-74,"とう":-24,"れた":-35,"りな":162,"とは":-64,"なし":-106,"もい":12,"人い":674,"・・":-77,"うい":-54,"がい":-38,"のご":-272,"夏休":-20,"るか":-26,"ばな":-10,"．９":-205,"」で":215,"．５":-207,"だま":-69,"て来":-162,"。笑":-168,"いつ":-16,"のよ":-9,"たく":-9,"つぶ":-3,"の方":3,"とと":-5},"BW1":{"しい":558,"から":757,"ない":545,"いう":272,"んに":-504,"んだ":622,"るの":-484,"して":-128,"った":125,"もは":-1319,"こと":-591,"よう":-313,"その":-349,"たい":384,"こそ":1126,"れた":412,"まま":1024,"少し":696,"つな":-615,"まだ":353,"はや":79,"ても":222,"つか":336,"やく":509,"のみ":1344,"には":77,"まも":-1286,"のは":282,"白い":549,"たら":493,"」と":57,"たの":-500,"かも":-728,"たと":-536,"いて":173,"よく":434,"おは":-722,"きる":161,"とか":584,"うな":155,"ック":274,"なぞ":-999,"この":-391,"でも":214,"いと":-192,"ては":-348,"もう":658,"晶の":1310,"最近":1110,"もの":-269,"がい":-111,"なら":592,"。・":1212,"だん":228,"うに":-102,"んな":102,"りは":-359,"いた":156,"でた":-374,"いで":-562,"より":680,"彼に":-1090,"いの":-208,"まと":-725,"全部":114,"思い":-776,"以上":267,"かし":482,"がは":-534,"れて":-175,"くれ":593,"では":-75,"なむ":308,"とに":-121,"がと":-298,"めて":98,"にも":276,"だけ":558,"同じ":352,"青い":251,"使い":-545,"当て":-659,"すの":-226,"なぐ":376,"きた":192,"まり":265,"りと":394,"ただ":380,"いな":-99,"なぜ":958,"言い":-430,"ぞな":-73,"おで":-966,"れが":-371,"買い":-560,"した":97,"人が":131,"の間":600,"けど":362,"てい":-160,"とき":739,"話は":229,"やら":459,"が、":267,"えば":262,"とい":-118,"すが":-108,"一番":297,"すい":62,"敵な":224,"取り":-217,"など":401,"んて":197,"た．":366,"知ら":-16,"問い":-239,"のが":224,"なく":204,"舞う":302,"法的":258,"作り":-120,"もし":610,"現在":477,"の後":449,"くて":218,"める":-66,"ほぼ":364,"るに":-364,"きな":51,"こう":-134,"ぱり":236,"大変":84,"安に":-498,"ここ":316,"いも":-355,"的な":82,"、と":79,"んで":-55,"ちが":-109,"使う":153,"らな":-233,"、今":372,"普段":306,"あー":884,"こに":-76,"うか":118,"利な":73,"べき":542,"空き":-72,"Ｈ．":-198,"まあ":163,"てる":82,"い」":125,"＾＾":84,"ぶん":296,"ため":324,"ころ":219,"くは":-175,"持て":-217,"気が":43,"たり":56,"いい":-19,"世の":-463,"かが":-77,"是非":286,"で、":46,"てた":74,"ちゃ":62,"ちら":-67,"は、":44,"つぶ":-75,"ねー":377,"わけ":333,"えて":-24,"話］":-45,"ので":10,"れば":27,"落と":-46,"すら":30,"！！":6,"せん":21,"それ":11,"じる":-22,"さり":25,"さん":11,"。今":6,"だし":52,"０円":13,"ゃあ":54,"悪い":6,"うの":-2,"うと":-2,"のも":3},"TW1":{"よいよ":1429,"おねが":-1704,"もはや":722,"またま":1639,"ありが":-941,"をもつ":550,"こんに":-393,"で見る":-1180,"という":92,"いくつ":325,"ていく":841,"の日に":-589,"んどん":717,"おって":1424,"ました":-532,"甘えが":-614,"だんど":-835,"が良い":293,"すきと":-1270,"十分に":-413,"ふだん":776,"・・・":610,"ような":433,"彼には":728,"かなり":931,"。夕方":556,"にちな":-316,"ねがい":-90,"ながら":563,"やはり":871,"ことに":-307,"がある":-3,"しかし":548,"ろそろ":275,"できる":49,"たちの":71,"かなか":422,"っかり":453,"当ては":-211,"ことは":86,"なんと":-514,"とんど":553,"したい":183,"困った":491,"私には":290,"らない":144,"ょうど":456,"まるで":168,"くつか":198,"かった":-28,"たまた":-178,"ていた":54,"っくり":311,"入れる":192,"と思う":139,"持って":-228,"として":101,"ょっと":-96,"そして":200,"やすい":36,"『いい":-206,"なって":-77,"くらい":120,"楽には":-164,"もなく":32,"その時":608,"おけば":116,"すごく":180,"なんだ":33,"、それ":392,"ういう":238,"した．":145,"に人が":91,"ければ":-22,"以上に":38,"だって":163,"ちろん":143,"ように":-34,"メール":5,"らしき":112,"ろいろ":48,"でかけ":-21,"ていて":19,"歩いて":19,"らめな":16},"BW3":{"ちは":-213,"はま":656,"いい":387,"こと":469,"もの":1404,"いう":311,"つか":-531,"よう":-597,"ござ":859,"その":782,"して":230,"でき":550,"はじ":1249,"たま":576,"なっ":-239,"たら":-468,"とき":984,"まだ":567,"この":1023,"とい":-396,"まと":1171,"なる":186,"これ":1090,"そう":-894,"おり":-464,"うま":1273,"ちょ":899,"つい":521,"子供":160,"いる":-5,"もら":1308,"受け":271,"ゆる":-171,"まま":-29,"ぞう":430,"さん":-889,"かっ":-365,"こそ":-445,"当日":1036,"しま":-60,"ころ":-148,"とて":1141,"分か":562,"機器":-944,"まら":-615,"上が":197,"つぶ":360,"つな":698,"より":-574,"・・":-733,"もう":960,"そこ":98,"さい":-306,"ため":439,"かな":206,"ぞな":-133,"とっ":458,"まも":326,"すぐ":717,"でも":474,"電話":-78,"よく":455,"かか":694,"しい":-305,"と思":-206,"なら":-75,"かけ":779,"いろ":193,"おで":181,"メー":141,"かも":-273,"天気":209,"まし":-204,"ごと":-436,"とり":713,"みた":-417,"から":-165,"まぁ":635,"こぼ":163,"わか":315,"すご":740,"きっ":131,"なか":126,"おね":274,"いか":340,"した":280,"たい":-80,"いて":-86,"すか":-120,"です":-92,"あと":516,"どこ":307,"集ま":162,"それ":114,"そし":570,"ない":49,"ただ":178,"がん":463,"いつ":67,"いた":-99,"とつ":-123,"だけ":-119,"声を":145,"難し":96,"日が":110,"最近":240,"始め":-203,"書い":322,"もと":359,"すき":174,"もん":123,"だろ":-262,"みん":214,"大会":-128,"まで":-184,"けれ":-112,"まる":-145,"きる":-154,"かわ":128,"変え":357,"もっ":248,"しゃ":211,"べき":-94,"頃で":-363,"つけ":177,"なに":211,"で、":135,"ずっ":190,"だし":148,"入れ":37,"面白":69,"しく":-113,"とこ":85,"だい":100,"以上":-60,"はる":212,"そく":-391,"さあ":67,"きま":-49,"うち":31,"問題":57,"ええ":167,"など":-62,"ある":31,"ふれ":-52,"ルー":31,"物語":30,"ます":-34,"ちろ":-48,"うれ":56,"もい":-16,"みろ":192,"何で":32,"どい":-27,"のっ":29,"こだ":25,"にぎ":142,"ほど":-8,"考え":14,"通り":-27,"いく":5,"ませ":-17,"もつ":28,"あふ":57,"歩く":13,"どう":8,"ここ":3},"TW2":{"いとこ":-1197,"してお":-564,"いくつ":-356,"ではな":-990,"ちがう":-950,"んでい":-1120,"分にあ":-1138,"そのま":-587,"気に入":-1925,"うにな":-432,"どんど":-367,"まるで":-408,"そもそ":-1076,"からし":288,"ではあ":-1264,"ようや":-264,"からな":-371,"でもあ":-798,"その後":-634,"私には":-292,"れるこ":222,"目の前":-285,"でもな":-475,"にはま":-46,"とにな":-149,"あるこ":291,"てもい":-494,"ような":-98,"とはい":-174,"らと言":-781,"しかな":238,"ってこ":-133,"ものす":-677,"をもつ":-26,"いい感":-445,"うとし":-147,"女の子":-794,"ればな":-37,"全くな":141,"なるほ":-79,"いてあ":-21,"人には":-6,"その中":5},"TW4":{"なぞな":1205,"ありが":1094,"ところ":1460,"でたら":1262,"いくつ":654,"もはや":1159,"ような":-448,"ようや":1038,"はまっ":563,"ちがう":927,"ことが":-679,"はまる":552,"どのよ":1871,"ある。":-198,"可能性":1187,"いよい":461,"くらい":1046,"とおり":779,"いっぱ":949,"まって":-436,"ない。":205,"プログ":670,"ことに":-680,"わけで":-307,"かなり":804,"まるで":582,"ありま":-252,"しかし":988,"そのま":397,"はまだ":-482,"した。":-372,"おりに":-179,"ことも":-564,"ことで":104,"たらめ":-330,"そうで":-401,"うどん":726,"して人":-545,"サービ":33,"います":-90,"こと。":197,"いって":-233,"おりま":690,"いけな":-236,"いろい":646,"ように":-227,"してお":302,"なんと":572,"かった":-194,"ついで":429,"まとめ":250,"はじま":18,"ことは":-242,"ことを":94,"だった":-436,"なんて":-414,"ないと":94,"これは":263,"いくさ":-228,"きれい":102,"なかな":158,"したお":-121,"制度に":134,"いえば":230,"ひとつ":358,"どんど":154,"なんで":-63,"しゃべ":566,"メール":25,"つもり":110,"京都に":102,"いかな":62,"やって":31,"すきと":53,"かわい":80,"なんか":56,"ようで":-42,"なくな":24,"さらに":78,"とこが":113,"よりは":-19,"しない":13,"いまし":-8,"だって":16},"TW3":{"にちな":1153,"のよう":-616,"はまっ":-706,"ている":-737,"という":316,"りはま":382,"のまま":-90,"の本は":-850,"らない":-560,"はまる":-601,"てしま":-660,"になっ":-236,"として":144,"ること":-154,"とした":-495,"る方は":-537,"くして":-350,"すこと":267,"ばいい":-567,"てほし":-635,"のよい":209,"ところ":-255,"ていう":389,"ういう":-348,"であっ":-544,"である":-467,"と言っ":-484,"と同時":-672,"となっ":55,"にはま":127,"てない":-186,"いくつ":-177,"にしか":-167,"ておき":-281,"くなっ":-57,"はいえ":-130,"ばなら":-10,"といい":-247,"もまた":-120,"にでも":-134,"ができ":18,"もしか":-234,"たそう":-56,"るそう":-46,"かどう":-46,"りした":11,"、とい":-2,"の先に":-17}};
+const BXT=Object.values(BX).reduce((a,g)=>a+Object.values(g).reduce((x,y)=>x+y,0),0),BXC=new Map(),ZW='\u200b';
+function bxWrap(s){const h=BXC.get(s);if(h)return h;const c=Array.from(s),v=(k,t)=>(BX[k]&&BX[k][t])||0,g=i=>c[i]==null?'':c[i];let o=g(0);
+  for(let i=1;i<c.length;i++){let z=v('UW3',g(i-1))+v('UW4',g(i))+v('BW2',g(i-1)+g(i));if(i>2)z+=v('UW1',g(i-3))+v('TW1',g(i-3)+g(i-2)+g(i-1));if(i>1)z+=v('UW2',g(i-2))+v('BW1',g(i-2)+g(i-1))+v('TW2',g(i-2)+g(i-1)+g(i));
+    if(i+1<c.length)z+=v('UW5',g(i+1))+v('BW3',g(i)+g(i+1))+v('TW3',g(i-1)+g(i)+g(i+1));if(i+2<c.length)z+=v('UW6',g(i+2))+v('TW4',g(i)+g(i+1)+g(i+2));
+    const p=g(i-1),n=g(i),keep=/[→]/.test(n)||/[0-9A-Za-z+×.％%−-]/.test(p)&&/[0-9A-Za-z+.％%回体個点pt倍秒日]/.test(n)||/[「（『＋+−]/.test(p)||/[」）』、。・！？ー％%〜：]/.test(n);
+    if(/[→／+＋]/.test(n)&&!/[ 　」）]/.test(p))o+='\u2060';else if(!keep&&(2*z>BXT||/[／　]/.test(p)))o+=ZW;o+=n;}
+  if(BXC.size>4000)BXC.clear();BXC.set(s,o);return o;}
+function bxNode(n){const t=n.nodeValue;if(!t||t.length<5||t.includes(ZW)||t.includes('\u2060')||!/[ぁ-んァ-ヶ一-龠]/.test(t))return;const p=n.parentElement;if(!p||p.closest('svg,textarea,input,select,script,style'))return;const w=bxWrap(t);if(w!==t)n.nodeValue=w;}
+function bxTree(r){if(r.nodeType===3)return bxNode(r);if(r.nodeType!==1||r.closest('svg'))return;const w=document.createTreeWalker(r,5,{acceptNode:n=>n.nodeType===1?(/^(svg|textarea|select|script|style)$/i.test(n.nodeName)?2:3):1});let n;while((n=w.nextNode()))bxNode(n);}
+try{new MutationObserver(l=>l.forEach(m=>m.type==='characterData'?bxNode(m.target):m.addedNodes.forEach(bxTree))).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(e){}
 
 addEventListener('hashchange',()=>{const h=location.hash;if(/^#[crgmo]-/.test(h))route();});
 route();

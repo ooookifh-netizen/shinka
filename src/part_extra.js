@@ -274,7 +274,7 @@ function showStory(){
 }
 function showChapter(i){
   const ch=chapters()[i],st=storyState(),done=st.c.includes(ch.id),b=storyBoss(ch,i),rw=rewardText(ch);
-  render(`<div class="panel"><h2>${chLabel(ch,i)}　${ch.n}</h2>
+  render(`<div class="panel"><h2>${chLabel(ch,i)===ch.n?'':chLabel(ch,i)+'　'}${ch.n}</h2>
   <div class="csv sm">${creatureSVG(b.base,b.evos,{god:b.god,cls:'flip',mood:'angry'})}</div><p class="note" style="text-align:center"><b>${esc(b.name)}</b>（属性：${elemsOf(b.evos).map(e=>EL_NAME[e]).join('・')||'なし'}）</p>
   <p class="story-t">${esc(ch.intro).replace(/\n/g,'<br>')}</p>${done?`<details class="fold"><summary>鎮めたあとの物語</summary><p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p></details>`:''}
   ${rw?`<p class="env-note" style="--c:#fbbf24">${done?'獲得済み':'初めて勝つと'}：${rw}</p>`:''}
@@ -310,7 +310,7 @@ function storyEnd(i,k,win){
     lsSet('ea_story',st);}
   render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'鎮めた！':'押し返された…'}</div>
   ${win?`<p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p>${extra?`<p class="env-note" style="--c:#fbbf24">${esc(extra)}</p>`:''}`:'<p class="note">育てた生物を強くして、もう一度挑もう。相性の良い属性で挑むと有利。</p>'}
-  <button class="btn main" onclick="showStory()">章の一覧へ</button><button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+  <button class="btn main" onclick="showStory()">章の一覧へ</button><button class="btn" onclick="showTitle()">ホームへ</button></div>`);
 }
 
 // ===================== 幻の種族（ハーフどうしの交配で、ごくまれに） =====================

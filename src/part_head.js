@@ -145,11 +145,11 @@ function statRows(s,prev){
   const bar=(l,v,p,mx,u)=>{const d=v-p;return `<div class="srow"><span>${l}</span><div class="bar"><i style="width:${Math.min(100,v/mx*100)}%"></i></div><b>${v}${u||''}${d?`<em class="${d>0?'up':'dn'}">${d>0?'+':''}${d}</em>`:''}</b></div>`;};
   return `<div class="power">戦闘力 <b>${pw}</b>${pd?`<em class="${pd>0?'up':'dn'}">${pd>0?'+':''}${pd}</em>`:''}</div>`+
     STAT_LABEL.map(([k,l,mx])=>bar(l,Math.round(s[k]),prev?Math.round(prev[k]):Math.round(s[k]),mx)).join('')+bar('回避',ev,evp,50,'%')+
-    `<div class="extra">${s.pierce>0?`貫通${Math.round(s.pierce*100)}% `:''}${s.poison>0?'毒 ':''}${s.blind>0?`目くらまし${Math.round(s.blind*100)}% `:''}${s.split?'分身×2 ':''}${s.iceRes?'氷耐性 ':''}${s.god?'神格 ':''}／特殊「${s.ab.n}」</div>`;
+    `<div class="extra">${s.pierce>0?`貫通${Math.round(s.pierce*100)}% `:''}${s.poison>0?'毒 ':''}${s.blind>0?`目くらまし${Math.round(s.blind*100)}% `:''}${s.split?'分身×2 ':''}${s.iceRes?'氷耐性 ':''}${s.god?'神格 ':''}必殺「${s.ab.n}」</div>`;
 }
 
 function setBar(html){document.querySelectorAll('body>.fixbar').forEach(e=>e.remove());fixBar(html);}
 function fixBar(html){const d=document.createElement('div');d.className='fixbar';d.innerHTML=`<div>${html}</div>`;document.body.appendChild(d);}
-function render(html){document.querySelectorAll('body>.tabbar').forEach(e=>e.remove());document.body.classList.remove('hastab');document.querySelectorAll('body>.fixbar').forEach(e=>e.remove());try{setBGM(/class="arena/.test(html)?'battle':/panel care/.test(html)?'care':'menu');}catch(e){}const app=$('#app');app.classList.remove('in');void app.offsetWidth;app.innerHTML=html;app.classList.add('in');window.scrollTo(0,0);}
+function render(html){clearTimeout(S.gt);document.querySelectorAll('body>.coach').forEach(e=>e.remove());document.querySelectorAll('body>.tabbar').forEach(e=>e.remove());document.body.classList.remove('hastab');document.querySelectorAll('body>.fixbar').forEach(e=>e.remove());try{setBGM(/class="arena/.test(html)?'battle':/panel care/.test(html)?'care':'menu');}catch(e){}const app=$('#app');app.classList.remove('in');void app.offsetWidth;app.innerHTML=html;app.classList.add('in');window.scrollTo(0,0);const o=$('.ttabs .on');if(o&&o.offsetLeft>200)o.parentNode.scrollLeft=o.offsetLeft-120;}
 function progress(){const r=S.run;return `<div class="prog">${STEPS.map((s,i)=>`<i class="${s}${i<r.step?' done':''}${i===r.step?' now':''}"></i>`).join('')}</div>`;}
 

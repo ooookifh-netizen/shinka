@@ -24,3 +24,8 @@
 - `part_run.js`：研究ルート（`r.rt`・`r.hpr`・`mulOf`）、難度（`ea_diff`、`DIFFS`）、継承（`r.inh`）、今日の研究（`ea_today`、出場の記録の x 欄に `D~日付~点~コード~道筋`）、下部のタブ（`tabBar`）。
 - 今日の研究の候補は `drawCands` が日付と段階から作る。`genCandidates` の `plain` は解放した進化を混ぜない指定。候補・特性・乱数を変えると、版の違う人と条件がずれる。
 - x 欄を書き換えるときは、`withTeam` に `teamSeg` と `daySeg` の両方を渡すこと。
+
+## v3.2
+- `part_new.js`：研究道具（`TOOLS`、`r.tool`、`toolFx` は `withHp` の中で1回だけ適用）、ドラフト戦（x 欄に `R~週~番号,作戦×3`）、週のまとめ（`ea_week`）、最初の案内（`GUIDE`、`ea_guide`）。x 欄の書き換えは `setSeg` / `segsOf` を使う。
+- `part_wrap.js`：BudouX による文節の折り返し。画面の文字にゼロ幅スペースが入るので、画面から文字を読むときは `\u200b` と `\u2060` を除く。
+- 見た目：`shell.html` の「v3.2 学習図鑑の見た目」以降が最終の指定。色は `:root` の変数。戦闘・進化の演出だけ暗い舞台のまま。
