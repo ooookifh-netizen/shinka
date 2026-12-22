@@ -452,6 +452,11 @@ body[data-bg]:not([data-bg=""]) .title .hv{margin:-16px -16px 0}.title .plab{bor
 @media(max-height:680px){.reveal .rv,.reveal.ultra .rv{width:270px;margin-left:-135px;top:calc(50% - 250px)}.reveal .rv svg,.reveal.ultra .rv svg{width:270px}.reveal .rtitle{font-size:40px}.evo-ov .etxt b{font-size:26px}.evo-ov .eold,.evo-ov .enew{width:190px;margin-left:-95px;top:calc(50% - 250px)}.ehalo{top:calc(50% - 315px)}.evo-ov .eparts i{top:calc(50% - 160px)}}
 .toolf{margin:12px 0;padding:10px 14px}.toolf summary small{display:block;color:var(--mu);font-weight:400;margin-left:18px}.toolc:disabled{opacity:.5}
 .tidy{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}.tdc{background:#fff;border:1.5px solid var(--ln);border-radius:6px;padding:8px 6px;font:inherit;color:var(--tx);min-width:0}.tdc .dsv{background:var(--plate);border-radius:4px}.tdc .dsv svg{width:100%;max-width:84px;display:block;margin:0 auto}.tdc b,.tdc small,.tdc em{display:block;font-size:12px;line-height:1.4}.tdc b{margin-top:4px}.tdc small{color:var(--mu)}.tdc em{font-style:normal;font-weight:700;color:#b03a2e;margin-top:2px}.tdc.keep{border-color:#1c6b42;background:#eaf6ef}.tdc.keep em{color:#1c6b42}.fixbar .btn.danger{background:#b03a2e;color:#fff;border-color:#b03a2e}.fixbar .btn.danger small{color:#fff}
+.glist{display:grid;gap:8px;margin:8px 0}.grow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--ln);border-radius:6px;padding:11px 12px;font:inherit;color:var(--tx)}.grow b{min-width:0}.grow small{color:var(--mu);font-size:12px;text-align:right}.grow.pic{justify-content:flex-start}.grow.pic small{display:block;text-align:left}.grow .dsv{background:var(--plate);border-radius:4px;flex:none}.grow .dsv svg{width:56px;display:block}.grow:disabled{opacity:.55}
+.bgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;margin:8px 0 6px}.bgrid>div{background:#eaf2fc;border-radius:4px;padding:6px 2px;min-width:0}.bgrid span,.bgrid small{display:block;font-size:11px;color:var(--mu);line-height:1.4;white-space:nowrap}.bgrid b{display:inline-block;font-size:17px;line-height:1.5;padding:0 5px;border-radius:4px;white-space:nowrap}.bgrid b.top{background:var(--sun);color:#2b2100}.bgrid b.no{font-size:12px;line-height:2.1;color:var(--mu);font-weight:400;padding:0}#bulkp .ttabs button{flex:1}
+.bres h2{border:0}
+.bitem{padding:12px 0;border-bottom:1px solid var(--ln)}.bitem:first-child{padding-top:0}.bitem:last-child{border:0;padding-bottom:0}.bitem .mhead{align-items:center}.bitem p{margin:4px 0 0}.bchk{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.bchk input{width:24px;height:24px;min-height:0;flex:none;margin:2px 0 0;accent-color:#1d4f91}.bchk small{display:block;color:var(--mu);font-size:12px;line-height:1.5}
+.bpics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;text-align:center}.bpics .dsv{background:var(--plate);border-radius:4px}.bpics .dsv svg{width:100%;max-width:84px;display:block;margin:0 auto}.bpics small{display:block;font-size:12px;line-height:1.4;margin-top:3px}.bpics.one{grid-template-columns:110px 1fr}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style></head><body><div id="app"></div>
 <script>
@@ -1138,7 +1143,7 @@ function showHelp(){
   ${sec('3. 属性と相性',['1回目の進化で<b>属性</b>が決まる：炎・水・植物・土（まれに<b>宇宙・光・闇</b>。宇宙は最終試験に3連続合格中だと出やすい）','2回目からは速さ・耐性・飛行などの<b>特性</b>を足していく','相性有利で与えるダメージ1.25倍：炎→植物、植物→水・土、水→炎・土、土→炎','<b>宇宙</b>は能力も高く、どの属性にも1.35倍。<b>光と闇</b>は互いに1.4倍、他の属性にも1.2倍','光は負けなしで、闇は負けた直後に出やすい。たまに<b>2つ目の属性</b>を宿せる','特性の組み合わせで<b>ボーナス</b>（例：翼＋速さ＝疾風）。進化の画面で「特性を指名」すると、欲しい特性を確実に取れる（1回の育成で1回無料、以降30pt）','進化の画面に<b>次の相手</b>（属性・特性・相性）が表示される。相性を見て育てよう','<b>実戦テストは勝たないと次の進化へ進めない</b>。同じ相手に3回まで挑めて、3回負けると研究失敗（育てた子は図鑑に残る）'],'#818cf8')}
   ${sec('4. 強くするコツ',['作戦は<b>攻め→技→守り→攻め</b>の順に強い（与えるダメージ×1.2、不利だと×0.85）','<b>遺伝子負荷</b>は上限13まで。強い進化ほど重いので、何に使うかを選ぼう','回避の高い相手には<b>音波器官</b>（必中）、防御の高い相手には<b>雷の器官・大角</b>（貫通）が効く','<b>相手の予告</b>（作戦・必殺・速さ・威力）を見て、進化と作戦を選ぼう。最初の3回だけは、勝率と★おすすめのヒントも出る','最終試験の環境で<b>有利</b>な性質と、<b>ふるさと</b>の種族を選ぶと、その環境で最大+28%','最初に決まる<b>環境＝研究の土地</b>。実戦テストも最終試験もそこで戦い、候補も土地に寄る。合格すると<b>土地の加護</b>（その環境ではどの戦いでも能力+10%）','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
   ${sec('5. 覚醒・神格化・超・神化',['格上の相手にピンチになると<b>覚醒</b>することがある','特殊進化した子で、最終試験をHP60%以上で合格→<b>神格化</b>','神格化した子の愛着度をLv5まで上げると、お世話の画面から「<b>超・神化の試練</b>」に挑める。攻め・技・守りの番人に3連勝すれば<b>必ず超・神化</b>'],'#a78bfa')}
-  ${sec('6. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','ランキングの生物をタップすると、能力・特性・作戦を見られる','「<b>今日の研究</b>」は、全員が同じ条件で1日1回だけ挑む点数勝負','「<b>ドラフト戦</b>」は、週替わりの6体から3体を選ぶ。育てた生物の強さは関係しない','生物が3体以上いれば<b>3体チーム戦</b>にも出られる。週替わりの3つの土地に1体ずつ置き、2つで勝てば勝ち','ランキングの「<b>挑戦</b>」で相手と環境を選び、<b>手動（コマンド）かオート</b>で戦える。手動では<b>相手の次の行動</b>が予告される。勝敗がその相手との成績に上書きされる（1日5回まで）','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
+  ${sec('6. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','いくつものグループに入っている人は、「対戦」→「<b>まとめて参加</b>」で、出場・チーム戦・ドラフト戦・レイドを一度に済ませ、結果も並べて見られる','ランキングの生物をタップすると、能力・特性・作戦を見られる','「<b>今日の研究</b>」は、全員が同じ条件で1日1回だけ挑む点数勝負','「<b>ドラフト戦</b>」は、週替わりの6体から3体を選ぶ。育てた生物の強さは関係しない','生物が3体以上いれば<b>3体チーム戦</b>にも出られる。週替わりの3つの土地に1体ずつ置き、2つで勝てば勝ち','ランキングの「<b>挑戦</b>」で相手と環境を選び、<b>手動（コマンド）かオート</b>で戦える。手動では<b>相手の次の行動</b>が予告される。勝敗がその相手との成績に上書きされる（1日5回まで）','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
   ${sec('7. 交配とハーフ',['図鑑の「<b>交配</b>」で2体を選ぶと子が生まれる（1日1回、研究所で増やせる）','<b>強い親どうし</b>ほど、強い子・突然変異・生まれつき愛着度が高い子が出やすい','<b>別の種族どうし</b>なら35%で<b>ハーフ</b>誕生（全10種）。両親の能力を少しずつ受け継ぐ','神格化した親どうしだと、まれに最初から神の子が生まれる','<b>ハーフどうし</b>の交配で、ごくまれに<b>幻の種族</b>（麒麟・鳳凰・蛟）が生まれる'],'#f9a8d4')}
   ${sec('8. 研究所（ポイントの使い道）',['ホームの「<b>研究所</b>」で研究ポイントを使う。<b>使っても研究ランクは下がらない</b>','<b>設備</b>：交配回数・選び直し・愛着度・挑戦回数などがずっと強化される','<b>コレクション</b>：目標を達成して「受け取る」と、ポイントと称号がもらえる','<b>着せ替え・背景</b>：色違いや画面の背景を買える'],'#a78bfa')}
   ${sec('9. スマホで遊ぶ準備',['iPhone（Safari）：共有ボタン→「<b>ホーム画面に追加</b>」','Android（Chrome）：右上の︙→「<b>ホーム画面に追加</b>」','以後は<b>いつもホーム画面のアイコン</b>から遊ぶ（入口ごとに記録が別になるため）','新しい版が出ると、ホームの上に<b>緑のボタン</b>が出る。押すと更新される（記録はそのまま）','戦闘の速さは、戦闘中の「<b>3倍速</b>」のボタンで1〜4倍に変えられる'])}
@@ -1841,7 +1846,7 @@ function showTeamMenu(){
   <button class="btn main big2" onclick="showJoinPage()">グループに参加する<small>仲間からグループ番号を聞いた人</small></button>
   <button class="btn big2" onclick="showCreatePage()">グループを作る<small>自分が呼びかけ役になる人</small></button>
   ${gs.length?`<h2>参加しているグループ</h2>${gs.map(g=>`<button class="btn" onclick="showTeam('${g.i}')">${esc(g.n)}（${members(g).length}人${g.o?'・オンライン':''}）</button>`).join('')}`:''}
-  </div>`);tabBar('team');
+  <button class="btn" onclick="showArena()">対戦ページへもどる</button></div>`);tabBar('team');
 }
 function showJoinPage(){
   render(`<div class="panel"><h2>グループに参加する</h2>
@@ -1917,10 +1922,11 @@ function pasteFold(){return `<details class="fold"><summary>届いたリンク�
 function pasteLink(){const t=($('#pl').value||'').trim(),m=t.match(/#([crgmo]-[^\s]+)/);if(!m){$('#plr').textContent='リンクが見つからない。届いたリンクを最初から最後まで貼り付けてね。';return;}
   if(location.hash==='#'+m[1])route();else location.hash=m[1];}
 function pickForTeam(){const id=S.team.id;S.pick={sort:true,title:'仲間との対戦に出場させる生物を選ぶ（強い順）',label:'この子で出場',back:()=>showTeam(id),fn:i=>{S.pick=null;joinGroup(id,i);}};showZukan('mine');}
+function entryCode(sp){return encodeCreature({win:sp.win,base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers});}
+function putEntry(g,sp){return g.e[myKey()]=Object.assign({},g.e[myKey()]||{},{k:myKey(),c:entryCode(sp),p:playerName(),m:specName(sp).slice(0,16),s:seasonNow(),u:Date.now()});}
 function joinGroup(id,i){
   const sp=loadSpecs()[i];const g=groups()[id];if(!sp||!g)return showTeamMenu();
-  const prev=g.e[myKey()]||{};
-  g.e[myKey()]=Object.assign({},prev,{k:myKey(),c:encodeCreature({win:sp.win,base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers}),p:playerName(),m:specName(sp).slice(0,16),s:seasonNow(),u:Date.now()});
+  putEntry(g,sp);
   saveGroup(g);addDiary(sp.k,g.n+'で仲間との対戦に出場した');
   showTeam(id,g.o?'出場した！ 記録は自動でみんなに届く':'出場した！「最新のリンクをコピー」で仲間に送ってね');
 }
@@ -2609,7 +2615,7 @@ function chat(i){
 
 // ===================== 版の番号と、新しい版のお知らせ =====================
 // build.py がこの番号を読んで version.json を作る。公開ページはそれを見て、古い版を開いている人に知らせる
-const VER='3.7';
+const VER='3.8';
 function verNum(v){const p=String(v||'').split('.');return (+p[0]||0)*1000+(+p[1]||0);}
 async function checkVer(){
   if(!/(\.github\.io|^localhost)$/.test(location.hostname)||(S.verT&&Date.now()-S.verT<6e4))return;S.verT=Date.now();
@@ -2690,16 +2696,17 @@ function teamBlock(g,ms,mine){
 function openLineup(id){const g=groups()[id],t=g&&g.e[myKey()]&&teamOf(g.e[myKey()].x),a=loadSpecs(),k=[null,null,null],d=['first','first','first'];
   if(t)t.d.forEach((c,i)=>{const s=a.find(z=>!k.includes(z.k)&&z.base===c.base&&z.evos.join()===c.evos.join()&&(z.god===2?2:z.god?1:0)===c.god);if(s)k[i]=s.k;d[i]=c.dir;});
   S.lu={id,k,d};showLineup();}
-function showLineup(){const u=S.lu,a=loadSpecs(),lands=teamLands(weekNow()),left=teamEdits(u.id),full=u.k.every(k=>a.some(s=>s.k===k));
+function showLineup(){const u=S.lu,a=loadSpecs(),lands=teamLands(weekNow()),left=u.bulk?TEAM_EDITS:teamEdits(u.id),full=u.k.every(k=>a.some(s=>s.k===k));
   render(`<div class="panel hpad"><h2>3体チームの配置</h2><p class="note">土地ごとに生物と作戦を決める。相手から見えるのは勝敗だけ。作戦は<b>攻め→技→守り→攻め</b>の順に強い。</p>
   <div class="lands">${lands.map((env,i)=>{const s=a.find(z=>z.k===u.k[i]),st=s&&teamStats(s),b=st?Math.round((envBonus(st,env)+(st.home===env?.1:0))*100):0;
     return landRow(env,`<div onclick="lineupPick(${i})">${s?`<div class="dsv">${creatureSVG(s.base,s.evos,{mut:s.mut,god:s.god,awk:s.awk,skin:s.skin,pers:s.pers})}</div>`:'<div class="emp">＋</div>'}</div><div><b class="ln">${ENVS[env].name}</b><small>${ENVS[env].desc}</small>${s?`<b>${esc(specName(s))}</b><small>戦闘力${powerOf(st)}${b?`・この土地で+${b}%`:''}</small>`:''}<div class="row"><button class="mini" onclick="lineupPick(${i})">${s?'生物を変える':'生物を選ぶ'}</button><select onchange="S.lu.d[${i}]=this.value">${DIR_ORDER.map(k=>`<option value="${k}" ${k===u.d[i]?'selected':''}>${DIRECTIVES[k].name}（${DIR_GN[DIR_G[k]]}）</option>`).join('')}</select></div></div>`);}).join('')}</div>
-  <button class="btn" onclick="lineupAuto()">おまかせで選ぶ</button><button class="btn" onclick="showTeam('${u.id}')">やめる</button><p class="note">決定できるのは1日${TEAM_EDITS}回まで（今日あと${Math.max(0,left)}回）。</p></div>`);
+  <button class="btn" onclick="lineupAuto()">おまかせで選ぶ</button><button class="btn" onclick="${u.bulk?'showBulk(true)':`showTeam('${u.id}')`}">やめる</button><p class="note">決定できるのは、グループごとに1日${TEAM_EDITS}回まで${u.bulk?'':`（今日あと${Math.max(0,left)}回）`}。</p></div>`);
   fixBar(`<button class="btn main" ${full&&left>0?'':'disabled'} onclick="lineupSave()">${left<=0?'今日はもう変えられない（また明日）':full?'この配置で決定':'3体とも選ぼう'}</button>`);}
 function lineupPick(i){S.pick={sort:true,title:ENVS[teamLands(weekNow())[i]].name+'に置く生物を選ぶ',label:'この子を置く',back:()=>showLineup(),fn:n=>{S.pick=null;const s=loadSpecs()[n],u=S.lu;if(s){const j=u.k.indexOf(s.k);if(j>=0)u.k[j]=u.k[i];u.k[i]=s.k;}showLineup();}};showZukan('mine');}
 function lineupAuto(){const u=S.lu,a=loadSpecs().map(s=>({s,st:teamStats(s)})),used=[];teamLands(weekNow()).forEach((env,i)=>{const b=a.filter(x=>!used.includes(x.s.k)).sort((p,q)=>{const v=x=>powerOf(x.st)*(1+envBonus(x.st,env)+(x.st.home===env?.1:0));return v(q)-v(p);})[0];used.push(b.s.k);u.k[i]=b.s.k;});showLineup();}
-function lineupSave(){const u=S.lu,g=groups()[u.id],e=g&&g.e[myKey()],a=loadSpecs(),sp=u.k.map(k=>a.find(s=>s.k===k));if(!e||sp.some(s=>!s)||teamEdits(u.id)<=0)return showTeam(u.id);
-  const seg='T~'+sp.map((s,i)=>encodeCreature({win:s.win,base:s.base,evos:s.evos,dir:u.d[i],env:s.env,mut:s.mut,god:s.god,awk:s.awk,bond:s.bond,pers:s.pers})).join('~')+'~'+weekNow();
+function teamCode(sp,d){return 'T~'+sp.map((s,i)=>encodeCreature({win:s.win,base:s.base,evos:s.evos,dir:d[i],env:s.env,mut:s.mut,god:s.god,awk:s.awk,bond:s.bond,pers:s.pers})).join('~')+'~'+weekNow();}
+function lineupSave(){if(S.lu.bulk){const q=S.lu,l=loadSpecs();if(q.k.every(k=>l.some(s=>s.k===k)))bulkState().t={k:q.k,d:q.d};return showBulk(true);}const u=S.lu,g=groups()[u.id],e=g&&g.e[myKey()],a=loadSpecs(),sp=u.k.map(k=>a.find(s=>s.k===k));if(!e||sp.some(s=>!s)||teamEdits(u.id)<=0)return showTeam(u.id);
+  const seg=teamCode(sp,u.d);
   e.x=setSeg(e.x,seg);e.u=Date.now();saveGroup(g);let o=lsGet('ea_teamd',{});if(o.d!==todayStr())o={d:todayStr(),g:{}};o.g[u.id]=(o.g[u.id]||0)+1;lsSet('ea_teamd',o);showTeam(u.id,'チームの配置を決めた！');}
 
 // ===================== 超・神化の試練 =====================
@@ -2831,7 +2838,7 @@ function showToday(synced){const o=todayState(),d=todayStr(),env=todayEnv(d),gs=
 function copyToday(btn){const o=todayState();if(!o)return;copyText(`しんか研究所 今日の研究 ${o.d.slice(4,6)}/${o.d.slice(6)}\n${o.w?'合格':'不合格'} ${o.s}点　${todayIcons(o.w,o.rt)}\n（🟩ふつう 🟥強敵 🟦休息）\n${PAGE_URL}`,btn);}
 
 // ===================== 下部のタブ =====================
-const TABS=[['home','<path d="M4 11.5 12 4l8 7.5M6 10v10h12V10M10 20v-6h4v6"/>','ホーム','showTitle()'],['story','<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.600 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>','ストーリー','showStory()'],['team','<path d="M4 4l11 11M4 4v4M4 4h4M20 4 9 15M20 4v4M20 4h-4M13 17l4-4M11 17l-4-4M16 16l4 4M8 16l-4 4"/>','対戦','showTeamMenu()'],['zukan','<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 14M4 21c2-5 5-8 9-10"/>','図鑑',"showZukan('mine')"],['lab','<path d="M9 3h6M10 3v6L4.500 19a1.500 1.500 0 0 0 1.300 2h12.400a1.500 1.500 0 0 0 1.300-2L14 9V3M7.500 15h9"/>','研究所','showLab()']];
+const TABS=[['home','<path d="M4 11.5 12 4l8 7.5M6 10v10h12V10M10 20v-6h4v6"/>','ホーム','showTitle()'],['story','<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.600 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>','ストーリー','showStory()'],['team','<path d="M4 4l11 11M4 4v4M4 4h4M20 4 9 15M20 4v4M20 4h-4M13 17l4-4M11 17l-4-4M16 16l4 4M8 16l-4 4"/>','対戦','showArena()'],['zukan','<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 14M4 21c2-5 5-8 9-10"/>','図鑑',"showZukan('mine')"],['lab','<path d="M9 3h6M10 3v6L4.500 19a1.500 1.500 0 0 0 1.300 2h12.400a1.500 1.500 0 0 0 1.300-2L14 9V3M7.500 15h9"/>','研究所','showLab()']];
 function tabBar(cur){document.querySelectorAll('body>.tabbar').forEach(e=>e.remove());const n=collReady().length+reqReady().length,d=document.createElement('nav');d.className='tabbar';
   d.innerHTML=`<div>${TABS.map(([k,ic,t,f])=>`<button class="${k===cur?'on':''}" onclick="S.pick=null;${f}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></i>${t}${k==='lab'&&n?`<em>${n}</em>`:''}</button>`).join('')}</div>`;document.body.appendChild(d);document.body.classList.add('hastab');}
 
@@ -2912,16 +2919,17 @@ function draftBlock(g,ms,mine){if(!g.o)return '';const me=myKey(),L=draftTable(m
   ${L.map((e,i)=>{const r=my&&my.vs[e.x.key];return `<div class="trk ${e===my?'me':''}"><span class="no n${i+1}">${i+1}</span><div><b>${esc(e.x.player)}</b><small>${e===my?'あなた':'選んだ3体はひみつ'}</small></div><span class="vsr">${r?r.map(v=>v?'<span class="o">○</span>':'<span class="x">×</span>').join(''):''}</span><span class="wl">${e.w}勝${e.l}敗<small>土地${e.p}勝</small></span></div>`;}).join('')||'<p class="note">今週はまだ誰も選んでいない。</p>'}
   ${mine?`<button class="btn ${my?'':'main'}" onclick="openDraft('${g.i}')">${my?`選び直す（今日あと${Math.max(0,draftLeft(g.i))}回）`:'3体を選ぶ'}</button>`:'<p class="note">上で出場する生物を選ぶと、ドラフト戦にも参加できる。</p>'}</section>`;}
 function openDraft(id){const g=groups()[id],t=g&&g.e[myKey()]&&draftOf(g.e[myKey()].x);S.df={id,p:t?t.map(o=>o.i):[null,null,null],d:t?t.map(o=>o.d):['first','hold','guard'],k:0};if(!t)S.df.k=0;showDraft();}
-function showDraft(){const u=S.df,w=weekNow(),l6=draftSet(w),lands=draftLands(w),left=draftLeft(u.id),full=u.p.every(v=>v!=null),y=window.scrollY,re=!!$('#draftp');
+function showDraft(){const u=S.df,w=weekNow(),l6=draftSet(w),lands=draftLands(w),left=u.bulk?TEAM_EDITS:draftLeft(u.id),full=u.p.every(v=>v!=null),y=window.scrollY,re=!!$('#draftp');
   render(`<div class="panel hpad" id="draftp"><h2>今週のドラフト戦</h2><p class="lead">土地を選んでから、下の6体から置く生物を選ぶ。</p>
   <div class="lands">${lands.map((env,i)=>{const c=u.p[i]!=null?l6[u.p[i]]:null;return `<div class="land ${u.k===i?'on':''}" style="--c:${ENVS[env].c}" onclick="S.df.k=${i};showDraft()"><div>${c?`<div class="dsv">${creatureSVG(c.base,c.evos,{})}</div>`:'<div class="emp">＋</div>'}</div><div><b class="ln">${ENVS[env].name}</b><small>${ENVS[env].desc}</small>${c?`<b>${esc(creatureName(c.base,c.evos,-1,0))}</b>`:''}<select onclick="event.stopPropagation()" onchange="S.df.d[${i}]=this.value">${DIR_ORDER.map(k=>`<option value="${k}" ${k===u.d[i]?'selected':''}>${DIRECTIVES[k].name}（${DIR_GN[DIR_G[k]]}）</option>`).join('')}</select></div></div>`;}).join('')}</div>
   <h3>今週の6体</h3><div class="drl">${l6.map((c,i)=>{const s=teamStats(c),at=u.p.indexOf(i),b=Math.round(envBonus(s,lands[u.k])*100);return `<button class="drc ${at>=0?'used':''}" onclick="draftPut(${i})"><div class="dsv">${creatureSVG(c.base,c.evos,{})}</div><div><b>${esc(creatureName(c.base,c.evos,-1,0))}</b><small>HP${Math.round(s.hp)}　攻撃${Math.round(s.atk)}　防御${Math.round(s.def)}　速度${Math.round(s.spd)}</small><div class="chips">${chips(c.evos)}</div><small>${at>=0?`<b>${ENVS[lands[at]].name}に配置中</b>`:b?`${ENVS[lands[u.k]].name}で能力+${b}%`:''}</small></div></button>`;}).join('')}</div>
-  <button class="btn" onclick="showTeam('${u.id}')">やめる</button><p class="note">決定できるのは1日${TEAM_EDITS}回まで（今日あと${Math.max(0,left)}回）。</p></div>`);
+  <button class="btn" onclick="${u.bulk?'showBulk(true)':`showTeam('${u.id}')`}">やめる</button><p class="note">決定できるのは、グループごとに1日${TEAM_EDITS}回まで${u.bulk?'':`（今日あと${Math.max(0,left)}回）`}。</p></div>`);
   if(re){$('#app').classList.remove('in');window.scrollTo(0,y);}
   fixBar(`<button class="btn main" ${full&&left>0?'':'disabled'} onclick="draftSave()">${left<=0?'今日はもう変えられない':full?'この3体で決定':`あと${u.p.filter(v=>v==null).length}体選んでください`}</button>`);}
 function draftPut(i){const u=S.df,j=u.p.indexOf(i);if(j===u.k)u.p[j]=null;else{if(j>=0)u.p[j]=u.p[u.k];u.p[u.k]=i;const n=u.p.indexOf(null);if(n>=0)u.k=n;}showDraft();}
-function draftSave(){const u=S.df,g=groups()[u.id],e=g&&g.e[myKey()];if(!e||u.p.some(v=>v==null)||draftLeft(u.id)<=0)return showTeam(u.id);
-  e.x=setSeg(e.x,'R~'+weekNow()+'~'+u.p.map((v,i)=>v+','+u.d[i]).join('~'));e.u=Math.max(Date.now(),(e.u||0)+1000);saveGroup(g);let o=lsGet('ea_draftd',{});if(o.d!==todayStr())o={d:todayStr(),g:{}};o.g[u.id]=(o.g[u.id]||0)+1;lsSet('ea_draftd',o);showTeam(u.id,'ドラフト戦の3体を決めた！');}
+function draftCode(p,d){return 'R~'+weekNow()+'~'+p.map((v,i)=>v+','+d[i]).join('~');}
+function draftSave(){if(S.df.bulk){if(S.df.p.every(v=>v!=null))bulkState().d={p:S.df.p,d:S.df.d};return showBulk(true);}const u=S.df,g=groups()[u.id],e=g&&g.e[myKey()];if(!e||u.p.some(v=>v==null)||draftLeft(u.id)<=0)return showTeam(u.id);
+  e.x=setSeg(e.x,draftCode(u.p,u.d));e.u=Math.max(Date.now(),(e.u||0)+1000);saveGroup(g);let o=lsGet('ea_draftd',{});if(o.d!==todayStr())o={d:todayStr(),g:{}};o.g[u.id]=(o.g[u.id]||0)+1;lsSet('ea_draftd',o);showTeam(u.id,'ドラフト戦の3体を決めた！');}
 // x 欄の部品（T=チーム、D=今日の研究、R=ドラフト）。1つだけ入れ替え、ほかは残す
 function segsOf(x){return [teamSeg(x),daySeg(x),draftSeg(x)].filter(Boolean);}
 function setSeg(x,seg){return withTeam(x,[...segsOf(x).filter(s=>s[0]!==seg[0]),seg].join(';'));}
@@ -3100,6 +3108,82 @@ function haloSVG(c){let d='',t='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180
 function shardsHTML(n,near,far,dl,sp){return Array.from({length:n},(_,k)=>`<i style="--a:${Math.round(k*360/n+Math.random()*8)}deg;--d:${Math.round(near+Math.random()*(far-near))}px;animation-delay:${(dl+Math.random()*sp).toFixed(2)}s"></i>`).join('');}
 function boltsSVG(){const b=(x,y,n)=>{let d=`M${x} ${y}`;for(let i=0;i<n;i++)d+=`l${Math.round(Math.random()*56-28)} ${Math.round(34+Math.random()*30)}`;return d;};const d=b(70,-10,8)+b(200,-10,10)+b(330,-10,8);return `<svg class="bolts" viewBox="0 0 390 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="${d}" fill="none" stroke="#ffd7de" stroke-width="9" opacity=".3"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.500"/></svg>`;}
 function arenaScene(env){const id=S.scnId||env;S.scnId=null;return scene(id,{h:760,nocol:1,notrav:1,dim:.42});}
+
+// ===================== 対戦ページ（戦える場所をすべて集めた入口） =====================
+function trialList(){return loadSpecs().map((s,i)=>[s,i]).filter(([s])=>s.god&&s.god!==2&&s.bond>=TRIAL.bond);}
+function showArena(){
+  const C=chapters(),st=storyState(),nx=C.findIndex((c,i)=>chapterOpen(i)&&!st.c.includes(c.id)),gs=Object.values(groups()),me=myKey(),w=weekNow(),sv=savedRun(),td=todayState(),T=trialList();
+  const gst=g=>{const e=g.e[me];if(!e||e.s!==seasonNow())return '未出場';return '出場中'+(raidDone(e)?'　レイド挑戦済み':'　レイド未挑戦');};
+  render(`<div class="panel arenap"><h2>対戦</h2>
+  <section class="gsec"><h2>ストーリー</h2>${nx>=0?`<p class="note">神殿や天空都市に眠る「主」を鎮める旅。</p><button class="btn main" onclick="showChapter(${nx})">${chLabel(C[nx],nx)===C[nx].n?'':chLabel(C[nx],nx)+'　'}${esc(C[nx].n)}に挑む<small>相手：${esc(C[nx].boss)}</small></button>`:'<p class="note">すべての章を鎮めた。何度でも挑み直せる。</p>'}<button class="btn" onclick="showStory()">章の一覧</button></section>
+  <section class="gsec"><h2>仲間との対戦</h2>${gs.length?`<button class="btn main" onclick="showBulk()">まとめて参加・結果を見る<small>全グループの出場、チーム戦、ドラフト、レイドを1か所で</small></button><div class="glist">${gs.map(g=>`<button class="grow" onclick="showTeam('${g.i}')"><b>${esc(g.n)}</b><small>${gst(g)}</small></button>`).join('')}</div>`:'<p class="note">グループ番号があれば、友達とランキングやチーム戦、レイドで遊べる。</p>'}<button class="btn" onclick="showTeamMenu()">グループに参加する・作る</button></section>
+  <section class="gsec"><h2>今日の研究</h2><p class="note">全員が同じ土地、同じ相手に1日1回だけ挑む。今日の土地：<b>${ENVS[todayEnv(todayStr())].name}</b></p><button class="btn todayb" onclick="showToday()">${td&&td.done?'結果と順位を見る':todayRun()?'つづきから挑む':'今日の研究へ'}<small>${td&&td.done?td.s+'点':'点数で競う'}</small></button></section>
+  ${T.length?`<section class="gsec"><h2>超・神化の試練</h2><p class="note">3体の番人に勝つと、必ず超・神化する。</p><div class="glist">${T.map(([s,i])=>{const l=trialLeft(s.k);return `<button class="grow pic" ${l>0?'':'disabled'} onclick="showTrial(${i})"><div class="dsv">${creatureSVG(s.base,s.evos,{mut:s.mut,god:s.god,awk:s.awk,skin:s.skin,pers:s.pers})}</div><div><b>${esc(specName(s))}</b><small>${l>0?`今日あと${l}回`:'今日はもう挑めない'}</small></div></button>`;}).join('')}</div></section>`:''}
+  <section class="gsec"><h2>研究</h2><p class="note">生物を進化させながら、実戦テストと最終試験に挑む。</p>${sv?`<button class="btn" onclick="resumeRun()">つづきから<small>${esc(savedLabel(sv))}</small></button>`:'<button class="btn" onclick="newRun()">研究を始める</button>'}</section></div>`);tabBar('team');}
+
+// ===================== まとめて参加（全グループに一度に反映し、結果も並べて見る） =====================
+// 選んだ項目だけを反映する。選んでいない項目（null）は、グループごとの今の内容のまま
+function raidDone(e){return e.rw===weekNow()&&e.rl===todayStr();}
+function raidInfo(g){const w=weekNow(),es=Object.values(g.e).filter(x=>x.rw===w),tot=Math.round(es.reduce((s,x)=>s+(x.rd||0),0)),T=raidTarget(members(g).length),e=g.e[myKey()];return {tot,T,beat:tot>=T,mine:e&&e.rw===w?Math.round(e.rd||0):0};}
+function enteredIn(g){const e=g.e[myKey()];return e&&e.s===seasonNow()?e:null;}
+function bulkState(){const gs=Object.values(groups());if(!S.bk)S.bk={on:{},sp:null,t:null,d:null,raid:true,log:null,tab:gs.some(enteredIn)?'res':'join'};gs.forEach(g=>{if(S.bk.on[g.i]==null)S.bk.on[g.i]=true;});return S.bk;}
+let BKC={};
+function bulkRank(g){ // 順位の計算は重いので、記録が変わらないかぎり使い回す
+  const ms=members(g),me=myKey(),sig=hashStr(ms.map(m=>m.key+m.code+m.x).join('|')+weekNow()+todayStr());if(BKC[g.i]&&BKC[g.i].sig===sig)return BKC[g.i];
+  const pos=L=>{const i=L.findIndex(e=>e.x.key===me);return i<0?null:{r:i+1,n:L.length,w:L[i].w,l:L[i].l};},day=ms.map(x=>({x,t:dayOf(x.x)})).filter(e=>e.t).sort((a,b)=>b.t.s-a.t.s),mi=day.find(e=>e.x.key===me);
+  return BKC[g.i]={sig,n:ms.length,p:pos(teamRanking(ms)),t:g.o?pos(teamTable(ms)):null,d:g.o?pos(draftTable(ms)):null,y:mi?{r:day.filter(e=>e.t.s>mi.t.s).length+1,n:day.length,s:mi.t.s}:null};}
+function bulkRes(g){const R=bulkRank(g),q=raidInfo(g),e=enteredIn(g),c=(h,v,s)=>`<div><span>${h}</span>${v}<small>${s||'　'}</small></div>`,rk=(o,no)=>o?`<b class="${o.r===1?'top':''}">${o.r}位</b>`:`<b class="no">${no}</b>`,sb=o=>o?`${o.w}勝${o.l}敗`:'';
+  const lg=S.bk&&S.bk.log&&S.bk.log[g.i];
+  return `<section class="gsec bres"><div class="mhead"><h2>${esc(g.n)}</h2><button class="mini" onclick="showTeam('${g.i}')">開く</button></div>${lg?`<p class="newfind">${lg.map(esc).join('<br>')}</p>`:''}
+  ${e?`<div class="bgrid">${c('個人',rk(R.p,'―'),sb(R.p))}${g.o?c('チーム',rk(R.t,'未参加'),sb(R.t))+c('ドラフト',rk(R.d,'未参加'),sb(R.d))+c('今日',rk(R.y,'まだ'),R.y?R.y.s+'点':''):''}${c('レイド',q.beat?'<b>討伐</b>':`<b class="${raidDone(e)?'':'no'}">${Math.min(99,Math.floor(q.tot/q.T*100))}%</b>`,raidDone(e)||q.mine?'自分'+q.mine:'未挑戦')}</div><p class="note">出場中：${esc(monName(e))}　参加${R.n}人</p>`:'<p class="note">まだ出場していない。「まとめて参加」で出場する生物を選ぶと参加できる。</p>'}</section>`;}
+function bulkPic(c){return `<div class="dsv">${creatureSVG(c.base,c.evos,{mut:c.mut,god:c.god,awk:c.awk,skin:c.skin,pers:c.pers})}</div>`;}
+function showBulk(synced){
+  if(!playerName())return askPlayer(showBulk);const gs=Object.values(groups());if(!gs.length)return showArena();
+  const b=bulkState(),a=loadSpecs(),find=k=>a.find(s=>s.k===k),y=$('#bulkp')?window.scrollY:0;
+  gs.forEach(g=>{const n=rollSeason(g);dayPut(n);saveGroup(n);});const G=Object.values(groups()),sp=b.sp&&find(b.sp);if(b.sp&&!sp)b.sp=null;if(b.t&&b.t.k.some(k=>!find(k)))b.t=null;
+  const w=weekNow(),tl=teamLands(w),dl=draftLands(w),D6=b.d?draftSet(w):null,on=G.filter(g=>b.on[g.i]),need=on.filter(g=>!enteredIn(g)).length,rd=on.filter(g=>(enteredIn(g)||sp)&&!raidInfo(g).beat&&!(enteredIn(g)&&raidDone(enteredIn(g)))).length;
+  const any=on.length&&(sp||b.t||b.d||(b.raid&&rd));
+  const item=(h,val,pick,clear,note)=>`<div class="bitem"><div class="mhead"><b>${h}</b><span>${clear?`<button class="mini" onclick="${clear}">今のままにする</button> `:''}<button class="mini" onclick="${pick}">${clear?'変える':'選ぶ'}</button></span></div>${val||`<p class="note">${note||'今のまま（グループごとの内容を変えない）'}</p>`}</div>`;
+  render(`<div class="panel hpad" id="bulkp"><h2>まとめて参加・結果</h2><p class="note" id="bksync">${synced===true?'最新の結果を表示中':synced==='err'?'一部のグループは通信できなかった。電波のよい所で開き直してください。':G.some(g=>g.o)?'最新の結果を読み込み中…':''}</p>
+  <div class="ttabs">${[['res','結果'],['join','まとめて参加']].map(([k,n])=>`<button class="${b.tab===k?'on':''}" onclick="S.bk.tab='${k}';showBulk(true);window.scrollTo(0,0)">${n}</button>`).join('')}</div>
+  ${b.tab==='res'?`<p class="note">レイドは、グループ全体で与えたダメージの割合。</p>${G.map(bulkRes).join('')}<button class="btn main" onclick="S.bk.tab='join';showBulk(true);window.scrollTo(0,0)">まとめて参加する</button>`:`
+  <h3>参加する内容</h3><p class="note">選んだものだけを、下のグループすべてに反映する。</p>
+  <button class="btn" onclick="bulkAuto()">すべておまかせで選ぶ<small>戦闘力と土地の相性で決める</small></button>
+  <section class="gsec">
+  ${item('出場する生物',sp?`<div class="bpics one"><div>${bulkPic(sp)}<small>${esc(specName(sp))}</small></div></div>`:'','bulkPickSp()',sp?'S.bk.sp=null;showBulk(true)':'')}
+  ${item('3体チーム戦',b.t?`<div class="bpics">${b.t.k.map((k,i)=>`<div>${bulkPic(find(k))}<small>${ENVS[tl[i]].name}<br>${DIRECTIVES[b.t.d[i]].name}</small></div>`).join('')}</div>`:'','bulkPickTeam()',b.t?'S.bk.t=null;showBulk(true)':'',a.length<3?'図鑑に3体以上いると参加できる':'')}
+  ${item('ドラフト戦',b.d?`<div class="bpics">${b.d.p.map((n,i)=>`<div>${bulkPic(D6[n])}<small>${ENVS[dl[i]].name}<br>${DIRECTIVES[b.d.d[i]].name}</small></div>`).join('')}</div>`:'','bulkPickDraft()',b.d?'S.bk.d=null;showBulk(true)':'')}
+  <label class="bitem bchk"><input type="checkbox" ${b.raid?'checked':''} onchange="S.bk.raid=this.checked;showBulk(true)"><span><b>レイドボスに挑む</b><small>${rd?`${rd}グループで挑戦できる。戦闘の画面は出さず、結果だけを出す`:'今日挑めるグループはない'}</small></span></label></section>
+  <h3>反映するグループ</h3><section class="gsec">${G.map(g=>{const e=enteredIn(g);return `<label class="bitem bchk"><input type="checkbox" ${b.on[g.i]?'checked':''} onchange="S.bk.on['${g.i}']=this.checked;showBulk(true)"><span><b>${esc(g.n)}</b><small>${e?'出場中：'+esc(monName(e)):'未出場'}${g.o?`　今日の変更　チームあと${Math.max(0,teamEdits(g.i))}回　ドラフトあと${Math.max(0,draftLeft(g.i))}回`:'　リンク方式（チーム戦とドラフト戦はない）'}</small></span></label>`;}).join('')}</section>
+  ${need&&!sp?`<p class="note warn">未出場のグループが${need}つある。参加するには「出場する生物」を選ぶ。</p>`:''}`}
+  <button class="btn" onclick="showArena()">対戦ページへもどる</button></div>`);
+  if(b.tab==='join')fixBar(`<button class="btn main" ${any?'':'disabled'} onclick="bulkGo(this)">${!on.length?'グループを選んでください':any?`${on.length}グループにまとめて参加`:'参加する内容を選んでください'}</button>`);
+  if(synced){$('#app').classList.remove('in');window.scrollTo(0,y);}
+  if(!synced&&G.some(g=>g.o))bulkSync(G).then(r=>{if($('#bulkp'))showBulk(r?true:'err');});}
+async function bulkSync(G){let ok=true;const on=G.filter(g=>g.o);try{await fbToken();}catch(e){return false;}
+  await Promise.all(on.map(g=>syncOnline(g.i).catch(()=>{ok=false;})));Object.values(groups()).forEach(g=>{const p=bulkRank(g).p;if(p)wkRank(g,p.r-1,p.n);});return ok;}
+function bulkPickSp(){S.pick={sort:true,title:'全グループに出場させる生物を選ぶ（強い順）',label:'この子で出場',back:()=>showBulk(true),fn:i=>{S.pick=null;const s=loadSpecs()[i];if(s)bulkState().sp=s.k;showBulk(true);}};showZukan('mine');}
+function bulkPickTeam(){if(loadSpecs().length<3)return toast('生物が足りない','チーム戦には3体必要');const t=bulkState().t;S.lu={bulk:1,id:'',k:t?t.k.slice():[null,null,null],d:t?t.d.slice():['first','first','first']};showLineup();}
+function bulkPickDraft(){const t=bulkState().d;S.df={bulk:1,id:'',p:t?t.p.slice():[null,null,null],d:t?t.d.slice():['first','hold','guard'],k:0};showDraft();}
+function autoTeam(){const a=loadSpecs().map(s=>({s,st:teamStats(s)})),k=[];teamLands(weekNow()).forEach(env=>{const v=x=>powerOf(x.st)*(1+envBonus(x.st,env)+(x.st.home===env?.1:0)),b=a.filter(x=>!k.includes(x.s.k)).sort((p,q)=>v(q)-v(p))[0];k.push(b.s.k);});return k;}
+function bulkAuto(){const b=bulkState(),a=loadSpecs(),w=weekNow();if(!a.length)return toast('生物がいない','先に研究で1体育てよう');b.sp=a.slice().sort((p,q)=>specPow(q)-specPow(p))[0].k;
+  if(a.length>=3){const k=autoTeam();b.t={k,d:k.map(x=>a.find(s=>s.k===x).dir||'first')};}
+  const L=draftSet(w),used=[];draftLands(w).forEach(env=>{const v=i=>{const s=teamStats(L[i]);return powerOf(s)*(1+envBonus(s,env));};used.push(L.map((_,i)=>i).filter(i=>!used.includes(i)).sort((p,q)=>v(q)-v(p))[0]);});b.d={p:used,d:['first','hold','guard']};showBulk(true);}
+function countEdit(key,id){let o=lsGet(key,{});if(o.d!==todayStr())o={d:todayStr(),g:{}};o.g[id]=(o.g[id]||0)+1;lsSet(key,o);}
+function raidSim(e){const c=decodeCreature(e.c),bo=raidBoss(weekNow());return simulate(withHome(buildStats(c.base,c.evos,c.mut,c.god,c.bond,c.pers,c.awk),c),oppStats({opp:bo,raidBoss:true}),bo.env,hashStr(myKey()+todayStr()+weekNow()),c.dir,bo.dir);}
+async function bulkGo(btn){const b=bulkState(),a=loadSpecs(),me=myKey(),w=weekNow(),sp=b.sp&&a.find(s=>s.k===b.sp),log={},dm={};let up=null;btn.disabled=true;btn.textContent='参加しています…';
+  Object.values(groups()).filter(g=>b.on[g.i]).forEach(g0=>{const g=rollSeason(g0),L=log[g.i]=[];let e=enteredIn(g);
+    if(sp){const c=entryCode(sp);if(!e||e.c!==c){e=putEntry(g,sp);addDiary(sp.k,g.n+'で仲間との対戦に出場した');L.push('出場：'+specName(sp));}else L.push('出場：変更なし');}
+    if(!e){L.push('未出場のため参加していない');return;}
+    if(g.o&&b.t){const seg=teamCode(b.t.k.map(k=>a.find(s=>s.k===k)),b.t.d);if(teamSeg(e.x)===seg)L.push('チーム戦：変更なし');else if(teamEdits(g.i)<=0)L.push('チーム戦：今日はもう変えられない');else{e.x=setSeg(e.x,seg);countEdit('ea_teamd',g.i);L.push('チーム戦：配置を決めた');}}
+    if(g.o&&b.d){const seg=draftCode(b.d.p,b.d.d);if(draftSeg(e.x)===seg)L.push('ドラフト戦：変更なし');else if(draftLeft(g.i)<=0)L.push('ドラフト戦：今日はもう変えられない');else{e.x=setSeg(e.x,seg);countEdit('ea_draftd',g.i);L.push('ドラフト戦：3体を決めた');}}
+    if(b.raid){if(raidInfo(g).beat)L.push('レイド：討伐済み');else if(raidDone(e))L.push('レイド：今日は挑戦済み');else{const r=raidSim(e),d=Math.round(r.st[0].dealt);e.rd=(e.rw===w?e.rd||0:0)+d;e.rw=w;e.rl=todayStr();L.push('レイド：'+d+'ダメージ');
+      const s=a.find(z=>entryCode(z)===e.c)||a.find(z=>specName(z)===e.m);if(s){dm[s.k]=(dm[s.k]||0)+d;addAff(s.k,'battle');if(r.awaken[0]&&r.final[0]>0)up=s.k;}}}
+    e.u=Math.max(Date.now(),(e.u||0)+1000);saveGroup(g);if(!g.o)L.push('リンク方式なので、グループを開いて最新のリンクを送る');});
+  Object.entries(dm).forEach(([k,d])=>addDiary(k,`レイドボス${raidBoss(w).name}に合計${d}ダメージ`));
+  const ok=await bulkSync(Object.values(groups()).filter(g=>b.on[g.i]));if(!ok)Object.keys(log).forEach(i=>{if(groups()[i]&&groups()[i].o)log[i].push('通信できなかった。開き直すと自動で送る');});
+  S.bk={on:b.on,sp:null,t:null,d:null,raid:true,log,tab:'res'};if($('#bulkp')){showBulk(ok?true:'err');window.scrollTo(0,0);toast('まとめて参加した','グループごとの結果を表示した');}
+  if(up)specUpgrade(up);}
 
 addEventListener('hashchange',()=>{const h=location.hash;if(/^#[crgmo]-/.test(h))route();});
 route();

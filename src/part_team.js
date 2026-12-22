@@ -23,16 +23,17 @@ function teamBlock(g,ms,mine){
 function openLineup(id){const g=groups()[id],t=g&&g.e[myKey()]&&teamOf(g.e[myKey()].x),a=loadSpecs(),k=[null,null,null],d=['first','first','first'];
   if(t)t.d.forEach((c,i)=>{const s=a.find(z=>!k.includes(z.k)&&z.base===c.base&&z.evos.join()===c.evos.join()&&(z.god===2?2:z.god?1:0)===c.god);if(s)k[i]=s.k;d[i]=c.dir;});
   S.lu={id,k,d};showLineup();}
-function showLineup(){const u=S.lu,a=loadSpecs(),lands=teamLands(weekNow()),left=teamEdits(u.id),full=u.k.every(k=>a.some(s=>s.k===k));
+function showLineup(){const u=S.lu,a=loadSpecs(),lands=teamLands(weekNow()),left=u.bulk?TEAM_EDITS:teamEdits(u.id),full=u.k.every(k=>a.some(s=>s.k===k));
   render(`<div class="panel hpad"><h2>3体チームの配置</h2><p class="note">土地ごとに生物と作戦を決める。相手から見えるのは勝敗だけ。作戦は<b>攻め→技→守り→攻め</b>の順に強い。</p>
   <div class="lands">${lands.map((env,i)=>{const s=a.find(z=>z.k===u.k[i]),st=s&&teamStats(s),b=st?Math.round((envBonus(st,env)+(st.home===env?.1:0))*100):0;
     return landRow(env,`<div onclick="lineupPick(${i})">${s?`<div class="dsv">${creatureSVG(s.base,s.evos,{mut:s.mut,god:s.god,awk:s.awk,skin:s.skin,pers:s.pers})}</div>`:'<div class="emp">＋</div>'}</div><div><b class="ln">${ENVS[env].name}</b><small>${ENVS[env].desc}</small>${s?`<b>${esc(specName(s))}</b><small>戦闘力${powerOf(st)}${b?`・この土地で+${b}%`:''}</small>`:''}<div class="row"><button class="mini" onclick="lineupPick(${i})">${s?'生物を変える':'生物を選ぶ'}</button><select onchange="S.lu.d[${i}]=this.value">${DIR_ORDER.map(k=>`<option value="${k}" ${k===u.d[i]?'selected':''}>${DIRECTIVES[k].name}（${DIR_GN[DIR_G[k]]}）</option>`).join('')}</select></div></div>`);}).join('')}</div>
-  <button class="btn" onclick="lineupAuto()">おまかせで選ぶ</button><button class="btn" onclick="showTeam('${u.id}')">やめる</button><p class="note">決定できるのは1日${TEAM_EDITS}回まで（今日あと${Math.max(0,left)}回）。</p></div>`);
+  <button class="btn" onclick="lineupAuto()">おまかせで選ぶ</button><button class="btn" onclick="${u.bulk?'showBulk(true)':`showTeam('${u.id}')`}">やめる</button><p class="note">決定できるのは、グループごとに1日${TEAM_EDITS}回まで${u.bulk?'':`（今日あと${Math.max(0,left)}回）`}。</p></div>`);
   fixBar(`<button class="btn main" ${full&&left>0?'':'disabled'} onclick="lineupSave()">${left<=0?'今日はもう変えられない（また明日）':full?'この配置で決定':'3体とも選ぼう'}</button>`);}
 function lineupPick(i){S.pick={sort:true,title:ENVS[teamLands(weekNow())[i]].name+'に置く生物を選ぶ',label:'この子を置く',back:()=>showLineup(),fn:n=>{S.pick=null;const s=loadSpecs()[n],u=S.lu;if(s){const j=u.k.indexOf(s.k);if(j>=0)u.k[j]=u.k[i];u.k[i]=s.k;}showLineup();}};showZukan('mine');}
 function lineupAuto(){const u=S.lu,a=loadSpecs().map(s=>({s,st:teamStats(s)})),used=[];teamLands(weekNow()).forEach((env,i)=>{const b=a.filter(x=>!used.includes(x.s.k)).sort((p,q)=>{const v=x=>powerOf(x.st)*(1+envBonus(x.st,env)+(x.st.home===env?.1:0));return v(q)-v(p);})[0];used.push(b.s.k);u.k[i]=b.s.k;});showLineup();}
-function lineupSave(){const u=S.lu,g=groups()[u.id],e=g&&g.e[myKey()],a=loadSpecs(),sp=u.k.map(k=>a.find(s=>s.k===k));if(!e||sp.some(s=>!s)||teamEdits(u.id)<=0)return showTeam(u.id);
-  const seg='T~'+sp.map((s,i)=>encodeCreature({win:s.win,base:s.base,evos:s.evos,dir:u.d[i],env:s.env,mut:s.mut,god:s.god,awk:s.awk,bond:s.bond,pers:s.pers})).join('~')+'~'+weekNow();
+function teamCode(sp,d){return 'T~'+sp.map((s,i)=>encodeCreature({win:s.win,base:s.base,evos:s.evos,dir:d[i],env:s.env,mut:s.mut,god:s.god,awk:s.awk,bond:s.bond,pers:s.pers})).join('~')+'~'+weekNow();}
+function lineupSave(){if(S.lu.bulk){const q=S.lu,l=loadSpecs();if(q.k.every(k=>l.some(s=>s.k===k)))bulkState().t={k:q.k,d:q.d};return showBulk(true);}const u=S.lu,g=groups()[u.id],e=g&&g.e[myKey()],a=loadSpecs(),sp=u.k.map(k=>a.find(s=>s.k===k));if(!e||sp.some(s=>!s)||teamEdits(u.id)<=0)return showTeam(u.id);
+  const seg=teamCode(sp,u.d);
   e.x=setSeg(e.x,seg);e.u=Date.now();saveGroup(g);let o=lsGet('ea_teamd',{});if(o.d!==todayStr())o={d:todayStr(),g:{}};o.g[u.id]=(o.g[u.id]||0)+1;lsSet('ea_teamd',o);showTeam(u.id,'チームの配置を決めた！');}
 
 // ===================== 超・神化の試練 =====================

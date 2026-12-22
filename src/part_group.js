@@ -79,7 +79,7 @@ function showTeamMenu(){
   <button class="btn main big2" onclick="showJoinPage()">グループに参加する<small>仲間からグループ番号を聞いた人</small></button>
   <button class="btn big2" onclick="showCreatePage()">グループを作る<small>自分が呼びかけ役になる人</small></button>
   ${gs.length?`<h2>参加しているグループ</h2>${gs.map(g=>`<button class="btn" onclick="showTeam('${g.i}')">${esc(g.n)}（${members(g).length}人${g.o?'・オンライン':''}）</button>`).join('')}`:''}
-  </div>`);tabBar('team');
+  <button class="btn" onclick="showArena()">対戦ページへもどる</button></div>`);tabBar('team');
 }
 function showJoinPage(){
   render(`<div class="panel"><h2>グループに参加する</h2>
@@ -155,10 +155,11 @@ function pasteFold(){return `<details class="fold"><summary>届いたリンク�
 function pasteLink(){const t=($('#pl').value||'').trim(),m=t.match(/#([crgmo]-[^\s]+)/);if(!m){$('#plr').textContent='リンクが見つからない。届いたリンクを最初から最後まで貼り付けてね。';return;}
   if(location.hash==='#'+m[1])route();else location.hash=m[1];}
 function pickForTeam(){const id=S.team.id;S.pick={sort:true,title:'仲間との対戦に出場させる生物を選ぶ（強い順）',label:'この子で出場',back:()=>showTeam(id),fn:i=>{S.pick=null;joinGroup(id,i);}};showZukan('mine');}
+function entryCode(sp){return encodeCreature({win:sp.win,base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers});}
+function putEntry(g,sp){return g.e[myKey()]=Object.assign({},g.e[myKey()]||{},{k:myKey(),c:entryCode(sp),p:playerName(),m:specName(sp).slice(0,16),s:seasonNow(),u:Date.now()});}
 function joinGroup(id,i){
   const sp=loadSpecs()[i];const g=groups()[id];if(!sp||!g)return showTeamMenu();
-  const prev=g.e[myKey()]||{};
-  g.e[myKey()]=Object.assign({},prev,{k:myKey(),c:encodeCreature({win:sp.win,base:sp.base,evos:sp.evos,dir:sp.dir,env:sp.env,mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers}),p:playerName(),m:specName(sp).slice(0,16),s:seasonNow(),u:Date.now()});
+  putEntry(g,sp);
   saveGroup(g);addDiary(sp.k,g.n+'で仲間との対戦に出場した');
   showTeam(id,g.o?'出場した！ 記録は自動でみんなに届く':'出場した！「最新のリンクをコピー」で仲間に送ってね');
 }
