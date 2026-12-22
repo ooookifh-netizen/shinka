@@ -136,8 +136,8 @@ function showTeam(id,msg,synced){
   ${draftBlock(g,ms,mine)}
   ${teamBlock(g,ms,mine)}
   <section class="gsec"><h2>個人ランキング</h2>
-  <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}${stBadge(e.c)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span>${g.o&&mine&&e.x.key!==me?`<button class="mini chal" onclick="event.stopPropagation();showChallenge('${e.x.key}')">挑戦</button>`:'<span></span>'}</div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
-  <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。${mine&&R.length>1?'他の人の行をタップすると対戦を見られる。':''}${g.o&&mine&&R.length>1?'<b>「挑戦」</b>で自分で戦うと、その相手・その環境の成績を上書きできる（同じ相手に1日5回まで）。':''}</p>
+  <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" role="button" tabindex="0" onclick="showMember('${e.x.key}')" onkeydown="if(event.key==='Enter'&&event.target===this)this.click()"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}${stBadge(e.c)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span>${g.o&&mine&&e.x.key!==me?`<button class="mini chal" onclick="event.stopPropagation();showChallenge('${e.x.key}')">挑戦</button>`:'<span></span>'}</div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
+  <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。生物をタップすると、能力や特性を見られる。${g.o&&mine&&R.length>1?'<b>「挑戦」</b>で自分で戦うと、その相手・その環境の成績を上書きできる（同じ相手に1日5回まで）。':''}</p>
   ${g.h.length?`<details class="fold"><summary>歴代チャンピオン（${g.h.length}）</summary><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div></details>`:''}</section>
   <section class="gsec"><h2>今週のレイドボス</h2>${raid}</section>
   ${g.o?`<section class="gsec">${socialBlock(g,mine,synced).replace('<h2>掲示板</h2>','<h2>掲示板</h2>').replace('<h2>生物の交換</h2>','</section><section class="gsec"><h2>生物の交換</h2>')}</section>`:''}
@@ -162,6 +162,23 @@ function joinGroup(id,i){
   saveGroup(g);addDiary(sp.k,g.n+'で仲間との対戦に出場した');
   showTeam(id,g.o?'出場した！ 記録は自動でみんなに届く':'出場した！「最新のリンクをコピー」で仲間に送ってね');
 }
+// ランキングの生物をタップしたときの詳しい情報
+function showMember(key){
+  const t=S.team,R=teamRanking(t.members),i=R.findIndex(e=>e.x.key===key);if(i<0)return;
+  const e=R[i],c=e.c,s=withHome(buildStats(c.base,c.evos,c.mut,c.god,c.bond,c.pers,c.awk),c),rar=rarityOf(c.evos,c.mut,c.god),me=myKey(),mine=t.members.some(x=>x.key===me),g=groups()[t.id],P=PERS[c.pers],D=DIRECTIVES[c.dir]||DIRECTIVES.first,syn=synOf(c.evos),close="this.closest('.tree-ov').remove();";
+  document.querySelectorAll('.tree-ov').forEach(o=>o.remove());
+  const ov=document.createElement('div');ov.className='tree-ov member';ov.setAttribute('role','dialog');ov.onclick=ev=>{if(ev.target===ov)ov.remove();};
+  ov.innerHTML=`<div class="panel"><div class="mhead"><h2>${esc(e.x.monster)}</h2><button class="mini" onclick="${close}">閉じる</button></div>
+  <p class="lead">${esc(e.x.player)}の生物　${i+1}位　${e.w}勝${e.l}敗</p>
+  <div class="csv">${creatureSVG(c.base,c.evos,{mut:c.mut,god:c.god,bond:c.bond,awk:c.awk,skin:c.skin,pers:c.pers})}</div>
+  <p class="mbadge"><span class="rar r${rar}">${rar}</span>${stBadge(c)}</p>
+  <div class="stats">${statRows(s)}</div>
+  <dl class="facts"><div><dt>種族</dt><dd>${BASES[c.base].name}</dd></div><div><dt>属性</dt><dd>${elemsOf(c.evos).map(x=>EL_NAME[x]).join('、')||'なし'}</dd></div><div><dt>作戦</dt><dd>${D.name}（${DIR_GN[DIR_G[c.dir]||'atk']}）</dd></div><div><dt>必殺</dt><dd>${esc(s.ab.n)}<small>${AB_KIND[s.ab.k]||''}</small></dd></div>${P?`<div><dt>性格</dt><dd>${P.n}<small>${P.d}</small></dd></div>`:''}<div><dt>愛着度</dt><dd>Lv${c.bond||0}</dd></div>${c.home&&ENVS[c.home]?`<div><dt>得意な土地</dt><dd>${ENVS[c.home].name}<small>能力+10%</small></dd></div>`:''}</dl>
+  <h3>進化と特性</h3><ol class="mevo">${c.evos.map((id,k)=>{const v=EVO[id],m=k===c.mut;return `<li><b>${m?'変異・':''}${v.name}</b>${m?'<small>効果も弱点も1.5倍</small>':''}<span class="p">${v.plus}</span><span class="m">${v.minus}</span></li>`;}).join('')}</ol>
+  ${syn.length?`<h3>組み合わせボーナス</h3><ul class="mevo">${syn.map(x=>`<li><b>${x.n}</b><span class="p">${x.d}</span></li>`).join('')}</ul>`:''}
+  ${mine&&key!==me?`${g&&g.o?`<button class="btn main" onclick="${close}showChallenge('${key}')">この生物に挑戦する</button>`:''}<button class="btn" onclick="${close}watchTeam('${key}')">自分との対戦を見る</button>`:''}
+  <button class="btn" onclick="${close}">閉じる</button></div>`;
+  document.body.appendChild(ov);}
 function watchTeam(key){
   const t=S.team,me=t.members.find(x=>x.key===myKey()),op=t.members.find(x=>x.key===key);if(!me||!op)return;
   const env=ENV5[hashStr(me.key+op.key)%5];

@@ -416,6 +416,8 @@ input,textarea,.bform input,.mrow2 select,select{background:#fff;color:#14294a;b
 .acts{gap:6px}.acts .mini{padding:6px 9px}.prog{margin-top:0}.near small{color:#7a5600}.odds b,.pers b{color:var(--tx)}.csv.big{border-radius:6px}.ptbox b{color:var(--tx)}.achblock,.guide{padding:10px 14px}
 .evoline>div{flex:1 1 0;width:auto;min-width:0}.evoline svg{width:100%;max-width:62px;margin:0 auto}.seth summary small{display:block;margin:0 0 0 18px}
 .rar.rULTRA{background:#f3d0c9}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.mhead h2{margin:0 0 4px}.mhead .mini{flex:none}.mbadge{text-align:center;margin:10px 0}.facts dd small{display:block;font-weight:400;font-size:12px;color:var(--mu)}
+.mevo{margin:0 0 14px;padding:4px 14px 4px 34px;background:#fff;border-radius:6px}ul.mevo{padding-left:14px;list-style:none}.mevo li{padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}.mevo li:last-child{border:0}.mevo b{font-size:15px}.mevo small{margin-left:8px;color:#7a5600}.mevo span{display:block;font-size:13px}.mevo .p{color:#1c6b42}.mevo .m{color:#b03a2e}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style></head><body><div id="app"></div>
 <script>
@@ -1102,7 +1104,7 @@ function showHelp(){
   ${sec('3. 属性と相性',['1回目の進化で<b>属性</b>が決まる：炎・水・植物・土（まれに<b>宇宙・光・闇</b>。宇宙は最終試験に3連続合格中だと出やすい）','2回目からは速さ・耐性・飛行などの<b>特性</b>を足していく','相性有利で与えるダメージ1.25倍：炎→植物、植物→水・土、水→炎・土、土→炎','<b>宇宙</b>は能力も高く、どの属性にも1.35倍。<b>光と闇</b>は互いに1.4倍、他の属性にも1.2倍','光は負けなしで、闇は負けた直後に出やすい。たまに<b>2つ目の属性</b>を宿せる','特性の組み合わせで<b>ボーナス</b>（例：翼＋速さ＝疾風）。進化の画面で「特性を指名」すると、欲しい特性を確実に取れる（1回の育成で1回無料、以降30pt）','進化の画面に<b>次の相手</b>（属性・特性・相性）が表示される。相性を見て育てよう','<b>実戦テストは勝たないと次の進化へ進めない</b>。同じ相手に3回まで挑めて、3回負けると研究失敗（育てた子は図鑑に残る）'],'#818cf8')}
   ${sec('4. 強くするコツ',['作戦は<b>攻め→技→守り→攻め</b>の順に強い（与えるダメージ×1.2、不利だと×0.85）','<b>遺伝子負荷</b>は上限13まで。強い進化ほど重いので、何に使うかを選ぼう','回避の高い相手には<b>音波器官</b>（必中）、防御の高い相手には<b>雷の器官・大角</b>（貫通）が効く','<b>相手の予告</b>（作戦・必殺・速さ・威力）を見て、進化と作戦を選ぼう。最初の3回だけは、勝率と★おすすめのヒントも出る','最終試験の環境で<b>有利</b>な性質と、<b>ふるさと</b>の種族を選ぶと、その環境で最大+28%','最初に決まる<b>環境＝研究の土地</b>。実戦テストも最終試験もそこで戦い、候補も土地に寄る。合格すると<b>土地の加護</b>（その環境ではどの戦いでも能力+10%）','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
   ${sec('5. 覚醒・神格化・超・神化',['格上の相手にピンチになると<b>覚醒</b>することがある','特殊進化した子で、最終試験をHP60%以上で合格→<b>神格化</b>','神格化した子の愛着度をLv5まで上げると、お世話の画面から「<b>超・神化の試練</b>」に挑める。攻め・技・守りの番人に3連勝すれば<b>必ず超・神化</b>'],'#a78bfa')}
-  ${sec('6. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','「<b>今日の研究</b>」は、全員が同じ条件で1日1回だけ挑む点数勝負','「<b>ドラフト戦</b>」は、週替わりの6体から3体を選ぶ。育てた生物の強さは関係しない','生物が3体以上いれば<b>3体チーム戦</b>にも出られる。週替わりの3つの土地に1体ずつ置き、2つで勝てば勝ち','ランキングの「<b>挑戦</b>」で相手と環境を選び、<b>手動（コマンド）かオート</b>で戦える。手動では<b>相手の次の行動</b>が予告される。勝敗がその相手との成績に上書きされる（1日5回まで）','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
+  ${sec('6. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','ランキングの生物をタップすると、能力・特性・作戦を見られる','「<b>今日の研究</b>」は、全員が同じ条件で1日1回だけ挑む点数勝負','「<b>ドラフト戦</b>」は、週替わりの6体から3体を選ぶ。育てた生物の強さは関係しない','生物が3体以上いれば<b>3体チーム戦</b>にも出られる。週替わりの3つの土地に1体ずつ置き、2つで勝てば勝ち','ランキングの「<b>挑戦</b>」で相手と環境を選び、<b>手動（コマンド）かオート</b>で戦える。手動では<b>相手の次の行動</b>が予告される。勝敗がその相手との成績に上書きされる（1日5回まで）','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
   ${sec('7. 交配とハーフ',['図鑑の「<b>交配</b>」で2体を選ぶと子が生まれる（1日1回、研究所で増やせる）','<b>強い親どうし</b>ほど、強い子・突然変異・生まれつき愛着度が高い子が出やすい','<b>別の種族どうし</b>なら35%で<b>ハーフ</b>誕生（全10種）。両親の能力を少しずつ受け継ぐ','神格化した親どうしだと、まれに最初から神の子が生まれる','<b>ハーフどうし</b>の交配で、ごくまれに<b>幻の種族</b>（麒麟・鳳凰・蛟）が生まれる'],'#f9a8d4')}
   ${sec('8. 研究所（ポイントの使い道）',['ホームの「<b>研究所</b>」で研究ポイントを使う。<b>使っても研究ランクは下がらない</b>','<b>設備</b>：交配回数・選び直し・愛着度・挑戦回数などがずっと強化される','<b>コレクション</b>：目標を達成して「受け取る」と、ポイントと称号がもらえる','<b>着せ替え・背景</b>：色違いや画面の背景を買える'],'#a78bfa')}
   ${sec('9. スマホで遊ぶ準備',['iPhone（Safari）：共有ボタン→「<b>ホーム画面に追加</b>」','Android（Chrome）：右上の︙→「<b>ホーム画面に追加</b>」','以後は<b>いつもホーム画面のアイコン</b>から遊ぶ（入口ごとに記録が別になるため）','新しい版が出ると、ホームの上に<b>緑のボタン</b>が出る。押すと更新される（記録はそのまま）','戦闘の速さは、戦闘中の「<b>3倍速</b>」のボタンで1〜4倍に変えられる'])}
@@ -1863,8 +1865,8 @@ function showTeam(id,msg,synced){
   ${draftBlock(g,ms,mine)}
   ${teamBlock(g,ms,mine)}
   <section class="gsec"><h2>個人ランキング</h2>
-  <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}${stBadge(e.c)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span>${g.o&&mine&&e.x.key!==me?`<button class="mini chal" onclick="event.stopPropagation();showChallenge('${e.x.key}')">挑戦</button>`:'<span></span>'}</div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
-  <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。${mine&&R.length>1?'他の人の行をタップすると対戦を見られる。':''}${g.o&&mine&&R.length>1?'<b>「挑戦」</b>で自分で戦うと、その相手・その環境の成績を上書きできる（同じ相手に1日5回まで）。':''}</p>
+  <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" role="button" tabindex="0" onclick="showMember('${e.x.key}')" onkeydown="if(event.key==='Enter'&&event.target===this)this.click()"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}${stBadge(e.c)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span>${g.o&&mine&&e.x.key!==me?`<button class="mini chal" onclick="event.stopPropagation();showChallenge('${e.x.key}')">挑戦</button>`:'<span></span>'}</div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
+  <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。生物をタップすると、能力や特性を見られる。${g.o&&mine&&R.length>1?'<b>「挑戦」</b>で自分で戦うと、その相手・その環境の成績を上書きできる（同じ相手に1日5回まで）。':''}</p>
   ${g.h.length?`<details class="fold"><summary>歴代チャンピオン（${g.h.length}）</summary><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div></details>`:''}</section>
   <section class="gsec"><h2>今週のレイドボス</h2>${raid}</section>
   ${g.o?`<section class="gsec">${socialBlock(g,mine,synced).replace('<h2>掲示板</h2>','<h2>掲示板</h2>').replace('<h2>生物の交換</h2>','</section><section class="gsec"><h2>生物の交換</h2>')}</section>`:''}
@@ -1889,6 +1891,23 @@ function joinGroup(id,i){
   saveGroup(g);addDiary(sp.k,g.n+'で仲間との対戦に出場した');
   showTeam(id,g.o?'出場した！ 記録は自動でみんなに届く':'出場した！「最新のリンクをコピー」で仲間に送ってね');
 }
+// ランキングの生物をタップしたときの詳しい情報
+function showMember(key){
+  const t=S.team,R=teamRanking(t.members),i=R.findIndex(e=>e.x.key===key);if(i<0)return;
+  const e=R[i],c=e.c,s=withHome(buildStats(c.base,c.evos,c.mut,c.god,c.bond,c.pers,c.awk),c),rar=rarityOf(c.evos,c.mut,c.god),me=myKey(),mine=t.members.some(x=>x.key===me),g=groups()[t.id],P=PERS[c.pers],D=DIRECTIVES[c.dir]||DIRECTIVES.first,syn=synOf(c.evos),close="this.closest('.tree-ov').remove();";
+  document.querySelectorAll('.tree-ov').forEach(o=>o.remove());
+  const ov=document.createElement('div');ov.className='tree-ov member';ov.setAttribute('role','dialog');ov.onclick=ev=>{if(ev.target===ov)ov.remove();};
+  ov.innerHTML=`<div class="panel"><div class="mhead"><h2>${esc(e.x.monster)}</h2><button class="mini" onclick="${close}">閉じる</button></div>
+  <p class="lead">${esc(e.x.player)}の生物　${i+1}位　${e.w}勝${e.l}敗</p>
+  <div class="csv">${creatureSVG(c.base,c.evos,{mut:c.mut,god:c.god,bond:c.bond,awk:c.awk,skin:c.skin,pers:c.pers})}</div>
+  <p class="mbadge"><span class="rar r${rar}">${rar}</span>${stBadge(c)}</p>
+  <div class="stats">${statRows(s)}</div>
+  <dl class="facts"><div><dt>種族</dt><dd>${BASES[c.base].name}</dd></div><div><dt>属性</dt><dd>${elemsOf(c.evos).map(x=>EL_NAME[x]).join('、')||'なし'}</dd></div><div><dt>作戦</dt><dd>${D.name}（${DIR_GN[DIR_G[c.dir]||'atk']}）</dd></div><div><dt>必殺</dt><dd>${esc(s.ab.n)}<small>${AB_KIND[s.ab.k]||''}</small></dd></div>${P?`<div><dt>性格</dt><dd>${P.n}<small>${P.d}</small></dd></div>`:''}<div><dt>愛着度</dt><dd>Lv${c.bond||0}</dd></div>${c.home&&ENVS[c.home]?`<div><dt>得意な土地</dt><dd>${ENVS[c.home].name}<small>能力+10%</small></dd></div>`:''}</dl>
+  <h3>進化と特性</h3><ol class="mevo">${c.evos.map((id,k)=>{const v=EVO[id],m=k===c.mut;return `<li><b>${m?'変異・':''}${v.name}</b>${m?'<small>効果も弱点も1.5倍</small>':''}<span class="p">${v.plus}</span><span class="m">${v.minus}</span></li>`;}).join('')}</ol>
+  ${syn.length?`<h3>組み合わせボーナス</h3><ul class="mevo">${syn.map(x=>`<li><b>${x.n}</b><span class="p">${x.d}</span></li>`).join('')}</ul>`:''}
+  ${mine&&key!==me?`${g&&g.o?`<button class="btn main" onclick="${close}showChallenge('${key}')">この生物に挑戦する</button>`:''}<button class="btn" onclick="${close}watchTeam('${key}')">自分との対戦を見る</button>`:''}
+  <button class="btn" onclick="${close}">閉じる</button></div>`;
+  document.body.appendChild(ov);}
 function watchTeam(key){
   const t=S.team,me=t.members.find(x=>x.key===myKey()),op=t.members.find(x=>x.key===key);if(!me||!op)return;
   const env=ENV5[hashStr(me.key+op.key)%5];
@@ -2557,7 +2576,7 @@ function chat(i){
 
 // ===================== 版の番号と、新しい版のお知らせ =====================
 // build.py がこの番号を読んで version.json を作る。公開ページはそれを見て、古い版を開いている人に知らせる
-const VER='3.3';
+const VER='3.4';
 function verNum(v){const p=String(v||'').split('.');return (+p[0]||0)*1000+(+p[1]||0);}
 async function checkVer(){
   if(!/(\.github\.io|^localhost)$/.test(location.hostname)||(S.verT&&Date.now()-S.verT<6e4))return;S.verT=Date.now();
