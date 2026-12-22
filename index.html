@@ -450,6 +450,8 @@ body[data-bg]:not([data-bg=""]) .title .hv{margin:-16px -16px 0}.title .plab{bor
 .bolts{position:absolute;inset:0;width:100%;height:100%;opacity:0}.reveal .bolts{animation:bolt 1.5s 1.1s 2}.awk-ov .bolts{animation:bolt 1.1s .5s 2}@keyframes bolt{0%,8%{opacity:1}12%{opacity:.1}18%{opacity:.95}34%,100%{opacity:0}}
 .awk-ov .kanji,.awk-ov.godawk .kanji{font-size:76px;font-weight:700;letter-spacing:.06em;text-shadow:0 3px 10px rgba(30,4,12,.9),0 0 24px rgba(255,120,140,.8)}.awk-ov.godawk .kanji{font-size:54px;text-shadow:0 3px 10px rgba(7,16,34,.9),0 0 24px rgba(255,226,160,.85)}.awk-ov .awsub{color:#fff}
 @media(max-height:680px){.reveal .rv,.reveal.ultra .rv{width:270px;margin-left:-135px;top:calc(50% - 250px)}.reveal .rv svg,.reveal.ultra .rv svg{width:270px}.reveal .rtitle{font-size:40px}.evo-ov .etxt b{font-size:26px}.evo-ov .eold,.evo-ov .enew{width:190px;margin-left:-95px;top:calc(50% - 250px)}.ehalo{top:calc(50% - 315px)}.evo-ov .eparts i{top:calc(50% - 160px)}}
+.toolf{margin:12px 0;padding:10px 14px}.toolf summary small{display:block;color:var(--mu);font-weight:400;margin-left:18px}.toolc:disabled{opacity:.5}
+.tidy{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}.tdc{background:#fff;border:1.5px solid var(--ln);border-radius:6px;padding:8px 6px;font:inherit;color:var(--tx);min-width:0}.tdc .dsv{background:var(--plate);border-radius:4px}.tdc .dsv svg{width:100%;max-width:84px;display:block;margin:0 auto}.tdc b,.tdc small,.tdc em{display:block;font-size:12px;line-height:1.4}.tdc b{margin-top:4px}.tdc small{color:var(--mu)}.tdc em{font-style:normal;font-weight:700;color:#b03a2e;margin-top:2px}.tdc.keep{border-color:#1c6b42;background:#eaf6ef}.tdc.keep em{color:#1c6b42}.fixbar .btn.danger{background:#b03a2e;color:#fff;border-color:#b03a2e}.fixbar .btn.danger small{color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style></head><body><div id="app"></div>
 <script>
@@ -1131,7 +1133,7 @@ function evoLine(){
 function showHelp(){
   const sec=(t,items,c)=>`<section class="hsec"${c?` style="--c:${c}"`:''}><h3>${t}</h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;
   render(`<div class="panel help hpad"><h2>遊び方</h2><button class="btn" onclick="guideAgain()">案内つきで1回遊ぶ<small>画面を指しながら、選び方を順番に説明する</small></button>
-  ${sec('1. 遊び方の流れ',['基本生物を選び、<b>5回進化</b>させる（1回 約4分）','途中で2回の実戦テスト、最後に<b>最終試験</b>','実戦テストの前に<b>ふつう・強敵・休息</b>から道を選ぶ。減ったHPは持ち越し、勝つと60%回復する','合格するたびに次の<b>難度</b>（1〜10）が開き、制限が増える','1回目の進化のあと、3つの<b>研究道具</b>から1つを選ぶ（2回目の研究から）。効果はその研究の間だけ','<b>継承</b>：始めるときに、前の子や仲間の子から特性を1つ受け継げる','途中で閉じても、ホームの「<b>研究のつづきから</b>」で再開できる','育てた生物は図鑑に入り、お世話・交配・対戦に使える'])}
+  ${sec('1. 遊び方の流れ',['基本生物を選び、<b>5回進化</b>させる（1回 約4分）','途中で2回の実戦テスト、最後に<b>最終試験</b>','実戦テストの前に<b>ふつう・強敵・休息</b>から道を選ぶ。減ったHPは持ち越し、勝つと60%回復する','合格するたびに次の<b>難度</b>（1〜10）が開き、制限が増える','1回目の進化のあと、3つの<b>研究道具</b>から1つを選ぶ（2回目の研究から）。30ポイントで、ほかの道具も指定できる。効果はその研究の間だけ','<b>継承</b>：始めるときに、前の子や仲間の子から特性を1つ受け継げる','途中で閉じても、ホームの「<b>研究のつづきから</b>」で再開できる','育てた生物は図鑑に入り、お世話・交配・対戦に使える'])}
   ${sec('2. 物語：しんか録',['巨大な星が浮かぶ国、日ノ本。土地を守る巨大な神「<b>主</b>」は、人に忘れられて眠りについた','その力のかけらが「しんか生物」。人と心を通わせ、進化して初めて<b>神に還る</b>','ホームの「<b>ストーリー</b>」で、神殿や天空都市に眠る「荒ぶる主」を鎮めよう。<b>神格化した子で勝つと、その地方の主</b>になる','8地方を鎮めると終章「高天原」、その先に第二部「世界編」と第三部「宇宙編」が続く。章をクリアすると限定の進化や限定キャラがもらえる'],'#fbbf24')}
   ${sec('3. 属性と相性',['1回目の進化で<b>属性</b>が決まる：炎・水・植物・土（まれに<b>宇宙・光・闇</b>。宇宙は最終試験に3連続合格中だと出やすい）','2回目からは速さ・耐性・飛行などの<b>特性</b>を足していく','相性有利で与えるダメージ1.25倍：炎→植物、植物→水・土、水→炎・土、土→炎','<b>宇宙</b>は能力も高く、どの属性にも1.35倍。<b>光と闇</b>は互いに1.4倍、他の属性にも1.2倍','光は負けなしで、闇は負けた直後に出やすい。たまに<b>2つ目の属性</b>を宿せる','特性の組み合わせで<b>ボーナス</b>（例：翼＋速さ＝疾風）。進化の画面で「特性を指名」すると、欲しい特性を確実に取れる（1回の育成で1回無料、以降30pt）','進化の画面に<b>次の相手</b>（属性・特性・相性）が表示される。相性を見て育てよう','<b>実戦テストは勝たないと次の進化へ進めない</b>。同じ相手に3回まで挑めて、3回負けると研究失敗（育てた子は図鑑に残る）'],'#818cf8')}
   ${sec('4. 強くするコツ',['作戦は<b>攻め→技→守り→攻め</b>の順に強い（与えるダメージ×1.2、不利だと×0.85）','<b>遺伝子負荷</b>は上限13まで。強い進化ほど重いので、何に使うかを選ぼう','回避の高い相手には<b>音波器官</b>（必中）、防御の高い相手には<b>雷の器官・大角</b>（貫通）が効く','<b>相手の予告</b>（作戦・必殺・速さ・威力）を見て、進化と作戦を選ぼう。最初の3回だけは、勝率と★おすすめのヒントも出る','最終試験の環境で<b>有利</b>な性質と、<b>ふるさと</b>の種族を選ぶと、その環境で最大+28%','最初に決まる<b>環境＝研究の土地</b>。実戦テストも最終試験もそこで戦い、候補も土地に寄る。合格すると<b>土地の加護</b>（その環境ではどの戦いでも能力+10%）','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
@@ -1197,7 +1199,7 @@ function showZukan(tab,o){
   if(tab==='mine'){
     let list=a.map((sp,i)=>[sp,i]).filter(([sp])=>zfMatch(sp));
     list=list.map(x=>[x[0],x[1],specPow(x[0])]).sort((p,q)=>q[2]-p[2]);
-    body=a.length?`${zfBlock(a,list.length)}<p class="note">戦闘力が高い順に並んでいる。</p><div class="specs">${list.map(([sp,i])=>specRow(sp,i,o.edit)).join('')||'<p class="note">条件に合う生物がいない。チェックを外してみてね。</p>'}</div>`:'<p class="note">まだ生物がいない。育成を終えると自動でここに登録される。</p>';
+    body=a.length?`${zfBlock(a,list.length)}${S.pick?'':'<button class="btn" onclick="S.tidy=null;showTidy()">図鑑を整理する<small>神格化、超・神化、覚醒した生物だけを残す</small></button>'}<p class="note">戦闘力が高い順に並んでいる。</p><div class="specs">${list.map(([sp,i])=>specRow(sp,i,o.edit)).join('')||'<p class="note">条件に合う生物がいない。チェックを外してみてね。</p>'}</div>`:'<p class="note">まだ生物がいない。育成を終えると自動でここに登録される。</p>';
   }else{
     const list=DEX.filter(e=>e.cat===tab);
     body=`<div class="dex">${list.map(e=>{const d=dex[e.id];
@@ -2607,7 +2609,7 @@ function chat(i){
 
 // ===================== 版の番号と、新しい版のお知らせ =====================
 // build.py がこの番号を読んで version.json を作る。公開ページはそれを見て、古い版を開いている人に知らせる
-const VER='3.6';
+const VER='3.7';
 function verNum(v){const p=String(v||'').split('.');return (+p[0]||0)*1000+(+p[1]||0);}
 async function checkVer(){
   if(!/(\.github\.io|^localhost)$/.test(location.hostname)||(S.verT&&Date.now()-S.verT<6e4))return;S.verT=Date.now();
@@ -2853,14 +2855,36 @@ function toolFx(s,t){if(t&&t.fx&&!s.tl){t.fx(s);s.tl=t.id;s.hp=Math.round(s.hp);
 function needTool(r){return r.step===1&&!r.tool&&(r.today||runsDone()>0);}
 function toolBar(r){const t=toolOf(r);return t?`<div class="toolb"><b>${t.n}</b><span>${t.p}／${t.m}</span></div>`:'';}
 function showTool(){const r=S.run;if(!r.toolC){const g=r.today?mulberry32(hashStr(r.today+'|tool')):r.rng,a=TOOLS.map(t=>t.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(g()*(i+1));[a[i],a[j]]=[a[j],a[i]];}r.toolC=a.slice(0,3);}
-  saveRun('tool');S.toolS=null;
+  saveRun('tool');S.toolS=null;const rest=TOOLS.filter(t=>!r.toolC.includes(t.id));
   render(`${progress()}<div class="panel hpad"><h2>研究道具を選ぶ</h2><p class="lead">1つだけ持っていける。効果はこの研究の間だけ続く。</p>
-  <div class="tools">${r.toolC.map(id=>{const t=TOOLS.find(x=>x.id===id);return `<button class="toolc" data-id="${id}" onclick="toolSel('${id}')"><b>${t.n}</b><span class="tp">${t.p}</span><span class="tm">${t.m}</span></button>`;}).join('')}</div>
+  <div class="tools">${r.toolC.map(id=>toolCard(TOOLS.find(x=>x.id===id))).join('')}</div>
   <p class="note">次の実戦テストの相手は<b>${esc(creatureName(upcoming(r).opp.base,upcoming(r).opp.evos,-1,0))}</b>。土地は<b>${ENVS[r.boss].name}</b>。</p>
+  ${r.today?'<p class="note">今日の研究では、全員が同じ条件で挑むため、道具の指定はできない。</p>':`<details class="fold toolf"><summary>研究ポイントでほかの道具を指定する<small>${TOOL_COST}ポイント（いま${pts()}ポイント）</small></summary>${pts()<TOOL_COST?`<p class="note">あと${TOOL_COST-pts()}ポイントで指定できる。</p>`:'<p class="note">ポイントは、下のボタンで決定したときに使う。</p>'}<div class="tools">${rest.map(t=>toolCard(t,pts()<TOOL_COST)).join('')}</div></details>`}
   <button class="mini pauseb" onclick="pauseRun()">中断してホームへ</button></div>`);
   fixBar('<button class="btn main" disabled>道具を選んでください</button>');}
-function toolSel(id){S.toolS=id;document.querySelectorAll('.toolc').forEach(b=>b.classList.toggle('on',b.dataset.id===id));setBar(`<button class="btn main" onclick="toolTake()">${TOOLS.find(t=>t.id===id).n}を持っていく</button>`);}
-function toolTake(){const r=S.run;if(!S.toolS)return;r.tool=S.toolS;if(r.tool==='note'){r.rerolls+=3;r.noms=(r.noms==null?1:r.noms)+1;}nextStep();}
+const TOOL_COST=30;
+function toolCard(t,off){return `<button class="toolc" data-id="${t.id}" ${off?'disabled':''} onclick="toolSel('${t.id}')"><b>${t.n}</b><span class="tp">${t.p}</span><span class="tm">${t.m}</span></button>`;}
+function toolPaid(id){return !S.run.toolC.includes(id);}
+function toolSel(id){S.toolS=id;document.querySelectorAll('.toolc').forEach(b=>b.classList.toggle('on',b.dataset.id===id));setBar(`<button class="btn main" onclick="toolTake()">${TOOLS.find(t=>t.id===id).n}を持っていく${toolPaid(id)?`<small>研究ポイントを${TOOL_COST}使う</small>`:''}</button>`);}
+function toolTake(){const r=S.run;if(!S.toolS||r.tool)return;if(toolPaid(S.toolS)&&(r.today||!spend(TOOL_COST)))return toast('研究ポイントが足りない','あと'+Math.max(0,TOOL_COST-pts())+'ポイント');r.tool=S.toolS;if(r.tool==='note'){r.rerolls+=3;r.noms=(r.noms==null?1:r.noms)+1;}nextStep();}
+
+// ===================== 図鑑の整理（神格化・超神化・覚醒した生物だけを残す。押したときだけ、一覧を確かめてから消す） =====================
+// 消さない理由を返す（消してよければ空文字）
+function tidyKeep(sp){
+  if(sp.god===2)return '超・神化';if(sp.god)return '神格化';if(sp.awk)return '覚醒';if(sp.fav)return 'お気に入り';
+  const same=c=>c&&c.base===sp.base&&c.evos.join()===sp.evos.join()&&(c.god===2?2:c.god?1:0)===(sp.god===2?2:sp.god?1:0),me=myKey();
+  for(const g of Object.values(groups())){const e=g.e&&g.e[me];if(!e)continue;if(same(decodeCreature(e.c)))return '出場中';const t=teamOf(e.x);if(t&&t.d.some(same))return 'チーム戦に出場中';}
+  if(Object.values(S.trades||{}).some(l=>(l||[]).some(x=>x&&x.fs===sp.k&&x.st==='open')))return '交換の申し込み中';
+  return '';}
+function showTidy(){const a=loadSpecs();S.tidy=S.tidy||new Set();const K=a.map(tidyKeep),del=a.map((s,i)=>[s,specPow(s)]).filter((x,i)=>!K[i]).sort((p,q)=>q[1]-p[1]),n=del.filter(([s])=>!S.tidy.has(s.k)).length,why={};K.forEach(k=>{if(k)why[k]=(why[k]||0)+1;});
+  render(`<div class="panel hpad"><h2>図鑑を整理する</h2><p class="lead"><b>神格化、超・神化、覚醒</b>した生物だけを残し、ほかは手放す。</p>
+  <p class="note">残る生物：${Object.entries(why).map(([k,v])=>`${k} ${v}体`).join('、')||'なし'}。お気に入りや出場中の生物は、条件に合わなくても残る。発見の記録も消えない。</p>
+  ${del.length?`<h3>手放す生物（${n}体）</h3><p class="note">タップすると残せる。</p><div class="tidy">${del.map(([s,p])=>{const k=S.tidy.has(s.k);return `<button class="tdc ${k?'keep':''}" aria-pressed="${k}" onclick="tidyTap('${s.k}')"><div class="dsv">${creatureSVG(s.base,s.evos,{mut:s.mut,skin:s.skin,pers:s.pers})}</div><b>${esc(specName(s))}</b><small>戦闘力${p}</small><em>${k?'残す':'手放す'}</em></button>`;}).join('')}</div>`:'<p class="lead">手放す生物はいない。</p>'}
+  <button class="btn" onclick="S.tidy=null;showZukan('mine')">図鑑へもどる</button></div>`);
+  if(del.length)fixBar(`<button class="btn main" ${n?'':'disabled'} onclick="tidyGo(this,${n})">${n?`${n}体をまとめて手放す`:'手放す生物がいない'}</button>`);}
+function tidyTap(k){const y=window.scrollY;if(S.tidy.has(k))S.tidy.delete(k);else S.tidy.add(k);showTidy();$('#app').classList.remove('in');window.scrollTo(0,y);}
+function tidyGo(b,n){if(!b.dataset.ok){b.dataset.ok=1;b.classList.add('danger');b.innerHTML=`本当に${n}体を手放す？<small>元には戻せない。もう一度押すと決定</small>`;return;}
+  const a=loadSpecs(),left=a.filter(s=>tidyKeep(s)||(S.tidy&&S.tidy.has(s.k))),d=a.length-left.length;saveSpecs(left);S.tidy=null;showZukan('mine');toast(d+'体を手放した','残りは'+left.length+'体');}
 
 // ===================== 同じ条件のドラフト戦（週替わりの6体から3体を選ぶ。育てた生物は使わない） =====================
 // 配置は出場の記録の x 欄に「R~週~番号,作戦~番号,作戦~番号,作戦」で入れる

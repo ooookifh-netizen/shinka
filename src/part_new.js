@@ -19,14 +19,36 @@ function toolFx(s,t){if(t&&t.fx&&!s.tl){t.fx(s);s.tl=t.id;s.hp=Math.round(s.hp);
 function needTool(r){return r.step===1&&!r.tool&&(r.today||runsDone()>0);}
 function toolBar(r){const t=toolOf(r);return t?`<div class="toolb"><b>${t.n}</b><span>${t.p}／${t.m}</span></div>`:'';}
 function showTool(){const r=S.run;if(!r.toolC){const g=r.today?mulberry32(hashStr(r.today+'|tool')):r.rng,a=TOOLS.map(t=>t.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(g()*(i+1));[a[i],a[j]]=[a[j],a[i]];}r.toolC=a.slice(0,3);}
-  saveRun('tool');S.toolS=null;
+  saveRun('tool');S.toolS=null;const rest=TOOLS.filter(t=>!r.toolC.includes(t.id));
   render(`${progress()}<div class="panel hpad"><h2>研究道具を選ぶ</h2><p class="lead">1つだけ持っていける。効果はこの研究の間だけ続く。</p>
-  <div class="tools">${r.toolC.map(id=>{const t=TOOLS.find(x=>x.id===id);return `<button class="toolc" data-id="${id}" onclick="toolSel('${id}')"><b>${t.n}</b><span class="tp">${t.p}</span><span class="tm">${t.m}</span></button>`;}).join('')}</div>
+  <div class="tools">${r.toolC.map(id=>toolCard(TOOLS.find(x=>x.id===id))).join('')}</div>
   <p class="note">次の実戦テストの相手は<b>${esc(creatureName(upcoming(r).opp.base,upcoming(r).opp.evos,-1,0))}</b>。土地は<b>${ENVS[r.boss].name}</b>。</p>
+  ${r.today?'<p class="note">今日の研究では、全員が同じ条件で挑むため、道具の指定はできない。</p>':`<details class="fold toolf"><summary>研究ポイントでほかの道具を指定する<small>${TOOL_COST}ポイント（いま${pts()}ポイント）</small></summary>${pts()<TOOL_COST?`<p class="note">あと${TOOL_COST-pts()}ポイントで指定できる。</p>`:'<p class="note">ポイントは、下のボタンで決定したときに使う。</p>'}<div class="tools">${rest.map(t=>toolCard(t,pts()<TOOL_COST)).join('')}</div></details>`}
   <button class="mini pauseb" onclick="pauseRun()">中断してホームへ</button></div>`);
   fixBar('<button class="btn main" disabled>道具を選んでください</button>');}
-function toolSel(id){S.toolS=id;document.querySelectorAll('.toolc').forEach(b=>b.classList.toggle('on',b.dataset.id===id));setBar(`<button class="btn main" onclick="toolTake()">${TOOLS.find(t=>t.id===id).n}を持っていく</button>`);}
-function toolTake(){const r=S.run;if(!S.toolS)return;r.tool=S.toolS;if(r.tool==='note'){r.rerolls+=3;r.noms=(r.noms==null?1:r.noms)+1;}nextStep();}
+const TOOL_COST=30;
+function toolCard(t,off){return `<button class="toolc" data-id="${t.id}" ${off?'disabled':''} onclick="toolSel('${t.id}')"><b>${t.n}</b><span class="tp">${t.p}</span><span class="tm">${t.m}</span></button>`;}
+function toolPaid(id){return !S.run.toolC.includes(id);}
+function toolSel(id){S.toolS=id;document.querySelectorAll('.toolc').forEach(b=>b.classList.toggle('on',b.dataset.id===id));setBar(`<button class="btn main" onclick="toolTake()">${TOOLS.find(t=>t.id===id).n}を持っていく${toolPaid(id)?`<small>研究ポイントを${TOOL_COST}使う</small>`:''}</button>`);}
+function toolTake(){const r=S.run;if(!S.toolS||r.tool)return;if(toolPaid(S.toolS)&&(r.today||!spend(TOOL_COST)))return toast('研究ポイントが足りない','あと'+Math.max(0,TOOL_COST-pts())+'ポイント');r.tool=S.toolS;if(r.tool==='note'){r.rerolls+=3;r.noms=(r.noms==null?1:r.noms)+1;}nextStep();}
+
+// ===================== 図鑑の整理（神格化・超神化・覚醒した生物だけを残す。押したときだけ、一覧を確かめてから消す） =====================
+// 消さない理由を返す（消してよければ空文字）
+function tidyKeep(sp){
+  if(sp.god===2)return '超・神化';if(sp.god)return '神格化';if(sp.awk)return '覚醒';if(sp.fav)return 'お気に入り';
+  const same=c=>c&&c.base===sp.base&&c.evos.join()===sp.evos.join()&&(c.god===2?2:c.god?1:0)===(sp.god===2?2:sp.god?1:0),me=myKey();
+  for(const g of Object.values(groups())){const e=g.e&&g.e[me];if(!e)continue;if(same(decodeCreature(e.c)))return '出場中';const t=teamOf(e.x);if(t&&t.d.some(same))return 'チーム戦に出場中';}
+  if(Object.values(S.trades||{}).some(l=>(l||[]).some(x=>x&&x.fs===sp.k&&x.st==='open')))return '交換の申し込み中';
+  return '';}
+function showTidy(){const a=loadSpecs();S.tidy=S.tidy||new Set();const K=a.map(tidyKeep),del=a.map((s,i)=>[s,specPow(s)]).filter((x,i)=>!K[i]).sort((p,q)=>q[1]-p[1]),n=del.filter(([s])=>!S.tidy.has(s.k)).length,why={};K.forEach(k=>{if(k)why[k]=(why[k]||0)+1;});
+  render(`<div class="panel hpad"><h2>図鑑を整理する</h2><p class="lead"><b>神格化、超・神化、覚醒</b>した生物だけを残し、ほかは手放す。</p>
+  <p class="note">残る生物：${Object.entries(why).map(([k,v])=>`${k} ${v}体`).join('、')||'なし'}。お気に入りや出場中の生物は、条件に合わなくても残る。発見の記録も消えない。</p>
+  ${del.length?`<h3>手放す生物（${n}体）</h3><p class="note">タップすると残せる。</p><div class="tidy">${del.map(([s,p])=>{const k=S.tidy.has(s.k);return `<button class="tdc ${k?'keep':''}" aria-pressed="${k}" onclick="tidyTap('${s.k}')"><div class="dsv">${creatureSVG(s.base,s.evos,{mut:s.mut,skin:s.skin,pers:s.pers})}</div><b>${esc(specName(s))}</b><small>戦闘力${p}</small><em>${k?'残す':'手放す'}</em></button>`;}).join('')}</div>`:'<p class="lead">手放す生物はいない。</p>'}
+  <button class="btn" onclick="S.tidy=null;showZukan('mine')">図鑑へもどる</button></div>`);
+  if(del.length)fixBar(`<button class="btn main" ${n?'':'disabled'} onclick="tidyGo(this,${n})">${n?`${n}体をまとめて手放す`:'手放す生物がいない'}</button>`);}
+function tidyTap(k){const y=window.scrollY;if(S.tidy.has(k))S.tidy.delete(k);else S.tidy.add(k);showTidy();$('#app').classList.remove('in');window.scrollTo(0,y);}
+function tidyGo(b,n){if(!b.dataset.ok){b.dataset.ok=1;b.classList.add('danger');b.innerHTML=`本当に${n}体を手放す？<small>元には戻せない。もう一度押すと決定</small>`;return;}
+  const a=loadSpecs(),left=a.filter(s=>tidyKeep(s)||(S.tidy&&S.tidy.has(s.k))),d=a.length-left.length;saveSpecs(left);S.tidy=null;showZukan('mine');toast(d+'体を手放した','残りは'+left.length+'体');}
 
 // ===================== 同じ条件のドラフト戦（週替わりの6体から3体を選ぶ。育てた生物は使わない） =====================
 // 配置は出場の記録の x 欄に「R~週~番号,作戦~番号,作戦~番号,作戦」で入れる
