@@ -608,18 +608,18 @@ function copyChallenge(i,btn){if(!playerName())return askPlayer(()=>showCard(i))
 function svgImg(svg,size){return new Promise((ok,ng)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ng;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ',`<svg width="${size}" height="${size}" `));});}
 async function cardPNG(sp){
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),F=CARD_FONT;
-  const rar=rarityOf(sp.evos,sp.mut,sp.god),rc={N:'#8b9c93',R:'#2c7da0',SR:'#7b5ba8',SSR:'#d2a21a',GOD:'#d2a21a',ULTRA:'#c94f3d'}[rar]||'#8b9c93';
-  g.fillStyle='#e6ede8';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.fillRect(50,50,W-100,H-100);g.fillStyle='#cfe0d6';g.fillRect(50,50,W-100,680);
+  const rar=rarityOf(sp.evos,sp.mut,sp.god),rc={N:'#8495ac',R:'#2c7da0',SR:'#7b5ba8',SSR:'#d2a21a',GOD:'#d2a21a',ULTRA:'#c94f3d'}[rar]||'#8495ac';
+  g.fillStyle='#e8eef6';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.fillRect(50,50,W-100,H-100);g.fillStyle='#cddcef';g.fillRect(50,50,W-100,680);
   g.fillStyle=rc;g.fillRect(50,50,190,84);g.fillStyle='#fff';g.font=`700 46px ${F}`;g.textAlign='center';g.fillText(rar,145,109,170);
-  g.fillStyle='#17392f';g.font=`700 32px ${F}`;g.textAlign='right';g.fillText('しんか研究所',W-85,108);
+  g.fillStyle='#14294a';g.font=`700 32px ${F}`;g.textAlign='right';g.fillText('しんか研究所',W-85,108);
   const im=await svgImg(creatureSVG(sp.base,sp.evos,{mut:sp.mut,god:sp.god,bond:sp.bond,lim:sp.lim,awk:sp.awk,skin:sp.skin,pers:sp.pers}),590);g.drawImage(im,(W-590)/2,120,590,590);
-  g.textAlign='left';g.fillStyle='#17392f';g.font=`700 64px ${F}`;g.fillText(specName(sp),100,825,W-200);
-  g.font=`500 30px ${F}`;g.fillStyle='#4c6359';g.fillText(sp.evos.map((id,i)=>(i===sp.mut?'変異・':'')+EVO[id].name).join(' → '),100,880,W-200);
+  g.textAlign='left';g.fillStyle='#14294a';g.font=`700 64px ${F}`;g.fillText(specName(sp),100,825,W-200);
+  g.font=`500 30px ${F}`;g.fillStyle='#4a5d78';g.fillText(sp.evos.map((id,i)=>(i===sp.mut?'変異・':'')+EVO[id].name).join(' → '),100,880,W-200);
   const s=withHome(buildStats(sp.base,sp.evos,sp.mut,sp.god,sp.bond,sp.pers,sp.awk),sp);
-  STAT_LABEL.forEach(([k,l,mx],i)=>{const y=930+i*56;g.fillStyle='#17392f';g.textAlign='left';g.font=`700 32px ${F}`;g.fillText(l,100,y+24);
-    g.fillStyle='#d5ded8';g.fillRect(230,y,620,22);g.fillStyle='#2f7d62';g.fillRect(230,y,Math.min(1,s[k]/mx)*620,22);
-    g.fillStyle='#17392f';g.textAlign='right';g.fillText(Math.round(s[k]),W-100,y+24);});
-  g.fillStyle='#1f5a47';g.fillRect(50,1215,W-100,85);g.fillStyle='#fff';g.textAlign='center';g.font=`700 42px ${F}`;g.fillText('この生物に勝てる？',W/2,1272);
+  STAT_LABEL.forEach(([k,l,mx],i)=>{const y=930+i*56;g.fillStyle='#14294a';g.textAlign='left';g.font=`700 32px ${F}`;g.fillText(l,100,y+24);
+    g.fillStyle='#d3dce8';g.fillRect(230,y,620,22);g.fillStyle='#2f72b8';g.fillRect(230,y,Math.min(1,s[k]/mx)*620,22);
+    g.fillStyle='#14294a';g.textAlign='right';g.fillText(Math.round(s[k]),W-100,y+24);});
+  g.fillStyle='#1d4f91';g.fillRect(50,1215,W-100,85);g.fillStyle='#fff';g.textAlign='center';g.font=`700 42px ${F}`;g.fillText('この生物に勝てる？',W/2,1272);
   return cv.toDataURL('image/png');
 }
 
