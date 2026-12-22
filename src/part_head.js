@@ -2,8 +2,8 @@
 const $=s=>document.querySelector(s);
 const STEPS=['evo','evo','battle','evo','battle','evo','evo','boss'];
 const STAT_LABEL=[['hp','HP',260],['atk','攻撃',30],['def','防御',40],['spd','速度',20],['reg','回復',24]];
-let S={screen:'title',run:null,sel:-1,speed:1};
-try{S.speed=+localStorage.getItem('ea_speed')||1;}catch(e){}
+let S={screen:'title',run:null,sel:-1,speed:3};
+try{S.speed=+localStorage.getItem('ea_speed')||3;}catch(e){}
 
 // ---------- storage ----------
 function loadDex(){try{return JSON.parse(localStorage.getItem('ea_dex')||'{}');}catch(e){return {};}}
@@ -148,6 +148,7 @@ function statRows(s,prev){
     `<div class="extra">${s.pierce>0?`貫通${Math.round(s.pierce*100)}% `:''}${s.poison>0?'毒 ':''}${s.blind>0?`目くらまし${Math.round(s.blind*100)}% `:''}${s.split?'分身×2 ':''}${s.iceRes?'氷耐性 ':''}${s.god?'神格 ':''}／特殊「${s.ab.n}」</div>`;
 }
 
+function setBar(html){document.querySelectorAll('body>.fixbar').forEach(e=>e.remove());fixBar(html);}
 function fixBar(html){const d=document.createElement('div');d.className='fixbar';d.innerHTML=`<div>${html}</div>`;document.body.appendChild(d);}
 function render(html){document.querySelectorAll('body>.fixbar').forEach(e=>e.remove());try{setBGM(/class="arena/.test(html)?'battle':/panel care/.test(html)?'care':'menu');}catch(e){}const app=$('#app');app.classList.remove('in');void app.offsetWidth;app.innerHTML=html;app.classList.add('in');window.scrollTo(0,0);}
 function progress(){const r=S.run;return `<div class="prog">${STEPS.map((s,i)=>`<i class="${s}${i<r.step?' done':''}${i===r.step?' now':''}"></i>`).join('')}</div>`;}

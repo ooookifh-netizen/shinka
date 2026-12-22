@@ -2,7 +2,7 @@ function drawHP(hp){
   const c=S.run.cur,res=c.res;
   [0,1].forEach(i=>{const um=res.max[i]/res.units[i];$('#hp'+i).innerHTML=hp[i].map(u=>`<div class="hpu"><i style="width:${Math.max(0,u/um*100)}%"></i><span>${Math.ceil(u)}</span></div>`).join('');});
 }
-function toggleSpeed(){S.speed=S.speed===1?2:(S.speed===2?4:1);try{localStorage.setItem('ea_speed',S.speed);}catch(e){}const b=$('#spd');if(b)b.textContent=S.speed+'倍速';}
+function toggleSpeed(){S.speed=S.speed>=4?1:S.speed+1;try{localStorage.setItem('ea_speed',S.speed);}catch(e){}const b=$('#spd');if(b)b.textContent=S.speed+'倍速';}
 let PB=null;
 function skipBattle(){if(PB)PB.skip=true;}
 function floatTxt(side,txt,cls){const f=$('#f'+side);if(!f)return;const d=document.createElement('div');d.className='ft '+cls;d.textContent=txt;d.style.left=(30+Math.random()*40)+'%';f.appendChild(d);setTimeout(()=>d.remove(),900);}

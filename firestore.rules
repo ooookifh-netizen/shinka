@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /groups/{gid} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['n','c'])
+        && request.resource.data.n is string
+        && request.resource.data.n.size() <= 16;
+      match /e/{uid} {
+        allow read: if request.auth != null;
+        allow delete: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['k','c','p','m','s','u','rw','rd','rl','x'])
+          && request.resource.data.c is string && request.resource.data.c.size() < 2000
+          && request.resource.data.p is string && request.resource.data.p.size() <= 24
+          && request.resource.data.m is string && request.resource.data.m.size() <= 32
+          && (!('x' in request.resource.data) || (request.resource.data.x is string && request.resource.data.x.size() <= 8000));
+      }
+      match /m/{mid} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null && request.resource.data.a == request.auth.uid
+          && request.resource.data.keys().hasOnly(['a','p','t','s','u'])
+          && request.resource.data.t is string && request.resource.data.t.size() <= 60
+          && request.resource.data.p is string && request.resource.data.p.size() <= 24
+          && request.resource.data.s is string && request.resource.data.s.size() <= 8;
+        allow delete: if request.auth != null && resource.data.a == request.auth.uid;
+      }
+      match /t/{tid} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null && request.resource.data.f == request.auth.uid
+          && request.resource.data.st == 'open'
+          && request.resource.data.keys().hasOnly(['f','fp','fk','fc','fs','to','tp','st','bc','bs','u'])
+          && request.resource.data.fc is string && request.resource.data.fc.size() < 2000;
+        allow update: if request.auth != null
+          && request.resource.data.f == resource.data.f
+          && request.resource.data.to == resource.data.to
+          && request.resource.data.fc == resource.data.fc
+          && ((request.auth.uid == resource.data.to && resource.data.st == 'open' && request.resource.data.st in ['done','no'])
+           || (request.auth.uid == resource.data.f && resource.data.st == 'done' && request.resource.data.st == 'fin'));
+        allow delete: if request.auth != null && (resource.data.f == request.auth.uid || resource.data.to == request.auth.uid);
+      }
+    }
+    match /saves/{sid} {
+      allow get: if request.auth != null;
+      allow create, update: if request.auth != null
+        && sid.matches('^[A-Z0-9]{12}$')
+        && request.resource.data.keys().hasOnly(['d','u','t','v'])
+        && request.resource.data.u == request.auth.uid
+        && request.resource.data.d is string
+        && request.resource.data.d.size() < 400000;
+    }
+  }
+}

@@ -1,5 +1,5 @@
 // ===== EVOLVE ARENA : game logic (pure) =====
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function mulberry32(a){const f=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};f.st=()=>a;return f;} // st(): 途中保存用。mulberry32(st()) で続きの乱数になる
 
 const TAGS={
   armor:{n:'耐',c:'#a8bccf',pre:'鋼殻'}, regen:{n:'植',c:'#4ade80',pre:'翠'},
@@ -265,6 +265,16 @@ function* simGen(A,B,env,seed,dirA,dirB,ctl){
       default: {const n=ab.n2||2;for(let i=0;i<n;i++)strike(a,d,1*boost,{pen:ab.pierce?0.5:0,sp:1,label:ab.n});}
     }
   }
+  // 予告：a の番がもう一度来るまでに d がすること（手動の戦闘で見せる。乱数を使わないので勝敗には影響しない）
+  const foresee=(a,d,add)=>{let g=d.gauge,m=a.gauge,s=Math.min(100,d.sp+add);const o=[];
+    const one=()=>{g-=100;s=Math.min(100,s+20+d.s.spGain);if(s>=100&&!(d.dir==='hold'&&hp(a)>a.max*0.5)){o.push('sp');s=0;}else o.push('atk');};
+    if(m>=100)return o;while(g>=100&&o.length<4)one();
+    for(let k=0;k<300&&o.length<4;k++){m+=spd(a);g+=spd(d);if(m>=100&&m>=g)break;while(g>=100&&o.length<4)one();if(m>=100)break;}
+    return o;};
+  const nUnit=f=>f.s.split?Math.max(1,f.units.filter(u=>u>0).length):1;
+  const estDmg=(x,y)=>{const h=(mult,pen)=>{let v=x.s.atk*atkMul(x)*(x.awoke?1.35:1)*mult*esc()*20/(20+defOf(y)*(1-pen));if(y.guardT>0)v*=1-y.guardRed;return v*elemMult(x.s.els,y.s.els);};
+    const ab=x.s.ab,b=(x.dir==='hold'?2.1:1)*(1+0.25*(x.s.inn.draco||0));
+    return {n:Math.round(h(1,0)*nUnit(x)),s:ab.k==='pierce'?Math.round(h(ab.mult*b,ab.full?1:0.6)):ab.k==='flash'?Math.round(h(ab.mult*b,0)):ab.k==='double'?Math.round((ab.n2||2)*h(b,ab.pierce?0.5:0)):null};};
   function act(a,d,cmd){
     a.st.actions++;a.defend=false;
     if(cmd&&cmd.dir!=null&&(cmd.dir===''||DIRECTIVES[cmd.dir]))a.dir=cmd.dir;
@@ -290,7 +300,7 @@ function* simGen(A,B,env,seed,dirA,dirB,ctl){
     F.forEach(f=>f.gauge+=spd(f));
     const order=F[0].gauge>=F[1].gauge?[0,1]:[1,0];
     for(const i of order){const a=F[i],d=F[1-i];while(a.gauge>=100&&alive(a)&&alive(d)){a.gauge-=100;a.sp=Math.min(100,a.sp+20+a.s.spGain);let cmd=null;
-      if(ctl&&ctl.manual&&a.side===0){push({type:'turn',side:0});cmd=yield {ev,t,sp:a.sp,dir:a.dir,max:[F[0].max,F[1].max],units:[F[0].units.length,F[1].units.length]};}
+      if(ctl&&ctl.manual&&a.side===0){push({type:'turn',side:0});cmd=yield {ev,t,fc:foresee(a,d,0),fcA:foresee(a,d,6*nUnit(a)),est:estDmg(d,a),sp:a.sp,dir:a.dir,max:[F[0].max,F[1].max],units:[F[0].units.length,F[1].units.length]};}
       act(a,d,cmd);}}
     if(!alive(F[0])||!alive(F[1]))break;
   }

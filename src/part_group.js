@@ -297,11 +297,15 @@ function mbStep(cmd){
 }
 function mbPanel(info){
   const M=S.mb,box=$('#mcmd');if(!box)return;const c=S.run.cur,ab=c.A.ab,full=info.sp>=100;M.dir=info.dir||M.dir;
-  box.innerHTML=`<div class="mrow"><button class="btn main" onclick="mbCmd('atk')">攻撃</button><button class="btn" onclick="mbCmd('def')">防御<small>受けるダメージ半分</small></button><button class="btn spb2 ${full?'ready':''}" ${full?'':'disabled'} onclick="mbCmd('sp')">必殺技<small>${esc(ab.n)}${full?'':'（'+Math.floor(info.sp)+'%）'}</small></button></div>
+  box.innerHTML=`${intentHTML(info,c)}<div class="mrow"><button class="btn main" onclick="mbCmd('atk')">攻撃</button><button class="btn" onclick="mbCmd('def')">防御<small>受けるダメージ半分</small></button><button class="btn spb2 ${full?'ready':''}" ${full?'':'disabled'} onclick="mbCmd('sp')">必殺技<small>${esc(ab.n)}${full?'':'（'+Math.floor(info.sp)+'%）'}</small></button></div>
   <div class="mrow2"><label>作戦 <select id="mdir"><option value="" ${M.dir?'':'selected'}>ふつう</option>${Object.entries(DIRECTIVES).map(([k,d])=>`<option value="${k}" ${k===M.dir?'selected':''}>${d.name}</option>`).join('')}</select></label><button class="mini" onclick="mbAuto()">オートにする</button></div>
   <p class="mdesc" id="mdd">${esc((DIRECTIVES[M.dir]||{}).desc||'作戦を選ぶと、次の行動から効果が変わる')}</p>`;
   const sl=$('#mdir');if(sl)sl.onchange=()=>{$('#mdd').textContent=sl.value?DIRECTIVES[sl.value].desc:'特別な効果なし';};
 }
+function intentHTML(info,c){ // 相手の次の行動の予告
+  const ab=c.B.ab,e=info.est||{},f=info.fc||[],nm=esc(ab.n),one=k=>k==='sp'?`<b class="isp">必殺「${nm}」</b>${e.s!=null?` 約${e.s}ダメージ`:`（${AB_KIND[ab.k]||''}）`}`:`<b>攻撃</b> 約${e.n}ダメージ`;
+  const may=!f.includes('sp')&&(info.fcA||[]).includes('sp');
+  return `<div class="intent ${f.includes('sp')?'dng':''}"><small>相手の次の行動</small>${f.length?f.map(one).join('<i>→</i>'):'相手が動く前に、もう一度あなたの番が来る'}${may?`<small class="may">攻撃を当てると、必殺「${nm}」が早まるかも</small>`:''}</div>`;}
 function mbCmd(k){const sl=$('#mdir');const dir=sl?sl.value:null;S.mb.dir=dir||S.mb.dir;mbStep({k,dir});}
 function mbAuto(){const M=S.mb;M.ctl.manual=false;mbStep(null);}
 function mbSkip(){const M=S.mb;if(!M)return;if(PB)PB.skip=true;if(M.done)return;M.ctl.manual=false;
