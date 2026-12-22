@@ -291,11 +291,10 @@ function confirmEvo(){
   const e=EVO[id];const t=TAGS[e.tag];
   const col=newRc?newRc.c:newSp?TAGS[newSp.req[0]].c:cand.mut?'#fde047':t.c;
   const ov=document.createElement('div');ov.className='evo-ov'+(newSp||newRc?' sp':'')+(newRc?' rc':'');ov.style.setProperty('--c',col);
-  const runes='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
-  const parts=Array.from({length:24},(_,k)=>`<i style="--a:${k*15}deg;--d:${110+(k%3)*30}px;animation-delay:${(k%6)*.05}s"></i>`).join('');
-  ov.innerHTML=`<div class="ecircle"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="${col}" stroke-width="2"/><circle cx="100" cy="100" r="78" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="3 5"/>${[...runes].slice(0,16).map((ch,k)=>{const a=k*22.5*Math.PI/180;return `<text x="${100+Math.cos(a)*85}" y="${104+Math.sin(a)*85}" fill="${col}" font-size="11" text-anchor="middle">${ch}</text>`;}).join('')}<path d="M100 22 L168 140 L32 140Z M100 178 L32 60 L168 60Z" fill="none" stroke="${col}" stroke-width="1.2" opacity=".7"/></svg></div>
-  <div class="eparts">${parts}</div><div class="eold">${creatureSVG(r.base,before,{mut:mB})}</div><div class="eflash"></div><div class="ewave"></div><div class="enew">${creatureSVG(r.base,r.evos,{mut:r.mut})}</div>
-  ${isNew?'<div class="enewb">新発見！</div>':''}<div class="etxt"><div class="etag"><span class="chip" style="--c:${t.c}">${t.n}</span>${newRc?'秘伝レシピ発見！':newSp?'特殊進化':cand.mut?'突然変異':'進化'} ― ${e.name}</div><b>${fnm}</b>${newRc?'<span>姿が大きく変わった！ HP・攻撃・防御+6%</span>':newSp?`<span>特殊能力「${newSp.ab.n}」を獲得</span>`:isNew?'<span>初めて見る姿だ</span>':''}</div><div class="tap">タップでとばす</div>`;
+  const env=ENVS[r.boss]?r.boss:'home',big=!!(newSp||newRc),h=Math.max(700,Math.round(innerHeight*390/Math.min(innerWidth,520)));
+  ov.innerHTML=`<div class="ebg">${scene(env,{h,notrav:1,nocol:1})}</div>${big?`<div class="ecol">${creatureSVG(r.base,r.evos,{mut:r.mut})}</div>`:''}<div class="eshade"></div><div class="ebeam"></div><div class="ehalo">${haloSVG('#ffe2a0')}</div>
+  <div class="eparts">${shardsHTML(big?34:22,120,230,0,.3)}</div><div class="eold">${creatureSVG(r.base,before,{mut:mB})}</div><div class="eflash"></div><div class="ewave"></div><div class="enew">${creatureSVG(r.base,r.evos,{mut:r.mut})}</div>
+  <div class="etxt">${travHTML()}${isNew?'<div class="enewb">新発見</div>':''}<div class="etag"><span class="chip" style="--c:${t.c}">${t.n}</span>${newRc?'秘伝レシピ発見':newSp?'特殊進化':cand.mut?'突然変異':'進化'}　${e.name}</div><b>${fnm}</b>${newRc?'<span>姿が大きく変わった！ HP・攻撃・防御+6%</span>':newSp?`<span>特殊能力「${newSp.ab.n}」を獲得</span>`:isNew?'<span>初めて見る姿だ</span>':''}<div class="tap">タップでとばす</div></div>`;
   document.body.appendChild(ov);r.wonLast=false;saveRun('next',null,r.step+1);
   const quick=!isNew&&!newSp&&!newRc&&!cand.mut;
   if(quick)try{ov.getAnimations({subtree:true}).forEach(a=>{a.playbackRate=1.8;});}catch(_){}

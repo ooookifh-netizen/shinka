@@ -286,8 +286,6 @@ body[data-bg=aurora],.bgprev[data-bg=aurora]{background:linear-gradient(160deg,#
 .evo-ov{animation:eshake .45s .72s}
 @keyframes eshake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,4px)}}
 .evo-ov .enewb{position:absolute;top:calc(50% - 215px);right:calc(50% - 150px);background:#f43f5e;color:#fff;font-weight:900;font-size:15px;padding:4px 12px;border-radius:999px;transform:rotate(8deg);box-shadow:0 0 16px #f43f5e;opacity:0;animation:pop2 .45s 1.75s forwards;z-index:2}
-.evo-ov.rc::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg,#f43f5e,#fbbf24,#4ade80,#38bdf8,#a78bfa,#f43f5e);opacity:0;animation:rcspin 4s linear infinite,rcfade 1s 1.3s forwards;mix-blend-mode:screen}
-@keyframes rcspin{to{transform:rotate(360deg)}}@keyframes rcfade{to{opacity:.22}}
 .wrp{font-size:12px;color:var(--mu);margin-top:4px}.wrp b{font-size:14px;color:var(--tx)}.wrp.up b{color:#1c6b42}.wrp.dn b{color:#b03a2e}
 .rch{color:#64478f!important;font-weight:700}
 .treeb{display:block;margin:0 0 8px auto}
@@ -425,6 +423,33 @@ body[data-bg]:not([data-bg=""]) .title .hv{margin:-16px -16px 0}.title .plab{bor
 .arena{isolation:isolate}.arena>.scn{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .btn.main,.pickb{border-color:#c79a3a}.btn.main:disabled{border-color:#d3dce8}.panel>h2:first-child{border-bottom:2px solid #c79a3a;padding-bottom:6px}.arena .btn.main{border-color:#c79a3a}.tabbar .on:before{background:#c79a3a}.parth{border-bottom:2px solid #c79a3a;padding-bottom:4px}.chap .cw{color:#7a5600}
 .arena .intent{color:#14294a}.arena .intent i{color:#4a5d78}
+/* ===== v3.6 進化・神格化の演出：風景の中で、光の柱と巨大な姿を見せる ===== */
+.evo-ov,.reveal{background:#071022;font-family:inherit}.evo-ov svg.scn,.reveal svg.scn{width:100%;height:100%;filter:none}
+.ebg,.rbg{position:absolute;inset:0;will-change:transform}
+.ebg{animation:ecam 1.6s ease-out forwards}@keyframes ecam{from{transform:scale(1.22) translateY(5%)}to{transform:none}}
+.eshade,.rshade{position:absolute;inset:0;background:#071022}.eshade{animation:elit 1s .7s forwards;opacity:.72}@keyframes elit{to{opacity:.26}}
+.ebeam{position:absolute;top:0;left:50%;width:150px;height:calc(50% + 60px);margin-left:-75px;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 45%,#fff) 35%,#fff 50%,color-mix(in srgb,var(--c) 45%,#fff) 65%,transparent);transform:scaleY(0);transform-origin:top;opacity:.75;animation:ebeam 1.5s .1s ease-in forwards}@keyframes ebeam{35%{transform:scaleY(1);opacity:.8}70%{transform:scale(1.9,1);opacity:.6}100%{transform:scale(1.4,1);opacity:.16}}
+.ehalo,.rhalo{position:absolute;left:50%;top:calc(50% - 240px);width:320px;height:320px;margin-left:-160px;opacity:0;animation:halo .6s .75s forwards,spin 40s linear infinite}@keyframes halo{to{opacity:.85}}.evo-ov:not(.sp) .ehalo{animation:none}
+.evo-ov .eparts i,.reveal .parts i{width:9px;height:13px;border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#fff3c9;box-shadow:none}.evo-ov .eparts i{top:calc(50% - 90px)}.reveal.ultra .parts i:nth-child(3n),.reveal.ultra .parts i:nth-child(3n+1){background:#fff}
+.evo-ov .eold,.evo-ov .enew{top:calc(50% - 200px);left:50%;margin-left:-120px}.evo-ov .eflash{background:#fffaf0}.evo-ov .ewave{border-color:#fff3c9;left:50%;margin-left:-10px}
+.evo-ov .etxt,.reveal .rcap{position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;padding:14px 20px calc(26px + env(safe-area-inset-bottom));text-align:center;background:#071022;isolation:isolate}
+.evo-ov .etag{color:#fff;font-size:15px}.evo-ov .etxt b{background:none;color:#fff;-webkit-text-fill-color:#fff;filter:none;font-size:32px;font-weight:700;text-shadow:0 2px 8px rgba(7,16,34,.9)}.evo-ov .etxt span:not(.chip){color:#ffe2a0}.evo-ov .etxt .chip{opacity:1;color:#14294a;animation:none;display:inline-block}
+.evo-ov .etxt b:after,.reveal .rname:before{content:"";display:block;width:120px;height:2px;background:#d9a93c;margin:8px auto}
+.evo-ov .enewb{position:static;display:inline-block;transform:none;box-shadow:none;background:#f4c531;color:#2b2100;border-radius:4px;font-size:14px;margin-bottom:6px;animation:fin .3s 1.5s forwards}.evo-ov .tap,.reveal .tap{position:static;margin-top:10px;color:#c1cfe2;font-size:13px}
+.evo-ov .etxt:before,.reveal .rcap:before{content:"";position:absolute;left:-15%;right:-15%;top:-34px;height:90px;background:#071022;border-radius:50% 50% 0 0/100% 100% 0 0;z-index:-1}.evo-ov .tsv,.reveal .tsv{position:absolute;right:15%;top:-66px;width:40px;height:56px}
+.ecol{position:absolute;left:50%;top:4%;width:560px;margin-left:-280px;opacity:0;animation:ecol 1.4s 1s ease-out forwards}.ecol svg *{animation:none!important}@keyframes ecol{from{opacity:0;transform:translateY(60px)}to{opacity:.34;transform:none}}
+.rbg{animation:rcam 3.4s cubic-bezier(.2,.7,.2,1) forwards}@keyframes rcam{0%,34%{transform:scale(1.5) translateY(-12%)}100%{transform:none}}
+.rshade{opacity:.82;animation:rlit 1.1s 2.1s forwards}@keyframes rlit{to{opacity:.12}}.reveal.awk .rshade{background:#2a0712}.reveal.awk .rshade{animation-name:rlit2}@keyframes rlit2{to{opacity:.38}}
+.reveal .pre{top:30%;left:24px;right:24px;text-align:center;color:#fff;letter-spacing:.04em;font-size:17px;z-index:3}
+.reveal .pillar{top:0;left:50%;margin-left:-60px;height:100%;filter:none;background:linear-gradient(90deg,transparent,#ffe9b0 30%,#fff 50%,#ffe9b0 70%,transparent);animation:rpil .9s 1.3s ease-in forwards}@keyframes rpil{0%{transform:scaleY(0)}65%{transform:scaleY(1);opacity:.95}100%{transform:scale(7,1);opacity:0}}
+.rflash{position:absolute;inset:0;background:#fffaf0;opacity:0;animation:flash2 .8s 2.05s forwards;pointer-events:none}
+.rhalo{top:calc(50% - 300px);width:400px;height:400px;margin-left:-200px;animation-delay:2.3s,0s}.rhalo.two{width:520px;height:520px;margin-left:-260px;top:calc(50% - 360px);animation:halo .8s 2.6s forwards,spin 60s linear infinite reverse;opacity:0}
+.reveal .rv{position:absolute;left:50%;top:calc(50% - 270px);width:340px;margin-left:-170px;transform-origin:50% 100%}.reveal .rv svg{width:340px}.reveal.ultra .rv{width:370px;margin-left:-185px;top:calc(50% - 290px)}.reveal.ultra .rv svg{width:370px}
+.reveal .rv{animation:rise 1.2s 2.1s cubic-bezier(.2,.8,.3,1) forwards}@keyframes rise{0%{opacity:0;transform:translateY(90px) scale(.86);filter:brightness(4)}55%{opacity:1}100%{opacity:1;transform:none;filter:brightness(1)}}
+.reveal .rtitle{font-size:50px;font-weight:700;margin:0;line-height:1.2}.reveal .rtitle span,.reveal.ultra .rtitle span{background:none;color:#fff;-webkit-text-fill-color:#fff;filter:none;text-shadow:0 2px 10px rgba(7,16,34,.9),0 0 22px rgba(255,226,160,.7)}.reveal.awk .rtitle span{text-shadow:0 2px 10px rgba(30,4,12,.9),0 0 22px rgba(255,120,140,.8)}.reveal .rname{font-weight:700}.reveal .rsub{color:#dbe5f3}
+.bolts{position:absolute;inset:0;width:100%;height:100%;opacity:0}.reveal .bolts{animation:bolt 1.5s 1.1s 2}.awk-ov .bolts{animation:bolt 1.1s .5s 2}@keyframes bolt{0%,8%{opacity:1}12%{opacity:.1}18%{opacity:.95}34%,100%{opacity:0}}
+.awk-ov .kanji,.awk-ov.godawk .kanji{font-size:76px;font-weight:700;letter-spacing:.06em;text-shadow:0 3px 10px rgba(30,4,12,.9),0 0 24px rgba(255,120,140,.8)}.awk-ov.godawk .kanji{font-size:54px;text-shadow:0 3px 10px rgba(7,16,34,.9),0 0 24px rgba(255,226,160,.85)}.awk-ov .awsub{color:#fff}
+@media(max-height:680px){.reveal .rv,.reveal.ultra .rv{width:270px;margin-left:-135px;top:calc(50% - 250px)}.reveal .rv svg,.reveal.ultra .rv svg{width:270px}.reveal .rtitle{font-size:40px}.evo-ov .etxt b{font-size:26px}.evo-ov .eold,.evo-ov .enew{width:190px;margin-left:-95px;top:calc(50% - 250px)}.ehalo{top:calc(50% - 315px)}.evo-ov .eparts i{top:calc(50% - 160px)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style></head><body><div id="app"></div>
 <script>
@@ -1304,11 +1329,10 @@ function confirmEvo(){
   const e=EVO[id];const t=TAGS[e.tag];
   const col=newRc?newRc.c:newSp?TAGS[newSp.req[0]].c:cand.mut?'#fde047':t.c;
   const ov=document.createElement('div');ov.className='evo-ov'+(newSp||newRc?' sp':'')+(newRc?' rc':'');ov.style.setProperty('--c',col);
-  const runes='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
-  const parts=Array.from({length:24},(_,k)=>`<i style="--a:${k*15}deg;--d:${110+(k%3)*30}px;animation-delay:${(k%6)*.05}s"></i>`).join('');
-  ov.innerHTML=`<div class="ecircle"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="${col}" stroke-width="2"/><circle cx="100" cy="100" r="78" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="3 5"/>${[...runes].slice(0,16).map((ch,k)=>{const a=k*22.5*Math.PI/180;return `<text x="${100+Math.cos(a)*85}" y="${104+Math.sin(a)*85}" fill="${col}" font-size="11" text-anchor="middle">${ch}</text>`;}).join('')}<path d="M100 22 L168 140 L32 140Z M100 178 L32 60 L168 60Z" fill="none" stroke="${col}" stroke-width="1.2" opacity=".7"/></svg></div>
-  <div class="eparts">${parts}</div><div class="eold">${creatureSVG(r.base,before,{mut:mB})}</div><div class="eflash"></div><div class="ewave"></div><div class="enew">${creatureSVG(r.base,r.evos,{mut:r.mut})}</div>
-  ${isNew?'<div class="enewb">新発見！</div>':''}<div class="etxt"><div class="etag"><span class="chip" style="--c:${t.c}">${t.n}</span>${newRc?'秘伝レシピ発見！':newSp?'特殊進化':cand.mut?'突然変異':'進化'} ― ${e.name}</div><b>${fnm}</b>${newRc?'<span>姿が大きく変わった！ HP・攻撃・防御+6%</span>':newSp?`<span>特殊能力「${newSp.ab.n}」を獲得</span>`:isNew?'<span>初めて見る姿だ</span>':''}</div><div class="tap">タップでとばす</div>`;
+  const env=ENVS[r.boss]?r.boss:'home',big=!!(newSp||newRc),h=Math.max(700,Math.round(innerHeight*390/Math.min(innerWidth,520)));
+  ov.innerHTML=`<div class="ebg">${scene(env,{h,notrav:1,nocol:1})}</div>${big?`<div class="ecol">${creatureSVG(r.base,r.evos,{mut:r.mut})}</div>`:''}<div class="eshade"></div><div class="ebeam"></div><div class="ehalo">${haloSVG('#ffe2a0')}</div>
+  <div class="eparts">${shardsHTML(big?34:22,120,230,0,.3)}</div><div class="eold">${creatureSVG(r.base,before,{mut:mB})}</div><div class="eflash"></div><div class="ewave"></div><div class="enew">${creatureSVG(r.base,r.evos,{mut:r.mut})}</div>
+  <div class="etxt">${travHTML()}${isNew?'<div class="enewb">新発見</div>':''}<div class="etag"><span class="chip" style="--c:${t.c}">${t.n}</span>${newRc?'秘伝レシピ発見':newSp?'特殊進化':cand.mut?'突然変異':'進化'}　${e.name}</div><b>${fnm}</b>${newRc?'<span>姿が大きく変わった！ HP・攻撃・防御+6%</span>':newSp?`<span>特殊能力「${newSp.ab.n}」を獲得</span>`:isNew?'<span>初めて見る姿だ</span>':''}<div class="tap">タップでとばす</div></div>`;
   document.body.appendChild(ov);r.wonLast=false;saveRun('next',null,r.step+1);
   const quick=!isNew&&!newSp&&!newRc&&!cand.mut;
   if(quick)try{ov.getAnimations({subtree:true}).forEach(a=>{a.playbackRate=1.8;});}catch(_){}
@@ -2583,7 +2607,7 @@ function chat(i){
 
 // ===================== 版の番号と、新しい版のお知らせ =====================
 // build.py がこの番号を読んで version.json を作る。公開ページはそれを見て、古い版を開いている人に知らせる
-const VER='3.5';
+const VER='3.6';
 function verNum(v){const p=String(v||'').split('.');return (+p[0]||0)*1000+(+p[1]||0);}
 async function checkVer(){
   if(!/(\.github\.io|^localhost)$/.test(location.hostname)||(S.verT&&Date.now()-S.verT<6e4))return;S.verT=Date.now();
@@ -2973,6 +2997,8 @@ const SCN={
  kodai:['green','clouds:.34 mount:.54 lava0 col:190,246,210 river trav:300'],hyogaki:['ice','clouds:.36 mount:.56 col:190,248,200 icespires trav:300'],
  mirai:['day','planet:310,84,70 clouds:.4 ring spiresL spiresR col:195,250,170 arches:.72 trav:300'],shuen:['fire','planet:195,150,190 col:200,244,180 dunes canyon trav:300'],
  hazama:['space','stars ring col:195,240,190 colsL colsR clouds:.85 trav:128'],tend:['gold','stars planet:195,110,110 bigring col:195,220,170 colsL colsR stairs:0 crowd trav:128']};
+const TRAV='<path d="M10 1V-31" stroke="#c9b27a" stroke-width="1.500"/><circle cx="10" cy="-32" r="7" fill="#ffe08a" opacity=".35"/><path d="M10 -37l2.800 4.200-2.800 4.200-2.800-4.200z" fill="#fff3c0"/><path d="M-9 2q1-16 5-22 4-5 8 0 4 7 6 22-9 3-19 0z" fill="#1f468f"/><path d="M1 -22q3 1 4 5 3 8 5 19l-6 1q1-14-3-25z" fill="#16336c"/><path d="M-9 1.500q9 3 19 0" stroke="#e8c15e" stroke-width="1.400" fill="none"/><path d="M-4.500 -20q-.8-8 4.500-9.500 5.500 1.500 4.500 9.500-4.500 3-9 0z" fill="#2a57ab"/><path d="M-5 -19.500q5 2.500 10 0" stroke="#e8c15e" stroke-width="1.200" fill="none"/>';
+function travHTML(){return `<svg class="tsv" viewBox="-14 -44 36 50" aria-hidden="true">${TRAV}</svg>`;}
 let SCID=0;
 function mixC(a,b,t){const f=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=f(a),y=f(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('');}
 function scene(id,o){o=o||{};const D=SCN[id]||SCN.home,P=SP[D[0]],W=390,H=o.h||280,g=mulberry32(hashStr('sc'+id)),u='sc'+(++SCID),q=[],defs=[],K=H/280,dark=/deep|night|storm|space|fire/.test(D[0]);
@@ -3038,12 +3064,17 @@ function scene(id,o){o=o||{};const D=SCN[id]||SCN.home,P=SP[D[0]],W=390,H=o.h||2
    aurora(){['#7ff0c4','#8fb8ff','#d59bff'].forEach((c,i)=>add(`<path d="M-10 ${n((60+i*22)*K)}q90 ${n(-50*K)} 190 ${n(-8*K)}t220 ${n(-20*K)}" stroke="${c}" stroke-width="${n(26*K)}" fill="none" opacity=".3"/>`));},
    bubbles(){let d='';for(let i=0;i<34;i++){const x=R(0,W),y=R(0,H*.8),r=R(1,3.500);d+=`M${n(x-r)} ${n(y)}a${n(r)} ${n(r)} 0 1 0 ${n(r*2)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-r*2)} 0`;}add(`<path d="${d}" fill="none" stroke="#bfeefa" stroke-width=".9" opacity=".7"/>`);},
    trav(a){if(o.notrav)return;const x=a[0],y=H*.93,s=1.15,c=mixC(G,'#0b1428',.62);path(`M${x-86} ${H}q${30} ${n(-(H-y)*.9)} 66 ${n(-(H-y)*.98)}q50 -6 84 ${n((H-y)*.5)}q16 10 26 ${n((H-y)*.5)}z`,c);
-     add(`<g transform="translate(${x} ${n(y+3)}) scale(${s})"><path d="M10 1V-31" stroke="#c9b27a" stroke-width="1.500"/><circle cx="10" cy="-32" r="7" fill="#ffe08a" opacity=".35"/><path d="M10 -37l2.800 4.200-2.800 4.200-2.800-4.200z" fill="#fff3c0"/><path d="M-9 2q1-16 5-22 4-5 8 0 4 7 6 22-9 3-19 0z" fill="#1f468f"/><path d="M1 -22q3 1 4 5 3 8 5 19l-6 1q1-14-3-25z" fill="#16336c"/><path d="M-9 1.500q9 3 19 0" stroke="#e8c15e" stroke-width="1.400" fill="none"/><path d="M-4.500 -20q-.8-8 4.500-9.500 5.500 1.500 4.500 9.500-4.500 3-9 0z" fill="#2a57ab"/><path d="M-5 -19.500q5 2.500 10 0" stroke="#e8c15e" stroke-width="1.200" fill="none"/></g>`);
+     add(`<g transform="translate(${x} ${n(y+3)}) scale(${s})">${TRAV}</g>`);
      const c0=o.pal||{base:'slime',evos:[]};add(creatureSVG(c0.base,c0.evos,{mut:c0.mut,god:0,pers:c0.pers}).replace('<svg ',`<svg x="${x-44}" y="${n(y-23)}" width="30" height="30" `));}};
   D[1].split(' ').forEach(t=>{const [k,a]=t.split(':');if(k==='col'&&o.nocol)return;F[k](a?a.split(',').map(Number):[]);});
   if(o.dim)add(`<rect width="${W}" height="${H}" fill="#071022" opacity="${o.dim}"/>`);
   return `<svg class="scn" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${defs.join('')}</defs>${q.join('')}</svg>`;}
 function banner(id,o,cap){return `<div class="vista">${scene(id,o)}${cap?`<div class="vcap">${cap}</div>`:''}</div>`;}
+// 演出の部品：金の光輪（中のしるしは「欠片」の形）と、降りてくる光の柱、舞う欠片
+function haloSVG(c){let d='',t='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180,x=150+Math.cos(a)*128,y=150+Math.sin(a)*128,s=i%3?4:8;d+=`M${x.toFixed(1)} ${(y-s*1.5).toFixed(1)}l${s} ${s*1.5}l${-s} ${s*1.5}l${-s} ${-s*1.5}z`;}for(let i=0;i<72;i++){const a=i*5*Math.PI/180,r=i%6?104:98;t+=`M${(150+Math.cos(a)*r).toFixed(1)} ${(150+Math.sin(a)*r).toFixed(1)}L${(150+Math.cos(a)*110).toFixed(1)} ${(150+Math.sin(a)*110).toFixed(1)}`;}
+  return `<svg viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke="${c}"><circle cx="150" cy="150" r="142" stroke-width="1.500"/><circle cx="150" cy="150" r="114" stroke-width="3"/><circle cx="150" cy="150" r="82" stroke-width="1"/><path d="${t}" stroke-width="1.500"/></g><path d="${d}" fill="${c}"/></svg>`;}
+function shardsHTML(n,near,far,dl,sp){return Array.from({length:n},(_,k)=>`<i style="--a:${Math.round(k*360/n+Math.random()*8)}deg;--d:${Math.round(near+Math.random()*(far-near))}px;animation-delay:${(dl+Math.random()*sp).toFixed(2)}s"></i>`).join('');}
+function boltsSVG(){const b=(x,y,n)=>{let d=`M${x} ${y}`;for(let i=0;i<n;i++)d+=`l${Math.round(Math.random()*56-28)} ${Math.round(34+Math.random()*30)}`;return d;};const d=b(70,-10,8)+b(200,-10,10)+b(330,-10,8);return `<svg class="bolts" viewBox="0 0 390 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="${d}" fill="none" stroke="#ffd7de" stroke-width="9" opacity=".3"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.500"/></svg>`;}
 function arenaScene(env){const id=S.scnId||env;S.scnId=null;return scene(id,{h:760,nocol:1,notrav:1,dim:.42});}
 
 addEventListener('hashchange',()=>{const h=location.hash;if(/^#[crgmo]-/.test(h))route();});
@@ -3093,7 +3124,7 @@ function play(res,o){o=o||{};
 function awakenFX(side,god){
   const ar=$('.arena');if(!ar)return;const f=$('#f'+side);
   const ov=document.createElement('div');ov.className='awk-ov '+(side?'foe':'ally')+(god?' godawk':'');
-  ov.innerHTML=`<div class="vign"></div><div class="burst"></div><div class="kanji">${god?'神・覚醒':'覚醒'}</div><div class="awsub">${side?'相手が':''}限界を超えた！</div>`;
+  ov.innerHTML=`<div class="vign"></div>${boltsSVG()}<div class="burst"></div><div class="kanji">${god?'神・覚醒':'覚醒'}</div><div class="awsub">${side?'相手が':''}限界を超えた！</div>`;
   ar.appendChild(ov);heartbeat(2);setTimeout(()=>{anim(ar,'bigshake');chime([392,523,659,784,1047],70,.05);if(f)f.classList.add('awoken');},900);
   try{navigator.vibrate&&navigator.vibrate([60,120,60,200,200]);}catch(_){}
   setTimeout(()=>ov.remove(),2900);
@@ -3103,11 +3134,11 @@ function heartbeat(n){for(let i=0;i<n;i++){setTimeout(()=>beep(70,.22,'sine',.09
 function bigReveal(kind,cr,name,sub){
   const C={ultra:{t:'超・神化',col:'#fde047',cls:'ultra'},awaken:{t:'覚醒体',col:'#fb7185',cls:'awk'},god:{t:'神格化',col:'#fde047',cls:'god'}}[kind];
   const ov=document.createElement('div');ov.className='reveal '+C.cls;ov.style.setProperty('--c',C.col);
-  const parts=Array.from({length:36},(_,i)=>`<i style="--a:${i*10}deg;--d:${120+Math.random()*160}px;animation-delay:${2.1+Math.random()*.3}s"></i>`).join('');
-  ov.innerHTML=`<div class="pre">……何かが起きている</div><div class="pillar"></div><div class="rays"></div><div class="parts">${parts}</div>
-  <div class="rv">${creatureSVG(cr.base,cr.evos,{mut:cr.mut,god:cr.god,awk:cr.awk,bond:cr.bond,lim:cr.lim})}</div>
-  <div class="rtitle">${[...C.t].map((ch,i)=>`<span style="animation-delay:${2.6+i*.18}s">${ch}</span>`).join('')}</div>
-  <div class="rname">${esc(name)}</div><div class="rsub">${esc(sub)}</div><div class="tap">タップで続ける</div>`;
+  const sid={ultra:'takama',awaken:'storm',god:'kinki'}[kind],h=Math.max(700,Math.round(innerHeight*390/Math.min(innerWidth,520)));
+  ov.innerHTML=`<div class="rbg">${scene(sid,{h,notrav:1,nocol:1})}</div><div class="rshade"></div>${kind==='awaken'?boltsSVG():''}<div class="pillar"></div><div class="rhalo">${haloSVG(kind==='awaken'?'#ffb3bf':'#ffe2a0')}</div>${kind==='ultra'?`<div class="rhalo two">${haloSVG('#ffffff')}</div>`:''}
+  <div class="rv">${creatureSVG(cr.base,cr.evos,{mut:cr.mut,god:cr.god,awk:cr.awk,bond:cr.bond,lim:cr.lim})}</div><div class="parts">${shardsHTML(kind==='ultra'?46:32,130,320,2.1,.4)}</div><div class="rflash"></div>
+  <div class="pre">${{ultra:'天の階に、光が集まっていく',awaken:'空が裂け、眠っていた力が目を覚ます',god:'神殿の灯が、いっせいに揺れた'}[kind]}</div>
+  <div class="rcap">${travHTML()}<div class="rtitle">${[...C.t].map((ch,i)=>`<span style="animation-delay:${2.6+i*.18}s">${ch}</span>`).join('')}</div><div class="rname">${esc(name)}</div><div class="rsub">${esc(sub)}</div><div class="tap">タップで続ける</div></div>`;
   document.body.appendChild(ov);heartbeat(3);
   setTimeout(()=>{beep(220,1.2,'sine',.05,true);},1300);
   setTimeout(()=>{chime([523,659,784,1047,1319,1568],90,.05);try{navigator.vibrate&&navigator.vibrate([80,60,80,60,300]);}catch(_){}},2200);

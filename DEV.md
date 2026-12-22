@@ -34,3 +34,6 @@
 - `part_scene.js`：風景の描画。`SCN`（場面ごとの色と部品の並び）、`scene(id,{h,boss,calm,nocol,notrav,dim,pal})`、`banner`。章の id・環境の id がそのまま場面名。巨大な姿（col）はこのゲームの生物を使う。他作品のキャラや外部の画像は入れない。
 - 8地方の `w` が舞台の名前。戦闘の背景は `arenaScene`（物語では `S.scnId` の章の場面）。
 - 途中保存や再読み込みのテストは http で配信して行う（file:// では保存が消えることがある）。
+
+## v3.6
+- 進化（`confirmEvo` の evo-ov）と神格化・超・神化・覚醒体（`bigReveal`）の演出は、`scene` の風景＋光の柱＋`haloSVG`＋手前の丘（文字の帯）＋`travHTML`（研究者）。見た目の指定は `shell.html` の「v3.6」以降。進む時間は変えていない。

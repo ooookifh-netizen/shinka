@@ -43,7 +43,7 @@ function play(res,o){o=o||{};
 function awakenFX(side,god){
   const ar=$('.arena');if(!ar)return;const f=$('#f'+side);
   const ov=document.createElement('div');ov.className='awk-ov '+(side?'foe':'ally')+(god?' godawk':'');
-  ov.innerHTML=`<div class="vign"></div><div class="burst"></div><div class="kanji">${god?'神・覚醒':'覚醒'}</div><div class="awsub">${side?'相手が':''}限界を超えた！</div>`;
+  ov.innerHTML=`<div class="vign"></div>${boltsSVG()}<div class="burst"></div><div class="kanji">${god?'神・覚醒':'覚醒'}</div><div class="awsub">${side?'相手が':''}限界を超えた！</div>`;
   ar.appendChild(ov);heartbeat(2);setTimeout(()=>{anim(ar,'bigshake');chime([392,523,659,784,1047],70,.05);if(f)f.classList.add('awoken');},900);
   try{navigator.vibrate&&navigator.vibrate([60,120,60,200,200]);}catch(_){}
   setTimeout(()=>ov.remove(),2900);
@@ -53,11 +53,11 @@ function heartbeat(n){for(let i=0;i<n;i++){setTimeout(()=>beep(70,.22,'sine',.09
 function bigReveal(kind,cr,name,sub){
   const C={ultra:{t:'超・神化',col:'#fde047',cls:'ultra'},awaken:{t:'覚醒体',col:'#fb7185',cls:'awk'},god:{t:'神格化',col:'#fde047',cls:'god'}}[kind];
   const ov=document.createElement('div');ov.className='reveal '+C.cls;ov.style.setProperty('--c',C.col);
-  const parts=Array.from({length:36},(_,i)=>`<i style="--a:${i*10}deg;--d:${120+Math.random()*160}px;animation-delay:${2.1+Math.random()*.3}s"></i>`).join('');
-  ov.innerHTML=`<div class="pre">……何かが起きている</div><div class="pillar"></div><div class="rays"></div><div class="parts">${parts}</div>
-  <div class="rv">${creatureSVG(cr.base,cr.evos,{mut:cr.mut,god:cr.god,awk:cr.awk,bond:cr.bond,lim:cr.lim})}</div>
-  <div class="rtitle">${[...C.t].map((ch,i)=>`<span style="animation-delay:${2.6+i*.18}s">${ch}</span>`).join('')}</div>
-  <div class="rname">${esc(name)}</div><div class="rsub">${esc(sub)}</div><div class="tap">タップで続ける</div>`;
+  const sid={ultra:'takama',awaken:'storm',god:'kinki'}[kind],h=Math.max(700,Math.round(innerHeight*390/Math.min(innerWidth,520)));
+  ov.innerHTML=`<div class="rbg">${scene(sid,{h,notrav:1,nocol:1})}</div><div class="rshade"></div>${kind==='awaken'?boltsSVG():''}<div class="pillar"></div><div class="rhalo">${haloSVG(kind==='awaken'?'#ffb3bf':'#ffe2a0')}</div>${kind==='ultra'?`<div class="rhalo two">${haloSVG('#ffffff')}</div>`:''}
+  <div class="rv">${creatureSVG(cr.base,cr.evos,{mut:cr.mut,god:cr.god,awk:cr.awk,bond:cr.bond,lim:cr.lim})}</div><div class="parts">${shardsHTML(kind==='ultra'?46:32,130,320,2.1,.4)}</div><div class="rflash"></div>
+  <div class="pre">${{ultra:'天の階に、光が集まっていく',awaken:'空が裂け、眠っていた力が目を覚ます',god:'神殿の灯が、いっせいに揺れた'}[kind]}</div>
+  <div class="rcap">${travHTML()}<div class="rtitle">${[...C.t].map((ch,i)=>`<span style="animation-delay:${2.6+i*.18}s">${ch}</span>`).join('')}</div><div class="rname">${esc(name)}</div><div class="rsub">${esc(sub)}</div><div class="tap">タップで続ける</div></div>`;
   document.body.appendChild(ov);heartbeat(3);
   setTimeout(()=>{beep(220,1.2,'sine',.05,true);},1300);
   setTimeout(()=>{chime([523,659,784,1047,1319,1568],90,.05);try{navigator.vibrate&&navigator.vibrate([80,60,80,60,300]);}catch(_){}},2200);
