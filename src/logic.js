@@ -364,7 +364,7 @@ function genCandidates(rng,evos,n,lossKey,o){
     const le=(ENV_EL[o.env]||[]).filter(e=>p.includes(e));le.forEach(e=>{p.splice(p.indexOf(e),1);p.unshift(e);});
     const picks=p.slice(0,Math.min(n,4));if(picks.length<n)picks.push(EL_COMMON[Math.floor(rng()*4)]);if(rng()<(o.streak>=3?0.2:0.04))picks[picks.length-1]='eye';else if(rng()<0.03)picks[picks.length-1]='light';else if(rng()<0.03)picks[picks.length-1]='poison';
     return [...new Set(picks)].map(id=>({id,res:false,el:1,rare:EL_RARE.includes(id)||id==='eye'}));}
-  const pool=TRAITS.concat(typeof unlockedEvos==='function'?unlockedEvos():[]).filter(id=>!(id==='split'&&evos.includes('split')));
+  const pool=TRAITS.concat(!o.plain&&typeof unlockedEvos==='function'?unlockedEvos():[]).filter(id=>!(id==='split'&&evos.includes('split')));
   const picks=[]; const res={};const extra=[];
   if(els.length<2){ // レア：2つ目の属性
     if(!els.includes('light')&&rng()<(o.noLoss?0.25:0.03))extra.push('light');

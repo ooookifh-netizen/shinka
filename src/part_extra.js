@@ -112,8 +112,7 @@ function showLab(tab){
   if(tab==='skin')body=`<p class="note">買った色は、図鑑の生物の「お世話」画面で着せ替えできる。</p><div class="shopg">${SHOP_SKINS.map(z=>`<div class="shopi"><div class="dsv">${creatureSVG('slime',[],{skin:z.id})}</div><b>${z.n}</b>${own.includes(z.id)?'<small>持っている</small>':`<button class="mini ${P>=z.p?'buy':''}" onclick="buyItem('${z.id}',${z.p},'skin')">${z.p}pt</button>`}</div>`).join('')}</div>`;
   if(tab==='bg')body=`<p class="note">買った背景は、ゲーム全体の背景になる。</p><div class="shopg">${BGS.map(b=>{const has=!b.p||own.includes('bg_'+b.id);return `<div class="shopi"><div class="bgprev" data-bg="${b.id}"></div><b>${b.n}</b>${has?(bg===b.id?'<small>使用中</small>':`<button class="mini" onclick="setBg('${b.id}')">使う</button>`):`<button class="mini ${P>=b.p?'buy':''}" onclick="buyItem('bg_${b.id}',${b.p},'bg')">${b.p}pt</button>`}</div>`;}).join('')}</div>`;
   render(`<div class="panel"><h2>研究所</h2><div class="ptbox">使える研究ポイント<b>${P}</b><small>使っても研究ランクは下がらない</small></div>
-  <div class="tabs">${tabs.map(([k,n])=>`<button class="${k===tab?'on':''}" onclick="showLab('${k}')">${n}</button>`).join('')}</div>${body}
-  <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+  <div class="tabs">${tabs.map(([k,n])=>`<button class="${k===tab?'on':''}" onclick="showLab('${k}')">${n}</button>`).join('')}</div>${body}</div>`);tabBar('lab');
 }
 applyBg();
 
@@ -271,8 +270,7 @@ function showStory(){
   render(`<div class="panel"><h2>しんか録</h2>
   ${PARTS.map(P=>{const idx=C.map((c,i)=>[c,i]).filter(([c])=>c.part===P.id);const anyOpen=idx.some(([c,i])=>chapterOpen(i));
     return `<h3 class="parth">${anyOpen?P.n:'？？？'}</h3>${P.intro&&anyOpen?`<p class="story-t">${esc(P.intro)}</p>`:''}<div class="chaps">${idx.map(([ch,i])=>{const open=chapterOpen(i),done=st.c.includes(ch.id),god=st.g[ch.id];
-      return `<button class="chap ${done?'done':''}" ${open?`onclick="showChapter(${i})"`:'disabled'}><span>${chLabel(ch,i)}</span><b>${open?ch.n:'？？？'}</b><small>${!open?'前の章を鎮めると開く':done?(god?'主：'+esc(god):'鎮めた'):'相手：'+ch.boss}</small></button>`;}).join('')}</div>`;}).join('')}
-  <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+      return `<button class="chap ${done?'done':''}" ${open?`onclick="showChapter(${i})"`:'disabled'}><span>${chLabel(ch,i)}</span><b>${open?ch.n:'？？？'}</b><small>${!open?'前の章を鎮めると開く':done?(god?'主：'+esc(god):'鎮めた'):'相手：'+ch.boss}</small></button>`;}).join('')}</div>`;}).join('')}</div>`);tabBar('story');
 }
 function showChapter(i){
   const ch=chapters()[i],st=storyState(),done=st.c.includes(ch.id),b=storyBoss(ch,i),rw=rewardText(ch);
@@ -335,7 +333,7 @@ const REQ_POOL=[
   ...EL_COMMON.map(e=>({id:'el_'+e,t:`${EL_NAME[e]}属性の生物で最終試験に合格`,k:'win_'+e,need:1,pt:40})),
   {id:'win2',t:'最終試験に2回合格する',k:'win',need:2,pt:30},{id:'pow',t:'戦闘力450以上の生物を育てる',k:'pow450',need:1,pt:40},
   {id:'breed',t:'交配を1回する',k:'breed',need:1,pt:25},{id:'care',t:'お世話を3回する',k:'care',need:3,pt:20},
-  {id:'mwin',t:'仲間への手動挑戦で1勝する',k:'mwin',need:1,pt:30},{id:'story',t:'ストーリーで荒ぶる主に勝つ',k:'story',need:1,pt:40},{id:'daily',t:'デイリー挑戦で合格する',k:'dailywin',need:1,pt:30}];
+  {id:'mwin',t:'仲間への手動挑戦で1勝する',k:'mwin',need:1,pt:30},{id:'story',t:'ストーリーで荒ぶる主に勝つ',k:'story',need:1,pt:40},{id:'daily',t:'今日の研究で合格する',k:'dailywin',need:1,pt:30}];
 function reqToday(){const rg=mulberry32(+todayStr()*13+7),p=REQ_POOL.slice(),o=[];while(o.length<3){o.push(p.splice(Math.floor(rg()*p.length),1)[0]);}return o;}
 function reqState(){const o=lsGet('ea_req',{});return o.d===todayStr()?o:{d:todayStr(),p:{},got:[]};}
 function reqAdd(k,n){const o=reqState();o.p[k]=(o.p[k]||0)+(n||1);lsSet('ea_req',o);const r=reqToday().find(q=>q.k===k&&!o.got.includes(q.id)&&o.p[k]===q.need);if(r)setTimeout(()=>toast('依頼達成！',r.t+'（研究所で受け取れる）'),1200);}

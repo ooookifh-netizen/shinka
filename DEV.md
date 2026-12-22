@@ -19,3 +19,8 @@
 - 予告（foreBox / simGen の foresee）は表示だけで、戦闘の計算と乱数には影響させない
 - firestore.rules は Firebase のルールの控え。変えたら、作者が Firebase の画面に貼り直す必要がある（ここを変えるだけでは反映されない）
 - 作戦の3すくみは logic.js の DIR_G / dirAdv、ストーリーの強さは part_extra.js の STORY_M と GD_M。強さの数値を変えたら、この2つも計算し直す
+
+## v3.1（第3弾）
+- `part_run.js`：研究ルート（`r.rt`・`r.hpr`・`mulOf`）、難度（`ea_diff`、`DIFFS`）、継承（`r.inh`）、今日の研究（`ea_today`、出場の記録の x 欄に `D~日付~点~コード~道筋`）、下部のタブ（`tabBar`）。
+- 今日の研究の候補は `drawCands` が日付と段階から作る。`genCandidates` の `plain` は解放した進化を混ぜない指定。候補・特性・乱数を変えると、版の違う人と条件がずれる。
+- x 欄を書き換えるときは、`withTeam` に `teamSeg` と `daySeg` の両方を渡すこと。

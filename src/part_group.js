@@ -79,7 +79,7 @@ function showTeamMenu(){
   <button class="btn main big2" onclick="showJoinPage()">グループに参加する<small>仲間からグループ番号を聞いた人</small></button>
   <button class="btn big2" onclick="showCreatePage()">グループを作る<small>自分が呼びかけ役になる人</small></button>
   ${gs.length?`<h2>参加しているグループ</h2>${gs.map(g=>`<button class="btn" onclick="showTeam('${g.i}')">${esc(g.n)}（${members(g).length}人${g.o?'・オンライン':''}）</button>`).join('')}`:''}
-  <button class="btn" onclick="showTitle()">タイトルへ</button></div>`);
+  </div>`);tabBar('team');
 }
 function showJoinPage(){
   render(`<div class="panel"><h2>グループに参加する</h2>
@@ -113,7 +113,7 @@ async function openGroupLink(s){
   showTeam(g.i,cur?'リンクの最新の記録を取り込んだ':`「${g.n}」へようこそ！ 図鑑から出場する生物を選ぼう`);
 }
 function showTeam(id,msg,synced){
-  let g=groups()[id];if(!g)return showTeamMenu();g=rollSeason(g);saveGroup(g);
+  let g=groups()[id];if(!g)return showTeamMenu();g=rollSeason(g);dayPut(g);saveGroup(g);
   const ms=members(g),me=myKey(),mine=ms.find(x=>x.key===me),R=teamRanking(ms),top=R[0],sn=seasonNow();
   S.team={id,name:g.n,members:ms,season:sn,week:weekNow()};
   if(!mine&&!loadSpecs().length){lsSet('ea_pendg',id);
@@ -132,6 +132,7 @@ function showTeam(id,msg,synced){
   ${msg?`<div class="newfind">${esc(msg)}</div>`:''}
   ${mine?`<div class="mycard"><div class="dsv">${myE?creatureSVG(myE.c.base,myE.c.evos,{mut:myE.c.mut,god:myE.c.god,bond:myE.c.bond,awk:myE.c.awk,skin:myE.c.skin,pers:myE.c.pers}):''}</div><div class="who"><small>あなたの出場</small><b>${myE?esc(myE.x.monster)+stBadge(myE.c):''}</b><span>${myE?`<em>${myR+1}位</em>　${myE.w}勝${myE.l}敗`:''}</span></div><button class="mini" onclick="pickForTeam()">変える</button></div>`
   :`<div class="todo"><b class="todoh">まずはここから</b><div class="st now"><span>1</span><div><b>出場する生物を選ぶ</b><small>図鑑の中から1体。あとで変えられる</small></div></div><button class="btn main" onclick="pickForTeam()">図鑑から出場する生物を選ぶ</button></div>`}
+  ${todayBlock(g,ms,mine)}
   ${teamBlock(g,ms,mine)}
   <section class="gsec"><h2>🏆 個人ランキング</h2>
   <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}${stBadge(e.c)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span>${g.o&&mine&&e.x.key!==me?`<button class="mini chal" onclick="event.stopPropagation();showChallenge('${e.x.key}')">挑戦</button>`:'<span></span>'}</div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
@@ -145,7 +146,7 @@ function showTeam(id,msg,synced){
   :`<p class="note">出場やレイドのあとは、最新のリンクを仲間に送り直す。仲間から届いたリンクを開くと順位がまとまる。</p><button class="btn ${mine?'main':''}" onclick="copyGroup(this)">最新のリンクをコピー</button><textarea id="copybox" hidden readonly></textarea>`}
   ${pasteFold()}</section>
   <section class="gsec gfoot"><button class="btn" onclick="showTitle()">タイトルへ</button>
-  <button class="btn danger" onclick="deleteGroup('${id}',this)">このグループを削除</button><p class="note">${g.o?'この端末からグループを消し、ランキングから自分の出場を取り消す。':'この端末からグループを消す。'}番号やリンクがあれば、また参加できる。</p></section></div>`);
+  <button class="btn danger" onclick="deleteGroup('${id}',this)">このグループを削除</button><p class="note">${g.o?'この端末からグループを消し、ランキングから自分の出場を取り消す。':'この端末からグループを消す。'}番号やリンクがあれば、また参加できる。</p></section></div>`);tabBar('team');
   if(g.o&&!synced)syncOnline(id).then(()=>{if(S.team&&S.team.id===id&&$('#teampanel'))showTeam(id,msg,true);}).catch(e=>{const s=$('#syncst');if(s)s.textContent=onlineErr(e);});
 }
 async function copyGroup(btn){const g=groups()[S.team.id];if(g.o)return copyText(`しんか研究所「${g.n}」で一緒に対戦しよう！\nグループ番号：${g.i}\n（ゲームの「仲間と対戦」→「グループに参加する」で番号を入れるだけ。リンクから開いてもOK）\n${PAGE_URL}#o-${g.i}`,btn);const url=await groupURL(g);copyText(`しんか研究所「${g.n}」のランキング（${members(g).length}人参加中）\n${url}`,btn);}
@@ -317,7 +318,7 @@ function chalEnd(){
   const e=g&&g.e[myKey()];
   if(e){const rs=chalParse(e.x).filter(r=>!(r.k===M.ok&&r.env===M.sel.env)&&r.s===e.s);
     rs.push({k:M.ok,env:M.sel.env,w:win,h:chalHash(M.me.code,M.op.code),s:e.s,ts:Math.floor(Date.now()/1000)});
-    e.x=withTeam(rs.map(r=>[r.k,r.env,r.w?1:0,r.h,r.s,r.ts.toString(36)].join('~')).join(';'),teamSeg(e.x));e.u=Date.now();saveGroup(g);}
+    e.x=withTeam(rs.map(r=>[r.k,r.env,r.w?1:0,r.h,r.s,r.ts.toString(36)].join('~')).join(';'),[teamSeg(e.x),daySeg(e.x)].filter(Boolean).join(';'));e.u=Date.now();saveGroup(g);}
   if(win&&M.sel.manual){cntAdd('mwin');reqAdd('mwin');}
   if(win)postMsg(t.id,`${M.me.monster}が${M.op.player}の${M.op.monster}に勝利！（${ENVS[M.sel.env].name}）`,'').catch(()=>{});
   const left=chalLeft(t.id,M.ok);
