@@ -292,7 +292,7 @@ function mbBegin(a,b,A,B,env,manual,myName,oName,x){
   S.run={teamBack:x.teamBack,seed,rng:mulberry32(seed),base:a.base,evos:a.evos,mut:a.mut,god:a.god,awk:a.awk,bond:a.bond,pers:a.pers,skin:a.skin,step:STEPS.length-1,log:[],replay:true,myName};
   const c=S.run.cur={env,opp:b,oName,A,B,res:{max:[A.hp,B.hp],units:[A.split?2:1,B.split?2:1],events:[]}};
   S.mb=Object.assign({gen,ctl,n:0,from:0,dir:a.dir||'',done:false},x);
-  render(`<div class="arena env-${env}"><div class="top"><span class="clock">0.0秒</span><span>${ENVS[env].name}</span><button class="mini" onclick="toggleSound()" id="snd">${SND.on?'音あり':'音なし'}</button><button class="mini" onclick="toggleSpeed()" id="spd">${S.speed}倍速</button><button class="mini" onclick="mbSkip()">スキップ</button></div>
+  render(`<div class="arena env-${env}">${arenaScene(env)}<div class="top"><span class="clock">0.0秒</span><span>${ENVS[env].name}</span><button class="mini" onclick="toggleSound()" id="snd">${SND.on?'音あり':'音なし'}</button><button class="mini" onclick="toggleSpeed()" id="spd">${S.speed}倍速</button><button class="mini" onclick="mbSkip()">スキップ</button></div>
   <div class="side s1"><div class="hpw"><b>${esc(oName)}</b><div class="hp" id="hp1"></div><div class="spb"><i id="sp1"></i></div></div><div class="fsv" id="f1">${creatureSVG(b.base,b.evos,{cls:'flip',mut:b.mut,god:b.god,bond:b.bond,awk:b.awk,skin:b.skin,pers:b.pers,faces:true})}</div></div>
   <div class="mid" id="msg"></div>
   <div class="side s0"><div class="fsv" id="f0">${creatureSVG(a.base,a.evos,{mut:a.mut,god:a.god,bond:a.bond,awk:a.awk,skin:a.skin,pers:a.pers,faces:true})}</div><div class="hpw"><b>${esc(myName)}</b><div class="hp" id="hp0"></div><div class="spb"><i id="sp0"></i></div></div></div>

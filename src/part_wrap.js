@@ -8,6 +8,6 @@ function bxWrap(s){const h=BXC.get(s);if(h)return h;const c=Array.from(s),v=(k,t
     const p=g(i-1),n=g(i),keep=/[→]/.test(n)||/[0-9A-Za-z+×.％%−-]/.test(p)&&/[0-9A-Za-z+.％%回体個点pt倍秒日]/.test(n)||/[「（『＋+−]/.test(p)||/[」）』、。・！？ー％%〜：]/.test(n);
     if(/[→／+＋]/.test(n)&&!/[ 　」）]/.test(p))o+='\u2060';else if(!keep&&(2*z>BXT||/[／　]/.test(p)))o+=ZW;o+=n;}
   if(BXC.size>4000)BXC.clear();BXC.set(s,o);return o;}
-function bxNode(n){const t=n.nodeValue;if(!t||t.length<5||t.includes(ZW)||t.includes('\u2060')||!/[ぁ-んァ-ヶ一-龠]/.test(t))return;const p=n.parentElement;if(!p||p.closest('svg,textarea,input,select,script,style'))return;const w=bxWrap(t);if(w!==t)n.nodeValue=w;}
+function bxNode(n){let t=n.nodeValue;if(t&&t.includes('超・神化')&&!(n.parentElement&&n.parentElement.closest('svg,textarea,input,select'))){n.nodeValue=t=t.split('超・神化').join('超・\u2060神化');return;}if(!t||t.length<5||t.includes(ZW)||t.includes('\u2060')||!/[ぁ-んァ-ヶ一-龠]/.test(t))return;const p=n.parentElement;if(!p||p.closest('svg,textarea,input,select,script,style'))return;const w=bxWrap(t);if(w!==t)n.nodeValue=w;}
 function bxTree(r){if(r.nodeType===3)return bxNode(r);if(r.nodeType!==1||r.closest('svg'))return;const w=document.createTreeWalker(r,5,{acceptNode:n=>n.nodeType===1?(/^(svg|textarea|select|script|style)$/i.test(n.nodeName)?2:3):1});let n;while((n=w.nextNode()))bxNode(n);}
 try{new MutationObserver(l=>l.forEach(m=>m.type==='characterData'?bxNode(m.target):m.addedNodes.forEach(bxTree))).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(e){}

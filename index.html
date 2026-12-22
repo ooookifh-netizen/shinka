@@ -418,6 +418,13 @@ input,textarea,.bform input,.mrow2 select,select{background:#fff;color:#14294a;b
 .rar.rULTRA{background:#f3d0c9}
 .mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.mhead h2{margin:0 0 4px}.mhead .mini{flex:none}.mbadge{text-align:center;margin:10px 0}.facts dd small{display:block;font-weight:400;font-size:12px;color:var(--mu)}
 .mevo{margin:0 0 14px;padding:4px 14px 4px 34px;background:#fff;border-radius:6px}ul.mevo{padding-left:14px;list-style:none}.mevo li{padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}.mevo li:last-child{border:0}.mevo b{font-size:15px}.mevo small{margin-left:8px;color:#7a5600}.mevo span{display:block;font-size:13px}.mevo .p{color:#1c6b42}.mevo .m{color:#b03a2e}
+.scn{display:block;width:100%}.scn *{animation:none!important}.colo{opacity:.84;filter:saturate(.5) brightness(1.12)}
+.vista{position:relative;border:2px solid #c79a3a;border-radius:6px;overflow:hidden;margin:0 0 12px;background:#cddcef}.vcap{position:absolute;left:0;top:0;padding:8px 12px;color:#fff;background:rgba(12,24,52,.72);border-radius:0 0 6px 0;max-width:80%}.vcap b{display:block;font-size:17px}.vcap small{display:block;font-size:12px}
+.title{padding-top:0}.hv{position:relative;margin:-16px -16px 0;border-bottom:3px solid #c79a3a;overflow:hidden}.hv .logo{position:absolute;left:0;right:0;top:16px;margin:0;color:#fff;font-size:38px;text-shadow:0 2px 10px rgba(12,30,72,.75),0 0 2px rgba(12,30,72,.9)}.hv .hero{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:190px;margin:0;cursor:pointer}.hv .hero svg{width:190px;height:190px;display:block;filter:none}
+body[data-bg]:not([data-bg=""]) .title .hv{margin:-16px -16px 0}.title .plab{border:0;border-radius:0;margin:0 -16px 12px;padding:10px 16px;text-align:center}
+.arena{isolation:isolate}.arena>.scn{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.btn.main,.pickb{border-color:#c79a3a}.btn.main:disabled{border-color:#d3dce8}.panel>h2:first-child{border-bottom:2px solid #c79a3a;padding-bottom:6px}.arena .btn.main{border-color:#c79a3a}.tabbar .on:before{background:#c79a3a}.parth{border-bottom:2px solid #c79a3a;padding-bottom:4px}.chap .cw{color:#7a5600}
+.arena .intent{color:#14294a}.arena .intent i{color:#4a5d78}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style></head><body><div id="app"></div>
 <script>
@@ -1079,8 +1086,8 @@ function showTitle(){
   S.fromLink=false;checkLogin();
   if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
   const dex=loadDex(),n=Object.keys(dex).length,sp=loadSpecs().length;
-  render(`<div class="title"><div class="logo">しんか研究所</div><p class="story">生物を進化させて<b>超・神化</b>を目指し、仲間との対戦で頂点に立て！</p>
-  ${(()=>{const p=partner();return p?`<div class="plate"><div class="hero" onclick="showCare(loadSpecs().findIndex(x=>x.k==='${p.k}'))">${creatureSVG(p.base,p.evos,{mut:p.mut,god:p.god,bond:p.bond,lim:p.lim,awk:p.awk,skin:p.skin,pers:p.pers})}</div><div class="plab"><b>${esc(specName(p))}</b><small>「${partnerLine(p)}」</small></div></div>`:`<div class="plate"><div class="hero">${creatureSVG('slime',['thunder','wing'])}</div><div class="plab"><b>まだ名前のない生物</b><small>最初の1体を育てると、ここに飾られる</small></div></div>`;})()}
+  render(`<div class="title">${(()=>{const p=partner(),i=p?loadSpecs().findIndex(x=>x.k===p.k):-1;return `<div class="hv">${scene('home',{h:400,notrav:1})}<div class="logo">しんか研究所</div><div class="hero" ${p?`onclick="showCare(${i})"`:''}>${p?creatureSVG(p.base,p.evos,{mut:p.mut,god:p.god,bond:p.bond,lim:p.lim,awk:p.awk,skin:p.skin,pers:p.pers}):creatureSVG('slime',['thunder','wing'])}</div></div><div class="plab"><b>${p?esc(specName(p)):'まだ名前のない生物'}</b><small>${p?`「${partnerLine(p)}」`:'最初の1体を育てると、ここに立つ'}</small></div>`;})()}
+  <p class="story">巨大な神々が眠る国で、生物を進化させて<b>超・神化</b>を目指し、仲間との対戦で頂点に立て！</p>
   ${(()=>{const o=savedRun(),td=o&&o.today===todayStr();return o?`<button class="btn main" onclick="resumeRun()">${td?'今日の研究の':'研究の'}つづきから<small style="display:block;font-size:12px;font-weight:400">${esc(savedLabel(o))}</small></button><button class="btn" onclick="newRun()">新しく研究を始める</button>`:'<button class="btn main" onclick="newRun()">研究を始める</button>';})()}
   <div class="duo2"><button class="btn todayb" onclick="showToday()">今日の研究<small>${(()=>{const o=todayState();return o&&o.done?`${o.s}点　順位を見る`:'全員が同じ条件で1日1回';})()}</small></button><button class="btn team" onclick="showTeamMenu()">仲間と対戦<small>グループ番号で参加</small></button></div>
   <div class="lks"><button class="lk" onclick="showHelp()">遊び方</button>${weekBtn()}</div>
@@ -1100,7 +1107,7 @@ function showHelp(){
   const sec=(t,items,c)=>`<section class="hsec"${c?` style="--c:${c}"`:''}><h3>${t}</h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;
   render(`<div class="panel help hpad"><h2>遊び方</h2><button class="btn" onclick="guideAgain()">案内つきで1回遊ぶ<small>画面を指しながら、選び方を順番に説明する</small></button>
   ${sec('1. 遊び方の流れ',['基本生物を選び、<b>5回進化</b>させる（1回 約4分）','途中で2回の実戦テスト、最後に<b>最終試験</b>','実戦テストの前に<b>ふつう・強敵・休息</b>から道を選ぶ。減ったHPは持ち越し、勝つと60%回復する','合格するたびに次の<b>難度</b>（1〜10）が開き、制限が増える','1回目の進化のあと、3つの<b>研究道具</b>から1つを選ぶ（2回目の研究から）。効果はその研究の間だけ','<b>継承</b>：始めるときに、前の子や仲間の子から特性を1つ受け継げる','途中で閉じても、ホームの「<b>研究のつづきから</b>」で再開できる','育てた生物は図鑑に入り、お世話・交配・対戦に使える'])}
-  ${sec('2. 物語：しんか録',['日ノ本の土地神「<b>主</b>」は、人に忘れられて眠りについた','その力のかけらが「しんか生物」。人と心を通わせ、進化して初めて<b>神に還る</b>','ホームの「<b>ストーリー</b>」で各地方の「荒ぶる主」を鎮めよう。<b>神格化した子で勝つと、その地方の主</b>になる','8地方を鎮めると終章「高天原」、その先に第二部「世界編」と第三部「宇宙編」が続く。章をクリアすると限定の進化や限定キャラがもらえる'],'#fbbf24')}
+  ${sec('2. 物語：しんか録',['巨大な星が浮かぶ国、日ノ本。土地を守る巨大な神「<b>主</b>」は、人に忘れられて眠りについた','その力のかけらが「しんか生物」。人と心を通わせ、進化して初めて<b>神に還る</b>','ホームの「<b>ストーリー</b>」で、神殿や天空都市に眠る「荒ぶる主」を鎮めよう。<b>神格化した子で勝つと、その地方の主</b>になる','8地方を鎮めると終章「高天原」、その先に第二部「世界編」と第三部「宇宙編」が続く。章をクリアすると限定の進化や限定キャラがもらえる'],'#fbbf24')}
   ${sec('3. 属性と相性',['1回目の進化で<b>属性</b>が決まる：炎・水・植物・土（まれに<b>宇宙・光・闇</b>。宇宙は最終試験に3連続合格中だと出やすい）','2回目からは速さ・耐性・飛行などの<b>特性</b>を足していく','相性有利で与えるダメージ1.25倍：炎→植物、植物→水・土、水→炎・土、土→炎','<b>宇宙</b>は能力も高く、どの属性にも1.35倍。<b>光と闇</b>は互いに1.4倍、他の属性にも1.2倍','光は負けなしで、闇は負けた直後に出やすい。たまに<b>2つ目の属性</b>を宿せる','特性の組み合わせで<b>ボーナス</b>（例：翼＋速さ＝疾風）。進化の画面で「特性を指名」すると、欲しい特性を確実に取れる（1回の育成で1回無料、以降30pt）','進化の画面に<b>次の相手</b>（属性・特性・相性）が表示される。相性を見て育てよう','<b>実戦テストは勝たないと次の進化へ進めない</b>。同じ相手に3回まで挑めて、3回負けると研究失敗（育てた子は図鑑に残る）'],'#818cf8')}
   ${sec('4. 強くするコツ',['作戦は<b>攻め→技→守り→攻め</b>の順に強い（与えるダメージ×1.2、不利だと×0.85）','<b>遺伝子負荷</b>は上限13まで。強い進化ほど重いので、何に使うかを選ぼう','回避の高い相手には<b>音波器官</b>（必中）、防御の高い相手には<b>雷の器官・大角</b>（貫通）が効く','<b>相手の予告</b>（作戦・必殺・速さ・威力）を見て、進化と作戦を選ぼう。最初の3回だけは、勝率と★おすすめのヒントも出る','最終試験の環境で<b>有利</b>な性質と、<b>ふるさと</b>の種族を選ぶと、その環境で最大+28%','最初に決まる<b>環境＝研究の土地</b>。実戦テストも最終試験もそこで戦い、候補も土地に寄る。合格すると<b>土地の加護</b>（その環境ではどの戦いでも能力+10%）','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
   ${sec('5. 覚醒・神格化・超・神化',['格上の相手にピンチになると<b>覚醒</b>することがある','特殊進化した子で、最終試験をHP60%以上で合格→<b>神格化</b>','神格化した子の愛着度をLv5まで上げると、お世話の画面から「<b>超・神化の試練</b>」に挑める。攻め・技・守りの番人に3連勝すれば<b>必ず超・神化</b>'],'#a78bfa')}
@@ -1219,7 +1226,7 @@ function showSelect(){
   render(`<div class="panel"><h2>基本生物を選ぶ</h2>${head}<p class="env-note" style="--c:${ENVS[r.boss].c}">最終試験の環境：<b>${ENVS[r.boss].name}</b>　${ENVS[r.boss].desc}</p>
   ${diffBox(r)}${inhBox(r)}
   ${r.envPick?`<div class="envpick">${Object.entries(ENVS).filter(([k,e])=>!e.limited||k===limitedEnv()).map(([k,e])=>`<button class="mini ${k===r.boss?'on':''}" style="--c:${e.c}" onclick="S.run.boss='${k}';showSelect()">${e.name}</button>`).join('')}</div>`:''}
-  <div class="landbox"><b>この研究の土地：${ENVS[r.boss].name}</b><ul><li>戦いは、最後まですべてこの環境で行う</li><li>候補に出やすい属性：${(ENV_EL[r.boss]||[]).map(e=>EL_NAME[e]).join('、')}</li><li>得意な性質：${(ENV_FAV[r.boss]||[]).map(t=>TAGS[t].n).join('、')}</li><li>合う性質や「ふるさと」の種族は、最大で能力+28%</li><li>最終試験に合格した生物は、この先ずっとこの環境で能力+10%</li>${landEvos(r.boss).length?`<li>限定の進化「${landEvos(r.boss).map(id=>EVO[id].name).join('、')}」が候補に出やすい</li>`:''}</ul></div>
+  ${banner(r.boss,{h:150})}<div class="landbox"><b>この研究の土地：${ENVS[r.boss].name}</b><ul><li>戦いは、最後まですべてこの環境で行う</li><li>候補に出やすい属性：${(ENV_EL[r.boss]||[]).map(e=>EL_NAME[e]).join('、')}</li><li>得意な性質：${(ENV_FAV[r.boss]||[]).map(t=>TAGS[t].n).join('、')}</li><li>合う性質や「ふるさと」の種族は、最大で能力+28%</li><li>最終試験に合格した生物は、この先ずっとこの環境で能力+10%</li>${landEvos(r.boss).length?`<li>限定の進化「${landEvos(r.boss).map(id=>EVO[id].name).join('、')}」が候補に出やすい</li>`:''}</ul></div>
   ${Object.entries(BASES).map(([k,b])=>{const s=buildStats(k,[]);return `<div class="bcard" onclick="pickBase('${k}')"><div class="bsv">${creatureSVG(k,[])}</div><div><h3>${b.name}<small>${b.role}</small>${ENV_HOME[r.boss]===k?'<span class="homeb">ふるさと +10%</span>':''}</h3>${statRows(s)}<p class="innate">${b.innate}</p></div></div>`;}).join('')}
   <button class="btn" onclick="showTitle()">やめる</button></div>`);if(!r.today)guide('select');
 }
@@ -1373,7 +1380,7 @@ function startBattle(dir,fixedSeed){
   c.res=res;c.A=A;c.B=B;c.dir=dir;c.seed=seed;
   saveRun('battle',{dir,seed});
   if(!r.replay)addTags(r.evos);
-  render(`<div class="arena env-${c.env}"><div class="top"><span class="clock">0.0秒</span><span>${ENVS[c.env].name}</span><button class="mini" onclick="toggleSound()" id="snd">${SND.on?'音あり':'音なし'}</button><button class="mini" onclick="toggleSpeed()" id="spd">${S.speed}倍速</button><button class="mini" onclick="skipBattle()">スキップ</button></div>
+  render(`<div class="arena env-${c.env}">${arenaScene(c.env)}<div class="top"><span class="clock">0.0秒</span><span>${ENVS[c.env].name}</span><button class="mini" onclick="toggleSound()" id="snd">${SND.on?'音あり':'音なし'}</button><button class="mini" onclick="toggleSpeed()" id="spd">${S.speed}倍速</button><button class="mini" onclick="skipBattle()">スキップ</button></div>
   <div class="side s1"><div class="hpw"><b>${esc(c.oName)}</b><div class="hp" id="hp1"></div><div class="spb"><i id="sp1"></i></div></div><div class="fsv" id="f1">${creatureSVG(c.opp.base,c.opp.evos,{cls:'flip',mut:c.opp.mut,god:c.opp.god,bond:c.opp.bond,lim:c.opp.lim,awk:c.opp.awk,skin:c.opp.skin,pers:c.opp.pers,faces:true})}</div></div>
   <div class="mid" id="msg"></div>
   <div class="side s0"><div class="fsv" id="f0">${creatureSVG(r.base,r.evos,{mut:r.mut,god:r.god,bond:r.bond,lim:r.lim,awk:r.awk,skin:r.skin,pers:r.pers,faces:true})}</div><div class="hpw"><b>${esc(r.myName||creatureName(r.base,r.evos,r.mut,r.god))}</b><div class="hp" id="hp0"></div><div class="spb"><i id="sp0"></i></div></div></div>
@@ -2021,7 +2028,7 @@ function mbBegin(a,b,A,B,env,manual,myName,oName,x){
   S.run={teamBack:x.teamBack,seed,rng:mulberry32(seed),base:a.base,evos:a.evos,mut:a.mut,god:a.god,awk:a.awk,bond:a.bond,pers:a.pers,skin:a.skin,step:STEPS.length-1,log:[],replay:true,myName};
   const c=S.run.cur={env,opp:b,oName,A,B,res:{max:[A.hp,B.hp],units:[A.split?2:1,B.split?2:1],events:[]}};
   S.mb=Object.assign({gen,ctl,n:0,from:0,dir:a.dir||'',done:false},x);
-  render(`<div class="arena env-${env}"><div class="top"><span class="clock">0.0秒</span><span>${ENVS[env].name}</span><button class="mini" onclick="toggleSound()" id="snd">${SND.on?'音あり':'音なし'}</button><button class="mini" onclick="toggleSpeed()" id="spd">${S.speed}倍速</button><button class="mini" onclick="mbSkip()">スキップ</button></div>
+  render(`<div class="arena env-${env}">${arenaScene(env)}<div class="top"><span class="clock">0.0秒</span><span>${ENVS[env].name}</span><button class="mini" onclick="toggleSound()" id="snd">${SND.on?'音あり':'音なし'}</button><button class="mini" onclick="toggleSpeed()" id="spd">${S.speed}倍速</button><button class="mini" onclick="mbSkip()">スキップ</button></div>
   <div class="side s1"><div class="hpw"><b>${esc(oName)}</b><div class="hp" id="hp1"></div><div class="spb"><i id="sp1"></i></div></div><div class="fsv" id="f1">${creatureSVG(b.base,b.evos,{cls:'flip',mut:b.mut,god:b.god,bond:b.bond,awk:b.awk,skin:b.skin,pers:b.pers,faces:true})}</div></div>
   <div class="mid" id="msg"></div>
   <div class="side s0"><div class="fsv" id="f0">${creatureSVG(a.base,a.evos,{mut:a.mut,god:a.god,bond:a.bond,awk:a.awk,skin:a.skin,pers:a.pers,faces:true})}</div><div class="hpw"><b>${esc(myName)}</b><div class="hp" id="hp0"></div><div class="spb"><i id="sp0"></i></div></div></div>
@@ -2241,33 +2248,33 @@ applyBg();
 // ===================== ストーリー「日ノ本しんか録」 =====================
 const REGIONS=[
  {id:'hokkaido',n:'北海道',env:'glacier',el:'ice',base:'shell',boss:'氷海ノ大鯨',places:['石狩','十勝','知床','釧路','大雪','函館'],
-  intro:'最北の地。凍てつく海の底で、眠れる主「氷海ノ大鯨」が悪夢にうなされ、流氷を荒れ狂わせている。鎮めなければ、北の海は春を忘れてしまう。',
+  w:'氷海の大聖堂',intro:'凍った海から、氷の尖塔が空へ突き出す最北の聖堂。主「氷海ノ大鯨」は海を離れ、雲の上を泳ぎながら悪夢にうなされている。その涙が流氷となって降りそそぐ。鎮めなければ、北の海は春を忘れてしまう。',
   clear:'大鯨は静かに目を閉じ、流氷はゆっくりとほどけていった。去り際、主の声が響く。「人の子よ……まだ我らを覚えていたか」'},
  {id:'tohoku',n:'東北',env:'forest',el:'regen',base:'puff',boss:'奥羽ノ森翁',places:['奥羽','陸奥','出羽','蔵王','磐梯','八甲田'],
-  intro:'奥羽の山々では、木々が人里へ向かって伸び続けている。森の主「奥羽ノ森翁」は、忘れられた怒りで山を閉ざそうとしていた。',
+  w:'翠の大回廊',intro:'苔むした岩のアーチをくぐると、世界のはてまで続くような緑の谷が開ける。森の主「奥羽ノ森翁」は山より大きな体を起こし、忘れられた怒りで谷の入口を閉ざそうとしていた。',
   clear:'森翁は枝をおろし、山道に光が差した。「実りを分け合った日々を、お前たちはもう一度思い出せるか」'},
  {id:'kanto',n:'関東',env:'storm',el:'eye',base:'draco',boss:'武蔵ノ雷皇',places:['武蔵','相模','秩父','房総','日光','筑波'],
-  intro:'人の灯りが最も多い地。だがその空には、星を呑むほどの雷雲が渦巻く。主「武蔵ノ雷皇」は、灯りの数ほど増えた人の「無関心」に怒っている。',
+  w:'雷雲の天空都市',intro:'雷雲の上に、輪の形をした都が浮かんでいる。人の灯りが最も多い地だ。主「武蔵ノ雷皇」は都を見下ろし、灯りの数ほど増えた人の「無関心」に怒っている。',
   clear:'雷雲が割れ、夜空に星が戻った。雷皇は言う。「灯りの下にいても、空を見上げる者がいるなら……まだ間に合う」'},
  {id:'chubu',n:'中部',env:'volcano',el:'crystal',base:'draco',boss:'富士ノ岩竜',places:['富士','信濃','飛騨','越後','木曽','立山'],
-  intro:'日ノ本の背骨たる山々が震えている。霊峰の主「富士ノ岩竜」は、眠りの中で大地を揺らし、自分の居場所を探していた。',
+  w:'白峰の城塞',intro:'巨大な青い星を背に、白い城塞が峰の上まで積み重なる。日ノ本の背骨と呼ばれる地だ。霊峰の主「富士ノ岩竜」は、眠りの中で峰を揺らし、自分の居場所を探していた。',
   clear:'揺れが収まり、雲の上に白い頂が見えた。「我を見上げ、手を合わせる者がいる限り、この背骨は折れぬ」'},
  {id:'kinki',n:'近畿',env:'forest',el:'light',base:'puff',boss:'熊野ノ八咫光',places:['吉野','熊野','比叡','大和','浪速','伊勢'],
-  intro:'古い祈りの地。熊野の森で、道を照らす主「熊野ノ八咫光」が光を失い、旅人を迷わせている。',
+  w:'祈りの大神殿',intro:'雲まで届く白い柱と、金の飾り。青い旗のもと、大勢の人が大階段の前で祈っている。だが道を照らす主「熊野ノ八咫光」は光を失い、集まった人々を迷わせている。',
   clear:'三本足の光が、再び森の道を示した。「迷うのは悪いことではない。道を探すのをやめることが、闇なのだ」'},
  {id:'chugoku',n:'中国',env:'forest',el:'poison',base:'draco',boss:'出雲ノ夜大蛇',places:['出雲','吉備','大山','石見','隠岐','周防'],
-  intro:'神々が集うはずの出雲に、誰も来なくなって久しい。孤独に呑まれた主「出雲ノ夜大蛇」は、八つの首で夜を広げ続けている。',
+  w:'夜桜の社',intro:'夜の湖に、灯をともした社の塔と桜が映る。神々が集うはずのこの地に、誰も来なくなって久しい。孤独に呑まれた主「出雲ノ夜大蛇」は、八つの首で夜を広げ続けている。',
   clear:'大蛇の首が一つ、また一つと垂れ、夜明けが来た。「……待っていたのだ。誰かが会いに来るのを」'},
  {id:'shikoku',n:'四国',env:'abyss',el:'regen',base:'slime',boss:'四万十ノ翠亀',places:['土佐','阿波','讃岐','伊予','石鎚','四万十'],
-  intro:'清流の地。主「四万十ノ翠亀」は濁っていく川を嘆き、甲羅に閉じこもって流れそのものを止めてしまった。',
+  w:'大滝の水都',intro:'大きな滝にはさまれた、白い橋と帆船の都。主「四万十ノ翠亀」は濁っていく水を嘆き、甲羅に閉じこもって、滝の流れそのものを止めようとしている。',
   clear:'翠亀が首を伸ばすと、川は再び海へ向かって歌いはじめた。「流れは人と同じ。止まれば濁り、動けば澄む」'},
  {id:'kyushu',n:'九州・沖縄',env:'volcano',el:'fire',base:'beast',boss:'阿蘇ノ炎獅子',places:['阿蘇','霧島','桜島','高千穂','琉球','屋久島'],
-  intro:'火の国。阿蘇の大釜で、主「阿蘇ノ炎獅子」が吠え続けている。それは怒りではなく、誰にも届かなかった警告の叫びだった。',
+  w:'炎の大円環',intro:'火の山のふところに築かれた、石の大円環。かがり火に照らされた人々が見上げる先で、主「阿蘇ノ炎獅子」が吠え続けている。それは怒りではなく、誰にも届かなかった警告の叫びだった。',
   clear:'炎獅子の咆哮が静まり、火山は穏やかな煙だけを吐いた。「よく来た。南の果てまで、お前の歩みは届いた」'}];
 const TAKAMA={id:'takama',n:'高天原',env:'moon',base:'draco',boss:'禍ツ大神',
-  intro:'八つの地に主が戻ったとき、空に階（きざはし）が現れた。その先、高天原に待っていたのは「禍ツ大神（まがつおおかみ）」。人が積み重ねてきた「どうせ誰かがやる」という諦めの塊だった。主たちを眠らせた本当の原因は、これだ。',
+  w:'天の階',intro:'八つの地に主が戻ったとき、雲の上へ続く白い大階段が現れた。その先が、神々の都「高天原」。巨大な星を背にした玉座で待っていたのは「禍ツ大神（まがつおおかみ）」。人が積み重ねてきた「どうせ誰かがやる」という諦めの塊だった。主たちを眠らせた本当の原因は、これだ。',
   clear:'禍ツ大神が崩れたあと、そこに一柱の小さな神が残った。それは君が育てた生物の姿をしていた。\n「主たちが眠ったのは、人が神に頼りきり、自分で土地を守ることをやめたからだ。だから新しい神は、人と並んで歩く神でなければならない」\nこうして日ノ本に、人と共に歩む最初の神、大御神が生まれた。君はその相棒として、これからも研究を続けていく。'};
-const PROLOGUE='かつて日ノ本の各地には、土地を守る神「主（ぬし）」がいた。主の力の源は、人が土地に向ける想い。祈りや感謝、そこで生きる暮らしそのものだった。\nけれど人は便利さの中で土地を顧みなくなり、主たちは力を失って長い眠りについた。主のいない土地では地脈が乱れ、火山が鳴り、森は霧に沈み、季節外れの嵐が吹き荒れている。\n眠りの中で、主の力は小さな欠片となり、各地で生き物の姿をとって生まれ落ちた。それが「しんか生物」。欠片は自分の力だけでは神へ還れない。人と心を通わせ（愛着度）、土地の力を取り込んで（進化・属性）、初めて神に至る。\n君は、しんか研究所の研究者。主を眠らせたのが人ならば、起こせるのもまた人だけだ。';
+const PROLOGUE='空に大きな星が浮かぶ国、日ノ本。かつてこの国の神殿や天空の都には、土地を守る巨大な神「主（ぬし）」がいた。主の力の源は、人が土地に向ける想い。祈りや感謝、そこで生きる暮らしそのものだった。\nけれど人は便利さの中で土地を顧みなくなり、主たちは力を失って長い眠りについた。主のいない土地では地脈が乱れ、火山が鳴り、森は霧に沈み、季節外れの嵐が吹き荒れている。\n眠りの中で、主の力は小さな欠片となり、各地で生き物の姿をとって生まれ落ちた。それが「しんか生物」。欠片は自分の力だけでは神へ還れない。人と心を通わせ（愛着度）、土地の力を取り込んで（進化・属性）、初めて神に至る。\n君は、しんか研究所の研究者。主を眠らせたのが人ならば、起こせるのもまた人だけだ。';
 const REG_BY_ENV={glacier:['hokkaido','tohoku'],forest:['kinki','chugoku'],storm:['kanto'],volcano:['kyushu','chubu'],abyss:['shikoku']};
 const GOD_T={fire:'炎皇',ice:'水命',regen:'森主',crystal:'岩王',eye:'星皇',light:'天照',poison:'月詠'};
 function regionOf(sp){const c=REG_BY_ENV[sp.env]||REGIONS.map(r=>r.id);const id=c[hashStr(String(sp.k||''))%c.length];return REGIONS.find(r=>r.id===id);}
@@ -2300,7 +2307,7 @@ LIM_EVOS.forEach(e=>{TAGS[e.id]={n:e.n,c:e.c,pre:e.pre};const v={id:e.id,name:e.
 function unlockedEvos(){return lsGet('ea_unl',[]).filter(id=>EVO[id]);}
 // ---- 章（第一部 日ノ本／第二部 世界／第三部 宇宙） ----
 const PRO_CH={id:'prologue',part:'jp',n:'序章',env:'forest',el:null,base:'slime',boss:'はぐれた欠片',evos:['regen'],g:0,bd:0,m:0.55,
-  intro:PROLOGUE+'\n\n研究所の裏山で、まだ形の定まらない欠片が暴れている。最初の研究として、鎮めてみよう。',
+  intro:PROLOGUE+'\n\n研究所の裏にある岩の門の先で、まだ形の定まらない欠片が暴れている。最初の研究として、鎮めてみよう。',
   clear:'欠片は小さな火になって、君の手のひらで静かに揺れた。これが、主たちを起こす旅の始まりだった。',reward:{evo:'mamoribi'}};
 const JP_EVO={hokkaido:'ryuhyo',tohoku:'kodama',kanto:'raiun',chubu:'reiho',kinki:'yata',chugoku:'yatsukubi',shikoku:'seiryu',kyushu:'kazan'};
 const JP_M=[0.55,0.78,1.31,0.68,0.81,1.28,0.96,1.13];
@@ -2367,7 +2374,7 @@ const PARTS=[{id:'jp',n:'第一部　日ノ本編'},{id:'world',n:'第二部　�
 const GAIDEN={
  hokkaido:{i:'流氷の季節、大鯨がまた海の上に現れた。「あれから、北の海はにぎやかになった。だが、わしも少し強くなりすぎてな。相手をしてくれ」',c:'大鯨は満足そうに潮を吹いた。「次の冬も、流氷と一緒に待っている」'},
  tohoku:{i:'森翁が、山のふもとまで下りてきた。「人がまた森を歩くようになった。うれしくて、つい力があふれてしまう」',c:'森翁は君の生物の頭に、木の実をひとつ乗せた。「実りは、分け合うと増えるのだよ」'},
- kanto:{i:'都会の空に、雷皇の稲光が走った。「忙しい人々は、空を見上げる暇もない。ならば、目を引くまで光るだけだ」',c:'雷皇は笑い、雷を小さな光に変えて街に散らした。「たまには空を見ろ。そう伝えてくれ」'},
+ kanto:{i:'天空都市の空に、雷皇の稲光が走った。「忙しい人々は、空を見上げる暇もない。ならば、目を引くまで光るだけだ」',c:'雷皇は笑い、雷を小さな光に変えて街に散らした。「たまには空を見ろ。そう伝えてくれ」'},
  chubu:{i:'霊峰の岩竜が、山頂から君を呼んだ。「登る者が増えて、山がにぎやかだ。だが、山の厳しさも忘れてほしくない」',c:'岩竜は雲の上で翼を広げた。「敬う心があれば、山はいつでも迎えてくれる」'},
  kinki:{i:'八咫光が、古い道の上で羽を休めていた。「道に迷う者を導くのが役目だが、迷うことも旅のうちだ。試させてもらおう」',c:'八咫光は三本の足で道を指した。「迷ったら、また来い。何度でも道を照らそう」'},
  chugoku:{i:'夜大蛇の八つの首が、そろって君を見た。「縁を結ぶ神々が集まる季節だ。お前との縁が本物か、確かめたい」',c:'八つの首が、順番にうなずいた。「よい縁だ。切れぬよう、大事にしろ」'},
@@ -2391,13 +2398,13 @@ function showStory(){
   const st=storyState(),C=chapters();
   render(`<div class="panel"><h2>しんか録</h2>
   ${PARTS.map(P=>{const idx=C.map((c,i)=>[c,i]).filter(([c])=>c.part===P.id);const anyOpen=idx.some(([c,i])=>chapterOpen(i));
-    return `<h3 class="parth">${anyOpen?P.n:'？？？'}</h3>${P.intro&&anyOpen?`<p class="story-t">${esc(P.intro)}</p>`:''}<div class="chaps">${idx.map(([ch,i])=>{const open=chapterOpen(i),done=st.c.includes(ch.id),god=st.g[ch.id];
-      return `<button class="chap ${done?'done':''}" ${open?`onclick="showChapter(${i})"`:'disabled'}><span>${chLabel(ch,i)}</span><b>${open?ch.n:'？？？'}</b><small>${!open?'前の章を鎮めると開く':done?(god?'主：'+esc(god):'鎮めた'):'相手：'+ch.boss}</small></button>`;}).join('')}</div>`;}).join('')}</div>`);tabBar('story');
+    return `<h3 class="parth">${anyOpen?P.n:'？？？'}</h3>${anyOpen?banner({jp:'takama',world:'asia',space:'saturn',abyss:'trench',time:'tend'}[P.id],{h:150,nocol:1,pal:partner()}):''}${P.intro&&anyOpen?`<p class="story-t">${esc(P.intro)}</p>`:''}<div class="chaps">${idx.map(([ch,i])=>{const open=chapterOpen(i),done=st.c.includes(ch.id),god=st.g[ch.id];
+      return `<button class="chap ${done?'done':''}" ${open?`onclick="showChapter(${i})"`:'disabled'}><span>${chLabel(ch,i)}</span><b>${open?ch.n:'？？？'}</b>${open&&ch.w?`<small class="cw">${ch.w}</small>`:''}<small>${!open?'前の章を鎮めると開く':done?(god?'主：'+esc(god):'鎮めた'):'相手：'+ch.boss}</small></button>`;}).join('')}</div>`;}).join('')}</div>`);tabBar('story');
 }
 function showChapter(i){
   const ch=chapters()[i],st=storyState(),done=st.c.includes(ch.id),b=storyBoss(ch,i),rw=rewardText(ch);
   render(`<div class="panel"><h2>${chLabel(ch,i)===ch.n?'':chLabel(ch,i)+'　'}${ch.n}</h2>
-  <div class="csv sm">${creatureSVG(b.base,b.evos,{god:b.god,cls:'flip',mood:'angry'})}</div><p class="note" style="text-align:center"><b>${esc(b.name)}</b>（属性：${elemsOf(b.evos).map(e=>EL_NAME[e]).join('・')||'なし'}）</p>
+  ${banner(ch.id,{boss:b,pal:partner()},`<b>${esc(ch.w||ch.n)}</b><small>${esc(b.name)}（属性：${elemsOf(b.evos).map(e=>EL_NAME[e]).join('、')||'なし'}）</small>`)}
   <p class="story-t">${esc(ch.intro).replace(/\n/g,'<br>')}</p>${done?`<details class="fold"><summary>鎮めたあとの物語</summary><p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p></details>`:''}
   ${rw?`<p class="env-note" style="--c:#fbbf24">${done?'獲得済み':'初めて勝つと'}：${rw}</p>`:''}
   ${ch.region&&done&&GAIDEN[ch.id]?`<div class="gaiden"><b>外伝　${esc(ch.n)}の主のその後</b>${gdState().includes(ch.id)?'<span class="gdok">✔ 外伝クリア</span>':''}<p class="story-t">${esc(GAIDEN[ch.id].i)}</p><small>強くなった「真・${esc(ch.boss)}」と再戦。初めて勝つと研究ポイント+120・称号「${esc(ch.n)}の友」。8地方すべての外伝で限定キャラ「八百万の子」</small><button class="btn" onclick="storyPick(${i},true)">外伝に挑む</button></div>`:''}
@@ -2410,7 +2417,7 @@ function storyMode(i,k){const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return s
   <button class="btn main" onclick="storyFight(${i},${k},true)">手動（コマンド）で戦う<small style="display:block;font-size:12px;font-weight:400">攻撃・防御・必殺技と作戦を自分で選ぶ。途中でオートやスキップもできる</small></button>
   <button class="btn" onclick="storyFight(${i},${k},false)">オートで戦う</button><button class="btn" onclick="showChapter(${i})">やめる</button></div>`);}
 function storyFight(i,k,manual){
-  sndInit();const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);const b=storyBoss(ch,i),seed=(Math.random()*4294967296)>>>0,mult=S.gd&&ch.region?GD_M[ch.id]:(ch.m||1);
+  sndInit();const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);S.scnId=ch.id;const b=storyBoss(ch,i),seed=(Math.random()*4294967296)>>>0,mult=S.gd&&ch.region?GD_M[ch.id]:(ch.m||1);
   if(manual){const A=withHome(buildStats(sp.base,sp.evos,sp.mut,sp.god,sp.bond,sp.pers,sp.awk),sp),B=withHome(buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk),b);B.hp=Math.round(B.hp*mult);B.atk*=1+(mult-1)/2;
     mbBegin(Object.assign({},sp,{dir:sp.dir||'first'}),b,A,B,b.env,true,specName(sp),b.name,{onEnd:()=>{const M=S.mb;if(M.ended)return;M.ended=true;storyEnd(i,k,M.res.winner===0);}});return;}
   S.run={seed,rng:mulberry32(seed),base:sp.base,evos:sp.evos.slice(),mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers,skin:sp.skin,lim:sp.lim,step:STEPS.length-1,rerolls:0,log:[],replay:true,myName:specName(sp)};
@@ -2430,7 +2437,7 @@ function storyEnd(i,k,win){
       if(r.char&&giveGift(r.char))extra+=`限定キャラ「${GIFTS[r.char].name}」が研究所に来た。`;}
     if(ch.region&&sp&&sp.god){st.g[ch.id]=specName(sp);extra+=`${specName(sp)}が${ch.n}の主として祀られた。`;addDiary(sp.k,ch.n+'の主として祀られた');}
     lsSet('ea_story',st);}
-  render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'鎮めた！':'押し返された…'}</div>
+  render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'鎮めた！':'押し返された…'}</div>${win?banner(ch.id,{h:200,boss:storyBoss0(ch,i),calm:1,pal:sp}):''}
   ${win?`<p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p>${extra?`<p class="env-note" style="--c:#fbbf24">${esc(extra)}</p>`:''}`:'<p class="note">育てた生物を強くして、もう一度挑もう。相性の良い属性で挑むと有利。</p>'}
   <button class="btn main" onclick="showStory()">章の一覧へ</button><button class="btn" onclick="showTitle()">ホームへ</button></div>`);
 }
@@ -2576,7 +2583,7 @@ function chat(i){
 
 // ===================== 版の番号と、新しい版のお知らせ =====================
 // build.py がこの番号を読んで version.json を作る。公開ページはそれを見て、古い版を開いている人に知らせる
-const VER='3.4';
+const VER='3.5';
 function verNum(v){const p=String(v||'').split('.');return (+p[0]||0)*1000+(+p[1]||0);}
 async function checkVer(){
   if(!/(\.github\.io|^localhost)$/.test(location.hostname)||(S.verT&&Date.now()-S.verT<6e4))return;S.verT=Date.now();
@@ -2789,7 +2796,7 @@ function todayBtn(main){const o=todayState(),sv=todayRun();return o&&o.done?`<bu
 function todayBlock(g,ms,mine){if(!g.o)return '';const t=todayTable(ms);
   return `<section class="gsec"><h2>今日の研究</h2><p class="note">全員が同じ土地・同じ候補・同じ相手に1日1回だけ挑む。今日の土地：<b style="color:${ENVS[todayEnv(todayStr())].c}">${ENVS[todayEnv(todayStr())].name}</b></p>${t||'<p class="note">今日はまだ誰も挑んでいない。</p>'}${mine?'':'<p class="note">出場する生物を選ぶと、自分の結果もここに並ぶ。</p>'}${todayBtn(false)}</section>`;}
 function showToday(synced){const o=todayState(),d=todayStr(),env=todayEnv(d),gs=Object.values(groups()).filter(g=>g.o);
-  render(`<div class="panel" id="todaypanel"><h2>今日の研究 ${d.slice(4,6)}/${d.slice(6)}</h2><p class="env-note" style="--c:${ENVS[env].c}">今日の土地：<b>${ENVS[env].name}</b>　${ENVS[env].desc}</p>
+  render(`<div class="panel" id="todaypanel"><h2>今日の研究 ${d.slice(4,6)}/${d.slice(6)}</h2>${banner(env,{h:150})}<p class="env-note" style="--c:${ENVS[env].c}">今日の土地：<b>${ENVS[env].name}</b>　${ENVS[env].desc}</p>
   ${o&&o.done?`<div class="todayres"><small>あなたの結果 ${todayTags(o.w,o.rt)}</small><b>${o.s}点</b><small>${o.w?`合格・残りHP${o.hp}%`:'不合格'}</small></div>`:''}${todayBtn(true)}
   <ul class="rules"><li>全員が<b>同じ土地・同じ相手</b>。候補も、同じ選び方をすれば同じものが並ぶ</li><li>種族を選んだ時点で、その日の1回を使う（途中で閉じても続きからできる）</li><li>設備・継承・難度・解放した進化は使えない。引き直しは2回、特性の指名は1回</li><li>点数：合格1000＋残りHP（最大500）＋強敵に勝つと100ずつ−負けるたび50。不合格でも進んだぶんの点が入る</li></ul>
   ${gs.map(g=>`<h3>${esc(g.n)}の順位</h3>${todayTable(members(g))||'<p class="note">まだ誰も挑んでいない。</p>'}`).join('')||'<p class="note">オンラインのグループに参加すると、仲間との順位が自動で並ぶ。</p>'}
@@ -2923,9 +2930,121 @@ function bxWrap(s){const h=BXC.get(s);if(h)return h;const c=Array.from(s),v=(k,t
     const p=g(i-1),n=g(i),keep=/[→]/.test(n)||/[0-9A-Za-z+×.％%−-]/.test(p)&&/[0-9A-Za-z+.％%回体個点pt倍秒日]/.test(n)||/[「（『＋+−]/.test(p)||/[」）』、。・！？ー％%〜：]/.test(n);
     if(/[→／+＋]/.test(n)&&!/[ 　」）]/.test(p))o+='\u2060';else if(!keep&&(2*z>BXT||/[／　]/.test(p)))o+=ZW;o+=n;}
   if(BXC.size>4000)BXC.clear();BXC.set(s,o);return o;}
-function bxNode(n){const t=n.nodeValue;if(!t||t.length<5||t.includes(ZW)||t.includes('\u2060')||!/[ぁ-んァ-ヶ一-龠]/.test(t))return;const p=n.parentElement;if(!p||p.closest('svg,textarea,input,select,script,style'))return;const w=bxWrap(t);if(w!==t)n.nodeValue=w;}
+function bxNode(n){let t=n.nodeValue;if(t&&t.includes('超・神化')&&!(n.parentElement&&n.parentElement.closest('svg,textarea,input,select'))){n.nodeValue=t=t.split('超・神化').join('超・\u2060神化');return;}if(!t||t.length<5||t.includes(ZW)||t.includes('\u2060')||!/[ぁ-んァ-ヶ一-龠]/.test(t))return;const p=n.parentElement;if(!p||p.closest('svg,textarea,input,select,script,style'))return;const w=bxWrap(t);if(w!==t)n.nodeValue=w;}
 function bxTree(r){if(r.nodeType===3)return bxNode(r);if(r.nodeType!==1||r.closest('svg'))return;const w=document.createTreeWalker(r,5,{acceptNode:n=>n.nodeType===1?(/^(svg|textarea|select|script|style)$/i.test(n.nodeName)?2:3):1});let n;while((n=w.nextNode()))bxNode(n);}
 try{new MutationObserver(l=>l.forEach(m=>m.type==='characterData'?bxNode(m.target):m.addedNodes.forEach(bxTree))).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(e){}
+
+// ===================== 壮大な風景（空・巨大な星・神殿・群衆・旅人を層にして描く。すべてこのゲーム用に描いた図形） =====================
+// p:色 [空の上,空の下,石の明,石の影,霞,地面]  parts:描く部品（奥から順）
+const SP={
+ day:['#1f5fae','#a9d2f2','#f4f1e6','#8fa6c4','#d4e6f6','#3f6d58'],dawn:['#4a6ea8','#ffd9a0','#fff1d2','#a58f8c','#ffe6bd','#5b5a55'],
+ ice:['#2c5f9e','#cfe9f8','#f5fbff','#8bb0d0','#e4f3fb','#9cc3dc'],green:['#2f7fc0','#c9ecdf','#e9ecd2','#7fa08e','#d2efe2','#2f6b45'],
+ storm:['#16264a','#5f7fae','#dfe6f0','#5f7398','#93a9ca','#2b3c5e'],night:['#0b1a33','#28577a','#f0c67e','#4a4a63','#3c6d8a','#14283a'],
+ fire:['#4a1a1c','#f09a4f','#ffe0b0','#8a4a3a','#f5b06a','#4a221c'],sea:['#1b6fae','#b9e6f0','#f7f2e2','#8aaebd','#d3f0f4','#2f7f95'],
+ deep:['#041426','#0f4a6b','#bfe6ee','#2f6078','#1c6484','#06202f'],space:['#070b1e','#2b2f66','#e6e2f5','#5d5c8c','#474c8a','#15183a'],
+ gold:['#3b4f86','#ffe2a0','#fff6de','#b39a78','#fff0c8','#6a6150'],red:['#5a2420','#e8a06a','#f6d9b4','#96543f','#e9b083','#7a3a28']};
+const SCN={
+ home:['day','planet:312,86,92 col:128,192,176 clouds:.68 spiresL spiresR arches:.72 stairs:0 crowd banners trav:262'],
+ volcano:['fire','planet:92,80,46 mount:.62 lava col:205,262,190 arches:.72 crowd fires trav:300'],
+ glacier:['ice','planet:86,84,64 mount:.6 clouds:.6 col:215,260,185 spiresR water trav:92'],
+ forest:['green','clouds:.4 mount:.6 col:205,250,180 river archcave trav:300'],
+ abyss:['deep','rays col:205,262,200 colsL colsR floor bubbles trav:290'],
+ storm:['storm','planet:310,80,70 clouds:.5 ring col:130,262,180 bolts spiresR clouds:.8 trav:86'],
+ moon:['space','stars planet:270,96,86 col:120,262,180 dunes trav:300'],
+ prologue:['dawn','clouds:.4 mount:.62 spiresR river archcave trav:300'],
+ hokkaido:['ice','planet:320,70,60 clouds:.36 col:170,190,210 mount:.68 icespires water trav:300'],
+ tohoku:['green','clouds:.36 mount:.58 col:205,246,200 falls:70 river archcave trav:306'],
+ kanto:['storm','planet:300,86,88 clouds:.42 ring col:105,240,170 bolts spiresL spiresR clouds:.78 trav:290'],
+ chubu:['day','planet:120,110,104 clouds:.45 citadel col:88,268,150 mount2 trav:300'],
+ kinki:['gold','rays col:195,238,190 colsL colsR stairs:0 crowd banners trav:128'],
+ chugoku:['night','stars rays3 col:140,232,200 pagoda water lamps crowd trav:300'],
+ shikoku:['sea','clouds:.36 mount:.56 col:200,236,175 falls:80 falls:318 arches:.66 water boats trav:300'],
+ kyushu:['fire','planet:320,64,40 mount:.55 lava col:195,250,205 arches:.7 fires crowd trav:300'],
+ takama:['gold','stars planet:270,100,104 clouds:.5 col:195,196,180 spiresL spiresR stairs:0 crowd banners clouds:.92 trav:120'],
+ asia:['dawn','clouds:.34 mount:.5 col:200,220,200 clouds:.6 pagoda mount2 trav:92'],oceania:['sea','clouds:.36 col:200,236,190 water boats islands trav:300'],
+ europe:['storm','planet:86,74,50 col:215,236,190 spiresL spiresR arches:.72 banners trav:290'],africa:['red','planet:300,110,60 mount:.6 col:150,244,190 dunes fires trav:300'],
+ namerica:['red','clouds:.34 col:205,246,205 canyon trav:300'],samerica:['green','clouds:.34 tree col:130,240,170 river archcave trav:306'],
+ wend:['night','stars aurora col:125,240,170 col:275,240,170 icespires water trav:200'],
+ mars:['red','stars planet:300,66,24 col:150,246,180 dunes canyon trav:300'],jupiter:['space','stars planet:200,130,170 col:200,236,150 ring floor clouds:.82 trav:80'],
+ saturn:['space','stars planet:200,110,74 bigring col:110,250,150 dunes trav:300'],sun:['fire','rays planet:195,120,130 col:195,240,170 dunes trav:300'],
+ send:['space','stars rays planet:195,96,92 col:195,220,190 colsL colsR stairs:0 trav:128'],
+ trench:['deep','rays col:200,240,210 canyon bubbles trav:300'],magma:['fire','col:200,240,190 lava archcave trav:300'],cave:['ice','rays col:200,240,190 icespires archcave water trav:300'],
+ roots:['green','rays tree col:200,250,150 archcave trav:300'],core:['gold','rays planet:195,130,84 col:195,226,130 archcave trav:300'],aend:['deep','rays col:195,240,220 colsL colsR stairs:0 crowd bubbles trav:128'],
+ kodai:['green','clouds:.34 mount:.54 lava0 col:190,246,210 river trav:300'],hyogaki:['ice','clouds:.36 mount:.56 col:190,248,200 icespires trav:300'],
+ mirai:['day','planet:310,84,70 clouds:.4 ring spiresL spiresR col:195,250,170 arches:.72 trav:300'],shuen:['fire','planet:195,150,190 col:200,244,180 dunes canyon trav:300'],
+ hazama:['space','stars ring col:195,240,190 colsL colsR clouds:.85 trav:128'],tend:['gold','stars planet:195,110,110 bigring col:195,220,170 colsL colsR stairs:0 crowd trav:128']};
+let SCID=0;
+function mixC(a,b,t){const f=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=f(a),y=f(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+function scene(id,o){o=o||{};const D=SCN[id]||SCN.home,P=SP[D[0]],W=390,H=o.h||280,g=mulberry32(hashStr('sc'+id)),u='sc'+(++SCID),q=[],defs=[],K=H/280,dark=/deep|night|storm|space|fire/.test(D[0]);
+  const [st,sb,L,S,Z,G]=P,R=(a,b)=>a+(b-a)*g(),n=v=>Math.round(v*10)/10,far=t=>mixC(L,Z,t),fs=t=>mixC(S,Z,t),add=s=>q.push(s),path=(d,f,x)=>add(`<path d="${d}" fill="${f}" ${x||''}/>`);
+  const gold=dark?'#ffd27a':'#d9a93c',blue=dark?'#2a4a92':'#24509c',lit=dark?'#ffdc8f':'#6f8bb0',base=H*.8;
+  defs.push(`<linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${st}"/><stop offset=".75" stop-color="${sb}"/><stop offset="1" stop-color="${Z}"/></linearGradient><linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${Z}" stop-opacity="0"/><stop offset="1" stop-color="${Z}" stop-opacity=".9"/></linearGradient>`);
+  add(`<rect width="${W}" height="${H}" fill="url(#${u}s)"/>`);
+  const haze=(y,h,a)=>add(`<rect x="0" y="${n(y)}" width="${W}" height="${n(h)}" fill="url(#${u}h)" opacity="${a}"/>`);
+  // 塔：明るい面と影の面に分け、屋根と窓と金の飾りをつける
+  const tower=(x,b,w,h,t,roof)=>{const y=b-h,a=far(t),c=fs(t),rh=w*R(1.5,2.4);let d=`M${n(x)} ${n(b)}V${n(y)}h${n(w)}V${n(b)}z`;path(d,a);path(`M${n(x+w*.58)} ${n(b)}V${n(y)}h${n(w*.42)}V${n(b)}z`,c);
+    path(`M${n(x-w*.12)} ${n(y)}L${n(x+w/2)} ${n(y-rh)}L${n(x+w*1.12)} ${n(y)}z`,mixC(roof,Z,t));path(`M${n(x+w/2)} ${n(y-rh)}L${n(x+w*1.12)} ${n(y)}H${n(x+w*.58)}z`,mixC(mixC(roof,'#0a1730',.35),Z,t));
+    add(`<path d="M${n(x+w/2)} ${n(y-rh)}v${n(-w*.5)}M${n(x-w*.1)} ${n(y+1)}h${n(w*1.2)}" stroke="${mixC(gold,Z,t*.8)}" stroke-width="${n(Math.max(.8,w*.08))}" fill="none"/>`);
+    let wd='';for(let k=y+w*.6;k<b-w*.5;k+=w*1.1)wd+=`M${n(x+w*.22)} ${n(k+w*.5)}v${n(-w*.3)}q${n(w*.1)} ${n(-w*.22)} ${n(w*.2)} 0v${n(w*.3)}z`;if(w>5)path(wd,mixC(lit,Z,t*.7));};
+  const cluster=(x0,x1,b,hh,t,m)=>{const l=[];for(let i=0;i<m;i++){const x=R(x0,x1),edge=Math.abs((x-(x0<100?0:W))/(x1-x0));l.push([x,R(9,20)*(1-t*.45),hh*R(.45,1)*(1.15-Math.min(1,edge)*.6)]);}l.sort((a,b)=>b[2]-a[2]).forEach(([x,w,h])=>tower(x,b,w,h,t,blue));};
+  const cloud=(y,k,op)=>{for(let i=0;i<9;i++){const x=R(-30,W+30),w=R(40,95)*k,yy=y+R(-10,12)*K;let a='',b='';for(let j=0;j<7;j++){const r=w*R(.14,.27),cx=x+(j-3)*w*.17,cy=yy-Math.sin((j+.5)/7*Math.PI)*w*.2;a+=`M${n(cx-r)} ${n(cy)}a${n(r)} ${n(r)} 0 1 0 ${n(r*2)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-r*2)} 0`;const r2=r*.74;b+=`M${n(cx-r2-r*.12)} ${n(cy-r*.2)}a${n(r2)} ${n(r2)} 0 1 0 ${n(r2*2)} 0a${n(r2)} ${n(r2)} 0 1 0 ${n(-r2*2)} 0`;}
+      const c=dark?mixC(Z,'#ffffff',.18):'#ffffff';path(a,mixC(c,sb,.45),`opacity="${op}"`);path(b,c,`opacity="${op}"`);}};
+  const mount=(y,amp,c1,c2)=>{let x=-20,t=[];while(x<W+40){const w=R(46,90),h=amp*R(.5,1);t.push([x,w,h]);x+=w*.62;}t.forEach(([x,w,h])=>{path(`M${n(x-w*.35)} ${n(y+20)}L${n(x+w*.4)} ${n(y-h)}L${n(x+w*1.2)} ${n(y+20)}z`,c1);path(`M${n(x+w*.4)} ${n(y-h)}L${n(x+w*1.2)} ${n(y+20)}H${n(x+w*.5)}L${n(x+w*.34)} ${n(y-h*.45)}z`,c2);});add(`<rect x="0" y="${n(y+18)}" width="${W}" height="${n(H-y)}" fill="${c2}"/>`);};
+  const F={
+   stars(){let d='';for(let i=0;i<90;i++){const r=R(.4,1.3);d+=`M${n(R(0,W))} ${n(R(0,H*.62))}h${n(r)}v${n(r)}h${n(-r)}z`;}path(d,'#fff','opacity=".85"');},
+   planet(a){const [cx,cy,r]=a,Y=cy*K,c=/fire|red/.test(D[0])?['#ffe9b8','#ef8a45','#a93e25']:D[0]==='gold'?['#fffbe8','#e9c98a','#a98a6a']:['#eaf6ff','#7fb2e0','#2d5f9f'];
+     defs.push(`<radialGradient id="${u}p" cx=".68" cy=".26" r=".85"><stop offset="0" stop-color="${c[0]}"/><stop offset=".45" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient><clipPath id="${u}c"><circle cx="${cx}" cy="${n(Y)}" r="${r}"/></clipPath>`);
+     add(`<circle cx="${cx}" cy="${n(Y)}" r="${r+5}" fill="${c[0]}" opacity=".16"/><circle cx="${cx}" cy="${n(Y)}" r="${r}" fill="url(#${u}p)" opacity=".92"/>`);let d='',e='';for(let i=0;i<11;i++){const x=cx+R(-r,r),y=Y+R(-r,r),w=R(.18,.5)*r,h=w*R(.12,.3);d+=`M${n(x-w)} ${n(y)}q${n(w*.5)} ${n(-h)} ${n(w)} ${n(-h*.2)}t${n(w)} ${n(h*.1)}q${n(-w*.7)} ${n(h*1.2)} ${n(-w*1.1)} ${n(h*.6)}t${n(-w*.9)} ${n(-h*.5)}z`;}
+     add(`<g clip-path="url(#${u}c)"><path d="${d}" fill="#fff" opacity=".34"/></g><path d="M${n(cx-r*.5)} ${n(Y-r*.866)}A${r} ${r} 0 0 1 ${n(cx+r*.94)} ${n(Y+r*.34)}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".85"/>`);},
+   bigring(){add(`<g fill="none" transform="rotate(-14 195 ${n(108*K)})"><ellipse cx="195" cy="${n(108*K)}" rx="150" ry="24" stroke="${gold}" stroke-width="7" opacity=".55"/><ellipse cx="195" cy="${n(108*K)}" rx="170" ry="30" stroke="#fff" stroke-width="2" opacity=".55"/></g>`);},
+   clouds(a){cloud(H*a[0],1+a[0]*.4,.55+a[0]*.3);},
+   mount(a){mount(H*a[0],H*.24,mixC(L,Z,.42),mixC(S,Z,.45));haze(H*(a[0]-.05),H*.25,.9);},
+   mount2(){mount(H*.86,H*.16,mixC(G,L,.22),G);},
+   col(a){ // 奥にそびえる「主」の巨大な姿
+     const [cx,b,s]=a,c=o.boss||{base:({volcano:'beast',glacier:'shell',forest:'puff',abyss:'slime',storm:'draco',moon:'puff'})[id]||'puff',evos:({volcano:['fire','horn','claw'],glacier:['ice','armor','horn'],forest:['regen','horn','wing'],abyss:['ice','wing','horn'],storm:['thunder','wing','horn']})[id]||['light','wing','horn']};
+     const z=s*Math.min(1.7,Math.max(1,K*.8));add(`<g class="colo">${creatureSVG(c.base,c.evos,{god:c.god,mood:o.boss&&!o.calm?'angry':undefined}).replace('<svg ',`<svg x="${n(cx-z/2)}" y="${n(b*K-z)}" width="${z}" height="${z}" `)}</g>`);haze(b*K-z*.55,z*.6,.95);},
+   citadel(){const b=H*.84;path(`M150 ${n(b)}L232 ${n(H*.5)}L262 ${n(H*.4)}L300 ${n(H*.36)}L352 ${n(H*.46)}L400 ${n(H*.6)}V${n(b)}z`,mixC(S,Z,.25));for(let r=0;r<4;r++)for(let i=0;i<7-r;i++)tower(236+r*12+i*(20-r)+R(-3,3),H*(.8-r*.1),R(9,15),H*R(.09,.18),.32-r*.06,blue);tower(306,H*.46,16,H*.2,.1,blue);haze(H*.68,H*.2,.8);},
+   spiresL(){cluster(-14,92,base,H*.5,.42,9);cluster(-20,54,H*.92,H*.62,.08,6);haze(H*.66,H*.26,.6);},
+   spiresR(){cluster(296,400,base,H*.48,.42,9);cluster(338,404,H*.92,H*.64,.08,6);haze(H*.66,H*.26,.6);},
+   icespires(){for(let i=0;i<16;i++){const x=i<8?R(-20,120):R(270,410),h=H*R(.2,.52),w=R(12,28),b=H*.86;path(`M${n(x)} ${n(b)}L${n(x+w*.45)} ${n(b-h)}L${n(x+w)} ${n(b)}z`,mixC('#f7fdff',Z,.15));path(`M${n(x+w*.45)} ${n(b-h)}L${n(x+w)} ${n(b)}H${n(x+w*.55)}z`,mixC('#7fb0d6',Z,.2));}haze(H*.7,H*.18,.7);},
+   arches(a){const y=H*a[0],h=H*.17,w=39;let d=`M0 ${n(y)}H${W}V${n(y+h)}H0z`;for(let i=0;i<10;i++){const x=i*w+6;d+=`M${n(x)} ${n(y+h)}V${n(y+h*.45)}a${(w-12)/2} ${n(h*.32)} 0 0 1 ${w-12} 0V${n(y+h)}z`;}path(d,far(.22),'fill-rule="evenodd"');add(`<path d="M0 ${n(y)}H${W}M0 ${n(y+4)}H${W}" stroke="${gold}" stroke-width="1.1" opacity=".8"/>`);let s='';for(let i=0;i<10;i++)s+=`M${n(i*w-1)} ${n(y+h)}V${n(y+5)}h7V${n(y+h)}z`;path(s,fs(.3),'opacity=".55"');let c='';for(let x=2;x<W;x+=R(3,6))c+=`M${n(x)} ${n(y)}v-3.200h1.600v3.200z`;path(c,mixC(S,'#1a2440',.4));haze(y+h*.3,h,.6);},
+   colsL(){[[-26,58,.02],[42,34,.3],[84,21,.52]].reverse().forEach(c=>F.pillar(c));},
+   colsR(){[[358,58,.02],[314,34,.3],[285,21,.52]].reverse().forEach(c=>F.pillar(c));},
+   pillar([x,w,t]){const b=H*(.96-t*.3),a=far(t),c=fs(t);path(`M${x} -5h${w}V${n(b)}h${-w}z`,a);let f='';for(let i=0;i<5;i++)f+=`M${n(x+w*(.14+i*.18))} -5h${n(w*.07)}V${n(b)}h${n(-w*.07)}z`;path(f,c,'opacity=".6"');path(`M${n(x+w*.62)} -5h${n(w*.38)}V${n(b)}h${n(-w*.38)}z`,c,'opacity=".5"');const gd=mixC(gold,Z,t*.7);[.1,.13,.7,.94].forEach(k=>add(`<rect x="${n(x-w*.07)}" y="${n(b*k)}" width="${n(w*1.14)}" height="${n(Math.max(1.5,w*.07))}" fill="${gd}"/>`));path(`M${n(x-w*.14)} ${n(b)}h${n(w*1.28)}v${n(-w*.2)}h${n(-w*1.28)}z`,a);},
+   stairs(a){const y=H*.6,b=H;path(`M168 ${n(y)}H222L292 ${n(b)}H98z`,mixC(L,'#ffffff',.1));let d='';for(let i=1;i<16;i++){const t=Math.pow(i/16,1.7),yy=y+(b-y)*t;d+=`M${n(168-70*t)} ${n(yy)}H${n(222+70*t)}`;}add(`<path d="${d}" stroke="${mixC(S,L,.2)}" stroke-width="1.2" fill="none" opacity=".8"/>`);path(`M188 ${n(y)}h14L${n(214)} ${n(b)}h-38z`,blue,'opacity=".85"');add(`<path d="M188 ${n(y)}L176 ${n(b)}M202 ${n(y)}L214 ${n(b)}" stroke="${gold}" stroke-width="1.6"/>`);
+     if(a.length)return;path(`M172 ${n(y+1)}V${n(y-30*K)}q23 ${n(-26*K)} 46 0V${n(y+1)}h-8V${n(y-24*K)}q-15 ${n(-17*K)} -30 0V${n(y+1)}z`,gold);path(`M180 ${n(y+1)}V${n(y-24*K)}q15 ${n(-17*K)} 30 0V${n(y+1)}z`,'#fff7d6','opacity=".9"');},
+   floor(){path(`M0 ${n(H*.78)}H${W}V${H}H0z`,mixC(L,Z,.45));haze(H*.72,H*.14,.8);},
+   crowd(){if(!/stairs/.test(D[1]))F.floor();else path(`M0 ${n(H*.76)}H98V${H}H0zM292 ${n(H*.76)}H${W}V${H}H292z`,mixC(L,Z,.45));const mid=/stairs/.test(D[1]);const cs=['#2b4378','#e6e2d6','#7b3440','#4b5d86','#1d2d52'].map(c=>[mixC(c,Z,dark?.12:.22),'']);for(let r=0;r<11;r++){const t=r/11,y=H*(.74+t*.2),s=1.7+t*4.2,gap=mid?(28+t*62):0;for(let x=-4+R(0,s);x<W+4;x+=s*R(1.15,1.8)){if(mid&&Math.abs(x-195)<gap)continue;const k=Math.floor(R(0,5)),h=s*1.9,yy=y+R(-1,1);cs[k][1]+=`M${n(x)} ${n(yy)}q${n(s*.08)} ${n(-h*.75)} ${n(s*.5)} ${n(-h*.78)}t${n(s*.5)} ${n(h*.78)}zM${n(x+s*.24)} ${n(yy-h*.84)}a${n(s*.26)} ${n(s*.26)} 0 1 0 ${n(s*.52)} 0a${n(s*.26)} ${n(s*.26)} 0 1 0 ${n(-s*.52)} 0`;}}cs.forEach(([c,d])=>path(d,c));},
+   banners(){[[70,.5,.9],[108,.57,.6],[282,.57,.6],[320,.5,.9]].forEach(([x,y,s])=>{const Y=H*y,w=15*s,h=58*s*K;add(`<path d="M${n(x-1)} ${n(H*.86)}V${n(Y-7)}" stroke="${mixC(S,'#22304f',.5)}" stroke-width="${n(2*s)}"/>`);path(`M${x} ${n(Y)}h${n(w)}v${n(h)}l${n(-w/2)} ${n(-w*.55)}l${n(-w/2)} ${n(w*.55)}z`,blue);add(`<path d="M${n(x+1.300)} ${n(Y+1)}v${n(h-4)}M${n(x+w-1.300)} ${n(Y+1)}v${n(h-4)}M${x} ${n(Y)}h${n(w)}" stroke="${gold}" stroke-width="1"/>`);path(`M${n(x+w/2)} ${n(Y+h*.22)}l${n(w*.24)} ${n(w*.38)}l${n(-w*.24)} ${n(w*.38)}l${n(-w*.24)} ${n(-w*.38)}z`,gold);});},
+   ring(){const y=62*K,x=id==='jupiter'?120:id==='hazama'?195:92;add(`<g transform="rotate(-12 ${x} ${n(y)})"><ellipse cx="${x}" cy="${n(y)}" rx="54" ry="44" fill="none" stroke="${fs(.35)}" stroke-width="13"/><ellipse cx="${x-1.500}" cy="${n(y-1.500)}" rx="54" ry="44" fill="none" stroke="${far(.22)}" stroke-width="9"/><ellipse cx="${x}" cy="${n(y)}" rx="47" ry="37" fill="#fff" fill-opacity=".14" stroke="${gold}" stroke-width="1.500"/></g>`);for(let i=0;i<9;i++){const a=Math.PI*(1.12+i*.095),px=x+Math.cos(a)*57,py=y+Math.sin(a)*47;tower(px-3,py+4,R(5,8),R(8,20),.3,blue);}for(let i=0;i<7;i++){const a=Math.PI*(.2+i*.1),px=x+Math.cos(a)*56,py=y+Math.sin(a)*46;path(`M${n(px-5)} ${n(py)}L${n(px)} ${n(py+R(14,30))}L${n(px+5)} ${n(py)}z`,fs(.3));}},
+   pagoda(){const x=330,b=H*.8;for(let i=0;i<5;i++){const w=78-i*12,y=b-i*22*K;path(`M${n(x-w*.36)} ${n(y)}h${n(w*.72)}v${n(-16*K)}h${n(-w*.72)}z`,mixC(L,Z,.12));let d='';for(let k=0;k<5;k++)d+=`M${n(x-w*.3+k*w*.13)} ${n(y-2)}h${n(w*.08)}v${n(-11*K)}h${n(-w*.08)}z`;path(d,dark?'#fff0b8':'#b9822f');path(`M${n(x-w*.66)} ${n(y-13*K)}q${n(w*.2)} ${n(-3*K)} ${n(w*.32)} ${n(-11*K)}h${n(w*.68)}q${n(w*.12)} ${n(8*K)} ${n(w*.32)} ${n(11*K)}q${n(-w*.66)} ${n(-6*K)} ${n(-w*1.32)} 0z`,dark?'#26304d':'#35507f');add(`<path d="M${n(x-w*.66)} ${n(y-13*K)}q${n(w*.66)} ${n(-6*K)} ${n(w*1.32)} 0" stroke="${gold}" stroke-width="1.200" fill="none"/>`);}add(`<path d="M${x} ${n(b-110*K)}v${n(-20*K)}" stroke="${gold}" stroke-width="2"/>`);
+     if(id==='chugoku'){let d='';for(let i=0;i<70;i++){const l=i%2,r=R(4,11);d+=`M${n((l?R(236,400):R(-14,92))-r)} ${n(H*R(.66,.84))}a${n(r)} ${n(r)} 0 1 0 ${n(r*2)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-r*2)} 0`;}path(d,'#b8688f','opacity=".9"');path(d,'#e9a3bd','opacity=".55" transform="translate(-2 -3)"');}},
+   water(){const y=H*.8;defs.push(`<linearGradient id="${u}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mixC(Z,'#ffffff',dark?0:.25)}"/><stop offset="1" stop-color="${mixC(st,sb,.25)}"/></linearGradient>`);add(`<rect y="${n(y)}" width="${W}" height="${n(H-y)}" fill="url(#${u}w)"/>`);let d='';for(let i=0;i<46;i++){const t=g(),yy=y+t*(H-y),w=8+t*34;d+=`M${n(R(0,W))} ${n(yy)}h${n(w)}`;}add(`<path d="${d}" stroke="#fff" stroke-width="1.100" opacity=".5"/>`);},
+   boats(){[[70,.86,1],[150,.83,.6],[236,.85,.8]].forEach(([x,y,s])=>{const Y=H*y;path(`M${x} ${n(Y)}h${n(26*s)}l${n(-5*s)} ${n(6*s)}h${n(-16*s)}z`,'#6b4a34');path(`M${n(x+13*s)} ${n(Y-1)}v${n(-22*s)}l${n(12*s)} ${n(20*s)}z`,'#fff');path(`M${n(x+11*s)} ${n(Y-1)}v${n(-18*s)}l${n(-9*s)} ${n(16*s)}z`,blue);});},
+   islands(){[[40,.8,60],[330,.81,80]].forEach(([x,y,w])=>{path(`M${n(x-w*.6)} ${n(H*y+4)}q${n(w*.6)} ${n(-w*.62)} ${n(w*1.2)} 0z`,G);tower(x-6,H*y-w*.18,11,30*K,.1,blue);});},
+   falls(a){const x=a[0],y=H*.42,b=H*.82;path(`M${x-34} ${n(b)}L${x-24} ${n(y)}h48L${x+36} ${n(b)}z`,mixC(G,S,.45));add(`<rect x="${x-11}" y="${n(y)}" width="22" height="${n(b-y)}" fill="#fff" opacity=".88"/>`);let d='';for(let i=0;i<6;i++)d+=`M${n(x-8+i*3.2)} ${n(y+R(0,12))}V${n(b-R(0,20))}`;add(`<path d="${d}" stroke="${mixC('#6fb7dc',Z,.2)}" stroke-width="1"/>`);add(`<ellipse cx="${x}" cy="${n(b)}" rx="34" ry="10" fill="#fff" opacity=".75"/>`);},
+   river(){path(`M0 ${n(H*.72)}q195 ${n(-14*K)} 390 0V${H}H0z`,mixC(G,'#a8d86a',.32));path(`M0 ${n(H*.84)}q120 ${n(-18*K)} 390 ${n(4*K)}V${H}H0z`,G);path(`M214 ${n(H*.705)}q-46 ${n(16*K)} -4 ${n(28*K)}t-34 ${n(34*K)}q-20 ${n(16*K)} -24 ${n(24*K)}h74q-10 ${n(-16*K)} 14 ${n(-32*K)}t0 ${n(-36*K)}t-18 ${n(-20*K)}z`,'#5cc0ee');add(`<path d="M208 ${n(H*.73)}q-34 ${n(12*K)} 4 ${n(24*K)}t-24 ${n(32*K)}" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>`);},
+   archcave(){const c=mixC(G,'#0b1626',.55),c2=mixC(G,'#0b1626',.3);path(`M0 0H${W}V${H}H${W-30}Q${W+6} ${n(H*.62)} ${W-34} ${n(H*.3)}Q300 ${n(H*.04)} 195 ${n(H*.05)}Q80 ${n(H*.04)} 36 ${n(H*.32)}Q-4 ${n(H*.62)} 30 ${H}H0z`,c);let d='';for(let i=0;i<80;i++){const a=R(0,1),x=a<.5?R(0,48):R(338,390),y=R(0,H),r=R(3,10);d+=`M${n(x-r)} ${n(y)}a${n(r)} ${n(r*.7)} 0 1 0 ${n(r*2)} 0a${n(r)} ${n(r*.7)} 0 1 0 ${n(-r*2)} 0`;}for(let i=0;i<30;i++){const x=R(20,370),r=R(3,8);d+=`M${n(x-r)} ${n(R(0,H*.07))}a${n(r)} ${n(r*.7)} 0 1 0 ${n(r*2)} 0a${n(r)} ${n(r*.7)} 0 1 0 ${n(-r*2)} 0`;}path(d,c2);if(/green/.test(D[0])){let v='';for(let i=0;i<14;i++){const x=i%2?R(300,366):R(24,96);v+=`M${n(x)} ${n(H*.04)}q${n(R(-5,5))} ${n(H*.1)} 0 ${n(H*R(.14,.3))}`;}add(`<path d="${v}" stroke="${mixC(G,'#8fd06a',.4)}" stroke-width="2.200" fill="none" stroke-dasharray="3 2"/>`);let f='';for(let i=0;i<34;i++){const x=i%2?R(344,388):R(2,44),y=R(H*.1,H),r=R(1.300,2.800);f+=`M${n(x-r)} ${n(y)}a${n(r)} ${n(r)} 0 1 0 ${n(r*2)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-r*2)} 0`;}path(f,'#c79be8');}},
+   tree(){const x=195,b=H*.8,c=/green/.test(D[0])?['#f3e9a8','#9ccf6a','#4f9a55']:['#fff0b0','#ffc85a','#d98a2e'];add(`<path d="M${x-24} ${n(b)}q18 ${n(-60*K)} 6 ${n(-110*K)}M${x+24} ${n(b)}q-18 ${n(-60*K)} -6 ${n(-110*K)}M${x} ${n(b)}V${n(b-140*K)}M${x-8} ${n(b-80*K)}q-60 ${n(-20*K)} -90 ${n(-60*K)}M${x+8} ${n(b-80*K)}q60 ${n(-20*K)} 90 ${n(-60*K)}" stroke="${mixC('#8a6a45',Z,.3)}" stroke-width="17" stroke-linecap="round" fill="none"/>`);[2,1,0].forEach(k=>{let d='';for(let i=0;i<46;i++){const a=R(Math.PI,Math.PI*2),q=R(.2,1),px=x+Math.cos(a)*150*q,py=b-108*K+Math.sin(a)*88*K*q+R(0,20),r=R(8,19)*(1-(2-k)*.26);d+=`M${n(px-r)} ${n(py)}a${n(r)} ${n(r)} 0 1 0 ${n(r*2)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-r*2)} 0`;}path(d,mixC(c[k],Z,.18),'opacity=".88"');});},
+   dunes(){path(`M0 ${n(H*.76)}q90 ${n(-26*K)} 200 0t190 ${n(-6*K)}V${H}H0z`,mixC(G,L,.35));path(`M0 ${n(H*.86)}q130 ${n(-30*K)} 250 ${n(2*K)}t140 ${n(-10*K)}V${H}H0z`,G);},
+   canyon(){[[0,1],[W,-1]].forEach(([x,s])=>{for(let i=2;i>=0;i--){const w=(56+i*34),y=H*(.3+i*.12),c=mixC(mixC(G,L,.12+i*.2),Z,i*.18);path(`M${x} ${n(y)}h${n(s*w*.7)}l${n(s*w*.12)} ${n(H*.12)}h${n(s*w*.16)}l${n(s*w*.2)} ${n(H*.9)}H${x}z`,c);let d='';for(let k=1;k<6;k++)d+=`M${x} ${n(y+k*H*.08)}h${n(s*w*(.74+k*.03))}`;add(`<path d="${d}" stroke="${mixC(c,'#000000',.22)}" stroke-width="1.500" opacity=".6"/>`);}});path(`M0 ${n(H*.9)}q195 ${n(-12*K)} 390 0V${H}H0z`,G);},
+   lava(){path(`M0 ${n(H*.8)}H${W}V${H}H0z`,mixC(G,'#200c0a',.3));path(`M176 ${n(H*.8)}q-30 ${n(20*K)} 6 ${n(30*K)}t-40 ${n(28*K)}h110q-20 ${n(-18*K)} 0 ${n(-28*K)}t-34 ${n(-30*K)}z`,'#ff7a2e');path(`M188 ${n(H*.81)}q-22 ${n(18*K)} 10 ${n(28*K)}t-26 ${n(26*K)}h54q-12 ${n(-16*K)} 4 ${n(-26*K)}t-24 ${n(-28*K)}z`,'#ffd36b');let d='';for(let i=0;i<40;i++){const r=R(.6,1.800);d+=`M${n(R(0,W))} ${n(R(H*.2,H*.8))}h${n(r)}v${n(r)}h${n(-r)}z`;}path(d,'#ffd98a');},
+   lava0(){},
+   fires(){[[58,.78,1.1],[332,.78,1.1],[118,.75,.7],[276,.75,.7]].forEach(([x,y,s])=>{const Y=H*y;add(`<circle cx="${x}" cy="${n(Y-14*s)}" r="${n(22*s)}" fill="#ffb84a" opacity=".25"/>`);path(`M${n(x-6*s)} ${n(Y-6*s)}q${n(-2*s)} ${n(-14*s)} ${n(6*s)} ${n(-24*s)}q${n(8*s)} ${n(10*s)} ${n(6*s)} ${n(24*s)}z`,'#ff9a2e');path(`M${n(x-3*s)} ${n(Y-6*s)}q0 ${n(-8*s)} ${n(3*s)} ${n(-14*s)}q${n(4*s)} ${n(6*s)} ${n(3*s)} ${n(14*s)}z`,'#fff0a8');path(`M${n(x-10*s)} ${n(Y-7*s)}h${n(20*s)}l${n(-5*s)} ${n(8*s)}h${n(-2*s)}v${n(18*s)}h${n(-6*s)}v${n(-18*s)}h${n(-2*s)}z`,mixC(S,'#1a1a2a',.35));});},
+   lamps(){for(let i=0;i<26;i++){const x=R(0,W),y=H*R(.73,.95),r=R(1.2,2.4);add(`<circle cx="${n(x)}" cy="${n(y)}" r="${n(r*3)}" fill="#ffc766" opacity=".22"/><circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="#ffe9ae"/>`);}},
+   rays(){let d='';for(let i=0;i<6;i++){const x=60+i*54+R(-10,10);d+=`M${n(x)} -5h${n(R(10,22))}L${n(x+R(-20,60))} ${n(H*.85)}h${n(-R(30,60))}z`;}path(d,dark?'#9fdcf2':'#fffbe6',`opacity="${dark?.13:.32}"`);},
+   rays3(){[104,140,176].forEach((x,i)=>add(`<rect x="${x-(i===1?5:3)}" y="0" width="${i===1?10:6}" height="${n(H*.62)}" fill="#bfeeff" opacity=".7"/><rect x="${x-10}" y="0" width="20" height="${n(H*.62)}" fill="#7fd4f5" opacity=".2"/>`));},
+   bolts(){[[250,18],[58,120],[330,130]].forEach(([x,y])=>{let d=`M${x} ${n(y*K)}`;for(let i=0;i<6;i++)d+=`l${n(R(-14,14))} ${n(R(8,17)*K)}`;add(`<path d="${d}" stroke="#cfe6ff" stroke-width="5" opacity=".25" fill="none"/><path d="${d}" stroke="#fff" stroke-width="1.600" fill="none"/>`);});},
+   aurora(){['#7ff0c4','#8fb8ff','#d59bff'].forEach((c,i)=>add(`<path d="M-10 ${n((60+i*22)*K)}q90 ${n(-50*K)} 190 ${n(-8*K)}t220 ${n(-20*K)}" stroke="${c}" stroke-width="${n(26*K)}" fill="none" opacity=".3"/>`));},
+   bubbles(){let d='';for(let i=0;i<34;i++){const x=R(0,W),y=R(0,H*.8),r=R(1,3.500);d+=`M${n(x-r)} ${n(y)}a${n(r)} ${n(r)} 0 1 0 ${n(r*2)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-r*2)} 0`;}add(`<path d="${d}" fill="none" stroke="#bfeefa" stroke-width=".9" opacity=".7"/>`);},
+   trav(a){if(o.notrav)return;const x=a[0],y=H*.93,s=1.15,c=mixC(G,'#0b1428',.62);path(`M${x-86} ${H}q${30} ${n(-(H-y)*.9)} 66 ${n(-(H-y)*.98)}q50 -6 84 ${n((H-y)*.5)}q16 10 26 ${n((H-y)*.5)}z`,c);
+     add(`<g transform="translate(${x} ${n(y+3)}) scale(${s})"><path d="M10 1V-31" stroke="#c9b27a" stroke-width="1.500"/><circle cx="10" cy="-32" r="7" fill="#ffe08a" opacity=".35"/><path d="M10 -37l2.800 4.200-2.800 4.200-2.800-4.200z" fill="#fff3c0"/><path d="M-9 2q1-16 5-22 4-5 8 0 4 7 6 22-9 3-19 0z" fill="#1f468f"/><path d="M1 -22q3 1 4 5 3 8 5 19l-6 1q1-14-3-25z" fill="#16336c"/><path d="M-9 1.500q9 3 19 0" stroke="#e8c15e" stroke-width="1.400" fill="none"/><path d="M-4.500 -20q-.8-8 4.500-9.500 5.500 1.500 4.500 9.500-4.500 3-9 0z" fill="#2a57ab"/><path d="M-5 -19.500q5 2.500 10 0" stroke="#e8c15e" stroke-width="1.200" fill="none"/></g>`);
+     const c0=o.pal||{base:'slime',evos:[]};add(creatureSVG(c0.base,c0.evos,{mut:c0.mut,god:0,pers:c0.pers}).replace('<svg ',`<svg x="${x-44}" y="${n(y-23)}" width="30" height="30" `));}};
+  D[1].split(' ').forEach(t=>{const [k,a]=t.split(':');if(k==='col'&&o.nocol)return;F[k](a?a.split(',').map(Number):[]);});
+  if(o.dim)add(`<rect width="${W}" height="${H}" fill="#071022" opacity="${o.dim}"/>`);
+  return `<svg class="scn" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${defs.join('')}</defs>${q.join('')}</svg>`;}
+function banner(id,o,cap){return `<div class="vista">${scene(id,o)}${cap?`<div class="vcap">${cap}</div>`:''}</div>`;}
+function arenaScene(env){const id=S.scnId||env;S.scnId=null;return scene(id,{h:760,nocol:1,notrav:1,dim:.42});}
 
 addEventListener('hashchange',()=>{const h=location.hash;if(/^#[crgmo]-/.test(h))route();});
 route();

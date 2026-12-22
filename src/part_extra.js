@@ -119,33 +119,33 @@ applyBg();
 // ===================== ストーリー「日ノ本しんか録」 =====================
 const REGIONS=[
  {id:'hokkaido',n:'北海道',env:'glacier',el:'ice',base:'shell',boss:'氷海ノ大鯨',places:['石狩','十勝','知床','釧路','大雪','函館'],
-  intro:'最北の地。凍てつく海の底で、眠れる主「氷海ノ大鯨」が悪夢にうなされ、流氷を荒れ狂わせている。鎮めなければ、北の海は春を忘れてしまう。',
+  w:'氷海の大聖堂',intro:'凍った海から、氷の尖塔が空へ突き出す最北の聖堂。主「氷海ノ大鯨」は海を離れ、雲の上を泳ぎながら悪夢にうなされている。その涙が流氷となって降りそそぐ。鎮めなければ、北の海は春を忘れてしまう。',
   clear:'大鯨は静かに目を閉じ、流氷はゆっくりとほどけていった。去り際、主の声が響く。「人の子よ……まだ我らを覚えていたか」'},
  {id:'tohoku',n:'東北',env:'forest',el:'regen',base:'puff',boss:'奥羽ノ森翁',places:['奥羽','陸奥','出羽','蔵王','磐梯','八甲田'],
-  intro:'奥羽の山々では、木々が人里へ向かって伸び続けている。森の主「奥羽ノ森翁」は、忘れられた怒りで山を閉ざそうとしていた。',
+  w:'翠の大回廊',intro:'苔むした岩のアーチをくぐると、世界のはてまで続くような緑の谷が開ける。森の主「奥羽ノ森翁」は山より大きな体を起こし、忘れられた怒りで谷の入口を閉ざそうとしていた。',
   clear:'森翁は枝をおろし、山道に光が差した。「実りを分け合った日々を、お前たちはもう一度思い出せるか」'},
  {id:'kanto',n:'関東',env:'storm',el:'eye',base:'draco',boss:'武蔵ノ雷皇',places:['武蔵','相模','秩父','房総','日光','筑波'],
-  intro:'人の灯りが最も多い地。だがその空には、星を呑むほどの雷雲が渦巻く。主「武蔵ノ雷皇」は、灯りの数ほど増えた人の「無関心」に怒っている。',
+  w:'雷雲の天空都市',intro:'雷雲の上に、輪の形をした都が浮かんでいる。人の灯りが最も多い地だ。主「武蔵ノ雷皇」は都を見下ろし、灯りの数ほど増えた人の「無関心」に怒っている。',
   clear:'雷雲が割れ、夜空に星が戻った。雷皇は言う。「灯りの下にいても、空を見上げる者がいるなら……まだ間に合う」'},
  {id:'chubu',n:'中部',env:'volcano',el:'crystal',base:'draco',boss:'富士ノ岩竜',places:['富士','信濃','飛騨','越後','木曽','立山'],
-  intro:'日ノ本の背骨たる山々が震えている。霊峰の主「富士ノ岩竜」は、眠りの中で大地を揺らし、自分の居場所を探していた。',
+  w:'白峰の城塞',intro:'巨大な青い星を背に、白い城塞が峰の上まで積み重なる。日ノ本の背骨と呼ばれる地だ。霊峰の主「富士ノ岩竜」は、眠りの中で峰を揺らし、自分の居場所を探していた。',
   clear:'揺れが収まり、雲の上に白い頂が見えた。「我を見上げ、手を合わせる者がいる限り、この背骨は折れぬ」'},
  {id:'kinki',n:'近畿',env:'forest',el:'light',base:'puff',boss:'熊野ノ八咫光',places:['吉野','熊野','比叡','大和','浪速','伊勢'],
-  intro:'古い祈りの地。熊野の森で、道を照らす主「熊野ノ八咫光」が光を失い、旅人を迷わせている。',
+  w:'祈りの大神殿',intro:'雲まで届く白い柱と、金の飾り。青い旗のもと、大勢の人が大階段の前で祈っている。だが道を照らす主「熊野ノ八咫光」は光を失い、集まった人々を迷わせている。',
   clear:'三本足の光が、再び森の道を示した。「迷うのは悪いことではない。道を探すのをやめることが、闇なのだ」'},
  {id:'chugoku',n:'中国',env:'forest',el:'poison',base:'draco',boss:'出雲ノ夜大蛇',places:['出雲','吉備','大山','石見','隠岐','周防'],
-  intro:'神々が集うはずの出雲に、誰も来なくなって久しい。孤独に呑まれた主「出雲ノ夜大蛇」は、八つの首で夜を広げ続けている。',
+  w:'夜桜の社',intro:'夜の湖に、灯をともした社の塔と桜が映る。神々が集うはずのこの地に、誰も来なくなって久しい。孤独に呑まれた主「出雲ノ夜大蛇」は、八つの首で夜を広げ続けている。',
   clear:'大蛇の首が一つ、また一つと垂れ、夜明けが来た。「……待っていたのだ。誰かが会いに来るのを」'},
  {id:'shikoku',n:'四国',env:'abyss',el:'regen',base:'slime',boss:'四万十ノ翠亀',places:['土佐','阿波','讃岐','伊予','石鎚','四万十'],
-  intro:'清流の地。主「四万十ノ翠亀」は濁っていく川を嘆き、甲羅に閉じこもって流れそのものを止めてしまった。',
+  w:'大滝の水都',intro:'大きな滝にはさまれた、白い橋と帆船の都。主「四万十ノ翠亀」は濁っていく水を嘆き、甲羅に閉じこもって、滝の流れそのものを止めようとしている。',
   clear:'翠亀が首を伸ばすと、川は再び海へ向かって歌いはじめた。「流れは人と同じ。止まれば濁り、動けば澄む」'},
  {id:'kyushu',n:'九州・沖縄',env:'volcano',el:'fire',base:'beast',boss:'阿蘇ノ炎獅子',places:['阿蘇','霧島','桜島','高千穂','琉球','屋久島'],
-  intro:'火の国。阿蘇の大釜で、主「阿蘇ノ炎獅子」が吠え続けている。それは怒りではなく、誰にも届かなかった警告の叫びだった。',
+  w:'炎の大円環',intro:'火の山のふところに築かれた、石の大円環。かがり火に照らされた人々が見上げる先で、主「阿蘇ノ炎獅子」が吠え続けている。それは怒りではなく、誰にも届かなかった警告の叫びだった。',
   clear:'炎獅子の咆哮が静まり、火山は穏やかな煙だけを吐いた。「よく来た。南の果てまで、お前の歩みは届いた」'}];
 const TAKAMA={id:'takama',n:'高天原',env:'moon',base:'draco',boss:'禍ツ大神',
-  intro:'八つの地に主が戻ったとき、空に階（きざはし）が現れた。その先、高天原に待っていたのは「禍ツ大神（まがつおおかみ）」。人が積み重ねてきた「どうせ誰かがやる」という諦めの塊だった。主たちを眠らせた本当の原因は、これだ。',
+  w:'天の階',intro:'八つの地に主が戻ったとき、雲の上へ続く白い大階段が現れた。その先が、神々の都「高天原」。巨大な星を背にした玉座で待っていたのは「禍ツ大神（まがつおおかみ）」。人が積み重ねてきた「どうせ誰かがやる」という諦めの塊だった。主たちを眠らせた本当の原因は、これだ。',
   clear:'禍ツ大神が崩れたあと、そこに一柱の小さな神が残った。それは君が育てた生物の姿をしていた。\n「主たちが眠ったのは、人が神に頼りきり、自分で土地を守ることをやめたからだ。だから新しい神は、人と並んで歩く神でなければならない」\nこうして日ノ本に、人と共に歩む最初の神、大御神が生まれた。君はその相棒として、これからも研究を続けていく。'};
-const PROLOGUE='かつて日ノ本の各地には、土地を守る神「主（ぬし）」がいた。主の力の源は、人が土地に向ける想い。祈りや感謝、そこで生きる暮らしそのものだった。\nけれど人は便利さの中で土地を顧みなくなり、主たちは力を失って長い眠りについた。主のいない土地では地脈が乱れ、火山が鳴り、森は霧に沈み、季節外れの嵐が吹き荒れている。\n眠りの中で、主の力は小さな欠片となり、各地で生き物の姿をとって生まれ落ちた。それが「しんか生物」。欠片は自分の力だけでは神へ還れない。人と心を通わせ（愛着度）、土地の力を取り込んで（進化・属性）、初めて神に至る。\n君は、しんか研究所の研究者。主を眠らせたのが人ならば、起こせるのもまた人だけだ。';
+const PROLOGUE='空に大きな星が浮かぶ国、日ノ本。かつてこの国の神殿や天空の都には、土地を守る巨大な神「主（ぬし）」がいた。主の力の源は、人が土地に向ける想い。祈りや感謝、そこで生きる暮らしそのものだった。\nけれど人は便利さの中で土地を顧みなくなり、主たちは力を失って長い眠りについた。主のいない土地では地脈が乱れ、火山が鳴り、森は霧に沈み、季節外れの嵐が吹き荒れている。\n眠りの中で、主の力は小さな欠片となり、各地で生き物の姿をとって生まれ落ちた。それが「しんか生物」。欠片は自分の力だけでは神へ還れない。人と心を通わせ（愛着度）、土地の力を取り込んで（進化・属性）、初めて神に至る。\n君は、しんか研究所の研究者。主を眠らせたのが人ならば、起こせるのもまた人だけだ。';
 const REG_BY_ENV={glacier:['hokkaido','tohoku'],forest:['kinki','chugoku'],storm:['kanto'],volcano:['kyushu','chubu'],abyss:['shikoku']};
 const GOD_T={fire:'炎皇',ice:'水命',regen:'森主',crystal:'岩王',eye:'星皇',light:'天照',poison:'月詠'};
 function regionOf(sp){const c=REG_BY_ENV[sp.env]||REGIONS.map(r=>r.id);const id=c[hashStr(String(sp.k||''))%c.length];return REGIONS.find(r=>r.id===id);}
@@ -178,7 +178,7 @@ LIM_EVOS.forEach(e=>{TAGS[e.id]={n:e.n,c:e.c,pre:e.pre};const v={id:e.id,name:e.
 function unlockedEvos(){return lsGet('ea_unl',[]).filter(id=>EVO[id]);}
 // ---- 章（第一部 日ノ本／第二部 世界／第三部 宇宙） ----
 const PRO_CH={id:'prologue',part:'jp',n:'序章',env:'forest',el:null,base:'slime',boss:'はぐれた欠片',evos:['regen'],g:0,bd:0,m:0.55,
-  intro:PROLOGUE+'\n\n研究所の裏山で、まだ形の定まらない欠片が暴れている。最初の研究として、鎮めてみよう。',
+  intro:PROLOGUE+'\n\n研究所の裏にある岩の門の先で、まだ形の定まらない欠片が暴れている。最初の研究として、鎮めてみよう。',
   clear:'欠片は小さな火になって、君の手のひらで静かに揺れた。これが、主たちを起こす旅の始まりだった。',reward:{evo:'mamoribi'}};
 const JP_EVO={hokkaido:'ryuhyo',tohoku:'kodama',kanto:'raiun',chubu:'reiho',kinki:'yata',chugoku:'yatsukubi',shikoku:'seiryu',kyushu:'kazan'};
 const JP_M=[0.55,0.78,1.31,0.68,0.81,1.28,0.96,1.13];
@@ -245,7 +245,7 @@ const PARTS=[{id:'jp',n:'第一部　日ノ本編'},{id:'world',n:'第二部　�
 const GAIDEN={
  hokkaido:{i:'流氷の季節、大鯨がまた海の上に現れた。「あれから、北の海はにぎやかになった。だが、わしも少し強くなりすぎてな。相手をしてくれ」',c:'大鯨は満足そうに潮を吹いた。「次の冬も、流氷と一緒に待っている」'},
  tohoku:{i:'森翁が、山のふもとまで下りてきた。「人がまた森を歩くようになった。うれしくて、つい力があふれてしまう」',c:'森翁は君の生物の頭に、木の実をひとつ乗せた。「実りは、分け合うと増えるのだよ」'},
- kanto:{i:'都会の空に、雷皇の稲光が走った。「忙しい人々は、空を見上げる暇もない。ならば、目を引くまで光るだけだ」',c:'雷皇は笑い、雷を小さな光に変えて街に散らした。「たまには空を見ろ。そう伝えてくれ」'},
+ kanto:{i:'天空都市の空に、雷皇の稲光が走った。「忙しい人々は、空を見上げる暇もない。ならば、目を引くまで光るだけだ」',c:'雷皇は笑い、雷を小さな光に変えて街に散らした。「たまには空を見ろ。そう伝えてくれ」'},
  chubu:{i:'霊峰の岩竜が、山頂から君を呼んだ。「登る者が増えて、山がにぎやかだ。だが、山の厳しさも忘れてほしくない」',c:'岩竜は雲の上で翼を広げた。「敬う心があれば、山はいつでも迎えてくれる」'},
  kinki:{i:'八咫光が、古い道の上で羽を休めていた。「道に迷う者を導くのが役目だが、迷うことも旅のうちだ。試させてもらおう」',c:'八咫光は三本の足で道を指した。「迷ったら、また来い。何度でも道を照らそう」'},
  chugoku:{i:'夜大蛇の八つの首が、そろって君を見た。「縁を結ぶ神々が集まる季節だ。お前との縁が本物か、確かめたい」',c:'八つの首が、順番にうなずいた。「よい縁だ。切れぬよう、大事にしろ」'},
@@ -269,13 +269,13 @@ function showStory(){
   const st=storyState(),C=chapters();
   render(`<div class="panel"><h2>しんか録</h2>
   ${PARTS.map(P=>{const idx=C.map((c,i)=>[c,i]).filter(([c])=>c.part===P.id);const anyOpen=idx.some(([c,i])=>chapterOpen(i));
-    return `<h3 class="parth">${anyOpen?P.n:'？？？'}</h3>${P.intro&&anyOpen?`<p class="story-t">${esc(P.intro)}</p>`:''}<div class="chaps">${idx.map(([ch,i])=>{const open=chapterOpen(i),done=st.c.includes(ch.id),god=st.g[ch.id];
-      return `<button class="chap ${done?'done':''}" ${open?`onclick="showChapter(${i})"`:'disabled'}><span>${chLabel(ch,i)}</span><b>${open?ch.n:'？？？'}</b><small>${!open?'前の章を鎮めると開く':done?(god?'主：'+esc(god):'鎮めた'):'相手：'+ch.boss}</small></button>`;}).join('')}</div>`;}).join('')}</div>`);tabBar('story');
+    return `<h3 class="parth">${anyOpen?P.n:'？？？'}</h3>${anyOpen?banner({jp:'takama',world:'asia',space:'saturn',abyss:'trench',time:'tend'}[P.id],{h:150,nocol:1,pal:partner()}):''}${P.intro&&anyOpen?`<p class="story-t">${esc(P.intro)}</p>`:''}<div class="chaps">${idx.map(([ch,i])=>{const open=chapterOpen(i),done=st.c.includes(ch.id),god=st.g[ch.id];
+      return `<button class="chap ${done?'done':''}" ${open?`onclick="showChapter(${i})"`:'disabled'}><span>${chLabel(ch,i)}</span><b>${open?ch.n:'？？？'}</b>${open&&ch.w?`<small class="cw">${ch.w}</small>`:''}<small>${!open?'前の章を鎮めると開く':done?(god?'主：'+esc(god):'鎮めた'):'相手：'+ch.boss}</small></button>`;}).join('')}</div>`;}).join('')}</div>`);tabBar('story');
 }
 function showChapter(i){
   const ch=chapters()[i],st=storyState(),done=st.c.includes(ch.id),b=storyBoss(ch,i),rw=rewardText(ch);
   render(`<div class="panel"><h2>${chLabel(ch,i)===ch.n?'':chLabel(ch,i)+'　'}${ch.n}</h2>
-  <div class="csv sm">${creatureSVG(b.base,b.evos,{god:b.god,cls:'flip',mood:'angry'})}</div><p class="note" style="text-align:center"><b>${esc(b.name)}</b>（属性：${elemsOf(b.evos).map(e=>EL_NAME[e]).join('・')||'なし'}）</p>
+  ${banner(ch.id,{boss:b,pal:partner()},`<b>${esc(ch.w||ch.n)}</b><small>${esc(b.name)}（属性：${elemsOf(b.evos).map(e=>EL_NAME[e]).join('、')||'なし'}）</small>`)}
   <p class="story-t">${esc(ch.intro).replace(/\n/g,'<br>')}</p>${done?`<details class="fold"><summary>鎮めたあとの物語</summary><p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p></details>`:''}
   ${rw?`<p class="env-note" style="--c:#fbbf24">${done?'獲得済み':'初めて勝つと'}：${rw}</p>`:''}
   ${ch.region&&done&&GAIDEN[ch.id]?`<div class="gaiden"><b>外伝　${esc(ch.n)}の主のその後</b>${gdState().includes(ch.id)?'<span class="gdok">✔ 外伝クリア</span>':''}<p class="story-t">${esc(GAIDEN[ch.id].i)}</p><small>強くなった「真・${esc(ch.boss)}」と再戦。初めて勝つと研究ポイント+120・称号「${esc(ch.n)}の友」。8地方すべての外伝で限定キャラ「八百万の子」</small><button class="btn" onclick="storyPick(${i},true)">外伝に挑む</button></div>`:''}
@@ -288,7 +288,7 @@ function storyMode(i,k){const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return s
   <button class="btn main" onclick="storyFight(${i},${k},true)">手動（コマンド）で戦う<small style="display:block;font-size:12px;font-weight:400">攻撃・防御・必殺技と作戦を自分で選ぶ。途中でオートやスキップもできる</small></button>
   <button class="btn" onclick="storyFight(${i},${k},false)">オートで戦う</button><button class="btn" onclick="showChapter(${i})">やめる</button></div>`);}
 function storyFight(i,k,manual){
-  sndInit();const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);const b=storyBoss(ch,i),seed=(Math.random()*4294967296)>>>0,mult=S.gd&&ch.region?GD_M[ch.id]:(ch.m||1);
+  sndInit();const ch=chapters()[i],sp=loadSpecs()[k];if(!sp)return showChapter(i);S.scnId=ch.id;const b=storyBoss(ch,i),seed=(Math.random()*4294967296)>>>0,mult=S.gd&&ch.region?GD_M[ch.id]:(ch.m||1);
   if(manual){const A=withHome(buildStats(sp.base,sp.evos,sp.mut,sp.god,sp.bond,sp.pers,sp.awk),sp),B=withHome(buildStats(b.base,b.evos,b.mut,b.god,b.bond,b.pers,b.awk),b);B.hp=Math.round(B.hp*mult);B.atk*=1+(mult-1)/2;
     mbBegin(Object.assign({},sp,{dir:sp.dir||'first'}),b,A,B,b.env,true,specName(sp),b.name,{onEnd:()=>{const M=S.mb;if(M.ended)return;M.ended=true;storyEnd(i,k,M.res.winner===0);}});return;}
   S.run={seed,rng:mulberry32(seed),base:sp.base,evos:sp.evos.slice(),mut:sp.mut,god:sp.god,awk:sp.awk,bond:sp.bond,pers:sp.pers,skin:sp.skin,lim:sp.lim,step:STEPS.length-1,rerolls:0,log:[],replay:true,myName:specName(sp)};
@@ -308,7 +308,7 @@ function storyEnd(i,k,win){
       if(r.char&&giveGift(r.char))extra+=`限定キャラ「${GIFTS[r.char].name}」が研究所に来た。`;}
     if(ch.region&&sp&&sp.god){st.g[ch.id]=specName(sp);extra+=`${specName(sp)}が${ch.n}の主として祀られた。`;addDiary(sp.k,ch.n+'の主として祀られた');}
     lsSet('ea_story',st);}
-  render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'鎮めた！':'押し返された…'}</div>
+  render(`<div class="panel res"><div class="big ${win?'win':'lose'}">${win?'鎮めた！':'押し返された…'}</div>${win?banner(ch.id,{h:200,boss:storyBoss0(ch,i),calm:1,pal:sp}):''}
   ${win?`<p class="story-t">${esc(ch.clear).replace(/\n/g,'<br>')}</p>${extra?`<p class="env-note" style="--c:#fbbf24">${esc(extra)}</p>`:''}`:'<p class="note">育てた生物を強くして、もう一度挑もう。相性の良い属性で挑むと有利。</p>'}
   <button class="btn main" onclick="showStory()">章の一覧へ</button><button class="btn" onclick="showTitle()">ホームへ</button></div>`);
 }

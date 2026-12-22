@@ -88,7 +88,7 @@ function todayBtn(main){const o=todayState(),sv=todayRun();return o&&o.done?`<bu
 function todayBlock(g,ms,mine){if(!g.o)return '';const t=todayTable(ms);
   return `<section class="gsec"><h2>今日の研究</h2><p class="note">全員が同じ土地・同じ候補・同じ相手に1日1回だけ挑む。今日の土地：<b style="color:${ENVS[todayEnv(todayStr())].c}">${ENVS[todayEnv(todayStr())].name}</b></p>${t||'<p class="note">今日はまだ誰も挑んでいない。</p>'}${mine?'':'<p class="note">出場する生物を選ぶと、自分の結果もここに並ぶ。</p>'}${todayBtn(false)}</section>`;}
 function showToday(synced){const o=todayState(),d=todayStr(),env=todayEnv(d),gs=Object.values(groups()).filter(g=>g.o);
-  render(`<div class="panel" id="todaypanel"><h2>今日の研究 ${d.slice(4,6)}/${d.slice(6)}</h2><p class="env-note" style="--c:${ENVS[env].c}">今日の土地：<b>${ENVS[env].name}</b>　${ENVS[env].desc}</p>
+  render(`<div class="panel" id="todaypanel"><h2>今日の研究 ${d.slice(4,6)}/${d.slice(6)}</h2>${banner(env,{h:150})}<p class="env-note" style="--c:${ENVS[env].c}">今日の土地：<b>${ENVS[env].name}</b>　${ENVS[env].desc}</p>
   ${o&&o.done?`<div class="todayres"><small>あなたの結果 ${todayTags(o.w,o.rt)}</small><b>${o.s}点</b><small>${o.w?`合格・残りHP${o.hp}%`:'不合格'}</small></div>`:''}${todayBtn(true)}
   <ul class="rules"><li>全員が<b>同じ土地・同じ相手</b>。候補も、同じ選び方をすれば同じものが並ぶ</li><li>種族を選んだ時点で、その日の1回を使う（途中で閉じても続きからできる）</li><li>設備・継承・難度・解放した進化は使えない。引き直しは2回、特性の指名は1回</li><li>点数：合格1000＋残りHP（最大500）＋強敵に勝つと100ずつ−負けるたび50。不合格でも進んだぶんの点が入る</li></ul>
   ${gs.map(g=>`<h3>${esc(g.n)}の順位</h3>${todayTable(members(g))||'<p class="note">まだ誰も挑んでいない。</p>'}`).join('')||'<p class="note">オンラインのグループに参加すると、仲間との順位が自動で並ぶ。</p>'}
