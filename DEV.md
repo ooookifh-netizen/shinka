@@ -11,9 +11,11 @@
   - part_audio.js: BGM・キャラの声・会話
   - part_play.js: 戦闘の再生と演出（覚醒・神化の演出）
   - part_save.js: 版の番号（VER）、新しい版のお知らせ、自動バックアップ（引っ越し番号）
+  - part_team.js: 3体チーム戦（編成は出場の記録の x 欄に T~ で入れる）、超・神化の試練
   - shell.html: HTML と CSS
 - 記録は localStorage（ea_ で始まるキー）。キー名と共有コードの形式は互換性を保つこと
 - 版の番号は part_save.js の `VER` だけを変える。build.py が version.json も作り、公開ページはそれを見て古い版の人に知らせる
 - 育成の途中保存は `ea_cur`（part_main.js の saveRun / resumeRun）。戦闘に入る前に乱数の状態と種を保存し、再開しても結果は変わらない
 - 予告（foreBox / simGen の foresee）は表示だけで、戦闘の計算と乱数には影響させない
 - firestore.rules は Firebase のルールの控え。変えたら、作者が Firebase の画面に貼り直す必要がある（ここを変えるだけでは反映されない）
+- 作戦の3すくみは logic.js の DIR_G / dirAdv、ストーリーの強さは part_extra.js の STORY_M と GD_M。強さの数値を変えたら、この2つも計算し直す

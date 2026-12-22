@@ -252,10 +252,13 @@ const GAIDEN={
  chugoku:{i:'夜大蛇の八つの首が、そろって君を見た。「縁を結ぶ神々が集まる季節だ。お前との縁が本物か、確かめたい」',c:'八つの首が、順番にうなずいた。「よい縁だ。切れぬよう、大事にしろ」'},
  shikoku:{i:'清流の翠亀が、川の真ん中に浮かんでいた。「川はきれいになった。だが、きれいさを保つほうが難しい」',c:'翠亀は甲羅に君の生物を乗せ、ゆっくり川を下った。「急がず、止まらず。それが流れだ」'},
  kyushu:{i:'炎獅子のたてがみが、南の島々まで照らしている。「火山は眠らない。わしもだ。もう一度、全力で来い」',c:'炎獅子は空に向かって吠え、噴煙が虹色に光った。「熱い心は、南の海よりも遠くまで届く」'}};
-const GD_M={hokkaido:1.14,tohoku:1.45,kanto:1,chubu:0.93,kinki:0.8,chugoku:1.74,shikoku:1.09,kyushu:1.41};
+const GD_M={hokkaido:1.02,tohoku:1.52,kanto:0.86,chubu:1.36,kinki:0.82,chugoku:2.97,shikoku:1.14,kyushu:2.41};
 function gdState(){const st=storyState();return st.gd||[];}
+// v3.0 の強さに合わせて、勝ちやすさが前の版と同じになるように計算で求めた倍率
+const STORY_M={hokkaido:0.61,tohoku:0.93,kanto:1.12,chubu:1.15,kinki:0.84,chugoku:2.25,shikoku:1.1,kyushu:1.75,takama:0.63,asia:0.74,oceania:0.66,europe:1.2,africa:1.24,namerica:1.74,samerica:1.6,wend:1.01,moon:1.12,mars:1.21,jupiter:1.1,saturn:1.13,sun:1.65,send:0.57,trench:3.08,magma:1.85,cave:1.95,roots:3.05,core:0.93,aend:1.54,kodai:1.56,hyogaki:1.19,mirai:1.2,shuen:2.55,hazama:1.88,tend:1.67};
 function ENDS(){return [TAKAMA,WEND,SEND,AEND,TEND];}
-function chapters(){return [PRO_CH,...REGIONS,TAKAMA,...WORLD,WEND,...SPACE,SEND,...ABYSS,AEND,...TIME,TEND];}
+function chapters(){return chapters0().map(c=>{if(STORY_M[c.id])c.m=STORY_M[c.id];return c;});}
+function chapters0(){return [PRO_CH,...REGIONS,TAKAMA,...WORLD,WEND,...SPACE,SEND,...ABYSS,AEND,...TIME,TEND];}
 function chLabel(ch,i){if(ch.id==='prologue')return '序章';if(ENDS().includes(ch))return '終章';const L=chapters().filter(c=>c.part===ch.part&&c.id!=='prologue'&&!ENDS().includes(c));return '第'+(L.indexOf(ch)+1)+'章';}
 function chapterOpen(i){const st=storyState(),C=chapters();return i===0||st.c.includes(C[i].id)||st.c.includes(C[i-1].id);}
 function storyBoss(ch,i){const o=storyBoss0(ch,i);if(S.gd&&ch.region){o.god=1;o.bond=(ch.bd||0)+3;o.name='真・'+ch.boss;}return o;}

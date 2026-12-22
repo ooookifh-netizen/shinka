@@ -35,19 +35,19 @@ const EVOS=[
   {id:'armor',name:'鋼鉄の甲羅',tag:'armor',load:3,plus:'防御+9・HP+8',minus:'速度−1',fx:(s,k)=>{s.def+=9*k;s.hp+=8*k;s.spd-=1*k;}},
   {id:'regen',name:'植物の力',tag:'regen',load:2,plus:'回復+6',minus:'攻撃−2',fx:(s,k)=>{s.reg+=6*k;s.atk-=2*k;}},
   {id:'thunder',name:'雷の器官',tag:'thunder',load:3,plus:'攻撃+3・30%で防御貫通',minus:'回復−2',fx:(s,k)=>{s.atk+=3*k;s.pierce+=0.3*k;s.reg-=2*k;}},
-  {id:'speed',name:'高速移動',tag:'speed',load:2,plus:'速度+3',minus:'HP−15',fx:(s,k)=>{s.spd+=3*k;s.hp-=15*k;}},
-  {id:'wing',name:'翼',tag:'wing',load:3,plus:'回避+18%',minus:'防御−3',fx:(s,k)=>{s.eva+=0.18*k;s.def-=3*k;}},
-  {id:'camo',name:'擬態',tag:'camo',load:2,plus:'回避+10%・初撃を必ず回避',minus:'HP−5',fx:(s,k)=>{s.camoEva+=0.10*k;s.firstDodge=true;s.hp-=5*k;}},
+  {id:'speed',name:'高速移動',tag:'speed',load:4,plus:'速度+2',minus:'HP−15',fx:(s,k)=>{s.spd+=2*k;s.hp-=15*k;}},
+  {id:'wing',name:'翼',tag:'wing',load:3,plus:'回避+22%',minus:'防御−3',fx:(s,k)=>{s.eva+=0.22*k;s.def-=3*k;}},
+  {id:'camo',name:'擬態',tag:'camo',load:2,plus:'回避+14%・初撃を必ず回避',minus:'HP−5',fx:(s,k)=>{s.camoEva+=0.14*k;s.firstDodge=true;s.hp-=5*k;}},
   {id:'poison',name:'闇の力',tag:'poison',load:2,plus:'攻撃+4・HP+10・命中で強い闇の毒（毎秒ダメージ）',minus:'防御−1',fx:(s,k)=>{s.poison+=1.4*k;s.atk+=4*k;s.hp+=10*k;s.def-=1*k;}},
   {id:'light',name:'光の力',tag:'light',load:2,plus:'攻撃+3・回避+6%・相手の命中−12%・特殊がとても溜まりやすい',minus:'自分の擬態が無効',fx:(s,k)=>{s.atk+=3*k;s.eva+=0.06*k;s.blind+=0.12*k;s.spGain+=7*k;}},
-  {id:'split',name:'分裂',tag:'split',load:4,plus:'2体に分かれ攻撃回数×2',minus:'1体ごとの攻撃−30%・範囲攻撃に弱い',fx:(s,k)=>{s.split=true;}},
-  {id:'fire',name:'炎の力',tag:'fire',load:3,plus:'攻撃+4',minus:'防御−1',fx:(s,k)=>{s.atk+=4*k;s.def-=1*k;}},
+  {id:'split',name:'分裂',tag:'split',load:3,plus:'2体に分かれ攻撃回数×2',minus:'1体ごとの攻撃−4%・範囲攻撃に弱い',fx:(s,k)=>{s.split=true;}},
+  {id:'fire',name:'炎の力',tag:'fire',load:3,plus:'攻撃+3',minus:'防御−2',fx:(s,k)=>{s.atk+=3*k;s.def-=2*k;}},
   {id:'claw',name:'鋭い爪',tag:'claw',load:2,plus:'会心率+10%・速度+1',minus:'HP−5',fx:(s,k)=>{s.crit+=0.10*k;s.spd+=1*k;s.hp-=5*k;}},
-  {id:'horn',name:'大角',tag:'horn',load:3,plus:'攻撃+3・防御+2',minus:'速度−2',fx:(s,k)=>{s.atk+=3*k;s.def+=2*k;s.spd-=2*k;}},
+  {id:'horn',name:'大角',tag:'horn',load:3,plus:'攻撃+5・防御+3・30%で防御貫通',minus:'速度−1',fx:(s,k)=>{s.atk+=5*k;s.def+=3*k;s.pierce+=0.3*k;s.spd-=1*k;}},
   {id:'crystal',name:'大地の力',tag:'crystal',load:3,plus:'防御+5・HP+15・攻撃+2・受けたダメージの15%を反射',minus:'速度−1',fx:(s,k)=>{s.def+=5*k;s.hp+=15*k;s.atk+=2*k;s.reflect+=0.15*k;s.spd-=1*k;}},
-  {id:'sonic',name:'音波器官',tag:'sonic',load:2,plus:'通常攻撃が範囲攻撃に・相手の命中−5%',minus:'攻撃−1',fx:(s,k)=>{s.sonic=true;s.blind+=0.05*k;s.atk-=1*k;}},
+  {id:'sonic',name:'音波器官',tag:'sonic',load:2,plus:'必中（相手の回避を無視）・範囲攻撃・攻撃+2',minus:'防御−1',fx:(s,k)=>{s.sonic=true;s.atk+=2*k;s.def-=1*k;}},
   {id:'eye',name:'宇宙の力',tag:'eye',load:2,plus:'HP+20・攻撃+4・防御+4・速度+1・命中+15%・特殊が溜まりやすい',minus:'なし',fx:(s,k)=>{s.hp+=20*k;s.atk+=4*k;s.def+=4*k;s.spd+=1*k;s.acc+=0.15*k;s.spGain+=6*k;}},
-  {id:'ice',name:'水の力',tag:'ice',load:2,plus:'HP+12・回復+2・氷河で減速しない',minus:'火山の熱ダメージ+50%',fx:(s,k)=>{s.hp+=12*k;s.reg+=2*k;s.iceRes=true;}}
+  {id:'ice',name:'水の力',tag:'ice',load:2,plus:'HP+18・回復+3・氷河で減速しない',minus:'火山の熱ダメージ+50%',fx:(s,k)=>{s.hp+=18*k;s.reg+=3*k;s.iceRes=true;}}
 ];
 const EVO=Object.fromEntries(EVOS.map(e=>[e.id,e]));
 // ===== 属性：炎(fire)・水(ice)・植物(regen)・土(crystal)・宇宙(eye)・光(light)・闇(poison)。それ以外は特性 =====
@@ -98,7 +98,7 @@ const SPECIALS=[
 ];
 const TAG_AB={thunder:{k:'pierce',mult:2,chain:true,n:'雷撃'},armor:{k:'guard',dur:3,red:.5,n:'鉄壁'},regen:{k:'heal',pct:.2,n:'急速再生'},
   poison:{k:'poison',st:3,n:'毒霧'},light:{k:'flash',mult:1.2,blind:.3,dur:2,n:'閃光波'},split:{k:'revive',n:'再分裂'},
-  fire:{k:'pierce',mult:1.6,area:true,n:'業火'},claw:{k:'double',n2:3,n:'乱れ引っかき'},horn:{k:'pierce',mult:2.2,n:'突進'},crystal:{k:'guard',dur:3,red:.5,n:'結晶壁'},sonic:{k:'flash',mult:1.1,blind:.25,dur:2,n:'超音波'},eye:{k:'freeze',dur:2.5,red:.3,n:'金縛り'}};
+  fire:{k:'pierce',mult:1.35,area:true,n:'業火'},claw:{k:'double',n2:3,n:'乱れ引っかき'},horn:{k:'pierce',mult:2.2,n:'突進'},crystal:{k:'guard',dur:3,red:.5,n:'結晶壁'},sonic:{k:'flash',mult:1.1,blind:.25,dur:2,n:'超音波'},eye:{k:'freeze',dur:2.5,red:.3,n:'金縛り'}};
 const DEFAULT_AB={k:'double',n2:2,n:'連撃'};
 
 const ENVS={
@@ -110,16 +110,19 @@ const ENVS={
   storm:{name:'雷雲',desc:'6秒ごとに落雷（最大HPの5%）。雷を持つ者は吸収して特殊が溜まる',c:'#facc15'}
 };
 const DIRECTIVES={
-  first:{name:'先制',desc:'開幕の行動ゲージ+50／防御−20%'},
-  endure:{name:'耐久',desc:'防御+30%／速度−5%'},
-  hold:{name:'特殊温存',desc:'相手HP50%以下まで特殊を温存し威力2.1倍'},
-  evade:{name:'回避重視',desc:'回避+10%／攻撃−10%'},
-  berserk:{name:'狂戦士',desc:'攻撃+12%／防御−30%'},
+  first:{name:'先制',desc:'開幕の行動ゲージ+100／攻撃+8%／防御−10%'},
+  endure:{name:'耐久',desc:'防御+20%／速度−5%'},
+  hold:{name:'特殊温存',desc:'相手HP65%以下まで必殺を温存し威力2.6倍'},
+  evade:{name:'回避重視',desc:'回避+14%／攻撃−5%'},
+  berserk:{name:'狂戦士',desc:'攻撃+18%／防御−25%'},
   counter:{name:'反撃',desc:'被弾時25%で反撃（攻撃×0.6）／速度−10%'},
   last:{name:'背水',desc:'HP50%以下で攻撃+25%／それまで攻撃−8%'},
-  guard:{name:'守護',desc:'回復+80%／攻撃−15%'}
+  guard:{name:'守護',desc:'回復+60%／攻撃−15%'}
 };
-const LOAD_CAP=10;
+// 作戦の3すくみ：攻め→技→守り→攻め
+const DIR_G={first:'atk',berserk:'atk',last:'atk',endure:'def',guard:'def',counter:'def',hold:'tec',evade:'tec'},DIR_GN={atk:'攻め',def:'守り',tec:'技'},DIR_WIN={atk:'tec',tec:'def',def:'atk'},DIR_UP=1.2,DIR_DN=0.85;
+function dirAdv(a,d){const x=DIR_G[a],y=DIR_G[d];return !x||!y?1:DIR_WIN[x]===y?DIR_UP:DIR_WIN[y]===x?DIR_DN:1;}
+const LOAD_CAP=13;
 const SKIN_IDS=['pastel','night','gold','camo','plat','rainbow','moonc','ocean','sakura','shadow','mint','flame','amethyst','nanairo'];
 const PERS=[
   {id:'brave',n:'勇敢',d:'攻撃+6%／防御−3%',f:s=>{s.atk*=1.06;s.def*=0.97;},lines:['どんな相手でも負けないぞ！','早く戦いたい！']},
@@ -132,6 +135,8 @@ const ENV5=['volcano','glacier','forest','abyss','storm'];
 
 function tagCounts(evos){const c={};evos.forEach(id=>{const t=EVO[id].tag;c[t]=(c[t]||0)+1;});return c;}
 function findSpecial(evos){const c=tagCounts(evos);for(const sp of SPECIALS){if(sp.req.every(t=>c[t]))return sp;}return null;}
+function loadRoom(evos,left){return LOAD_CAP-loadOf(evos)-2*Math.max(0,left);} // いま選べる負荷の上限（残りの進化に最低2ずつ残す）
+function loadFits(evos,id,room){return room==null||loadOf([...evos,id])-loadOf(evos)<=room;}
 function loadOf(evos){const seen={};let L=0;evos.forEach(id=>{L+=EVO[id].load+(seen[id]?1:0);seen[id]=1;});return L;}
 function dominantTag(evos){const c=tagCounts(evos);let best=null,bv=0;evos.forEach(id=>{const t=EVO[id].tag;if(c[t]>bv){bv=c[t];best=t;}});return best;}
 
@@ -146,7 +151,7 @@ function buildStats(baseId,evos,mut,god,bond,pers,awk){
   s.syn=synOf(evos);s.syn.forEach(x=>x.f(s));const rc=recipeOf(baseId,evos);if(rc){s.recipe=rc.id;s.hp*=1.06;s.atk*=1.06;s.def*=1.06;}
   const c=tagCounts(evos);
   if(c.light){s.camoEva=0;s.firstDodge=false;}
-  if(s.split)s.atk*=0.7;
+  if(s.split)s.atk*=0.96;
   const over=Math.max(0,loadOf(evos)-LOAD_CAP); s.hp*=Math.max(0.3,1-0.08*over); s.over=over;
   const inn=s.inn=innOf(baseId);s.els=elemsOf(evos);
   s.eva+=0.12*(inn.puff||0);s.reflect+=0.10*(inn.shell||0);s.spGain+=10*(inn.draco||0);
@@ -187,7 +192,7 @@ function creatureName(baseId,evos,mut,god){
   if(c[d]>=3)return m+'純血'+TAGS[d].pre+b;
   return m+TAGS[d].pre+b;
 }
-function rarityOf(evos,mut,god){if(god===2)return 'ULTRA';if(god)return 'GOD';const sp=findSpecial(evos);const c=tagCounts(evos);if(sp&&sp.rank===3)return 'SSR';if(mut>=0||Object.values(c).some(v=>v>=3)||loadOf(evos)>LOAD_CAP)return 'SR';if(sp)return 'R';return 'N';}
+function rarityOf(evos,mut,god){if(god===2)return 'ULTRA';if(god)return 'GOD';const sp=findSpecial(evos);const c=tagCounts(evos);if(sp&&sp.rank===3)return 'SSR';if(mut>=0||Object.values(c).some(v=>v>=3)||loadOf(evos)>=LOAD_CAP)return 'SR';if(sp)return 'R';return 'N';}
 
 // ===== battle simulation =====
 function simulate(A,B,env,seed,dirA,dirB){return simGen(A,B,env,seed,dirA,dirB,null).next().value;}
@@ -197,7 +202,8 @@ function* simGen(A,B,env,seed,dirA,dirB,ctl){
   const mk=(s0,dir,side)=>{
     const eb=envBonus(s0,env);const s=Object.assign({},s0,{hp:s0.hp*(1+eb),atk:s0.atk*(1+eb),def:s0.def*(1+eb)});if(!s.inn)s.inn=innOf(s.base);if(s0.home&&s0.home===env){s.hp*=1.1;s.atk*=1.1;s.def*=1.1;s.blessed=true;}
     const units=s.split?[s.hp*0.55,s.hp*0.55]:[s.hp];
-    return {s,side,dir,units,umax:units[0],max:units.reduce((a,b)=>a+b,0),gauge:dir==='first'?50:0,sp:0,psn:0,psnSrc:0,guardT:0,guardRed:0,guardHeal:0,vanishT:0,blindT:0,blindAmt:0,slowT:0,firstUsed:false,revived:false,slimeUsed:false,
+    const um=units[0],mx=units.reduce((a,b)=>a+b,0);if(s0.hpr)units.forEach((u,i)=>{units[i]=u*s0.hpr;}); // hpr：前の戦いから持ち越したHPの割合
+    return {s,side,dir,units,umax:um,max:mx,gauge:dir==='first'?100:0,sp:0,psn:0,psnSrc:0,guardT:0,guardRed:0,guardHeal:0,vanishT:0,blindT:0,blindAmt:0,slowT:0,firstUsed:false,revived:false,slimeUsed:false,
       eb,awoke:false,am:1,
       st:{dealt:0,pierce:0,poison:0,healed:0,actions:0,dodges:0,env:0,taken:0,blocked:0,spDmg:0,specials:0}};
   };
@@ -210,10 +216,10 @@ function* simGen(A,B,env,seed,dirA,dirB,ctl){
   const push=(o)=>{o.t=Math.round(t*10)/10;o.hp=snap();o.sp=[F[0].sp,F[1].sp];ev.push(o);};
   F.forEach(f=>{if(f.s.blessed)push({type:'status',side:f.side,label:'土地の加護'});});
   const spd=f=>{let v=f.s.spd*(f.awoke?1.2:1);if(env==='moon')v*=1.1;if(f.dir==='counter')v*=0.9;if(env==='glacier'&&!f.s.iceRes)v*=f.s.wing?0.9:0.75;if(f.dir==='endure')v*=0.95;if(f.slowT>0)v*=0.7;return v;};
-  const defOf=f=>f.s.def*(f.awoke?1.15:1)*(f.dir==='first'?0.8:1)*(f.dir==='endure'?1.3:1)*(f.dir==='berserk'?0.7:1);
-  const atkMul=f=>f.dir==='berserk'?1.12:f.dir==='evade'?0.9:f.dir==='guard'?0.85:f.dir==='last'?(hp(f)<f.max*0.5?1.25:0.92):1;
+  const defOf=f=>f.s.def*(f.awoke?1.15:1)*(f.dir==='first'?0.9:1)*(f.dir==='endure'?1.2:1)*(f.dir==='berserk'?0.75:1);
+  const atkMul=f=>f.dir==='berserk'?1.18:f.dir==='first'?1.08:f.dir==='evade'?0.95:f.dir==='guard'?0.85:f.dir==='last'?(hp(f)<f.max*0.5?1.25:0.92):1;
   const esc=()=>t>12?1+0.2*(t-12):1;
-  const evaOf=(f,att)=>{let e=-(att.s.acc||0)+f.s.eva+(f.dir==='evade'?0.10:0)+(env==='moon'?0.08:0);let ce=f.s.camoEva;if(env==='forest'&&ce>0)ce+=0.15;if(att.s.light)ce*=0.5;return e+ce;};
+  const evaOf=(f,att)=>{if(att.s.sonic)return 0;let e=-(att.s.acc||0)+f.s.eva+(f.dir==='evade'?0.14:0)+(env==='moon'?0.08:0);let ce=f.s.camoEva;if(env==='forest'&&ce>0)ce+=0.15;if(att.s.light)ce*=0.5;return e+ce;};
   function dealTo(def,amt,area,src){
     let total=0;
     if(area){def.units.forEach((u,i)=>{if(u>0){def.units[i]-=amt;total+=amt;}});}
@@ -225,8 +231,8 @@ function* simGen(A,B,env,seed,dirA,dirB,ctl){
     opts=opts||{};
     if(!opts.sure){
       if(d.vanishT>0){d.st.dodges++;push({type:'miss',side:a.side,label:'消えた！'});return;}
-      if(d.s.firstDodge&&!d.firstUsed){d.firstUsed=true;d.st.dodges++;push({type:'miss',side:a.side,label:'擬態で回避'});return;}
-      const hit=Math.max(0.5,0.95-(env==='abyss'?0.05:0)-evaOf(d,a)-(a.blindT>0?a.blindAmt:0)-d.s.blind);
+      if(d.s.firstDodge&&!d.firstUsed&&!a.s.sonic){d.firstUsed=true;d.st.dodges++;push({type:'miss',side:a.side,label:'擬態で回避'});return;}
+      const hit=Math.max(0.5,0.95-(env==='abyss'?0.05:0)-evaOf(d,a)-(a.blindT>0?a.blindAmt:0)-(a.s.sonic?0:d.s.blind));
       if(rng()>hit){d.st.dodges++;push({type:'miss',side:a.side,label:'回避'});if(d.s.inn.puff&&!opts.counter&&alive(d)&&rng()<0.35*d.s.inn.puff)strike(d,a,0.7,{counter:true,sure:true,label:'ふわり反撃'});return;}
     }
     let pen=0,pierced=false;
@@ -240,7 +246,7 @@ function* simGen(A,B,env,seed,dirA,dirB,ctl){
     if(d.guardT>0){d.st.blocked+=dmg*d.guardRed;dmg*=(1-d.guardRed);}
     if(d.s.inn.shell&&dmg>d.max*0.15){const k=0.5*d.s.inn.shell;d.st.blocked+=dmg*k;dmg*=1-k;}
     if(d.defend){d.st.blocked+=dmg*0.5;dmg*=0.5;}
-    const em=elemMult(a.s.els,d.s.els);dmg*=em;
+    const em=elemMult(a.s.els,d.s.els);dmg*=em*dirAdv(a.dir,d.dir);
     const tot=dealTo(d,dmg,opts.area,a);
     a.st.dealt+=tot; if(pierced)a.st.pierce+=tot; if(opts.sp)a.st.spDmg+=tot;
     if(a.s.poison>0){d.psn=Math.min(4,d.psn+a.s.poison*0.4);}
@@ -250,7 +256,7 @@ function* simGen(A,B,env,seed,dirA,dirB,ctl){
     if(d.dir==='counter'&&!opts.counter&&alive(d)&&alive(a)&&rng()<0.25)strike(d,a,0.6,{counter:true,sure:true,label:'反撃'});
   }
   function special(a,d){
-    const ab=a.s.ab; const boost=(a.dir==='hold'?2.1:1)*(1+0.25*(a.s.inn.draco||0)); a.sp=0; a.st.specials++;
+    const ab=a.s.ab; const boost=(a.dir==='hold'?2.6:1)*(1+0.25*(a.s.inn.draco||0)); a.sp=0; a.st.specials++;
     push({type:'sp',side:a.side,label:ab.n});
     switch(ab.k){
       case 'pierce': strike(a,d,ab.mult*boost,{full:ab.full,pen:ab.full?0:0.6,area:ab.area||ab.chain,sp:1,sure:true,label:ab.n});break;
@@ -267,23 +273,23 @@ function* simGen(A,B,env,seed,dirA,dirB,ctl){
   }
   // 予告：a の番がもう一度来るまでに d がすること（手動の戦闘で見せる。乱数を使わないので勝敗には影響しない）
   const foresee=(a,d,add)=>{let g=d.gauge,m=a.gauge,s=Math.min(100,d.sp+add);const o=[];
-    const one=()=>{g-=100;s=Math.min(100,s+20+d.s.spGain);if(s>=100&&!(d.dir==='hold'&&hp(a)>a.max*0.5)){o.push('sp');s=0;}else o.push('atk');};
+    const one=()=>{g-=100;s=Math.min(100,s+20+d.s.spGain);if(s>=100&&!(d.dir==='hold'&&hp(a)>a.max*0.65)){o.push('sp');s=0;}else o.push('atk');};
     if(m>=100)return o;while(g>=100&&o.length<4)one();
     for(let k=0;k<300&&o.length<4;k++){m+=spd(a);g+=spd(d);if(m>=100&&m>=g)break;while(g>=100&&o.length<4)one();if(m>=100)break;}
     return o;};
   const nUnit=f=>f.s.split?Math.max(1,f.units.filter(u=>u>0).length):1;
-  const estDmg=(x,y)=>{const h=(mult,pen)=>{let v=x.s.atk*atkMul(x)*(x.awoke?1.35:1)*mult*esc()*20/(20+defOf(y)*(1-pen));if(y.guardT>0)v*=1-y.guardRed;return v*elemMult(x.s.els,y.s.els);};
-    const ab=x.s.ab,b=(x.dir==='hold'?2.1:1)*(1+0.25*(x.s.inn.draco||0));
+  const estDmg=(x,y)=>{const h=(mult,pen)=>{let v=x.s.atk*atkMul(x)*(x.awoke?1.35:1)*mult*esc()*20/(20+defOf(y)*(1-pen));if(y.guardT>0)v*=1-y.guardRed;return v*elemMult(x.s.els,y.s.els)*dirAdv(x.dir,y.dir);};
+    const ab=x.s.ab,b=(x.dir==='hold'?2.6:1)*(1+0.25*(x.s.inn.draco||0));
     return {n:Math.round(h(1,0)*nUnit(x)),s:ab.k==='pierce'?Math.round(h(ab.mult*b,ab.full?1:0.6)):ab.k==='flash'?Math.round(h(ab.mult*b,0)):ab.k==='double'?Math.round((ab.n2||2)*h(b,ab.pierce?0.5:0)):null};};
   function act(a,d,cmd){
     a.st.actions++;a.defend=false;
     if(cmd&&cmd.dir!=null&&(cmd.dir===''||DIRECTIVES[cmd.dir]))a.dir=cmd.dir;
-    const k=cmd?cmd.k:null,hold=a.dir==='hold'&&hp(d)>d.max*0.5;
+    const k=cmd?cmd.k:null,hold=a.dir==='hold'&&hp(d)>d.max*0.65;
     if(k==='def'){a.defend=true;push({type:'status',side:a.side,label:'防御'});}
     else if(k==='sp'?a.sp>=100:(!k&&a.sp>=100&&!hold)){special(a,d);}
     else{const n=a.s.split?a.units.filter(u=>u>0).length:1;for(let i=0;i<Math.max(1,n);i++){if(!alive(d))break;strike(a,d,1,a.s.sonic?{area:true}:undefined);}
       if(a.s.inn.beast&&alive(d)&&rng()<0.2*a.s.inn.beast)strike(a,d,0.8,{label:'連撃'});}
-    const r=a.s.reg*0.6*(env==='abyss'?1.5:1)*(a.dir==='guard'?1.8:1)*(k==='def'?1.4+0.6*(a.s.inn.slime||0):1)*(a.psn>0?0.5:1)*Math.max(0,1-0.125*Math.max(0,t-12)); const h=healF(a,r); if(h>=1)push({type:'regen',side:a.side,amt:Math.round(h)});
+    const r=a.s.reg*0.6*(env==='abyss'?1.5:1)*(a.dir==='guard'?1.6:1)*(k==='def'?1.4+0.6*(a.s.inn.slime||0):1)*(a.psn>0?0.5:1)*Math.max(0,1-0.125*Math.max(0,t-12)); const h=healF(a,r); if(h>=1)push({type:'regen',side:a.side,amt:Math.round(h)});
   }
   let winner=-1, reason='ko';
   for(let tick=0;tick<=300;tick++){
@@ -375,6 +381,8 @@ function genCandidates(rng,evos,n,lossKey,o){
   if(prog.length){const id=prog[Math.floor(rng()*prog.length)];if(pool.includes(id)&&!picks.includes(id)){picks.push(id);res[id]=1;}}
   if(lossKey&&SUG_TAG[lossKey]&&pool.includes(SUG_TAG[lossKey])&&!picks.includes(SUG_TAG[lossKey]))picks.push(SUG_TAG[lossKey]);
   let g=0; while(picks.length<n&&g++<100){const id=pool[Math.floor(rng()*pool.length)];if(!picks.includes(id))picks.push(id);}
+  // 負荷の上限：選べる候補を必ず2つ以上入れる
+  if(o.room!=null){const ok=id=>loadFits(evos,id,o.room);let q=0;while(picks.filter(ok).length<2&&q++<200){const id=pool[Math.floor(rng()*pool.length)];if(picks.includes(id)||!ok(id))continue;const i=picks.map(ok).lastIndexOf(false);if(i>=0)picks[i]=id;else picks.push(id);}}
   // shuffle
   for(let i=picks.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[picks[i],picks[j]]=[picks[j],picks[i]];}
   return picks.slice(0,Math.max(n,picks.length)).map(id=>({id,res:!!res[id]||!!findSpecial([...evos,id])&&!findSpecial(evos),el:ELEMS.includes(id)?1:0,rare:ELEMS.includes(id)}));
@@ -387,7 +395,7 @@ const ENV_HOME={volcano:'beast',glacier:'shell',forest:'puff',abyss:'slime',stor
 const ENV_FAV={volcano:[...ENV_TAGS.volcano,'fire'],glacier:[...ENV_TAGS.glacier,'crystal'],forest:[...ENV_TAGS.forest,'claw'],abyss:[...ENV_TAGS.abyss,'sonic'],storm:[...ENV_TAGS.storm,'horn'],moon:['wing','light','camo','eye']};
 function envBonus(s,env){const f=ENV_FAV[env]||[];let b=0;f.forEach(t=>{if(s.tags&&s.tags[t])b+=0.06*Math.min(2,s.tags[t]);});if(ENV_HOME[env]===s.base)b+=0.10;return Math.min(0.28,b);}
 const ENV_ADJ={volcano:'熔岩',glacier:'氷原',forest:'深緑',abyss:'深海',storm:'雷雲'};
-const RARE={pure:{n:'純血種',h1:'ひとつの性質を極めた者',h2:'同じ性質の進化を3回選ぶ'},over:{n:'暴走種',h1:'限界を超えてなお立つ者',h2:'遺伝子負荷10超えのまま最終試験に勝つ'},mut:{n:'突然変異種',h1:'金色に輝く候補から生まれる',h2:'まれに出る金枠の「変異」候補を選ぶ'}};
+const RARE={pure:{n:'純血種',h1:'ひとつの性質を極めた者',h2:'同じ性質の進化を3回選ぶ'},over:{n:'暴走種',h1:'限界を超えてなお立つ者',h2:'遺伝子負荷を上限の13まで使い切って最終試験に勝つ'},mut:{n:'突然変異種',h1:'金色に輝く候補から生まれる',h2:'まれに出る金枠の「変異」候補を選ぶ'}};
 const DEX=[];
 Object.keys(BASES).forEach(b=>TAG_IDS.forEach(t=>DEX.push({id:'b:'+b+':'+t,cat:'base',name:TAGS[t].pre+BASES[b].name,base:b,evos:[t],h1:BASES[b].name+'の系統',h2:TAGS[t].n+'の進化を中心に育てる',tags:[t]})));
 SPECIALS.forEach(sp=>DEX.push({id:'s:'+sp.id,cat:'special',name:sp.name,base:'slime',evos:sp.req.slice(),h1:sp.req.length+'つの性質が共鳴して生まれるらしい',h2:sp.req.map(t=>TAGS[t].n).join('＋')+' を組み合わせる',tags:sp.req}));
@@ -399,7 +407,7 @@ function dexIds(base,evos,mut,env,win,god){
   const sp=findSpecial(evos);if(sp)out.push('s:'+sp.id);
   const c=tagCounts(evos);if(Object.values(c).some(v=>v>=3))out.push('r:pure:'+base);
   if(mut>=0)out.push('r:mut:'+base);
-  if(win&&loadOf(evos)>LOAD_CAP)out.push('r:over:'+base);
+  if(win&&loadOf(evos)>=LOAD_CAP)out.push('r:over:'+base);
   if(win&&env)(ENV_TAGS[env]||[]).forEach(t=>{if(c[t])out.push('e:'+env+':'+t);});
   return out;
 }

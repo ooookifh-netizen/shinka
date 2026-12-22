@@ -132,7 +132,8 @@ function showTeam(id,msg,synced){
   ${msg?`<div class="newfind">${esc(msg)}</div>`:''}
   ${mine?`<div class="mycard"><div class="dsv">${myE?creatureSVG(myE.c.base,myE.c.evos,{mut:myE.c.mut,god:myE.c.god,bond:myE.c.bond,awk:myE.c.awk,skin:myE.c.skin,pers:myE.c.pers}):''}</div><div class="who"><small>あなたの出場</small><b>${myE?esc(myE.x.monster)+stBadge(myE.c):''}</b><span>${myE?`<em>${myR+1}位</em>　${myE.w}勝${myE.l}敗`:''}</span></div><button class="mini" onclick="pickForTeam()">変える</button></div>`
   :`<div class="todo"><b class="todoh">まずはここから</b><div class="st now"><span>1</span><div><b>出場する生物を選ぶ</b><small>図鑑の中から1体。あとで変えられる</small></div></div><button class="btn main" onclick="pickForTeam()">図鑑から出場する生物を選ぶ</button></div>`}
-  <section class="gsec"><h2>🏆 ランキング</h2>
+  ${teamBlock(g,ms,mine)}
+  <section class="gsec"><h2>🏆 個人ランキング</h2>
   <div class="rank-t">${R.map((e,i)=>`<div class="rk ${e.x.key===me?'me':''}" onclick="${e.x.key!==me&&mine?`watchTeam('${e.x.key}')`:''}"><span class="no n${i+1}">${i+1}</span><div class="dsv">${creatureSVG(e.c.base,e.c.evos,{mut:e.c.mut,god:e.c.god,bond:e.c.bond,awk:e.c.awk,skin:e.c.skin,pers:e.c.pers})}</div><div class="who"><b>${esc(e.x.player)}</b><small>${esc(e.x.monster)}${stBadge(e.c)}</small></div><span class="wl">${e.w}勝<small>${e.l}敗</small></span>${g.o&&mine&&e.x.key!==me?`<button class="mini chal" onclick="event.stopPropagation();showChallenge('${e.x.key}')">挑戦</button>`:'<span></span>'}</div>`).join('')||'<p class="note">まだ誰も出場していない。</p>'}</div>
   <p class="note">全員と5つの環境で総当たり。勝ち数で順位が決まる。${mine&&R.length>1?'他の人の行をタップすると対戦を見られる。':''}${g.o&&mine&&R.length>1?'<b>「挑戦」</b>で自分で戦うと、その相手・その環境の成績を上書きできる（同じ相手に1日5回まで）。':''}</p>
   ${g.h.length?`<details class="fold"><summary>歴代チャンピオン（${g.h.length}）</summary><div class="champs">${g.h.map(c=>`<div><span>S${c[0]}</span><b>${esc(c[1])}</b><small>${esc(c[2])}（${c[3]}勝／${c[4]}人）</small></div>`).join('')}</div></details>`:''}</section>
@@ -298,14 +299,15 @@ function mbStep(cmd){
 function mbPanel(info){
   const M=S.mb,box=$('#mcmd');if(!box)return;const c=S.run.cur,ab=c.A.ab,full=info.sp>=100;M.dir=info.dir||M.dir;
   box.innerHTML=`${intentHTML(info,c)}<div class="mrow"><button class="btn main" onclick="mbCmd('atk')">攻撃</button><button class="btn" onclick="mbCmd('def')">防御<small>受けるダメージ半分</small></button><button class="btn spb2 ${full?'ready':''}" ${full?'':'disabled'} onclick="mbCmd('sp')">必殺技<small>${esc(ab.n)}${full?'':'（'+Math.floor(info.sp)+'%）'}</small></button></div>
-  <div class="mrow2"><label>作戦 <select id="mdir"><option value="" ${M.dir?'':'selected'}>ふつう</option>${Object.entries(DIRECTIVES).map(([k,d])=>`<option value="${k}" ${k===M.dir?'selected':''}>${d.name}</option>`).join('')}</select></label><button class="mini" onclick="mbAuto()">オートにする</button></div>
+  <div class="mrow2"><label>作戦 <select id="mdir"><option value="" ${M.dir?'':'selected'}>ふつう</option>${Object.entries(DIRECTIVES).map(([k,d])=>`<option value="${k}" ${k===M.dir?'selected':''}>${d.name}（${DIR_GN[DIR_G[k]]}）</option>`).join('')}</select></label><button class="mini" onclick="mbAuto()">オートにする</button></div>
   <p class="mdesc" id="mdd">${esc((DIRECTIVES[M.dir]||{}).desc||'作戦を選ぶと、次の行動から効果が変わる')}</p>`;
   const sl=$('#mdir');if(sl)sl.onchange=()=>{$('#mdd').textContent=sl.value?DIRECTIVES[sl.value].desc:'特別な効果なし';};
 }
 function intentHTML(info,c){ // 相手の次の行動の予告
   const ab=c.B.ab,e=info.est||{},f=info.fc||[],nm=esc(ab.n),one=k=>k==='sp'?`<b class="isp">必殺「${nm}」</b>${e.s!=null?` 約${e.s}ダメージ`:`（${AB_KIND[ab.k]||''}）`}`:`<b>攻撃</b> 約${e.n}ダメージ`;
+  const od=DIR_G[S.run.cur.opp.dir],my=DIR_G[S.mb.dir],ad=od&&my?(DIR_WIN[my]===od?1:DIR_WIN[od]===my?-1:0):0;
   const may=!f.includes('sp')&&(info.fcA||[]).includes('sp');
-  return `<div class="intent ${f.includes('sp')?'dng':''}"><small>相手の次の行動</small>${f.length?f.map(one).join('<i>→</i>'):'相手が動く前に、もう一度あなたの番が来る'}${may?`<small class="may">攻撃を当てると、必殺「${nm}」が早まるかも</small>`:''}</div>`;}
+  return `<div class="intent ${f.includes('sp')?'dng':''}"><small>相手の次の行動</small>${f.length?f.map(one).join('<i>→</i>'):'相手が動く前に、もう一度あなたの番が来る'}${may?`<small class="may">攻撃を当てると、必殺「${nm}」が早まるかも</small>`:''}${od?`<small class="${ad>0?'may':''}">相手の作戦：${DIRECTIVES[S.run.cur.opp.dir].name}（${DIR_GN[od]}）${ad>0?'・こちらが有利':ad<0?'・こちらが不利':''}</small>`:''}</div>`;}
 function mbCmd(k){const sl=$('#mdir');const dir=sl?sl.value:null;S.mb.dir=dir||S.mb.dir;mbStep({k,dir});}
 function mbAuto(){const M=S.mb;M.ctl.manual=false;mbStep(null);}
 function mbSkip(){const M=S.mb;if(!M)return;if(PB)PB.skip=true;if(M.done)return;M.ctl.manual=false;
@@ -315,7 +317,7 @@ function chalEnd(){
   const e=g&&g.e[myKey()];
   if(e){const rs=chalParse(e.x).filter(r=>!(r.k===M.ok&&r.env===M.sel.env)&&r.s===e.s);
     rs.push({k:M.ok,env:M.sel.env,w:win,h:chalHash(M.me.code,M.op.code),s:e.s,ts:Math.floor(Date.now()/1000)});
-    e.x=rs.map(r=>[r.k,r.env,r.w?1:0,r.h,r.s,r.ts.toString(36)].join('~')).join(';').slice(0,8000);e.u=Date.now();saveGroup(g);}
+    e.x=withTeam(rs.map(r=>[r.k,r.env,r.w?1:0,r.h,r.s,r.ts.toString(36)].join('~')).join(';'),teamSeg(e.x));e.u=Date.now();saveGroup(g);}
   if(win&&M.sel.manual){cntAdd('mwin');reqAdd('mwin');}
   if(win)postMsg(t.id,`${M.me.monster}が${M.op.player}の${M.op.monster}に勝利！（${ENVS[M.sel.env].name}）`,'').catch(()=>{});
   const left=chalLeft(t.id,M.ok);

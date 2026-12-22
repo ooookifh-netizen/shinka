@@ -1,7 +1,7 @@
 // ---------- constants / storage ----------
 const PAGE_URL=(()=>{try{if(window.top===window.self&&/^https?:$/.test(location.protocol))return location.origin+location.pathname;}catch(e){}return 'https://ooookifh-netizen.github.io/shinka/';})();
 const CAT={base:'基本種',special:'特殊進化種',rare:'希少種',env:'環境変異種',god:'神格種',ultra:'超神種',limited:'限定種'};
-SPECIALS.forEach(sp=>DEX.push({id:'u:'+sp.id,cat:'ultra',name:'超神・'+sp.name,base:'draco',evos:sp.req.slice(),god:2,h1:'神をも超えた存在',h2:'神格化した'+sp.name+'が、戦いの中で覚醒して勝つ（または最終試験で神格化と覚醒が同時に起きる）',tags:sp.req}));
+SPECIALS.forEach(sp=>DEX.push({id:'u:'+sp.id,cat:'ultra',name:'超神・'+sp.name,base:'draco',evos:sp.req.slice(),god:2,h1:'神をも超えた存在',h2:'神格化した'+sp.name+'が、「超・神化の試練」で3体の番人に勝つ',tags:sp.req}));
 DEX.push({id:'x:moon',cat:'limited',name:'月光種',base:'puff',evos:['wing'],h1:'シーズン1限定：月面に適応した姿',h2:'月面の最終試験に、翼を持って合格する',tags:['wing']});
 const SEASON_LIMITED={1:'moon',2:'moon'};
 function limitedEnv(){return SEASON_LIMITED[seasonNow()]||null;}
@@ -101,9 +101,9 @@ function showHelp(){
   ${sec('1. 遊び方の流れ',['基本生物を選び、<b>5回進化</b>させる（1回 約4分）','途中で2回の実戦テスト、最後に<b>最終試験</b>','途中で閉じても、タイトルの「<b>研究のつづきから</b>」で再開できる','育てた生物は図鑑に入り、お世話・交配・対戦に使える'])}
   ${sec('2. 物語：しんか録',['日ノ本の土地神「<b>主</b>」は、人に忘れられて眠りについた','その力のかけらが「しんか生物」。人と心を通わせ、進化して初めて<b>神に還る</b>','タイトルの「<b>ストーリー</b>」で各地方の「荒ぶる主」を鎮めよう。<b>神格化した子で勝つと、その地方の主</b>になる','8地方を鎮めると終章「高天原」、その先に第二部「世界編」と第三部「宇宙編」が続く。章をクリアすると限定の進化や限定キャラがもらえる'],'#fbbf24')}
   ${sec('3. 属性と相性',['1回目の進化で<b>属性</b>が決まる：炎・水・植物・土（まれに<b>宇宙・光・闇</b>。宇宙は最終試験に3連続合格中だと出やすい）','2回目からは速さ・耐性・飛行などの<b>特性</b>を足していく','相性有利で与えるダメージ1.25倍：炎→植物、植物→水・土、水→炎・土、土→炎','<b>宇宙</b>は能力も高く、どの属性にも1.35倍。<b>光と闇</b>は互いに1.4倍、他の属性にも1.2倍','光は負けなしで、闇は負けた直後に出やすい。たまに<b>2つ目の属性</b>を宿せる','特性の組み合わせで<b>ボーナス</b>（例：翼＋速さ＝疾風）。進化の画面で「特性を指名」すると、欲しい特性を確実に取れる（1回の育成で1回無料、以降30pt）','進化の画面に<b>次の相手</b>（属性・特性・相性）が表示される。相性を見て育てよう','<b>実戦テストは勝たないと次の進化へ進めない</b>。同じ相手に3回まで挑めて、3回負けると研究失敗（育てた子は図鑑に残る）'],'#818cf8')}
-  ${sec('4. 強くするコツ',['<b>相手の予告</b>（作戦・必殺・速さ・威力）を見て、進化と作戦を選ぼう。最初の3回だけは、勝率と★おすすめのヒントも出る','最終試験の環境で<b>有利</b>な性質と、<b>ふるさと</b>の種族を選ぶと、その環境で最大+28%','最初に決まる<b>環境＝研究の土地</b>。実戦テストも最終試験もそこで戦い、候補も土地に寄る。合格すると<b>土地の加護</b>（その環境ではどの戦いでも能力+10%）','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
-  ${sec('5. 覚醒・神格化・超・神化',['格上の相手にピンチになると<b>覚醒</b>することがある','特殊進化した子で、最終試験をHP60%以上で合格→<b>神格化</b>','神が覚醒して勝つと<b>超・神化</b>'],'#a78bfa')}
-  ${sec('6. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','ランキングの「<b>挑戦</b>」で相手と環境を選び、<b>手動（コマンド）かオート</b>で戦える。手動では<b>相手の次の行動</b>が予告される。勝敗がその相手との成績に上書きされる（1日5回まで）','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
+  ${sec('4. 強くするコツ',['作戦は<b>攻め→技→守り→攻め</b>の順に強い（与えるダメージ×1.2、不利だと×0.85）','<b>遺伝子負荷</b>は上限13まで。強い進化ほど重いので、何に使うかを選ぼう','回避の高い相手には<b>音波器官</b>（必中）、防御の高い相手には<b>雷の器官・大角</b>（貫通）が効く','<b>相手の予告</b>（作戦・必殺・速さ・威力）を見て、進化と作戦を選ぼう。最初の3回だけは、勝率と★おすすめのヒントも出る','最終試験の環境で<b>有利</b>な性質と、<b>ふるさと</b>の種族を選ぶと、その環境で最大+28%','最初に決まる<b>環境＝研究の土地</b>。実戦テストも最終試験もそこで戦い、候補も土地に寄る。合格すると<b>土地の加護</b>（その環境ではどの戦いでも能力+10%）','「<b>共鳴している…</b>」は特殊進化の合図。必殺技が付く','同じ性質を<b>3回</b>選ぶと純血種','<b>金枠</b>（変異）は効果1.5倍。迷わず選ぶ','負けると、敗因に効く性質が次に出やすい'])}
+  ${sec('5. 覚醒・神格化・超・神化',['格上の相手にピンチになると<b>覚醒</b>することがある','特殊進化した子で、最終試験をHP60%以上で合格→<b>神格化</b>','神格化した子の愛着度をLv5まで上げると、お世話の画面から「<b>超・神化の試練</b>」に挑める。攻め・技・守りの番人に3連勝すれば<b>必ず超・神化</b>'],'#a78bfa')}
+  ${sec('6. 友達と戦う',['1人が「仲間と対戦」→「<b>グループを作る</b>」','画面に出る<b>グループ番号（3桁の数字）</b>をみんなに伝える','友達は「仲間と対戦」→「<b>グループに参加する</b>」で番号を入れる','出場すれば、あとは<b>自動でランキング</b>が更新される','生物が3体以上いれば<b>3体チーム戦</b>にも出られる。週替わりの3つの土地に1体ずつ置き、2つで勝てば勝ち','ランキングの「<b>挑戦</b>」で相手と環境を選び、<b>手動（コマンド）かオート</b>で戦える。手動では<b>相手の次の行動</b>が予告される。勝敗がその相手との成績に上書きされる（1日5回まで）','LINEのリンクはそのままタップせず、<b>番号で参加</b>が確実'],'#38e1ff')}
   ${sec('7. 交配とハーフ',['図鑑の「<b>交配</b>」で2体を選ぶと子が生まれる（1日1回、研究所で増やせる）','<b>強い親どうし</b>ほど、強い子・突然変異・生まれつき愛着度が高い子が出やすい','<b>別の種族どうし</b>なら35%で<b>ハーフ</b>誕生（全10種）。両親の能力を少しずつ受け継ぐ','神格化した親どうしだと、まれに最初から神の子が生まれる','<b>ハーフどうし</b>の交配で、ごくまれに<b>幻の種族</b>（麒麟・鳳凰・蛟）が生まれる'],'#f9a8d4')}
   ${sec('8. 研究所（ポイントの使い道）',['タイトルの「<b>研究所</b>」で研究ポイントを使う。<b>使っても研究ランクは下がらない</b>','<b>設備</b>：交配回数・選び直し・愛着度・挑戦回数などがずっと強化される','<b>コレクション</b>：目標を達成して「受け取る」と、ポイントと称号がもらえる','<b>着せ替え・背景</b>：色違いや画面の背景を買える'],'#a78bfa')}
   ${sec('9. スマホで遊ぶ準備',['iPhone（Safari）：共有ボタン→「<b>ホーム画面に追加</b>」','Android（Chrome）：右上の︙→「<b>ホーム画面に追加</b>」','以後は<b>いつもホーム画面のアイコン</b>から遊ぶ（入口ごとに記録が別になるため）','新しい版が出ると、タイトルの上に<b>緑のボタン</b>が出る。押すと更新される（記録はそのまま）','戦闘の速さは、戦闘中の「<b>3倍速</b>」のボタンで1〜4倍に変えられる'])}
@@ -191,7 +191,7 @@ function clearRun(){try{localStorage.removeItem('ea_cur');}catch(e){}}
 function savedRun(){const o=lsGet('ea_cur',null);return o&&o.rs!=null&&BASES[o.base]&&ENVS[o.boss]&&Array.isArray(o.evos)&&o.evos.every(e=>EVO[e])&&STEPS[o.step]?o:null;}
 function savedLabel(o){const st=STEPS[o.step];return `${ENVS[o.boss].name}・${creatureName(o.base,o.evos,o.mut,o.god)}・${st==='evo'?'第'+(o.evos.length+1)+'進化':st==='boss'?'最終試験':'実戦テスト'}`;}
 function resumeRun(){const o=savedRun();if(!o){clearRun();return showTitle();}
-  const ph=o.ph,x=o.px,r=Object.assign({},o,{rng:mulberry32(o.rs)});['rs','ph','px','sv','t'].forEach(k=>delete r[k]);S.run=r;S.sel=-1;const st=STEPS[r.step];
+  const ph=o.ph,x=o.px,r=Object.assign({},o,{rng:mulberry32(o.rs)});if(verNum(o.sv)<3000)r.oldLoad=true;['rs','ph','px','sv','t'].forEach(k=>delete r[k]);S.run=r;S.sel=-1;const st=STEPS[r.step];
   try{
     if(ph==='evo'&&st==='evo'&&r.cands&&r.cands.length)return showEvo();
     if(ph==='battle'&&st!=='evo'&&x&&DIRECTIVES[x.dir]){showPre(st==='boss');return startBattle(x.dir,x.seed);}
@@ -224,7 +224,7 @@ function pickBase(k){S.run.base=k;S.run.pers=Math.floor(S.run.rng()*PERS.length)
 function nextStep(){
   const r=S.run;if(r.step>=STEPS.length)return;
   const st=STEPS[r.step];
-  if(st==='evo'){r.cands=genCandidates(r.rng,r.evos,(r.wonLast||(r.step===0&&r.firstBonus))?4:3,r.lastLoss,{wonLast:r.wonLast,lostLast:!!r.lastLoss,noLoss:!r.lostAny,streak:lsGet('ea_streak',0),env:r.boss,land:landEvos(r.boss)});
+  if(st==='evo'){r.cands=genCandidates(r.rng,r.evos,(r.wonLast||(r.step===0&&r.firstBonus))?4:3,r.lastLoss,{wonLast:r.wonLast,lostLast:!!r.lastLoss,noLoss:!r.lostAny,streak:lsGet('ea_streak',0),env:r.boss,land:landEvos(r.boss),room:roomOf(r)});
     if(r.mut<0&&r.rng()<0.06){r.cands[Math.floor(r.rng()*r.cands.length)].mut=true;}
     sortCands(r);
     S.sel=-1;saveRun('evo');showEvo();}
@@ -240,7 +240,7 @@ function showEvo(){
   render(`${progress()}<div class="panel evo hpad">
   <div class="evo-head"><div class="csv">${creatureSVG(r.base,nE,{cls:selId?'preview':'',mut:nMut})}</div>
   <div class="cinfo"><h3>${creatureName(r.base,r.evos,r.mut,r.god)}</h3><div class="chips">${chips(r.evos)||'<span class="note">未進化</span>'}</div>${synOf(r.evos).length?`<small class="synl">ボーナス：${synOf(r.evos).map(x=>x.n).join('・')}</small>`:''}
-  <div class="load"><span>遺伝子負荷</span><div class="lbar"><i style="width:${Math.min(100,L/LOAD_CAP*100)}%"></i>${selId?`<i class="add ${nL>LOAD_CAP?'over':''}" style="left:${Math.min(100,L/LOAD_CAP*100)}%;width:${Math.max(0,Math.min(100,nL/LOAD_CAP*100)-L/LOAD_CAP*100)}%"></i>`:''}</div><b class="${nL>LOAD_CAP?'warn':''}">${nL}/${LOAD_CAP}</b></div></div></div>
+  <div class="load"><span>遺伝子負荷</span><div class="lbar"><i style="width:${Math.min(100,L/LOAD_CAP*100)}%"></i>${selId?`<i class="add ${nL>LOAD_CAP?'over':''}" style="left:${Math.min(100,L/LOAD_CAP*100)}%;width:${Math.max(0,Math.min(100,nL/LOAD_CAP*100)-L/LOAD_CAP*100)}%"></i>`:''}</div><b>${nL}/${LOAD_CAP}</b></div><small class="note" style="display:block">今回は負荷${roomOf(r)}まで選べる（上限は超えられない）</small></div></div>
   <div class="stats">${statRows(nxt||cur,nxt?cur:null)}</div>
   <h2>第${r.evos.length+1}進化　${elemsOf(r.evos).length?'特性を選ぶ':'属性を決める'}<small class="note" style="margin-left:6px">総合値（戦闘力の上がり幅）が大きい順</small></h2>${elemsOf(r.evos).length?'':`<div class="elbox"><b>属性の相性</b>（有利な相手に与えるダメージが増える）
 <div class="elg"><span>🔥炎</span><i>→</i><span>🌿植物</span>
@@ -251,9 +251,9 @@ function showEvo(){
 <small>ここで決めた属性はこのあと変わらない。最終試験の環境（土地）に合う属性を選ぶと有利。</small></div>`}
   ${hint?hintNote():''}
   <button class="mini treeb" onclick="showEvoTree()">🌳 進化ツリーを見る</button>
-  <div class="cands">${r.cands.map((c,i)=>{const e=EVO[c.id];const t=TAGS[e.tag];const rep=r.evos.includes(c.id);const over=loadOf([...r.evos,c.id])>LOAD_CAP;
-    return `<div class="cand ${S.sel===i?'sel':''} ${c.res?'res':''} ${c.mut?'mutc':''}" style="--c:${c.mut?'#fde047':t.c}" onclick="selCand(${i})"><div class="ct"><b>${c.mut?'変異・':''}${e.name}${rep?'Ⅱ':''}</b><span class="chip" style="--c:${t.c}">${c.el?'属性:':''}${t.n}</span><span class="gain ${c.gain>=0?'':'neg'}">総合${c.gain>=0?'+':''}${c.gain}</span><span class="ld">負荷${e.load+(rep?1:0)}</span></div>
-    <div class="pm"><span class="p">＋ ${e.plus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span><span class="m">− ${e.minus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span></div>${c.el&&elemsOf(r.evos).length?`<div class="resn">レア！ 2つ目の属性「${EL_NAME[c.id]}」を宿せる</div>`:c.el&&EL_RARE.includes(c.id)?`<div class="resn">レア属性「${EL_NAME[c.id]}」の兆し</div>`:''}${(()=>{const was=synOf(r.evos).map(x=>x.id),nw=synOf([...r.evos,c.id]).filter(x=>!was.includes(x.id));return nw.map(x=>`<div class="envb">組み合わせボーナス「${x.n}」成立：${x.d}</div>`).join('');})()}${c.res?'<div class="resn">何かが共鳴している…</div>':''}${(ENV_FAV[r.boss]||[]).includes(e.tag)?`<div class="envb">最終試験の${ENVS[r.boss].name}で有利（+6%）</div>`:''}${c.mut?'<div class="resn">突然変異の兆し</div>':''}${hint?(()=>{const w0=candWR(r,null),w1=candWR(r,c.id);return w0==null?'':`<div class="wrp ${w1>w0?'up':w1<w0?'dn':''}">ヒント：次の相手への勝率 ${w0}% → <b>${w1}%</b></div>`;})():''}${(()=>{const h=recStep(r.base,r.evos,c.id);return h?`<div class="envb rch">${h}</div>`:'';})()}${over?'<div class="ovr">暴走進化：HPが減少する</div>':''}</div>`;}).join('')}</div>
+  <div class="cands">${r.cands.map((c,i)=>{const e=EVO[c.id];const t=TAGS[e.tag];const rep=r.evos.includes(c.id);
+    return `<div class="cand ${S.sel===i?'sel':''} ${c.res?'res':''} ${c.mut?'mutc':''} ${c.no?'noload':''}" style="--c:${c.mut?'#fde047':t.c}" onclick="selCand(${i})"><div class="ct"><b>${c.mut?'変異・':''}${e.name}${rep?'Ⅱ':''}</b><span class="chip" style="--c:${t.c}">${c.el?'属性:':''}${t.n}</span><span class="gain ${c.gain>=0?'':'neg'}">総合${c.gain>=0?'+':''}${c.gain}</span><span class="ld">負荷${e.load+(rep?1:0)}</span></div>
+    <div class="pm"><span class="p">＋ ${e.plus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span><span class="m">− ${e.minus}${c.mut?'（1.5倍）':rep?'（半分）':''}</span></div>${c.el&&elemsOf(r.evos).length?`<div class="resn">レア！ 2つ目の属性「${EL_NAME[c.id]}」を宿せる</div>`:c.el&&EL_RARE.includes(c.id)?`<div class="resn">レア属性「${EL_NAME[c.id]}」の兆し</div>`:''}${(()=>{const was=synOf(r.evos).map(x=>x.id),nw=synOf([...r.evos,c.id]).filter(x=>!was.includes(x.id));return nw.map(x=>`<div class="envb">組み合わせボーナス「${x.n}」成立：${x.d}</div>`).join('');})()}${c.res?'<div class="resn">何かが共鳴している…</div>':''}${(ENV_FAV[r.boss]||[]).includes(e.tag)?`<div class="envb">最終試験の${ENVS[r.boss].name}で有利（+6%）</div>`:''}${c.mut?'<div class="resn">突然変異の兆し</div>':''}${hint?(()=>{const w0=candWR(r,null),w1=candWR(r,c.id);return w0==null?'':`<div class="wrp ${w1>w0?'up':w1<w0?'dn':''}">ヒント：次の相手への勝率 ${w0}% → <b>${w1}%</b></div>`;})():''}${(()=>{const h=recStep(r.base,r.evos,c.id);return h?`<div class="envb rch">${h}</div>`:'';})()}${c.no?'<div class="ovr">負荷が足りないので選べない</div>':''}</div>`;}).join('')}</div>
   ${(()=>{const U=upcoming(r);if(!U)return '';const o=U.opp,ob=withHome(buildStats(o.base,o.evos,o.mut,o.god,o.bond,o.pers,o.awk),o),oe=elemsOf(o.evos),me=elemsOf(nE);
     const adv=elemMult(me,oe),dis=elemMult(oe,me);
     return `<div class="nextopp"><b>次の相手（${STEPS[U.i]==='boss'?'最終試験':'実戦テスト'}・${ENVS[U.env].name}）</b><div class="no-row"><div class="dsv">${creatureSVG(o.base,o.evos,{cls:'flip',god:o.god})}</div><div><span>${esc(o.name||creatureName(o.base,o.evos,o.mut,o.god))}</span><small>属性：${oe.map(e=>EL_NAME[e]).join('・')||'なし'}／戦闘力${powerOf(ob)}</small><div class="chips">${chips(o.evos)}</div><small class="${adv>1?'good':dis>1?'bad':''}">${adv>1?'相性有利！（与えるダメージ×'+adv+'）':dis>1?'相性不利（受けるダメージ×'+dis+'）':'相性は五分'}</small></div></div>${foreBox(cur,withHome(nxt||cur,r),upStats(U),U.env,o.dir)}</div>`;})()}
@@ -276,13 +276,14 @@ function showEvoTree(){const r=S.run;if(!r)return;const rest=STEPS.slice(r.step)
   ov.innerHTML=`<div class="panel"><h2>🌳 進化ツリー</h2><div class="tree">${h}<div class="tline now">▼ ここから分かれる（残りの進化 ${rest}回）</div><div class="tbrs">${br}</div></div>
   ${near.length?`<p class="note">この種族・この順番で進むと、秘伝レシピ ${near.map(rc=>L.includes(rc.id)?'「'+rc.name+'」':'？？？').join('・')} にたどり着ける可能性がある。</p>`:''}
   <button class="btn" onclick="this.closest('.tree-ov').remove()">閉じる</button></div>`;document.body.appendChild(ov);}
-function sortCands(r){const base=powerOf(buildStats(r.base,r.evos,r.mut));r.cands.forEach(c=>{const nm=c.mut?r.evos.length:r.mut;c.gain=powerOf(buildStats(r.base,[...r.evos,c.id],nm))-base;});r.cands.sort((a,b)=>b.gain-a.gain);}
-function selCand(i){const y=window.scrollY;S.sel=i;showEvo();$('#app').classList.remove('in');window.scrollTo(0,y);}
-function reroll(){const r=S.run;if(!r.rerolls)return;r.rerolls--;r.cands=genCandidates(r.rng,r.evos,r.cands.length,null,{wonLast:r.wonLast,lostLast:!!r.lastLoss,noLoss:!r.lostAny,streak:lsGet('ea_streak',0),env:r.boss,land:landEvos(r.boss)});sortCands(r);S.sel=-1;saveRun('evo');showEvo();}
-function showNominate(){const r=S.run,els=elemsOf(r.evos),free=(r.noms==null?1:r.noms)>0;
+function roomOf(r){return r.oldLoad?99:loadRoom(r.evos,STEPS.slice(r.step+1).filter(x=>x==='evo').length);}
+function sortCands(r){const base=powerOf(buildStats(r.base,r.evos,r.mut));r.cands.forEach(c=>{const nm=c.mut?r.evos.length:r.mut;c.gain=powerOf(buildStats(r.base,[...r.evos,c.id],nm))-base;});const rm=roomOf(r);r.cands.forEach(c=>{c.no=!loadFits(r.evos,c.id,rm);});r.cands.sort((a,b)=>(a.no?1:0)-(b.no?1:0)||b.gain-a.gain);}
+function selCand(i){if(S.run.cands[i].no)return toast('負荷が足りない','残りの進化のぶんも負荷を残しておく必要がある');const y=window.scrollY;S.sel=i;showEvo();$('#app').classList.remove('in');window.scrollTo(0,y);}
+function reroll(){const r=S.run;if(!r.rerolls)return;r.rerolls--;r.cands=genCandidates(r.rng,r.evos,r.cands.length,null,{wonLast:r.wonLast,lostLast:!!r.lastLoss,noLoss:!r.lostAny,streak:lsGet('ea_streak',0),env:r.boss,land:landEvos(r.boss),room:roomOf(r)});sortCands(r);S.sel=-1;saveRun('evo');showEvo();}
+function showNominate(){const r=S.run,rm=roomOf(r),els=elemsOf(r.evos),free=(r.noms==null?1:r.noms)>0;
   const pool=els.length?TRAITS.concat(unlockedEvos()).filter(id=>!(id==='split'&&r.evos.includes('split'))):EL_COMMON;
   render(`${progress()}<div class="panel"><h2>特性を指名する</h2><p class="note">${els.length?'欲しい特性を1つ選ぶと、候補に加わって選ばれた状態になる。':'属性を1つ選ぶ（宇宙・光・闇は指名できない）。'}${free?'この育成では無料で1回使える。':'研究ポイント30を使う。'}</p>
-  <div class="noms">${pool.map(id=>{const e=EVO[id],t=TAGS[e.tag],nw=synOf([...r.evos,id]).filter(x=>!synOf(r.evos).some(y=>y.id===x.id));return `<button class="nomb" style="--c:${t.c}" onclick="doNominate('${id}')"><b>${e.name}</b><small>${e.plus}</small>${nw.length?`<small class="good">ボーナス「${nw.map(x=>x.n).join('・')}」</small>`:''}</button>`;}).join('')}</div>
+  <div class="noms">${pool.map(id=>{const e=EVO[id],t=TAGS[e.tag],nw=synOf([...r.evos,id]).filter(x=>!synOf(r.evos).some(y=>y.id===x.id));return `<button class="nomb" ${loadFits(r.evos,id,rm)?'':'disabled'} style="--c:${t.c}" onclick="doNominate('${id}')"><b>${e.name}</b><small>負荷${e.load+(r.evos.includes(id)?1:0)}　${e.plus}</small>${nw.length?`<small class="good">ボーナス「${nw.map(x=>x.n).join('・')}」</small>`:''}</button>`;}).join('')}</div>
   <button class="btn" onclick="showEvo()">やめる</button></div>`);}
 function doNominate(id){const r=S.run;const free=(r.noms==null?1:r.noms)>0;if(!free&&!spend(30))return toast('研究ポイントが足りない','あと'+(30-pts())+'ポイント');
   if(free)r.noms=(r.noms==null?1:r.noms)-1;r.cands=r.cands.filter(c=>c.id!==id);r.cands.unshift({id,res:!!findSpecial([...r.evos,id])&&!findSpecial(r.evos),el:ELEMS.includes(id)?1:0,nom:true});sortCands(r);S.sel=r.cands.findIndex(c=>c.id===id);saveRun('evo');showEvo();}
@@ -338,12 +339,12 @@ function showPre(boss){
   ${boss&&!r.cur.chal?'<p class="note">試験体は表示よりHP+10%・攻撃+8%強化されている</p>':''}
   ${foreBox(withHome(buildStats(r.base,r.evos,r.mut,r.god,r.bond,r.pers,r.awk),r),null,oppStats(r.cur),env,opp.dir)}
   <h2>作戦を選ぶ</h2>${(()=>{const rc=hint?recommend(r):null,best=rc?Object.keys(rc).sort((a,b)=>rc[b]-rc[a])[0]:null;
-  return `${hint?hintNote():'<p class="note">相手の予告と自分の強みを見て、作戦を1つ選ぼう。</p>'}<div class="dirs">${Object.entries(DIRECTIVES).map(([k,d])=>`<button class="btn dir ${k===best?'best':''}" onclick="pickDir('${k}',this)"><b>${k===best?'★':''}${d.name}${rc?`<span class="pct">${rc[k]}%</span>`:''}</b><small>${d.desc}</small></button>`).join('')}</div>`;})()}
+  return `${hint?hintNote():'<p class="note">相手の予告と自分の強みを見て、作戦を1つ選ぼう。<b>攻め→技→守り→攻め</b>の順に強い（与えるダメージ×1.2、不利だと×0.85）。</p>'}<div class="dirs">${DIR_ORDER.map(k=>[k,DIRECTIVES[k]]).map(([k,d])=>`<button class="btn dir g-${DIR_G[k]} ${k===best?'best':''}" onclick="pickDir('${k}',this)"><b>${k===best?'★':''}${d.name}<i class="dg">${DIR_GN[DIR_G[k]]}</i>${rc?`<span class="pct">${rc[k]}%</span>`:''}</b><small>${d.desc}</small></button>`).join('')}</div>`;})()}
   ${r.fromSpec?'':'<button class="mini pauseb" onclick="pauseRun()">中断してタイトルへ（ここまで保存される）</button>'}</div>`);
   fixBar('<button class="btn main" disabled>作戦を選ぶ</button>');
 }
 // ---------- 予告（勝率や★の代わりに見せる「材料」）。最初の3回の研究だけはヒントとして勝率も出す ----------
-const HINT_RUNS=3;
+const HINT_RUNS=3,DIR_ORDER=['first','berserk','last','hold','evade','endure','guard','counter'];
 function hintLeft(){return Math.max(0,HINT_RUNS-runsDone());}
 function hintNote(){return `<p class="note hintn">最初の${HINT_RUNS}回だけのヒント：勝率の目安と★おすすめを表示中（あと${hintLeft()}回）</p>`;}
 const AB_KIND={pierce:'防御を貫く一撃',double:'連続攻撃',flash:'目くらまし攻撃',guard:'守りを固める',heal:'大きく回復',poison:'強い毒',revive:'分身の復活か回復',freeze:'守りつつ、こちらを遅くする',vanish:'姿を消して毒をまく'};
@@ -356,8 +357,8 @@ function spTurn(B,ratio,A){let s=0;for(let n=1;n<20;n++){s+=20+B.spGain;if(s>=10
 function foreBox(A,A2,B,env,dir){
   const e=estBattle(A,B,env),f=A2?estBattle(A2,B,env):e,d=DIRECTIVES[dir]||DIRECTIVES.first,ch=(x,y,u)=>x===y?`<b>${x}${u}</b>`:`${x}${u}→<b class="${y>x?'good':'bad'}">${y}${u}</b>`,chr=(x,y)=>x===y?`<b>${x}</b>`:`${x}→<b class="${y<x?'good':'bad'}">${y}</b>`;
   return `<div class="fore"><b class="foh">相手の予告</b>
-  <div><span>作戦</span><p><b>${d.name}</b>　${dir==='hold'?'必殺をためておき、威力2.1倍で撃つ':d.desc}</p></div>
-  <div><span>必殺</span><p><b>${esc(B.ab.n)}</b>（${AB_KIND[B.ab.k]||''}）　${dir==='hold'?'あなたのHPが半分を切るまで温存する':`だいたい${spTurn(B,f.ratio,A2||A)}回目の行動`}</p></div>
+  <div><span>作戦</span><p><b>${d.name}</b>（${DIR_GN[DIR_G[dir]]||DIR_GN.atk}）　${dir==='hold'?'必殺をためておき、威力2.6倍で撃つ':d.desc}<br><small class="note">「${DIR_GN[DIR_WIN[DIR_G[dir]||'atk']]}」の作戦に強く、「${DIR_GN[Object.keys(DIR_WIN).find(k=>DIR_WIN[k]===(DIR_G[dir]||'atk'))]}」の作戦に弱い</small></p></div>
+  <div><span>必殺</span><p><b>${esc(B.ab.n)}</b>（${AB_KIND[B.ab.k]||''}）　${dir==='hold'?'あなたのHPが65%を切るまで温存する':`だいたい${spTurn(B,f.ratio,A2||A)}回目の行動`}</p></div>
   <div><span>速さ</span><p>相手が10回動くあいだに、あなたは${ch(e.turn,f.turn,'回')}</p></div>
   <div><span>威力</span><p>あなた ${ch(e.dmg[0],f.dmg[0],'')}（相手のHP ${e.hp[1]}）<br>相手 ${chr(e.dmg[1],f.dmg[1])}（あなたのHP ${ch(e.hp[0],f.hp[0],'')}）</p></div></div>`;}
 function oppStats(c){const B=buildStats(c.opp.base,c.opp.evos,c.opp.mut,c.opp.god,c.opp.bond,c.opp.pers,c.opp.awk);if(c.storyBoss){B.hp=Math.round(B.hp*c.storyBoss);B.atk*=1+(c.storyBoss-1)/2;return B;}if(c.raidBoss){B.hp=4000;B.atk*=1.15;return B;}if(c.boss&&!c.chal){B.hp=Math.round(B.hp*1.1);B.atk*=1.08;}return B;}
@@ -365,7 +366,7 @@ function recommend(r){const c=r.cur,A=withHome(buildStats(r.base,r.evos,r.mut,r.
   Object.keys(DIRECTIVES).forEach(d=>{let w=0;for(let i=0;i<16;i++){if(simulate(A,B,c.env,9001+i*7919,d,c.opp.dir).winner===0)w++;}out[d]=Math.round(w/16*100);});return out;}
 function startBattle(dir,fixedSeed){
   sndInit();const r=S.run;const c=r.cur;
-  const A=withHome(buildStats(r.base,r.evos,r.mut,r.god,r.bond,r.pers,r.awk),r),B=oppStats(c);
+  const A=withHome(buildStats(r.base,r.evos,r.mut,r.god,r.bond,r.pers,r.awk),r),B=oppStats(c);if(r.hpr)A.hpr=r.hpr;
   const seed=fixedSeed!=null?fixedSeed:(r.rng()*4294967296)>>>0;
   const res=simulate(A,B,c.env,seed,dir,c.opp.dir);
   c.res=res;c.A=A;c.B=B;c.dir=dir;c.seed=seed;
@@ -411,9 +412,8 @@ function showResult(){
   const newGod=!r.fromSpec&&!r.replay&&!r.god&&isGod(r.evos,win,res.final[0]);if(newGod)r.god=1;
   const awkWin=res.awaken[0]&&(win||(r.raid&&res.final[0]>0));
   let newAwk=false;if(!r.fromSpec&&!r.replay&&awkWin&&!r.awk){r.awk=true;newAwk=true;}
-  if(newGod&&awkWin)r.god=2;
   if(r.fromSpec&&r.specK&&awkWin)specUpgrade(r.specK);
-  if(!newGod&&newAwk)setTimeout(()=>bigReveal('awaken',{base:r.base,evos:r.evos,mut:r.mut,awk:true},'覚醒'+creatureName(r.base,r.evos,r.mut),'逆境で目覚めた ― 能力+10%、これからも覚醒しやすい'),50);
+  if(newAwk&&!newGod)setTimeout(()=>bigReveal('awaken',{base:r.base,evos:r.evos,mut:r.mut,awk:true},'覚醒'+creatureName(r.base,r.evos,r.mut),'逆境で目覚めた ― 能力+10%、これからも覚醒しやすい'),50);
   let found=[];
   if(!r.fromSpec){
     const dex=loadDex();
@@ -513,7 +513,7 @@ const TALK={pet:['えへへ、くすぐったい','もっとなでて！','う�
 function addAff(k,kind){const a=lsGet('ea_spec',[]);const sp=a.find(x=>x.k===k);if(!sp)return null;const d=todayStr();if(!sp.care||sp.care.d!==d)sp.care={d,pet:0,food:0,play:0,battle:0};
   sp.care[kind]=sp.care[kind]||0;if(sp.care[kind]>=CARE[kind].max)return null;const before=bondLv(sp.aff||0);sp.care[kind]++;sp.aff=(sp.aff||0)+Math.round(CARE[kind].pt*(1+0.5*labLv('care')));sp.last=Date.now();const up=bondLv(sp.aff)>before;if(up){sp.diary=sp.diary||[];sp.diary.push({d,t:'愛着度がLv'+bondLv(sp.aff)+'になった'});}lsSet('ea_spec',a);return {up,lv:bondLv(sp.aff)};}
 function specUpgrade(k){const a=lsGet('ea_spec',[]);const sp=a.find(x=>x.k===k);if(!sp)return;let kind=null;
-  if(sp.god===1||sp.god===true){sp.god=2;kind='ultra';}else if(!sp.awk){sp.awk=true;kind='awaken';}
+  if(!sp.awk){sp.awk=true;kind='awaken';}
   if(!kind)return;sp.diary=sp.diary||[];sp.diary.push({d:todayStr(),t:kind==='ultra'?'超・神化した':'覚醒体になった'});lsSet('ea_spec',a);
   const dex=loadDex();if(kind==='ultra'){const s2=findSpecial(sp.evos);if(s2&&!dex['u:'+s2.id]){dex['u:'+s2.id]={c:1,w:1,base:sp.base,evos:sp.evos,mut:sp.mut,god:2};saveDex(dex);setTimeout(checkAch,4500);}}
   const L=loadSpecs().find(x=>x.k===k);setTimeout(()=>bigReveal(kind,L,specName(L),kind==='ultra'?'神が覚醒した ― 全能力+15%':'逆境で目覚めた ― 能力+10%'),60);}
@@ -531,6 +531,7 @@ function showCare(i,msg){
   ${sp.pers!=null&&PERS[sp.pers]?`<p class="pers">性格：<b>${PERS[sp.pers].n}</b>　${PERS[sp.pers].d}</p>`:''}
   ${statRows(withHome(buildStats(sp.base,sp.evos,sp.mut,sp.god,sp.bond,sp.pers,sp.awk),sp))}
   ${sp.parents?`<p class="note">親：${esc(sp.parents)}（第${sp.gen||2}世代）</p>`:''}
+  ${trialBtn(sp,i)}
   <button class="btn" onclick="showTree(${i})">家系図を見る</button>
   ${skinsUnlocked().length?`<h2>色違い</h2><div class="skins"><button class="mini ${sp.skin?'':'on'}" onclick="setSkin(${i},null)">元の色</button>${skinsUnlocked().map(z=>`<button class="mini ${sp.skin===z.id?'on':''}" onclick="setSkin(${i},'${z.id}')"><i style="background:${z.body==='rainbow'?'linear-gradient(90deg,#f9a8d4,#fde047,#86efac,#93c5fd)':z.body}"></i>${z.n}</button>`).join('')}</div>`:'<p class="note">図鑑の分類を半分埋めると、色違いが使えるようになる。</p>'}
   ${sp.diary&&sp.diary.length?`<h2>成長日記</h2><div class="diary">${sp.diary.slice().reverse().slice(0,10).map(x=>`<div><span>${x.d.slice(4,6)}/${x.d.slice(6)}</span>${esc(x.t)}</div>`).join('')}</div>`:''}
