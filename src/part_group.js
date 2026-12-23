@@ -298,7 +298,7 @@ function mbBegin(a,b,A,B,env,manual,myName,oName,x){
   <div class="mid" id="msg"></div>
   <div class="side s0"><div class="fsv" id="f0">${creatureSVG(a.base,a.evos,{mut:a.mut,god:a.god,bond:a.bond,awk:a.awk,skin:a.skin,pers:a.pers,faces:true})}</div><div class="hpw"><b>${esc(myName)}</b><div class="hp" id="hp0"></div><div class="spb"><i id="sp0"></i></div></div></div>
   <div class="mcmd" id="mcmd"></div><div class="flash" id="flash"></div></div>`);
-  drawHP([[A.hp],[B.hp]].map((h,i)=>Array(c.res.units[i]).fill(h[0]*(c.res.units[i]>1?0.55:1))));
+  drawHP([[A.hp],[B.hp]].map((h,i)=>Array(c.res.units[i]).fill(h[0]*(c.res.units[i]>1?0.55:1)*(i||A.hpr==null?1:A.hpr))));
   mbStep(null);
 }
 function chalGo(ok){
